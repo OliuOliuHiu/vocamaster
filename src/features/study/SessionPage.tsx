@@ -38,6 +38,7 @@ const MAX_RESHOW = 3
 export default function SessionPage() {
   const [params] = useSearchParams()
   const deckId = params.get('bo') ?? undefined
+  const extra = params.get('them') === '1'
   const navigate = useNavigate()
   const settings = useSettings()
   const { say: speakRaw, error: speechError, autoPlay } = useSpeak()
@@ -55,10 +56,10 @@ export default function SessionPage() {
   const swipe = useRef<number | null>(null)
 
   useEffect(() => {
-    buildSessionQueue({ deckId })
+    buildSessionQueue({ deckId, extra })
       .then(setQueue)
       .catch((e: Error) => setError(`Không tạo được phiên học: ${e.message}`))
-  }, [deckId])
+  }, [deckId, extra])
 
   // Chuẩn bị thẻ hiện tại: chọn dạng bài theo bậc, dựng đề
   useEffect(() => {
@@ -296,7 +297,7 @@ function SessionDone({ summary, total, deckId }: { summary: { answered: number; 
   const settings = useSettings()
   const [counts, setCounts] = useState<DailyCounts | null>(null)
   useEffect(() => {
-    getDailyCounts(deckId).then(setCounts)
+    getDailyCounts({ deckId }).then(setCounts)
   }, [deckId])
   const goalDone = counts && counts.newWordsToday >= settings.newWordsPerDay && counts.newSentencesToday >= settings.newSentencesPerDay
 
@@ -305,13 +306,17 @@ function SessionDone({ summary, total, deckId }: { summary: { answered: number; 
       <div className="mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center gap-4 px-4 text-center">
         <span className="text-6xl">🎉</span>
         <h1 className="text-2xl font-bold">Hôm nay không còn thẻ nào!</h1>
-        <p className="text-slate-500">Bạn đã ôn hết thẻ đến hạn và học đủ số từ mới hôm nay. Mai quay lại nhé.</p>
-        <p className="text-sm text-slate-500">
-          Muốn học thêm? Tăng số từ mới mỗi ngày trong Cài đặt, hoặc bật thêm bộ dữ liệu.
+        <p className="text-slate-500">
+          Bạn đã ôn hết thẻ đến hạn và học đủ mục tiêu từ mới hôm nay ({settings.newWordsPerDay} từ, {settings.newSentencesPerDay} câu).
         </p>
-        <Link to="/">
-          <Button>Về trang chủ</Button>
-        </Link>
+        <div className="flex gap-2">
+          <Link to="/">
+            <Button variant="secondary">Về trang chủ</Button>
+          </Link>
+          <Button onClick={() => (window.location.href = `/hoc/phien?them=1${deckId ? `&bo=${encodeURIComponent(deckId)}` : ''}`)}>
+            Học thêm thẻ mới
+          </Button>
+        </div>
       </div>
     )
   }
