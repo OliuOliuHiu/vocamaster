@@ -2,7 +2,7 @@
 
 Web app học **tiếng Anh (A2–C1)** và **tiếng Trung (HSK 1–4)** cho người Việt: từ vựng gắn với câu thật, lặp lại ngắt quãng bằng FSRS, đích cuối là **nói được**.
 
-> Trạng thái: **Giai đoạn 1** — môi trường Docker và khung dự án. Các phần còn lại sẽ được bổ sung theo từng giai đoạn.
+> Trạng thái: **Giai đoạn 2** — pipeline dữ liệu. Các phần còn lại sẽ được bổ sung theo từng giai đoạn.
 
 ## 1. Cài đặt
 
@@ -42,7 +42,38 @@ Thêm thư viện mới: `docker compose run --rm tools npm install <tên-gói>`
 >
 > **Linux:** nếu UID/GID của bạn khác 1000 (`id -u`, `id -g`), sửa `HOST_UID`/`HOST_GID` trong `.env` rồi chạy `docker compose build`.
 
-## 3. Thử trên điện thoại qua mạng LAN (HTTPS)
+## 3. Pipeline dữ liệu
+
+Bốn bước, mỗi bước chạy được lại độc lập:
+
+```bash
+make data-fetch       # 1. Tải nguồn gốc vào data/raw/ (~40 MB, bỏ qua file đã có; ARGS="--force" để tải lại)
+make data-normalize   # 2. Chuẩn hóa → data/normalized/ (~30 giây)
+make data-enrich ARGS="--lang en --limit 30"   # 3. Làm giàu bằng Claude API (chạy thử)
+make data-validate    # 4. Kiểm tra + đóng gói → data/report.md, data/samples.md, public/data/
+```
+
+**Bước 3, làm giàu bằng AI.** Bước này cần `ANTHROPIC_API_KEY` trong `.env`. Model mặc định là `claude-sonnet-5-5`, đổi được bằng `ENRICH_MODEL` hoặc `--model`. Trước khi chạy, script in số lô, số lần gọi API và chi phí ước tính rồi hỏi xác nhận. Kết quả được lưu theo từng lô vào `data/enriched/`. Nếu bị dừng giữa chừng, chỉ cần chạy lại: những mục đã xong sẽ được bỏ qua.
+
+| Tùy chọn | Ý nghĩa |
+|---|---|
+| `--lang en\|zh` | Chỉ một ngôn ngữ |
+| `--level B1` / `--level HSK2` | Chỉ một cấp |
+| `--limit 30` | Chỉ N mục phổ biến nhất chưa làm giàu |
+| `--batch 25` `--concurrency 3` | Số từ mỗi lần gọi API, số lần gọi chạy song song |
+| `--effort low\|medium\|high` | Mức suy luận của model (mặc định `medium`) |
+| `--yes` | Không hỏi xác nhận |
+
+Chưa làm giàu thì app vẫn chạy được: mỗi từ có nghĩa tiếng Anh (CC-CEDICT với tiếng Trung) và câu ví dụ Tatoeba.
+
+**Bước 4, kiểm tra.** Bước này đánh dấu các mục có câu ví dụ thiếu từ khóa, quá dài (quá 15 từ tiếng Anh hoặc 20 chữ Hán), dùng từ vượt cấp quá 1 bậc, lệch pinyin so với nguồn, có ký tự lạ hoặc thiếu trường bắt buộc. Kết quả nằm trong `data/report.md`. File `data/samples.md` chứa 20 mục ngẫu nhiên mỗi cấp để bạn tự đọc kiểm tra (đổi bộ mẫu bằng `ARGS="--seed 7"`).
+
+**Nguồn dữ liệu:**
+- Tiếng Anh: CEFR-J 1.5 (A2–B2) và Octanove C1. Tần suất được đếm trên khoảng 2 triệu câu tiếng Anh của Tatoeba.
+- Tiếng Trung: complete-hsk-vocabulary, dùng HSK 3.0 cấp 1–4 và gắn thêm nhãn HSK 2.0. Có 112 từ thuộc HSK 2.0 cấp 1–4 nhưng nằm ngoài HSK 3.0 cấp 1–4; chúng được để riêng trong `zh/hsk-extra.json`.
+- Câu ví dụ: cặp câu Tatoeba eng–vie, cmn–vie, cmn–eng. Câu tiếng Trung viết phồn thể bị loại.
+
+## 4. Thử trên điện thoại qua mạng LAN (HTTPS)
 
 Micro, nhận dạng giọng nói và cài PWA đều cần **secure context** (HTTPS), nên khi mở bằng IP LAN phải bật HTTPS:
 
@@ -52,15 +83,16 @@ Micro, nhận dạng giọng nói và cài PWA đều cần **secure context** (
 4. Trình duyệt sẽ cảnh báo chứng chỉ tự ký. Chọn **Nâng cao → Tiếp tục truy cập** (Chrome) hoặc **Hiển thị chi tiết → truy cập trang web** (Safari).
 5. Nếu không vào được, hãy mở cổng 5173 trên tường lửa của máy tính.
 
-## 4. VS Code Dev Containers
+## 5. VS Code Dev Containers
 
 Mở thư mục bằng VS Code, chọn **Reopen in Container**. VS Code dùng `docker-compose.yml` (service `app`), terminal chạy bên trong container, cổng 5173 được chuyển tiếp tự động.
 
-## 5. Cấu trúc thư mục
+## 6. Cấu trúc thư mục
 
 ```
 scripts/        Pipeline dữ liệu (chạy trong service "tools")
 data/raw/       Dữ liệu gốc tải về (không commit)
+data/normalized/ Dữ liệu chuẩn hóa trung gian (không commit, tạo lại bằng make data-normalize)
 data/enriched/  Cache kết quả làm giàu bằng AI
 public/data/    Bộ dữ liệu đóng gói cho app (en/, zh/)
 src/            components, pages, features, db, hooks, lib
