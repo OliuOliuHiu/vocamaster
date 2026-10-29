@@ -1,0 +1,37 @@
+name: vocamaster
+
+x-common: &common
+  build:
+    context: .
+    dockerfile: Dockerfile
+    args:
+      HOST_UID: ${HOST_UID:-1000}
+      HOST_GID: ${HOST_GID:-1000}
+  image: vocamaster-dev
+  working_dir: /app
+  env_file:
+    - path: .env
+      required: false
+  environment:
+    # Bật polling cho file watcher khi mount từ Windows/macOS không nhận sự kiện thay đổi file
+    CHOKIDAR_USEPOLLING: ${VITE_USE_POLLING:-0}
+  volumes:
+    - .:/app
+    - node_modules:/app/node_modules
+
+services:
+  app:
+    <<: *common
+    command: ["npm", "run", "dev"]
+    ports:
+      - "5173:5173"
+
+  tools:
+    <<: *common
+    profiles: ["tools"]
+    command: ["bash"]
+    stdin_open: true
+    tty: true
+
+volumes:
+  node_modules:
