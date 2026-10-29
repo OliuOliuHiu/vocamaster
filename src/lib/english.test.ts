@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { containsEnglishWord, englishMatchPatterns, englishWordForms, tokenizeEnglish } from './english'
+import { containsEnglishWord, englishLemmaCandidates, englishMatchPatterns, englishWordForms, tokenizeEnglish } from './english'
 
 describe('tokenizeEnglish', () => {
   it('chữ thường, bỏ dấu câu, giữ nháy trong từ', () => {
@@ -53,5 +53,21 @@ describe('containsEnglishWord', () => {
     expect(has('According to Tom, it is fine.', 'according to', ['preposition'])).toBe(true)
     expect(has('I set two alarm clocks.', 'alarm clock', ['noun'])).toBe(true)
     expect(has('Look at him after lunch.', 'look after', ['verb'])).toBe(false)
+  })
+})
+
+describe('englishLemmaCandidates', () => {
+  it('đoán dạng gốc', () => {
+    expect(englishLemmaCandidates('worries')).toContain('worry')
+    expect(englishLemmaCandidates('delayed')).toContain('delay')
+    expect(englishLemmaCandidates('looking')).toContain('look')
+    expect(englishLemmaCandidates('hoping')).toContain('hope')
+    expect(englishLemmaCandidates('stopped')).toContain('stop')
+    expect(englishLemmaCandidates('meant')).toContain('mean')
+    expect(englishLemmaCandidates('children')).toContain('child')
+    expect(englishLemmaCandidates('happier')).toContain('happy')
+  })
+  it('luôn gồm chính token', () => {
+    expect(englishLemmaCandidates('seat')).toEqual(['seat'])
   })
 })
