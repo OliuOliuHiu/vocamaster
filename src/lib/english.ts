@@ -157,3 +157,33 @@ export function containsEnglishWord(sentenceTokens: readonly string[], patterns:
   }
   return false
 }
+
+/**
+ * Các dạng gốc có thể của một token đã biến đổi (worries → worry, meant → mean).
+ * Chỉ trả về ứng viên mà englishWordForms(ứng viên) thực sự sinh ra token.
+ */
+export function englishLemmaCandidates(token: string): string[] {
+  const t = token.toLowerCase()
+  const guesses = new Set<string>([t])
+  const add = (s: string) => s.length > 1 && guesses.add(s)
+  if (t.endsWith('ies')) add(t.slice(0, -3) + 'y')
+  if (t.endsWith('ied')) add(t.slice(0, -3) + 'y')
+  if (t.endsWith('es')) add(t.slice(0, -2))
+  if (t.endsWith('s')) add(t.slice(0, -1))
+  if (t.endsWith("'s")) add(t.slice(0, -2))
+  if (t.endsWith('ves')) (add(t.slice(0, -3) + 'f'), add(t.slice(0, -3) + 'fe'))
+  for (const suf of ['ed', 'ing', 'er', 'est']) {
+    if (!t.endsWith(suf)) continue
+    const stem = t.slice(0, -suf.length)
+    add(stem)
+    add(stem + 'e')
+    if (/(.)\1$/.test(stem)) add(stem.slice(0, -1))
+    if (stem.endsWith('i')) add(stem.slice(0, -1) + 'y')
+    if (suf === 'ing' && stem.endsWith('y')) add(stem.slice(0, -1) + 'ie')
+  }
+  if (t.endsWith('d')) add(t.slice(0, -1))
+  for (const table of [VERBS, PLURALS, ADJS]) {
+    for (const [base, forms] of table) if (forms.includes(t)) add(base)
+  }
+  return [...guesses].filter((g) => g === t || englishWordForms(g).includes(t) || englishWordForms(g, ['adjective']).includes(t))
+}

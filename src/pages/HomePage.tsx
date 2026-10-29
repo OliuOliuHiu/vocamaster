@@ -1,0 +1,72 @@
+import { Link } from 'react-router'
+import { useLiveQuery } from 'dexie-react-hooks'
+import { BookText, Database, Inbox, MessagesSquare, Play, Sparkles } from 'lucide-react'
+import { db } from '@/db/db'
+import { Button, Card } from '@/components/ui'
+
+export default function HomePage() {
+  const stats = useLiveQuery(async () => {
+    const decks = await db.decks.toArray()
+    const enabled = new Set(decks.filter((d) => d.enabled).map((d) => d.id))
+    const words = await db.words.filter((w) => enabled.has(w.deckId)).count()
+    const sentences = await db.sentences.where('status').equals('active').filter((s) => enabled.has(s.deckId)).count()
+    const inbox = await db.sentences.where('status').equals('inbox').count()
+    const due = await db.words.where('due').belowOrEqual(new Date()).count()
+    return { decks: decks.length, words, sentences, inbox, due }
+  }, [])
+
+  if (!stats) return null
+
+  if (stats.decks === 0) {
+    return (
+      <div className="mx-auto max-w-lg pt-6 text-center">
+        <span className="mx-auto mb-5 grid size-16 place-items-center rounded-3xl bg-indigo-100 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-300">
+          <Sparkles className="size-8" />
+        </span>
+        <h1 className="text-3xl font-bold tracking-tight">Chào mừng đến với VocaMaster!</h1>
+        <p className="mt-3 text-lg text-slate-600 dark:text-slate-400">
+          Học từ vựng gắn với câu thật, ôn đúng lúc sắp quên, và luyện đến khi nói được.
+        </p>
+        <Link to="/cai-dat/du-lieu">
+          <Button className="mt-8 px-6 py-3.5 text-lg">
+            <Database className="size-5" /> Chọn bộ dữ liệu để bắt đầu
+          </Button>
+        </Link>
+        <p className="mt-4 text-sm text-slate-500">Ví dụ: Tiếng Anh A2 + câu tình huống, hoặc HSK 1.</p>
+      </div>
+    )
+  }
+
+  return (
+    <>
+      <h1 className="mb-6 text-2xl font-bold tracking-tight md:text-3xl">Hôm nay học gì nhỉ? 👋</h1>
+
+      <Card className="mb-5 bg-gradient-to-br from-indigo-500 to-indigo-600 text-white ring-0">
+        <p className="text-indigo-100">Thẻ cần ôn hôm nay</p>
+        <p className="text-5xl font-bold">{stats.due}</p>
+        <Button disabled className="mt-5 w-full bg-white py-4 text-lg text-indigo-700 hover:bg-indigo-50 sm:w-auto sm:px-10">
+          <Play className="size-5" /> Bắt đầu học
+        </Button>
+        <p className="mt-2 text-sm text-indigo-100">Phiên học hằng ngày sẽ có ở giai đoạn 4.</p>
+      </Card>
+
+      <div className="grid gap-3 sm:grid-cols-3">
+        <Stat to="/kho?tab=tu" icon={<BookText className="size-5" />} label="Từ trong bộ đang bật" value={stats.words} />
+        <Stat to="/kho?tab=cau" icon={<MessagesSquare className="size-5" />} label="Câu trong kho" value={stats.sentences} />
+        <Stat to="/kho?tab=cau" icon={<Inbox className="size-5" />} label="Câu chờ duyệt (Inbox)" value={stats.inbox} />
+      </div>
+    </>
+  )
+}
+
+function Stat({ to, icon, label, value }: { to: string; icon: React.ReactNode; label: string; value: number }) {
+  return (
+    <Link to={to}>
+      <Card className="transition hover:ring-indigo-300 dark:hover:ring-indigo-500/50">
+        <span className="text-indigo-500">{icon}</span>
+        <p className="mt-2 text-3xl font-bold">{value.toLocaleString('vi-VN')}</p>
+        <p className="text-sm text-slate-500">{label}</p>
+      </Card>
+    </Link>
+  )
+}

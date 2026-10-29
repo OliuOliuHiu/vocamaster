@@ -1,0 +1,202 @@
+{
+  "language": "en",
+  "situations": [
+    {
+      "id": "greetings",
+      "title": "Chào hỏi",
+      "emoji": "👋",
+      "sentences": [
+        { "text": "Hey, long time no see!", "vi": "Ê, lâu quá không gặp!", "note": "Dùng khi gặp lại người quen lâu ngày. Thân mật.", "register": "casual", "level": "A2", "keywords": ["long time no see"] },
+        { "text": "How's it going?", "vi": "Dạo này sao rồi?", "note": "Cách hỏi thăm thân mật thay cho How are you?. Đáp: Good, thanks! / Not bad.", "register": "casual", "level": "A2", "keywords": ["going"] },
+        { "text": "Not bad, you?", "vi": "Cũng được, còn bạn?", "note": "Trả lời ngắn, rất tự nhiên khi nói chuyện thân mật.", "register": "casual", "level": "A2", "keywords": ["bad"] },
+        { "text": "What have you been up to lately?", "vi": "Dạo này bạn bận gì thế?", "note": "be up to = đang làm gì, đang bận gì. lately = dạo gần đây.", "register": "casual", "level": "B1", "keywords": ["lately"] },
+        { "text": "It's so good to see you again.", "vi": "Gặp lại bạn vui quá.", "register": "neutral", "level": "A2", "keywords": ["again"] },
+        { "text": "Nice to meet you. I'm Lan.", "vi": "Rất vui được gặp bạn. Mình là Lan.", "note": "Chỉ dùng meet cho lần gặp ĐẦU TIÊN; lần sau dùng Nice to see you.", "register": "neutral", "level": "A2", "keywords": ["meet"] },
+        { "text": "Sorry, I didn't catch your name.", "vi": "Xin lỗi, mình chưa nghe rõ tên bạn.", "note": "catch = nghe kịp. Lịch sự hơn hỏi thẳng What's your name again?", "register": "neutral", "level": "B1", "keywords": ["catch"] },
+        { "text": "Have we met before?", "vi": "Hình như mình gặp nhau rồi thì phải?", "register": "neutral", "level": "A2", "keywords": ["before"] },
+        { "text": "How was your weekend?", "vi": "Cuối tuần của bạn thế nào?", "note": "Câu mở đầu rất phổ biến vào sáng thứ Hai.", "register": "neutral", "level": "A2", "keywords": ["weekend"] },
+        { "text": "I'd better get going.", "vi": "Thôi mình phải đi đây.", "note": "Cách tự nhiên để chào ra về. I'd better = I had better (nên).", "register": "casual", "level": "B1", "keywords": ["better"] },
+        { "text": "Take care!", "vi": "Giữ gìn sức khỏe nhé!", "note": "Lời chào tạm biệt thân thiện, không chỉ dùng khi ai đó ốm.", "register": "casual", "level": "A2", "keywords": ["care"] },
+        { "text": "Catch you later!", "vi": "Gặp lại sau nhé!", "register": "casual", "level": "B1", "keywords": ["later"] },
+        { "text": "Say hi to your mom for me.", "vi": "Cho mình gửi lời hỏi thăm mẹ bạn nhé.", "register": "casual", "level": "A2", "keywords": ["say"] },
+        { "text": "Come in! Make yourself at home.", "vi": "Vào đi! Cứ tự nhiên như ở nhà nhé.", "register": "neutral", "level": "B1", "keywords": ["make yourself at home"] },
+        { "text": "Let's keep in touch!", "vi": "Mình giữ liên lạc nhé!", "register": "neutral", "level": "B1", "keywords": ["touch"] }
+      ],
+      "dialogue": {
+        "title": "Gặp lại bạn cũ",
+        "lines": [
+          { "speaker": "Lan", "text": "Hey, Minh! Long time no see!", "vi": "Ê, Minh! Lâu quá không gặp!" },
+          { "speaker": "Minh", "text": "Hey! How's it going?", "vi": "Chào! Dạo này sao rồi?" },
+          { "speaker": "Lan", "text": "Pretty good. What have you been up to lately?", "vi": "Khá ổn. Dạo này bạn bận gì thế?" },
+          { "speaker": "Minh", "text": "Busy with work, as usual. How about you?", "vi": "Vẫn bận việc như mọi khi. Còn bạn?" },
+          { "speaker": "Lan", "text": "Same here. Anyway, I'd better get going. Let's keep in touch!", "vi": "Mình cũng vậy. Thôi mình phải đi đây. Giữ liên lạc nhé!" },
+          { "speaker": "Minh", "text": "Sure. Take care!", "vi": "Ừ. Giữ gìn sức khỏe nhé!" }
+        ]
+      }
+    },
+    {
+      "id": "eating",
+      "title": "Ăn uống",
+      "emoji": "🍜",
+      "sentences": [
+        { "text": "I'm starving. Let's grab something to eat.", "vi": "Mình đói meo rồi. Đi kiếm gì ăn đi.", "note": "grab something to eat = ăn nhanh cái gì đó. starving = đói lắm (nói quá).", "register": "casual", "level": "B1", "keywords": ["starving", "grab"] },
+        { "text": "Are you ready to order?", "vi": "Anh chị gọi món chưa ạ?", "note": "Câu nhân viên phục vụ hay hỏi.", "register": "neutral", "level": "A2", "keywords": ["order"] },
+        { "text": "Can I get a coffee, please?", "vi": "Cho tôi một ly cà phê nhé.", "note": "Can I get…? tự nhiên hơn I want…, nghe lịch sự mà không khách sáo.", "register": "neutral", "level": "A2", "keywords": ["get"] },
+        { "text": "What do you recommend?", "vi": "Bạn gợi ý món nào?", "register": "neutral", "level": "B1", "keywords": ["recommend"] },
+        { "text": "I'll have the same.", "vi": "Cho tôi món giống vậy.", "register": "neutral", "level": "A2", "keywords": ["same"] },
+        { "text": "Could we get the bill, please?", "vi": "Cho chúng tôi tính tiền nhé.", "note": "Anh-Anh nói bill, Anh-Mỹ hay nói check.", "register": "neutral", "level": "A2", "keywords": ["bill"] },
+        { "text": "It's on me today.", "vi": "Hôm nay để mình mời.", "note": "It's on me = mình trả tiền.", "register": "casual", "level": "B1", "keywords": ["on me"] },
+        { "text": "Let's split the bill.", "vi": "Mình chia tiền nhé.", "register": "casual", "level": "B1", "keywords": ["split"] },
+        { "text": "This is really good!", "vi": "Món này ngon thật đấy!", "note": "Người bản xứ hay nói This is so good! hơn là This is delicious.", "register": "casual", "level": "A2", "keywords": ["good"] },
+        { "text": "It's a bit too spicy for me.", "vi": "Hơi cay quá với mình.", "register": "neutral", "level": "A2", "keywords": ["spicy"] },
+        { "text": "I'm full. I can't eat another bite.", "vi": "Mình no rồi, không ăn thêm miếng nào nữa đâu.", "register": "casual", "level": "B1", "keywords": ["full", "bite"] },
+        { "text": "Do you have any vegetarian options?", "vi": "Ở đây có món chay không ạ?", "register": "neutral", "level": "B1", "keywords": ["vegetarian"] },
+        { "text": "Can I get this to go?", "vi": "Cho mình gói mang về nhé.", "note": "to go (Anh-Mỹ) = mang về; Anh-Anh nói takeaway.", "register": "neutral", "level": "B1", "keywords": ["to go"] },
+        { "text": "Help yourself!", "vi": "Cứ tự nhiên lấy ăn nhé!", "note": "Mời người khác tự lấy đồ ăn, đồ uống.", "register": "casual", "level": "B1", "keywords": ["help yourself"] },
+        { "text": "Is this seat taken?", "vi": "Chỗ này có ai ngồi chưa ạ?", "register": "neutral", "level": "A2", "keywords": ["seat"] }
+      ],
+      "dialogue": {
+        "title": "Gọi món ở quán",
+        "lines": [
+          { "speaker": "Phục vụ", "text": "Hi there! Are you ready to order?", "vi": "Chào anh! Anh gọi món chưa ạ?" },
+          { "speaker": "Khách", "text": "Almost. What do you recommend?", "vi": "Sắp rồi. Bạn gợi ý món nào?" },
+          { "speaker": "Phục vụ", "text": "The beef noodle soup is really popular.", "vi": "Phở bò bên em được gọi nhiều lắm ạ." },
+          { "speaker": "Khách", "text": "Sounds good. I'll have that, and an iced tea, please.", "vi": "Nghe được đấy. Cho anh món đó với một ly trà đá nhé." },
+          { "speaker": "Phục vụ", "text": "Sure. Anything else?", "vi": "Dạ vâng. Anh cần gì thêm không ạ?" },
+          { "speaker": "Khách", "text": "No, that's all. Thanks!", "vi": "Không, vậy thôi. Cảm ơn nhé!" }
+        ]
+      }
+    },
+    {
+      "id": "office",
+      "title": "Công sở",
+      "emoji": "💼",
+      "sentences": [
+        { "text": "Do you have a minute?", "vi": "Anh có rảnh một chút không?", "note": "Cách mở lời lịch sự trước khi nhờ hoặc hỏi đồng nghiệp.", "register": "neutral", "level": "A2", "keywords": ["minute"] },
+        { "text": "I'll get back to you on that.", "vi": "Việc đó tôi sẽ phản hồi lại anh sau.", "note": "get back to someone = trả lời ai đó sau.", "register": "neutral", "level": "B1", "keywords": ["get back to"] },
+        { "text": "Can we push the meeting to Friday?", "vi": "Mình dời cuộc họp sang thứ Sáu được không?", "note": "push (back) = dời lùi lịch.", "register": "neutral", "level": "B1", "keywords": ["push", "meeting"] },
+        { "text": "I'm working from home today.", "vi": "Hôm nay tôi làm việc ở nhà.", "register": "neutral", "level": "A2", "keywords": ["working"] },
+        { "text": "Sorry, I'm running a bit late.", "vi": "Xin lỗi, tôi đến muộn một chút.", "note": "running late = đang bị trễ (vẫn đang trên đường).", "register": "neutral", "level": "B1", "keywords": ["late"] },
+        { "text": "Let me check and let you know.", "vi": "Để tôi kiểm tra rồi báo lại anh.", "register": "neutral", "level": "A2", "keywords": ["check"] },
+        { "text": "What's the deadline for this?", "vi": "Việc này hạn chót là khi nào?", "register": "neutral", "level": "B1", "keywords": ["deadline"] },
+        { "text": "I'm swamped right now.", "vi": "Giờ tôi đang ngập việc.", "note": "swamped = bận ngập đầu. Thân mật, dùng với đồng nghiệp.", "register": "casual", "level": "B2", "keywords": ["swamped"] },
+        { "text": "Could you send me the file?", "vi": "Anh gửi giúp tôi file đó được không?", "register": "neutral", "level": "A2", "keywords": ["send", "file"] },
+        { "text": "Great job on the presentation!", "vi": "Bài thuyết trình làm tốt lắm!", "register": "neutral", "level": "B1", "keywords": ["presentation"] },
+        { "text": "Let's call it a day.", "vi": "Hôm nay mình dừng ở đây nhé.", "note": "Dùng khi kết thúc công việc trong ngày.", "register": "casual", "level": "B1", "keywords": ["call it a day"] },
+        { "text": "I'll keep you posted.", "vi": "Có gì mới tôi sẽ cập nhật cho anh.", "register": "neutral", "level": "B2", "keywords": ["keep you posted"] },
+        { "text": "Just to make sure we're on the same page.", "vi": "Để chắc là mình hiểu ý nhau đã nhé.", "note": "on the same page = cùng hiểu một ý.", "register": "neutral", "level": "B2", "keywords": ["on the same page"] },
+        { "text": "Can you cover for me this afternoon?", "vi": "Chiều nay bạn làm thay mình được không?", "note": "cover for someone = làm thay ai đó.", "register": "casual", "level": "B2", "keywords": ["cover"] },
+        { "text": "I'm off tomorrow.", "vi": "Mai tôi nghỉ.", "note": "be off = nghỉ làm.", "register": "casual", "level": "A2", "keywords": ["off"] }
+      ],
+      "dialogue": {
+        "title": "Dời lịch họp",
+        "lines": [
+          { "speaker": "Hà", "text": "Hi Nam, do you have a minute?", "vi": "Chào Nam, anh rảnh một chút không?" },
+          { "speaker": "Nam", "text": "Sure, what's up?", "vi": "Có chứ, có chuyện gì thế?" },
+          { "speaker": "Hà", "text": "Can we push the meeting to Friday? I'm swamped right now.", "vi": "Mình dời cuộc họp sang thứ Sáu được không? Giờ em đang ngập việc." },
+          { "speaker": "Nam", "text": "Friday works for me. What time?", "vi": "Thứ Sáu thì anh được. Mấy giờ?" },
+          { "speaker": "Hà", "text": "How about ten in the morning?", "vi": "Mười giờ sáng nhé?" },
+          { "speaker": "Nam", "text": "Perfect. I'll send everyone an invite.", "vi": "Được đấy. Để anh gửi lịch mời cho mọi người." }
+        ]
+      }
+    },
+    {
+      "id": "travel",
+      "title": "Du lịch",
+      "emoji": "✈️",
+      "sentences": [
+        { "text": "Excuse me, how do I get to the train station?", "vi": "Xin lỗi, ga tàu đi đường nào ạ?", "register": "neutral", "level": "A2", "keywords": ["station"] },
+        { "text": "Is it within walking distance?", "vi": "Có đi bộ tới được không?", "register": "neutral", "level": "B1", "keywords": ["distance"] },
+        { "text": "I'd like to check in, please.", "vi": "Tôi muốn nhận phòng.", "register": "neutral", "level": "A2", "keywords": ["check in"] },
+        { "text": "What time is check-out?", "vi": "Mấy giờ phải trả phòng ạ?", "register": "neutral", "level": "A2", "keywords": ["check-out"] },
+        { "text": "Could you take a photo of us?", "vi": "Bạn chụp giúp chúng tôi một tấm ảnh được không?", "register": "neutral", "level": "A2", "keywords": ["photo"] },
+        { "text": "How much is a ticket to Hanoi?", "vi": "Vé đi Hà Nội bao nhiêu tiền?", "register": "neutral", "level": "A2", "keywords": ["ticket"] },
+        { "text": "My flight was delayed.", "vi": "Chuyến bay của tôi bị hoãn.", "register": "neutral", "level": "B1", "keywords": ["flight", "delayed"] },
+        { "text": "I think I'm lost.", "vi": "Hình như tôi bị lạc rồi.", "register": "neutral", "level": "A2", "keywords": ["lost"] },
+        { "text": "Is there a pharmacy near here?", "vi": "Gần đây có hiệu thuốc nào không?", "register": "neutral", "level": "A2", "keywords": ["pharmacy"] },
+        { "text": "Do you take credit cards?", "vi": "Ở đây có nhận thẻ tín dụng không?", "note": "take = chấp nhận (thanh toán).", "register": "neutral", "level": "A2", "keywords": ["credit card"] },
+        { "text": "Can you give me a discount?", "vi": "Bớt cho tôi một chút được không?", "register": "neutral", "level": "B1", "keywords": ["discount"] },
+        { "text": "Is there a good place to eat around here?", "vi": "Quanh đây có chỗ nào ăn ngon không?", "register": "neutral", "level": "A2", "keywords": ["around"] },
+        { "text": "I'm just looking, thanks.", "vi": "Tôi xem thôi, cảm ơn.", "note": "Câu từ chối nhẹ nhàng khi nhân viên bán hàng hỏi Can I help you?", "register": "neutral", "level": "A2", "keywords": ["looking"] },
+        { "text": "Could you call a taxi for me?", "vi": "Bạn gọi giúp tôi một chiếc taxi được không?", "register": "neutral", "level": "A2", "keywords": ["taxi"] },
+        { "text": "Which stop should I get off at?", "vi": "Tôi nên xuống ở trạm nào?", "register": "neutral", "level": "B1", "keywords": ["stop", "get off"] }
+      ],
+      "dialogue": {
+        "title": "Hỏi đường",
+        "lines": [
+          { "speaker": "Khách", "text": "Excuse me, how do I get to the night market?", "vi": "Xin lỗi, chợ đêm đi đường nào ạ?" },
+          { "speaker": "Người đi đường", "text": "Go straight and turn left at the second light.", "vi": "Đi thẳng, tới đèn giao thông thứ hai thì rẽ trái." },
+          { "speaker": "Khách", "text": "Is it within walking distance?", "vi": "Có đi bộ tới được không ạ?" },
+          { "speaker": "Người đi đường", "text": "Yes, it's about ten minutes on foot.", "vi": "Được, đi bộ khoảng mười phút thôi." },
+          { "speaker": "Khách", "text": "Great, thanks a lot!", "vi": "Tuyệt quá, cảm ơn nhiều!" },
+          { "speaker": "Người đi đường", "text": "No problem. Enjoy!", "vi": "Không có gì. Đi chơi vui nhé!" }
+        ]
+      }
+    },
+    {
+      "id": "texting",
+      "title": "Nhắn tin bạn bè",
+      "emoji": "💬",
+      "sentences": [
+        { "text": "What are you up to?", "vi": "Đang làm gì đấy?", "register": "casual", "level": "A2", "keywords": ["up to"] },
+        { "text": "Are you free tonight?", "vi": "Tối nay rảnh không?", "register": "casual", "level": "A2", "keywords": ["free", "tonight"] },
+        { "text": "Wanna grab a drink after work?", "vi": "Tan làm đi làm vài ly không?", "note": "wanna = want to, chỉ dùng khi nói hoặc nhắn tin thân mật.", "register": "casual", "level": "B1", "keywords": ["grab", "drink"] },
+        { "text": "Sounds good to me!", "vi": "Được đấy!", "register": "casual", "level": "A2", "keywords": ["sounds"] },
+        { "text": "I'm on my way.", "vi": "Mình đang tới đây.", "register": "casual", "level": "A2", "keywords": ["on my way"] },
+        { "text": "Running ten minutes late, sorry!", "vi": "Mình tới trễ mười phút, xin lỗi nha!", "note": "Khi nhắn tin hay lược bỏ I'm ở đầu câu.", "register": "casual", "level": "B1", "keywords": ["late"] },
+        { "text": "No worries!", "vi": "Không sao đâu!", "note": "Đáp lại lời xin lỗi hoặc cảm ơn một cách thân thiện.", "register": "casual", "level": "A2", "keywords": ["worries"] },
+        { "text": "Let me know when you get home.", "vi": "Về tới nhà thì nhắn mình nhé.", "register": "casual", "level": "A2", "keywords": ["let me know"] },
+        { "text": "Can't make it tonight, sorry.", "vi": "Tối nay mình không đi được rồi, xin lỗi nha.", "note": "make it = đến được, tham gia được.", "register": "casual", "level": "B1", "keywords": ["make it"] },
+        { "text": "Can we do it another time?", "vi": "Để hôm khác được không?", "register": "casual", "level": "A2", "keywords": ["another time"] },
+        { "text": "Happy birthday! Hope you have a great day!", "vi": "Chúc mừng sinh nhật! Chúc bạn một ngày thật vui!", "register": "casual", "level": "A2", "keywords": ["birthday", "hope"] },
+        { "text": "I'll text you later.", "vi": "Lát mình nhắn sau nhé.", "register": "casual", "level": "A2", "keywords": ["text"] },
+        { "text": "Did you see my message?", "vi": "Bạn thấy tin nhắn của mình chưa?", "register": "casual", "level": "A2", "keywords": ["message"] },
+        { "text": "Haha, that's hilarious!", "vi": "Haha, buồn cười quá!", "register": "casual", "level": "B1", "keywords": ["hilarious"] },
+        { "text": "Miss you guys!", "vi": "Nhớ mọi người ghê!", "register": "casual", "level": "A2", "keywords": ["miss"] }
+      ],
+      "dialogue": {
+        "title": "Rủ đi chơi",
+        "lines": [
+          { "speaker": "Vy", "text": "Hey, are you free tonight?", "vi": "Ê, tối nay rảnh không?" },
+          { "speaker": "Tú", "text": "Yeah, what's up?", "vi": "Rảnh, có gì thế?" },
+          { "speaker": "Vy", "text": "Wanna grab a drink after work?", "vi": "Tan làm đi làm vài ly không?" },
+          { "speaker": "Tú", "text": "Sounds good to me! Where?", "vi": "Được đấy! Ở đâu?" },
+          { "speaker": "Vy", "text": "The usual place at seven?", "vi": "Chỗ quen lúc bảy giờ nhé?" },
+          { "speaker": "Tú", "text": "Perfect. See you there!", "vi": "Ok luôn. Gặp ở đó nhé!" }
+        ]
+      }
+    },
+    {
+      "id": "feelings",
+      "title": "Cảm xúc và ý kiến",
+      "emoji": "💭",
+      "sentences": [
+        { "text": "I'm so tired today.", "vi": "Hôm nay mệt quá.", "register": "casual", "level": "A2", "keywords": ["tired"] },
+        { "text": "I think it's a great idea.", "vi": "Mình nghĩ đó là ý hay đấy.", "register": "neutral", "level": "A2", "keywords": ["idea"] },
+        { "text": "To be honest, I'm not sure.", "vi": "Nói thật thì mình cũng không chắc.", "register": "neutral", "level": "B1", "keywords": ["honest"] },
+        { "text": "I totally agree with you.", "vi": "Mình hoàn toàn đồng ý với bạn.", "register": "neutral", "level": "B1", "keywords": ["totally", "agree"] },
+        { "text": "I see what you mean, but…", "vi": "Mình hiểu ý bạn, nhưng mà…", "note": "Cách phản đối nhẹ nhàng, lịch sự.", "register": "neutral", "level": "B1", "keywords": ["mean"] },
+        { "text": "That's not what I meant.", "vi": "Ý mình không phải vậy.", "register": "neutral", "level": "B1", "keywords": ["meant"] },
+        { "text": "I'm really looking forward to it.", "vi": "Mình mong tới lúc đó lắm.", "note": "look forward to + danh từ / V-ing.", "register": "neutral", "level": "B1", "keywords": ["looking forward to"] },
+        { "text": "It's not a big deal.", "vi": "Không có gì to tát đâu.", "register": "casual", "level": "B1", "keywords": ["big deal"] },
+        { "text": "I'm a bit worried about the exam.", "vi": "Mình hơi lo về kỳ thi.", "register": "neutral", "level": "A2", "keywords": ["worried"] },
+        { "text": "That sounds amazing!", "vi": "Nghe tuyệt quá!", "register": "casual", "level": "A2", "keywords": ["amazing"] },
+        { "text": "I can't stand waiting in line.", "vi": "Mình ghét nhất là phải xếp hàng.", "note": "can't stand = không chịu nổi, rất ghét.", "register": "casual", "level": "B1", "keywords": ["stand"] },
+        { "text": "It's up to you.", "vi": "Tùy bạn đấy.", "register": "casual", "level": "B1", "keywords": ["up to you"] },
+        { "text": "I'm so proud of you!", "vi": "Mình tự hào về bạn lắm!", "register": "neutral", "level": "A2", "keywords": ["proud"] },
+        { "text": "What do you think?", "vi": "Bạn thấy sao?", "register": "neutral", "level": "A2", "keywords": ["think"] },
+        { "text": "I'm fed up with this traffic.", "vi": "Mình phát ngán cảnh kẹt xe này rồi.", "note": "fed up with = chán ngấy.", "register": "casual", "level": "B2", "keywords": ["fed up", "traffic"] }
+      ],
+      "dialogue": {
+        "title": "Bàn về văn phòng mới",
+        "lines": [
+          { "speaker": "Linh", "text": "So, what do you think of the new office?", "vi": "Bạn thấy văn phòng mới thế nào?" },
+          { "speaker": "Hùng", "text": "To be honest, I'm not sure. It's a bit far from my place.", "vi": "Nói thật thì mình cũng không chắc. Hơi xa nhà mình." },
+          { "speaker": "Linh", "text": "I see what you mean, but it's much bigger.", "vi": "Mình hiểu ý bạn, nhưng nó rộng hơn nhiều." },
+          { "speaker": "Hùng", "text": "True. And the coffee is better!", "vi": "Cũng đúng. Mà cà phê cũng ngon hơn!" },
+          { "speaker": "Linh", "text": "Exactly! I'm really looking forward to working there.", "vi": "Chuẩn luôn! Mình mong được làm ở đó lắm." }
+        ]
+      }
+    }
+  ]
+}

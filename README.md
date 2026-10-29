@@ -2,7 +2,7 @@
 
 Web app học **tiếng Anh (A2–C1)** và **tiếng Trung (HSK 1–4)** cho người Việt: từ vựng gắn với câu thật, lặp lại ngắt quãng bằng FSRS, đích cuối là **nói được**.
 
-> Trạng thái: **Giai đoạn 2** — pipeline dữ liệu. Các phần còn lại sẽ được bổ sung theo từng giai đoạn.
+> Trạng thái: **Giai đoạn 3** — database (IndexedDB), nhập bộ dữ liệu, bộ câu tình huống, Kho từ vựng/câu. Các phần còn lại sẽ được bổ sung theo từng giai đoạn.
 
 ## 1. Cài đặt
 

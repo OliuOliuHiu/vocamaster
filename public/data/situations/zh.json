@@ -1,0 +1,203 @@
+{
+  "language": "zh",
+  "situations": [
+    {
+      "id": "greetings",
+      "title": "Chào hỏi",
+      "emoji": "👋",
+      "sentences": [
+        { "text": "好久不见！", "vi": "Lâu quá không gặp!", "note": "Dùng khi gặp lại người quen lâu ngày.", "register": "casual", "level": "HSK2", "keywords": ["好久不见"] },
+        { "text": "最近怎么样？", "vi": "Dạo này thế nào?", "register": "casual", "level": "HSK2", "keywords": ["最近", "怎么样"] },
+        { "text": "还行，你呢？", "vi": "Cũng được, còn bạn?", "note": "还行 = tạm ổn, cũng được. Rất khẩu ngữ.", "register": "casual", "level": "HSK1", "keywords": ["还行"] },
+        { "text": "最近在忙什么呢？", "vi": "Dạo này bận gì thế?", "register": "casual", "level": "HSK2", "keywords": ["忙"] },
+        { "text": "吃了吗？", "vi": "Ăn cơm chưa?", "note": "Câu chào hỏi thân mật kiểu người Trung (như \"đi đâu đấy\"), không hẳn là mời ăn.", "register": "casual", "level": "HSK1", "keywords": ["吃"] },
+        { "text": "认识你很高兴。", "vi": "Rất vui được làm quen với bạn.", "register": "neutral", "level": "HSK1", "keywords": ["认识", "高兴"] },
+        { "text": "请问怎么称呼您？", "vi": "Cho hỏi tôi nên gọi anh chị thế nào ạ?", "note": "Cách hỏi tên lịch sự, dùng với người lớn tuổi hoặc lần đầu gặp.", "register": "formal", "level": "HSK4", "keywords": ["称呼"] },
+        { "text": "我先走了，拜拜！", "vi": "Mình đi trước nhé, bye bye!", "register": "casual", "level": "HSK1", "keywords": ["先", "走"] },
+        { "text": "路上小心！", "vi": "Đi đường cẩn thận nhé!", "register": "casual", "level": "HSK2", "keywords": ["小心"] },
+        { "text": "有空常联系啊。", "vi": "Rảnh thì nhớ liên lạc nhé.", "register": "casual", "level": "HSK3", "keywords": ["有空", "联系"] },
+        { "text": "替我向你爸妈问好。", "vi": "Cho mình gửi lời hỏi thăm bố mẹ bạn nhé.", "register": "neutral", "level": "HSK3", "keywords": ["问好"] },
+        { "text": "快进来坐吧！", "vi": "Mau vào ngồi đi!", "register": "casual", "level": "HSK1", "keywords": ["进来", "坐"] },
+        { "text": "别客气，就当自己家。", "vi": "Đừng khách sáo, cứ coi như nhà mình.", "register": "casual", "level": "HSK2", "keywords": ["客气"] },
+        { "text": "周末过得怎么样？", "vi": "Cuối tuần thế nào?", "register": "casual", "level": "HSK2", "keywords": ["周末"] },
+        { "text": "改天再聊！", "vi": "Hôm khác nói chuyện tiếp nhé!", "register": "casual", "level": "HSK3", "keywords": ["改天", "聊"] }
+      ],
+      "dialogue": {
+        "title": "Gặp lại bạn cũ",
+        "lines": [
+          { "speaker": "小李", "text": "小王，好久不见！", "vi": "Tiểu Vương, lâu quá không gặp!" },
+          { "speaker": "小王", "text": "是啊！最近怎么样？", "vi": "Đúng thế! Dạo này thế nào?" },
+          { "speaker": "小李", "text": "还行，就是有点儿忙。你呢？", "vi": "Cũng được, chỉ hơi bận chút. Còn bạn?" },
+          { "speaker": "小王", "text": "我也挺忙的。对了，吃了吗？", "vi": "Mình cũng khá bận. À mà, ăn cơm chưa?" },
+          { "speaker": "小李", "text": "吃过了。我先走了，改天再聊！", "vi": "Ăn rồi. Mình đi trước nhé, hôm khác nói chuyện tiếp!" },
+          { "speaker": "小王", "text": "好，路上小心！", "vi": "Ừ, đi đường cẩn thận nhé!" }
+        ]
+      }
+    },
+    {
+      "id": "eating",
+      "title": "Ăn uống",
+      "emoji": "🍜",
+      "sentences": [
+        { "text": "饿死了，去吃点儿东西吧。", "vi": "Đói chết mất, đi ăn gì đi.", "note": "…死了 = …chết mất, cách nói quá rất phổ biến.", "register": "casual", "level": "HSK2", "keywords": ["饿"] },
+        { "text": "服务员，点菜！", "vi": "Em ơi, gọi món!", "note": "Cách gọi nhân viên phục vụ phổ biến ở quán ăn.", "register": "casual", "level": "HSK2", "keywords": ["服务员", "点菜"] },
+        { "text": "你们这儿有什么好吃的？", "vi": "Quán mình có món gì ngon?", "register": "casual", "level": "HSK1", "keywords": ["好吃"] },
+        { "text": "来一碗牛肉面。", "vi": "Cho một bát mì bò.", "note": "来 = \"cho (tôi)\" khi gọi món, rất khẩu ngữ.", "register": "casual", "level": "HSK2", "keywords": ["来", "碗"] },
+        { "text": "少放点儿辣。", "vi": "Cho ít cay thôi nhé.", "register": "casual", "level": "HSK3", "keywords": ["辣"] },
+        { "text": "这个菜太好吃了！", "vi": "Món này ngon quá trời!", "register": "casual", "level": "HSK1", "keywords": ["菜"] },
+        { "text": "我吃饱了。", "vi": "Mình no rồi.", "register": "casual", "level": "HSK2", "keywords": ["饱"] },
+        { "text": "今天我请客！", "vi": "Hôm nay mình mời!", "register": "casual", "level": "HSK3", "keywords": ["请客"] },
+        { "text": "我们各付各的吧。", "vi": "Mỗi người tự trả phần mình nhé.", "register": "casual", "level": "HSK3", "keywords": ["付"] },
+        { "text": "服务员，买单！", "vi": "Em ơi, tính tiền!", "note": "买单 rất phổ biến ở nhà hàng; cũng có thể nói 结账.", "register": "casual", "level": "HSK4", "keywords": ["买单"] },
+        { "text": "这个打包带走。", "vi": "Món này gói mang về nhé.", "register": "casual", "level": "HSK4", "keywords": ["打包"] },
+        { "text": "你们慢慢吃。", "vi": "Mọi người cứ ăn từ từ nhé.", "note": "Câu lịch sự khi mình ăn xong và đứng dậy trước.", "register": "casual", "level": "HSK2", "keywords": ["慢慢"] },
+        { "text": "这儿有人坐吗？", "vi": "Chỗ này có ai ngồi chưa?", "register": "neutral", "level": "HSK1", "keywords": ["坐"] },
+        { "text": "要不要再来一点儿？", "vi": "Ăn thêm chút nữa không?", "register": "casual", "level": "HSK1", "keywords": ["要不要"] },
+        { "text": "我不太能吃辣。", "vi": "Mình không ăn cay giỏi lắm.", "register": "casual", "level": "HSK3", "keywords": ["辣"] }
+      ],
+      "dialogue": {
+        "title": "Gọi món ở quán",
+        "lines": [
+          { "speaker": "服务员", "text": "您好，几位？", "vi": "Xin chào, mấy người ạ?" },
+          { "speaker": "客人", "text": "两位。", "vi": "Hai người." },
+          { "speaker": "服务员", "text": "这边请。想吃点儿什么？", "vi": "Mời bên này ạ. Anh chị muốn ăn gì ạ?" },
+          { "speaker": "客人", "text": "来一碗牛肉面，少放点儿辣。", "vi": "Cho một bát mì bò, ít cay thôi nhé." },
+          { "speaker": "服务员", "text": "好的，还要别的吗？", "vi": "Vâng, anh chị cần gì thêm không ạ?" },
+          { "speaker": "客人", "text": "不用了，谢谢。", "vi": "Thôi, cảm ơn nhé." }
+        ]
+      }
+    },
+    {
+      "id": "office",
+      "title": "Công sở",
+      "emoji": "💼",
+      "sentences": [
+        { "text": "你现在有空吗？", "vi": "Giờ anh có rảnh không?", "register": "neutral", "level": "HSK2", "keywords": ["有空"] },
+        { "text": "你先忙吧，我等会儿再找你。", "vi": "Anh cứ làm việc đi, lát nữa tôi tìm anh sau.", "note": "你先忙吧 là câu lịch sự để kết thúc cuộc nói chuyện, rất hay dùng.", "register": "casual", "level": "HSK2", "keywords": ["忙", "等会儿"] },
+        { "text": "没问题，交给我吧。", "vi": "Không vấn đề gì, cứ giao cho tôi.", "register": "casual", "level": "HSK2", "keywords": ["没问题", "交"] },
+        { "text": "会议改到周五了。", "vi": "Cuộc họp dời sang thứ Sáu rồi.", "register": "neutral", "level": "HSK3", "keywords": ["会议", "改"] },
+        { "text": "我今天在家办公。", "vi": "Hôm nay tôi làm việc ở nhà.", "register": "neutral", "level": "HSK3", "keywords": ["办公"] },
+        { "text": "不好意思，我晚到一会儿。", "vi": "Xin lỗi, tôi đến muộn một lát.", "register": "neutral", "level": "HSK2", "keywords": ["不好意思"] },
+        { "text": "这个什么时候要？", "vi": "Cái này khi nào cần?", "register": "casual", "level": "HSK1", "keywords": ["什么时候"] },
+        { "text": "我这边忙不过来了。", "vi": "Bên tôi làm không xuể nữa rồi.", "note": "忙不过来 = bận không làm xuể.", "register": "casual", "level": "HSK4", "keywords": ["忙不过来"] },
+        { "text": "把文件发我一下。", "vi": "Gửi file cho tôi với.", "note": "…一下 làm lời nhờ nhẹ nhàng hơn.", "register": "casual", "level": "HSK3", "keywords": ["文件", "发"] },
+        { "text": "大家辛苦了！", "vi": "Mọi người vất vả rồi!", "note": "Câu cảm ơn đồng nghiệp sau khi làm việc, rất hay dùng.", "register": "neutral", "level": "HSK3", "keywords": ["辛苦"] },
+        { "text": "我确认一下再告诉你。", "vi": "Để tôi xác nhận lại rồi báo anh.", "register": "neutral", "level": "HSK4", "keywords": ["确认", "告诉"] },
+        { "text": "今天就到这儿吧。", "vi": "Hôm nay dừng ở đây nhé.", "register": "casual", "level": "HSK2", "keywords": ["到这儿"] },
+        { "text": "有什么进展随时告诉我。", "vi": "Có tiến triển gì thì báo tôi bất cứ lúc nào nhé.", "register": "neutral", "level": "HSK4", "keywords": ["随时"] },
+        { "text": "我明天请假。", "vi": "Mai tôi xin nghỉ.", "register": "neutral", "level": "HSK3", "keywords": ["请假"] },
+        { "text": "下班了，一起走吧。", "vi": "Tan làm rồi, đi cùng nhau đi.", "register": "casual", "level": "HSK2", "keywords": ["下班"] }
+      ],
+      "dialogue": {
+        "title": "Dời lịch họp",
+        "lines": [
+          { "speaker": "小张", "text": "李经理，您现在有空吗？", "vi": "Giám đốc Lý, giờ anh có rảnh không ạ?" },
+          { "speaker": "李经理", "text": "有，怎么了？", "vi": "Có, sao thế?" },
+          { "speaker": "小张", "text": "明天的会议能改到周五吗？我这边忙不过来了。", "vi": "Cuộc họp ngày mai dời sang thứ Sáu được không ạ? Bên em làm không xuể nữa." },
+          { "speaker": "李经理", "text": "行，没问题。", "vi": "Được, không vấn đề gì." },
+          { "speaker": "小张", "text": "太好了，谢谢您！", "vi": "Tốt quá, cảm ơn anh ạ!" },
+          { "speaker": "李经理", "text": "不客气，辛苦了！", "vi": "Không có gì, vất vả rồi!" }
+        ]
+      }
+    },
+    {
+      "id": "travel",
+      "title": "Du lịch",
+      "emoji": "✈️",
+      "sentences": [
+        { "text": "请问，地铁站怎么走？", "vi": "Cho hỏi, ga tàu điện ngầm đi đường nào?", "register": "neutral", "level": "HSK2", "keywords": ["请问", "地铁"] },
+        { "text": "走路能到吗？", "vi": "Đi bộ tới được không?", "register": "casual", "level": "HSK2", "keywords": ["走路"] },
+        { "text": "你好，我订了房间。", "vi": "Xin chào, tôi đã đặt phòng rồi.", "register": "neutral", "level": "HSK3", "keywords": ["订", "房间"] },
+        { "text": "几点退房？", "vi": "Mấy giờ trả phòng?", "register": "neutral", "level": "HSK4", "keywords": ["退"] },
+        { "text": "能帮我们拍张照吗？", "vi": "Chụp giúp chúng tôi một tấm ảnh được không?", "register": "neutral", "level": "HSK2", "keywords": ["帮", "拍"] },
+        { "text": "去机场多少钱？", "vi": "Đi sân bay bao nhiêu tiền?", "register": "casual", "level": "HSK1", "keywords": ["机场", "多少钱"] },
+        { "text": "我的航班推迟了。", "vi": "Chuyến bay của tôi bị hoãn.", "register": "neutral", "level": "HSK4", "keywords": ["航班", "推迟"] },
+        { "text": "我好像迷路了。", "vi": "Hình như tôi bị lạc đường rồi.", "register": "neutral", "level": "HSK3", "keywords": ["好像", "迷路"] },
+        { "text": "附近有药店吗？", "vi": "Gần đây có hiệu thuốc không?", "register": "neutral", "level": "HSK3", "keywords": ["附近"] },
+        { "text": "可以刷卡吗？", "vi": "Quẹt thẻ được không?", "register": "casual", "level": "HSK3", "keywords": ["刷卡"] },
+        { "text": "能便宜点儿吗？", "vi": "Rẻ hơn chút được không?", "register": "casual", "level": "HSK2", "keywords": ["便宜"] },
+        { "text": "这附近有什么好吃的？", "vi": "Quanh đây có gì ngon không?", "register": "casual", "level": "HSK3", "keywords": ["附近"] },
+        { "text": "我随便看看。", "vi": "Tôi xem thôi.", "note": "Câu từ chối nhẹ nhàng khi người bán hỏi cần gì.", "register": "casual", "level": "HSK3", "keywords": ["随便"] },
+        { "text": "师傅，前面停一下。", "vi": "Bác tài, dừng ở phía trước một chút.", "note": "师傅 dùng để gọi tài xế, thợ sửa chữa… một cách tôn trọng.", "register": "casual", "level": "HSK4", "keywords": ["师傅", "停"] },
+        { "text": "我应该在哪一站下车？", "vi": "Tôi nên xuống ở trạm nào?", "register": "neutral", "level": "HSK2", "keywords": ["站", "下车"] }
+      ],
+      "dialogue": {
+        "title": "Hỏi đường",
+        "lines": [
+          { "speaker": "游客", "text": "请问，夜市怎么走？", "vi": "Cho hỏi, chợ đêm đi đường nào ạ?" },
+          { "speaker": "路人", "text": "一直往前走，到第二个红绿灯左转。", "vi": "Cứ đi thẳng, tới đèn giao thông thứ hai thì rẽ trái." },
+          { "speaker": "游客", "text": "走路能到吗？", "vi": "Đi bộ tới được không ạ?" },
+          { "speaker": "路人", "text": "能，大概十分钟吧。", "vi": "Được, khoảng mười phút thôi." },
+          { "speaker": "游客", "text": "太好了，谢谢！", "vi": "Tốt quá, cảm ơn nhé!" },
+          { "speaker": "路人", "text": "不客气，玩得开心！", "vi": "Không có gì, đi chơi vui nhé!" }
+        ]
+      }
+    },
+    {
+      "id": "texting",
+      "title": "Nhắn tin bạn bè",
+      "emoji": "💬",
+      "sentences": [
+        { "text": "在干吗呢？", "vi": "Đang làm gì đấy?", "note": "干吗 = 干什么, khẩu ngữ.", "register": "casual", "level": "HSK3", "keywords": ["干吗"] },
+        { "text": "今晚有空吗？", "vi": "Tối nay rảnh không?", "register": "casual", "level": "HSK2", "keywords": ["有空"] },
+        { "text": "下班一起喝一杯？", "vi": "Tan làm đi làm một ly không?", "register": "casual", "level": "HSK2", "keywords": ["喝", "杯"] },
+        { "text": "好啊，几点？", "vi": "Được đó, mấy giờ?", "register": "casual", "level": "HSK1", "keywords": ["几点"] },
+        { "text": "我马上到。", "vi": "Mình tới ngay.", "register": "casual", "level": "HSK3", "keywords": ["马上"] },
+        { "text": "不好意思，我晚十分钟。", "vi": "Xin lỗi nha, mình trễ mười phút.", "register": "casual", "level": "HSK2", "keywords": ["晚"] },
+        { "text": "没事儿，不着急。", "vi": "Không sao, không vội đâu.", "register": "casual", "level": "HSK3", "keywords": ["没事儿", "着急"] },
+        { "text": "到家了说一声。", "vi": "Về tới nhà thì báo một tiếng nhé.", "register": "casual", "level": "HSK2", "keywords": ["到家", "一声"] },
+        { "text": "今晚去不了了，下次吧。", "vi": "Tối nay không đi được rồi, để lần sau nhé.", "register": "casual", "level": "HSK2", "keywords": ["下次"] },
+        { "text": "哈哈，笑死我了！", "vi": "Haha, buồn cười chết mất!", "register": "casual", "level": "HSK2", "keywords": ["笑"] },
+        { "text": "生日快乐！", "vi": "Chúc mừng sinh nhật!", "register": "casual", "level": "HSK1", "keywords": ["生日", "快乐"] },
+        { "text": "等会儿再聊。", "vi": "Lát nói chuyện tiếp nhé.", "register": "casual", "level": "HSK3", "keywords": ["等会儿", "聊"] },
+        { "text": "你看到我的消息了吗？", "vi": "Bạn thấy tin nhắn của mình chưa?", "register": "casual", "level": "HSK3", "keywords": ["消息"] },
+        { "text": "收到！", "vi": "Nhận được rồi! / Ok!", "note": "Trả lời xác nhận khi nhận tin nhắn hoặc nhiệm vụ.", "register": "casual", "level": "HSK3", "keywords": ["收到"] },
+        { "text": "想你们了！", "vi": "Nhớ mọi người ghê!", "register": "casual", "level": "HSK1", "keywords": ["想"] }
+      ],
+      "dialogue": {
+        "title": "Rủ đi chơi",
+        "lines": [
+          { "speaker": "小美", "text": "今晚有空吗？", "vi": "Tối nay rảnh không?" },
+          { "speaker": "小林", "text": "有啊，怎么了？", "vi": "Rảnh, sao thế?" },
+          { "speaker": "小美", "text": "下班一起喝一杯？", "vi": "Tan làm đi làm một ly không?" },
+          { "speaker": "小林", "text": "好啊，几点？", "vi": "Được đó, mấy giờ?" },
+          { "speaker": "小美", "text": "七点，老地方。", "vi": "Bảy giờ, chỗ cũ nhé." },
+          { "speaker": "小林", "text": "收到！不见不散！", "vi": "Ok! Không gặp không về!" }
+        ]
+      }
+    },
+    {
+      "id": "feelings",
+      "title": "Cảm xúc và ý kiến",
+      "emoji": "💭",
+      "sentences": [
+        { "text": "我今天累死了。", "vi": "Hôm nay mình mệt chết đi được.", "register": "casual", "level": "HSK2", "keywords": ["累"] },
+        { "text": "我觉得还可以。", "vi": "Mình thấy cũng được.", "note": "Đánh giá trung tính, hơi khen nhẹ. Rất hay dùng.", "register": "casual", "level": "HSK1", "keywords": ["觉得", "还可以"] },
+        { "text": "说实话，我也不太确定。", "vi": "Nói thật thì mình cũng không chắc lắm.", "register": "neutral", "level": "HSK4", "keywords": ["说实话", "确定"] },
+        { "text": "我完全同意。", "vi": "Mình hoàn toàn đồng ý.", "register": "neutral", "level": "HSK3", "keywords": ["完全", "同意"] },
+        { "text": "你说得对，不过……", "vi": "Bạn nói đúng, nhưng mà…", "note": "Cách phản đối nhẹ nhàng.", "register": "casual", "level": "HSK2", "keywords": ["不过"] },
+        { "text": "我不是这个意思。", "vi": "Ý mình không phải vậy.", "register": "casual", "level": "HSK2", "keywords": ["意思"] },
+        { "text": "我特别期待！", "vi": "Mình cực kỳ mong chờ!", "register": "casual", "level": "HSK4", "keywords": ["特别", "期待"] },
+        { "text": "没什么大不了的。", "vi": "Không có gì to tát đâu.", "register": "casual", "level": "HSK4", "keywords": ["大不了"] },
+        { "text": "我有点儿担心考试。", "vi": "Mình hơi lo về kỳ thi.", "register": "neutral", "level": "HSK3", "keywords": ["担心", "考试"] },
+        { "text": "太棒了！", "vi": "Tuyệt quá!", "register": "casual", "level": "HSK2", "keywords": ["棒"] },
+        { "text": "我最受不了排队了。", "vi": "Mình ghét nhất là phải xếp hàng.", "note": "受不了 = không chịu nổi.", "register": "casual", "level": "HSK4", "keywords": ["受不了", "排队"] },
+        { "text": "随你吧。", "vi": "Tùy bạn.", "register": "casual", "level": "HSK3", "keywords": ["随"] },
+        { "text": "怎么了？你没事吧？", "vi": "Sao thế? Bạn không sao chứ?", "register": "casual", "level": "HSK1", "keywords": ["怎么了", "没事"] },
+        { "text": "你觉得呢？", "vi": "Bạn thấy sao?", "register": "casual", "level": "HSK1", "keywords": ["觉得"] },
+        { "text": "真烦人！", "vi": "Phiền thật đấy!", "register": "casual", "level": "HSK4", "keywords": ["烦"] }
+      ],
+      "dialogue": {
+        "title": "Lo lắng trước kỳ thi",
+        "lines": [
+          { "speaker": "小红", "text": "怎么了？你没事吧？", "vi": "Sao thế? Bạn không sao chứ?" },
+          { "speaker": "小明", "text": "没事，就是有点儿担心明天的考试。", "vi": "Không sao, chỉ hơi lo kỳ thi ngày mai thôi." },
+          { "speaker": "小红", "text": "别担心，你准备得那么好。", "vi": "Đừng lo, bạn chuẩn bị kỹ thế cơ mà." },
+          { "speaker": "小明", "text": "说实话，我也不太确定。", "vi": "Nói thật thì mình cũng không chắc lắm." },
+          { "speaker": "小红", "text": "没什么大不了的，你肯定没问题！", "vi": "Có gì to tát đâu, bạn chắc chắn làm được!" },
+          { "speaker": "小明", "text": "谢谢，听你这么说我好多了。", "vi": "Cảm ơn, nghe bạn nói vậy mình thấy đỡ hơn nhiều." }
+        ]
+      }
+    }
+  ]
+}
