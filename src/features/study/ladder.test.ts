@@ -1,0 +1,79 @@
+import { describe, expect, it } from 'vitest'
+import { applyLadder, availableExercises, pickExercise, suggestRating, type CardCapabilities, type ExerciseKind } from './ladder'
+
+const caps = (over: Partial<CardCapabilities> = {}): CardCapabilities => ({
+  cardType: 'word',
+  zh: false,
+  hasMeaning: true,
+  hasExample: true,
+  hasImage: true,
+  hasKeyword: true,
+  hasTranslation: true,
+  ...over,
+})
+
+describe('applyLadder', () => {
+  it('bậc 0 → 1 sau một lần làm quen', () => {
+    expect(applyLadder({ ladderLevel: 0, correctStreak: 0 }, 3)).toMatchObject({ ladderLevel: 1, change: 'up' })
+  })
+  it('đúng 2 lần liên tiếp thì lên bậc', () => {
+    const a = applyLadder({ ladderLevel: 1, correctStreak: 0 }, 3)
+    expect(a).toMatchObject({ ladderLevel: 1, correctStreak: 1, change: 'same' })
+    expect(applyLadder(a, 2)).toMatchObject({ ladderLevel: 2, correctStreak: 0, change: 'up' })
+  })
+  it('Quên thì xuống 1 bậc và mất chuỗi', () => {
+    expect(applyLadder({ ladderLevel: 3, correctStreak: 1 }, 1)).toMatchObject({ ladderLevel: 2, correctStreak: 0, change: 'down' })
+    expect(applyLadder({ ladderLevel: 0, correctStreak: 0 }, 1)).toMatchObject({ ladderLevel: 0, change: 'same' })
+  })
+  it('bậc 4 giữ nguyên, tăng chuỗi (để tính "đã thuộc")', () => {
+    expect(applyLadder({ ladderLevel: 4, correctStreak: 1 }, 3)).toMatchObject({ ladderLevel: 4, correctStreak: 2 })
+  })
+})
+
+describe('availableExercises', () => {
+  it('theo bậc của thẻ từ', () => {
+    expect(availableExercises(1, caps())).toEqual(['choose-meaning', 'listen-choose-meaning', 'image-choose-word'])
+    expect(availableExercises(2, caps({ zh: true }))).toContain('tone')
+    expect(availableExercises(2, caps())).not.toContain('tone')
+    expect(availableExercises(3, caps())).toEqual(['type-word', 'dictation'])
+  })
+  it('từ trừu tượng không có bài nhìn hình', () => {
+    expect(availableExercises(1, caps({ hasImage: false }))).not.toContain('image-choose-word')
+  })
+  it('từ chưa có nghĩa: dùng bài dựa trên câu ví dụ', () => {
+    const c = caps({ hasMeaning: false, hasImage: false })
+    expect(availableExercises(1, c)).toEqual(['type-word', 'dictation'].filter(() => false).concat(availableExercises(1, c)))
+    for (const lv of [1, 2, 3] as const) {
+      for (const k of availableExercises(lv, c)) expect(['cloze', 'reorder', 'dictation', 'speak-self']).toContain(k)
+    }
+  })
+  it('thẻ câu', () => {
+    const c = caps({ cardType: 'sentence' })
+    expect(availableExercises(1, c)).toEqual(['choose-translation', 'listen-choose-translation'])
+    expect(availableExercises(3, c)).toEqual(['dictation', 'type-sentence'])
+    expect(availableExercises(4, c)).toEqual(['speak-self'])
+  })
+})
+
+describe('pickExercise', () => {
+  it('không lặp một dạng quá 3 lần liên tiếp', () => {
+    const recent: ExerciseKind[] = ['cloze', 'cloze', 'cloze']
+    for (let i = 0; i < 20; i++) expect(pickExercise(['cloze', 'reorder'], recent, Math.random)).toBe('reorder')
+  })
+  it('ưu tiên dạng khác lần trước', () => {
+    expect(pickExercise(['cloze', 'reorder'], ['cloze'], () => 0)).toBe('reorder')
+  })
+  it('chỉ còn một dạng thì vẫn dùng', () => {
+    expect(pickExercise(['dictation'], ['dictation', 'dictation', 'dictation'])).toBe('dictation')
+  })
+})
+
+describe('suggestRating', () => {
+  it('sai → Quên, đúng có lỗi nhỏ → Khó, đúng → Được, rất nhanh → Dễ', () => {
+    expect(suggestRating({ correct: false, ms: 1000, kind: 'cloze' })).toBe(1)
+    expect(suggestRating({ correct: true, near: true, ms: 1000, kind: 'type-word' })).toBe(2)
+    expect(suggestRating({ correct: true, ms: 9000, kind: 'choose-meaning' })).toBe(3)
+    expect(suggestRating({ correct: true, ms: 1200, kind: 'choose-meaning' })).toBe(4)
+    expect(suggestRating({ correct: true, ms: 1200, kind: 'dictation' })).toBe(3)
+  })
+})

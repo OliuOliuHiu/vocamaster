@@ -99,7 +99,7 @@ export async function importSituations(
   let toPinyin = opts.toPinyin
   if (!toPinyin && language === 'zh') {
     const { pinyin } = await import('pinyin-pro')
-    toPinyin = (t) => pinyin(t)
+    toPinyin = (t) => pinyin(t, { nonZh: 'consecutive' }).replace(/\s+([，。？！、；：,.?!;:…])/g, '$1')
   }
   const now = new Date()
   const { sentences, dialogues } = buildSituationCards(file, now, toPinyin)

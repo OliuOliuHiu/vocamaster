@@ -31,5 +31,6 @@ export function matchesSourcePinyin(source: string, syllables: string[]): boolea
 
 /** Pinyin có dấu để hiển thị cho cả câu (có biến điệu 一/不 như khi nói). */
 export function sentencePinyin(text: string): string {
-  return pinyin(text, { nonZh: 'consecutive' })
+  // Bỏ khoảng trắng trước dấu câu: "lái de ?" → "lái de?"
+  return pinyin(text, { nonZh: 'consecutive' }).replace(/\s+([，。？！、；：,.?!;:…])/g, '$1')
 }

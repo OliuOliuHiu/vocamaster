@@ -1,0 +1,79 @@
+import { describe, expect, it } from 'vitest'
+import type { SentenceCard, WordCard } from '@/db/types'
+import { buildSpec, capabilities, reorderTokens, type ChoiceSpec, type SpecContext } from './spec'
+
+const now = new Date()
+const word = (id: string, w: string, meaningVi: string | undefined, over: Partial<WordCard> = {}): WordCard => ({
+  id, language: 'en', word: w, level: 'A2', pos: ['verb'], meaningEn: [], meaningVi, examples: [],
+  enriched: !!meaningVi, flagged: false, flags: [], ladderLevel: 1, correctStreak: 0, srs: null,
+  origin: 'builtin', deckId: 'en-A2', tags: [], mastery: { meaning: false, typed: false, spoken: false },
+  createdAt: now, updatedAt: now, emoji: '🙂', ...over,
+})
+const sentence = (id: string, text: string, vi: string): SentenceCard => ({
+  id, language: 'en', text, translationVi: vi, keywords: [], keywordIds: [], deckId: 's', status: 'active',
+  origin: 'builtin', ladderLevel: 1, correctStreak: 0, srs: null, createdAt: now, updatedAt: now,
+})
+
+const pool = [
+  word('afford', 'afford', 'đủ khả năng chi trả'),
+  word('buy', 'buy', 'mua'),
+  word('sell', 'sell', 'bán'),
+  word('pay', 'pay', 'trả tiền'),
+  word('rent', 'rent', 'thuê'),
+]
+const ctx = (over: Partial<SpecContext> = {}): SpecContext => ({
+  rng: Math.random,
+  wordPool: pool,
+  sentencePool: [sentence('s1', 'Hi there.', 'Chào bạn.'), sentence('s2', 'See you!', 'Hẹn gặp lại!'), sentence('s3', 'Thanks a lot.', 'Cảm ơn nhiều.'), sentence('s4', 'I am tired.', 'Tôi mệt.')],
+  exampleFor: () => ({ text: "I can't afford a new car.", vi: 'Tôi không đủ tiền mua xe mới.' }),
+  ...over,
+})
+
+describe('buildSpec', () => {
+  it('chọn nghĩa: 4 phương án, đúng đáp án, không trùng', () => {
+    const spec = buildSpec({ cardType: 'word', card: pool[0] }, 'choose-meaning', ctx()) as ChoiceSpec
+    expect(spec.options).toHaveLength(4)
+    expect(spec.options[spec.answer].label).toBe('đủ khả năng chi trả')
+    expect(new Set(spec.options.map((o) => o.label)).size).toBe(4)
+  })
+  it('cloze: chỗ trống đúng vị trí từ khóa', () => {
+    const spec = buildSpec({ cardType: 'word', card: pool[0] }, 'cloze', ctx()) as ChoiceSpec
+    expect(spec.prompt.cloze).toEqual({ before: "I can't ", after: ' a new car.' })
+    expect(spec.options[spec.answer].label).toBe('afford')
+  })
+  it('sắp xếp câu: mảnh xáo trộn gồm đủ từ', () => {
+    const spec = buildSpec({ cardType: 'word', card: pool[0] }, 'reorder', ctx())
+    if (spec.kind !== 'reorder') throw new Error()
+    expect([...spec.tokens].sort()).toEqual([...spec.answer].sort())
+    expect(spec.tokens).not.toEqual(spec.answer)
+    expect(spec.tail).toBe('.')
+  })
+  it('làm quen: từ chưa có nghĩa thì câu hỏi nhanh là cloze', () => {
+    const spec = buildSpec({ cardType: 'word', card: word('x', 'afford', undefined) }, 'intro', ctx())
+    expect(spec.kind === 'intro' && spec.quiz?.kind).toBe('cloze')
+  })
+  it('thẻ câu: chọn nghĩa của câu', () => {
+    const s = sentence('s0', 'I am on my way.', 'Mình đang tới đây.')
+    const spec = buildSpec({ cardType: 'sentence', card: s }, 'choose-translation', ctx()) as ChoiceSpec
+    expect(spec.options[spec.answer].label).toBe('Mình đang tới đây.')
+    expect(spec.options).toHaveLength(4)
+  })
+})
+
+describe('capabilities', () => {
+  it('từ không có câu ví dụ chứa từ → không làm bài dựa trên câu', () => {
+    const c = capabilities({ cardType: 'word', card: pool[1] }, ctx())
+    expect(c.hasExample).toBe(false)
+    expect(c.hasMeaning).toBe(true)
+  })
+})
+
+describe('reorderTokens', () => {
+  it('tiếng Anh tách theo khoảng trắng, giữ dấu câu cuối riêng', () => {
+    expect(reorderTokens('en', 'Is this seat taken?')).toEqual({ tokens: ['Is', 'this', 'seat', 'taken'], tail: '?', joiner: ' ' })
+  })
+  it('tiếng Trung tách từ; câu quá ngắn thì tách theo chữ', () => {
+    expect(reorderTokens('zh', '我觉得还可以。').tokens.join('')).toBe('我觉得还可以')
+    expect(reorderTokens('zh', '好久不见！').tokens.length).toBeGreaterThanOrEqual(3)
+  })
+})

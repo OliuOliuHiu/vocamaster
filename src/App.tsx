@@ -6,13 +6,17 @@ import WordDetailPage from '@/pages/WordDetailPage'
 import SettingsPage from '@/pages/SettingsPage'
 import DataDecksPage from '@/pages/DataDecksPage'
 import ComingSoonPage from '@/pages/ComingSoonPage'
+import LearnPage from '@/pages/LearnPage'
+import SessionPage from '@/features/study/SessionPage'
 
 const router = createBrowserRouter([
+  // Phiên học toàn màn hình (không có thanh điều hướng)
+  { path: '/hoc/phien', element: <SessionPage /> },
   {
     element: <Layout />,
     children: [
       { path: '/', element: <HomePage /> },
-      { path: '/hoc', element: <ComingSoonPage title="Học" stage={4}>Phiên học hằng ngày, FSRS, thang độ khó và bài tập.</ComingSoonPage> },
+      { path: '/hoc', element: <LearnPage /> },
       { path: '/them', element: <ComingSoonPage title="Thêm" stage={6}>Thêm từ của bạn, bắt câu, OCR, phụ đề.</ComingSoonPage> },
       { path: '/kho', element: <LibraryPage /> },
       { path: '/kho/tu/:id', element: <WordDetailPage /> },

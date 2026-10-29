@@ -242,397 +242,397 @@
 
 -  **电视机** diàn shì jī  _(n)_ — HSK1  `zh-电视机`
   - Nghĩa: _(chưa làm giàu)_ · EN: television set
-  - 💬 我买了台新电视机。 _(wǒ mǎi le tái xīn diàn shì jī 。)_ → _(EN: I bought a new television.)_ `Tatoeba #785933`
-  - 💬 不要让电视机开着。 _(bú yào ràng diàn shì jī kāi zhe 。)_ → _(EN: Don't leave the TV on.)_ `Tatoeba #1438536`
+  - 💬 我买了台新电视机。 _(wǒ mǎi le tái xīn diàn shì jī。)_ → _(EN: I bought a new television.)_ `Tatoeba #785933`
+  - 💬 不要让电视机开着。 _(bú yào ràng diàn shì jī kāi zhe。)_ → _(EN: Don't leave the TV on.)_ `Tatoeba #1438536`
 -  **外国** wài guó  _(n)_ — HSK1  `zh-外国`
   - Nghĩa: _(chưa làm giàu)_ · EN: foreign (country)
-  - 💬 大部分客人是外国人。 _(dà bù fen kè rén shì wài guó rén 。)_ → Hầu hết khách hàng là người nước ngoài. `Tatoeba #414246`
-  - 💬 他习惯和外国人说话。 _(tā xí guàn hé wài guó rén shuō huà 。)_ → _(EN: He's accustomed to speaking to foreigners.)_ `Tatoeba #797543`
+  - 💬 大部分客人是外国人。 _(dà bù fen kè rén shì wài guó rén。)_ → Hầu hết khách hàng là người nước ngoài. `Tatoeba #414246`
+  - 💬 他习惯和外国人说话。 _(tā xí guàn hé wài guó rén shuō huà。)_ → _(EN: He's accustomed to speaking to foreigners.)_ `Tatoeba #797543`
 -  **正在** zhèng zài  _(d)_ — HSK1 (HSK 2.0: 2)  `zh-正在`
   - Nghĩa: _(chưa làm giàu)_ · EN: just at (that time); right in (that place); right in the middle of (doing sth)
-  - 💬 我正在跟谁讲话？ _(wǒ zhèng zài gēn shuí jiǎng huà ？)_ → Tôi đang nói chuyện với ai đây? `Tatoeba #353485`
-  - 💬 今晚正在下倾盆大雨。 _(jīn wǎn zhèng zài xià qīng pén dà yǔ 。)_ → _(EN: It's raining cats and dogs tonight.)_ `Tatoeba #338384`
+  - 💬 我正在跟谁讲话？ _(wǒ zhèng zài gēn shuí jiǎng huà？)_ → Tôi đang nói chuyện với ai đây? `Tatoeba #353485`
+  - 💬 今晚正在下倾盆大雨。 _(jīn wǎn zhèng zài xià qīng pén dà yǔ。)_ → _(EN: It's raining cats and dogs tonight.)_ `Tatoeba #338384`
 -  **东边** dōng bian  _(f)_ — HSK1  `zh-东边`
   - Nghĩa: _(chưa làm giàu)_ · EN: east; east side; eastern part
-  - 💬 太阳从东边升起，西边落下。 _(tài yáng cóng dōng biān shēng qǐ ， xī biān luò xià 。)_ → _(EN: The sun rises in the east and sets in the west.)_ `Tatoeba #2595789`
-  - 💬 贵族住在故宫的东边和西边。 _(guì zú zhù zài gù gōng de dōng biān hé xī biān 。)_ → _(EN: Aristocrats lived to the east and west of the imperial palace.)_ `Tatoeba #747889`
+  - 💬 太阳从东边升起，西边落下。 _(tài yáng cóng dōng biān shēng qǐ， xī biān luò xià。)_ → _(EN: The sun rises in the east and sets in the west.)_ `Tatoeba #2595789`
+  - 💬 贵族住在故宫的东边和西边。 _(guì zú zhù zài gù gōng de dōng biān hé xī biān。)_ → _(EN: Aristocrats lived to the east and west of the imperial palace.)_ `Tatoeba #747889`
 -  **家里** jiā lǐ  _(s, n)_ — HSK1  `zh-家里`
   - Nghĩa: _(chưa làm giàu)_ · EN: home
-  - 💬 你家里都有谁？ _(nǐ jiā lǐ dōu yǒu shuí ？)_ → Nhà anh có những ai? `Tatoeba #3537983`
-  - 💬 他很少和家里人吃饭。 _(tā hěn shǎo hé jiā lǐ rén chī fàn 。)_ → _(EN: He rarely eats with his family.)_ `Tatoeba #375296`
+  - 💬 你家里都有谁？ _(nǐ jiā lǐ dōu yǒu shuí？)_ → Nhà anh có những ai? `Tatoeba #3537983`
+  - 💬 他很少和家里人吃饭。 _(tā hěn shǎo hé jiā lǐ rén chī fàn。)_ → _(EN: He rarely eats with his family.)_ `Tatoeba #375296`
 -  **们** men  _(k)_ — HSK1  `zh-们`
   - Nghĩa: _(chưa làm giàu)_ · EN: plural marker for pronouns, and nouns referring to individuals
-  - 💬 孩子们洗了他们的脚。 _(hái zi men xǐ le tā men de jiǎo 。)_ → _(EN: The children washed their feet.)_ `Tatoeba #332642`
-  - 💬 我看孩子们过了马路。 _(wǒ kàn hái zi men guò le mǎ lù 。)_ → _(EN: I saw the children walk across the street.)_ `Tatoeba #673293`
+  - 💬 孩子们洗了他们的脚。 _(hái zi men xǐ le tā men de jiǎo。)_ → _(EN: The children washed their feet.)_ `Tatoeba #332642`
+  - 💬 我看孩子们过了马路。 _(wǒ kàn hái zi men guò le mǎ lù。)_ → _(EN: I saw the children walk across the street.)_ `Tatoeba #673293`
 -  **工作** gōng zuò  _(vn, v, n)_ — HSK1 (HSK 2.0: 1)  `zh-工作`
   - Nghĩa: _(chưa làm giàu)_ · EN: to work; (of a machine) to operate; job
-  - 💬 这工作花了我五小时。 _(zhè gōng zuò huā le wǒ wǔ xiǎo shí 。)_ → Tôi đã tốn năm giờ đồng hồ cho công việc này. `Tatoeba #2032300`
-  - 💬 他曾在河内工作过。 _(tā céng zài hé nèi gōng zuò guò 。)_ → Anh ấy từng làm việc ở Hà Nội. `Tatoeba #3538060`
+  - 💬 这工作花了我五小时。 _(zhè gōng zuò huā le wǒ wǔ xiǎo shí。)_ → Tôi đã tốn năm giờ đồng hồ cho công việc này. `Tatoeba #2032300`
+  - 💬 他曾在河内工作过。 _(tā céng zài hé nèi gōng zuò guò。)_ → Anh ấy từng làm việc ở Hà Nội. `Tatoeba #3538060`
 -  **回来** huí lai  _(v)_ — HSK1  `zh-回来`
   - Nghĩa: _(chưa làm giàu)_ · EN: to return; to come back
-  - 💬 他六点回来了。 _(tā liù diǎn huí lái le 。)_ → Anh ta quay trở lại vào lúc 6 giờ. `Tatoeba #429099`
-  - 💬 你必须在天黑前回来。 _(nǐ bì xū zài tiān hēi qián huí lái 。)_ → _(EN: You must come back before it gets dark.)_ `Tatoeba #333233`
+  - 💬 他六点回来了。 _(tā liù diǎn huí lái le。)_ → Anh ta quay trở lại vào lúc 6 giờ. `Tatoeba #429099`
+  - 💬 你必须在天黑前回来。 _(nǐ bì xū zài tiān hēi qián huí lái。)_ → _(EN: You must come back before it gets dark.)_ `Tatoeba #333233`
 -  **坐** zuò  _(v)_ — HSK1 (HSK 2.0: 1)  `zh-坐`
   - Nghĩa: _(chưa làm giàu)_ · EN: to sit; to take a seat; to take (a bus, airplane etc)
-  - 💬 大家都想坐在她旁边。 _(dà jiā dōu xiǎng zuò zài tā páng biān 。)_ → _(EN: Everybody wants to sit beside her.)_ `Tatoeba #405261`
-  - 💬 他坐在那里看着窗外。 _(tā zuò zài nà lǐ kàn zhe chuāng wài 。)_ → _(EN: He sat there looking out the window.)_ `Tatoeba #453731`
+  - 💬 大家都想坐在她旁边。 _(dà jiā dōu xiǎng zuò zài tā páng biān。)_ → _(EN: Everybody wants to sit beside her.)_ `Tatoeba #405261`
+  - 💬 他坐在那里看着窗外。 _(tā zuò zài nà lǐ kàn zhe chuāng wài。)_ → _(EN: He sat there looking out the window.)_ `Tatoeba #453731`
 -  **见面** jiàn miàn  _(v)_ — HSK1 (HSK 2.0: 3)  `zh-见面`
   - Nghĩa: _(chưa làm giàu)_ · EN: to meet; to see each other
-  - 💬 我们还可以再见面吗? _(wǒ men hái kě yǐ zài jiàn miàn ma ?)_ → _(EN: Could I see you again?)_ `Tatoeba #6402750`
-  - 💬 我要在那里跟她见面。 _(wǒ yào zài nà lǐ gēn tā jiàn miàn 。)_ → _(EN: I'm going to meet her there.)_ `Tatoeba #9970072`
+  - 💬 我们还可以再见面吗? _(wǒ men hái kě yǐ zài jiàn miàn ma?)_ → _(EN: Could I see you again?)_ `Tatoeba #6402750`
+  - 💬 我要在那里跟她见面。 _(wǒ yào zài nà lǐ gēn tā jiàn miàn。)_ → _(EN: I'm going to meet her there.)_ `Tatoeba #9970072`
 -  **等** děng  _(v, u)_ — HSK1 (HSK 2.0: 4)  `zh-等`
   - Nghĩa: _(chưa làm giàu)_ · EN: class; rank; grade
-  - 💬 已经等了半个小时了。 _(yǐ jīng děng le bàn gè xiǎo shí le 。)_ → _(EN: I have already waited for half an hour.)_ `Tatoeba #420122`
-  - 💬 你到了以后等一会儿。 _(nǐ dào le yǐ hòu děng yí huì er 。)_ → _(EN: When you get there, wait for a while.)_ `Tatoeba #1305918`
+  - 💬 已经等了半个小时了。 _(yǐ jīng děng le bàn gè xiǎo shí le。)_ → _(EN: I have already waited for half an hour.)_ `Tatoeba #420122`
+  - 💬 你到了以后等一会儿。 _(nǐ dào le yǐ hòu děng yí huì er。)_ → _(EN: When you get there, wait for a while.)_ `Tatoeba #1305918`
 -  **还** hái  _(d, v)_ — HSK1 (HSK 2.0: 2)  `zh-还`
   - Nghĩa: _(chưa làm giàu)_ · EN: still; still in progress; still more
-  - 💬 那件事我们还不知道。 _(nà jiàn shì wǒ men hái bù zhī dào 。)_ → Việc đó, chúng tôi chưa biết. `Tatoeba #3526210`
-  - 💬 这首歌也还可以吧？ _(zhè shǒu gē yě hái kě yǐ ba ？)_ → Bài hát ấy cũng hay đấy chứ? `Tatoeba #3526263`
+  - 💬 那件事我们还不知道。 _(nà jiàn shì wǒ men hái bù zhī dào。)_ → Việc đó, chúng tôi chưa biết. `Tatoeba #3526210`
+  - 💬 这首歌也还可以吧？ _(zhè shǒu gē yě hái kě yǐ ba？)_ → Bài hát ấy cũng hay đấy chứ? `Tatoeba #3526263`
 -  **真** zhēn  _(d, a, g)_ — HSK1 (HSK 2.0: 2)  `zh-真`
   - Nghĩa: _(chưa làm giàu)_ · EN: really; truly; indeed
-  - 💬 你的房间真干净。 _(nǐ de fáng jiān zhēn gān jìng 。)_ → Phòng của bạn thật sạch sẽ. `Tatoeba #3537636`
-  - 💬 你真是个大好人！ _(nǐ zhēn shì gè dà hǎo rén ！)_ → Bạn đúng là người tốt bụng! `Tatoeba #3537652`
+  - 💬 你的房间真干净。 _(nǐ de fáng jiān zhēn gān jìng。)_ → Phòng của bạn thật sạch sẽ. `Tatoeba #3537636`
+  - 💬 你真是个大好人！ _(nǐ zhēn shì gè dà hǎo rén！)_ → Bạn đúng là người tốt bụng! `Tatoeba #3537652`
 -  **国家** guó jiā  _(n)_ — HSK1 (HSK 2.0: 3)  `zh-国家`
   - Nghĩa: _(chưa làm giàu)_ · EN: country; nation; state
-  - 💬 你是从哪个国家来的？ _(nǐ shì cóng nǎ gè guó jiā lái de ？)_ → Bạn đến từ nước nào vậy? `Tatoeba #75`
-  - 💬 在你们国家吃米饭吗？ _(zài nǐ men guó jiā chī mǐ fàn ma ？)_ → _(EN: Do you eat rice in your country?)_ `Tatoeba #504875`
+  - 💬 你是从哪个国家来的？ _(nǐ shì cóng nǎ gè guó jiā lái de？)_ → Bạn đến từ nước nào vậy? `Tatoeba #75`
+  - 💬 在你们国家吃米饭吗？ _(zài nǐ men guó jiā chī mǐ fàn ma？)_ → _(EN: Do you eat rice in your country?)_ `Tatoeba #504875`
 -  **国** guó  _(n)_ — HSK1  `zh-国`
   - Nghĩa: _(chưa làm giàu)_ · EN: country; nation; state; (bound form) national
-  - 💬 我是中国人，我爱中国。 _(wǒ shì zhōng guó rén ， wǒ ài zhōng guó 。)_ → Tôi là người Trung Quốc và tôi yêu Trung Quốc. `Tatoeba #12996270`
-  - 💬 日本的人口比英国多。 _(rì běn de rén kǒu bǐ yīng guó duō 。)_ → _(EN: The population of Japan is larger than that of Britain.)_ `Tatoeba #483040`
+  - 💬 我是中国人，我爱中国。 _(wǒ shì zhōng guó rén， wǒ ài zhōng guó。)_ → Tôi là người Trung Quốc và tôi yêu Trung Quốc. `Tatoeba #12996270`
+  - 💬 日本的人口比英国多。 _(rì běn de rén kǒu bǐ yīng guó duō。)_ → _(EN: The population of Japan is larger than that of Britain.)_ `Tatoeba #483040`
 -  **高** gāo  _(a, ad, v, g)_ — HSK1 (HSK 2.0: 2)  `zh-高`
   - Nghĩa: _(chưa làm giàu)_ · EN: high; tall; above average
-  - 💬 你和我一样高。 _(nǐ hé wǒ yí yàng gāo 。)_ → Bạn cao bằng tôi. `Tatoeba #1778304`
-  - 💬 日本的人口密度很高。 _(rì běn de rén kǒu mì dù hěn gāo 。)_ → _(EN: Japan has a high population density.)_ `Tatoeba #390850`
+  - 💬 你和我一样高。 _(nǐ hé wǒ yí yàng gāo。)_ → Bạn cao bằng tôi. `Tatoeba #1778304`
+  - 💬 日本的人口密度很高。 _(rì běn de rén kǒu mì dù hěn gāo。)_ → _(EN: Japan has a high population density.)_ `Tatoeba #390850`
 -  **教** jiào  _(v, g)_ — HSK1 (HSK 2.0: 3)  `zh-教`
   - Nghĩa: _(chưa làm giàu)_ · EN: religion; teaching; to make
-  - 💬 加藤先生教我们英语。 _(jiā téng xiān shēng jiào wǒ men yīng yǔ 。)_ → _(EN: Mr. Kato teaches us English.)_ `Tatoeba #390440`
-  - 💬 他们就教我脏话来着。 _(tā men jiù jiào wǒ zāng huà lái zhe 。)_ → _(EN: They just taught me to swear.)_ `Tatoeba #1517369`
+  - 💬 加藤先生教我们英语。 _(jiā téng xiān shēng jiào wǒ men yīng yǔ。)_ → _(EN: Mr. Kato teaches us English.)_ `Tatoeba #390440`
+  - 💬 他们就教我脏话来着。 _(tā men jiù jiào wǒ zāng huà lái zhe。)_ → _(EN: They just taught me to swear.)_ `Tatoeba #1517369`
 -  **早饭** zǎo fàn  _(n)_ — HSK1  `zh-早饭`
   - Nghĩa: _(chưa làm giàu)_ · EN: breakfast
-  - 💬 汤姆什么时候吃早饭？ _(tāng mǔ shén me shí hòu chī zǎo fàn ？)_ → _(EN: When does Tom eat breakfast?)_ `Tatoeba #5856755`
-  - 💬 我已经吃过早饭了。 _(wǒ yǐ jīng chī guò zǎo fàn le 。)_ → _(EN: I've already eaten breakfast.)_ `Tatoeba #414240`
+  - 💬 汤姆什么时候吃早饭？ _(tāng mǔ shén me shí hòu chī zǎo fàn？)_ → _(EN: When does Tom eat breakfast?)_ `Tatoeba #5856755`
+  - 💬 我已经吃过早饭了。 _(wǒ yǐ jīng chī guò zǎo fàn le。)_ → _(EN: I've already eaten breakfast.)_ `Tatoeba #414240`
 -  **知道** zhī dào  _(v)_ — HSK1 (HSK 2.0: 2)  `zh-知道`
   - Nghĩa: _(chưa làm giàu)_ · EN: to know; to become aware of; also pr. [zhī dao]
-  - 💬 那件事我们还不知道。 _(nà jiàn shì wǒ men hái bù zhī dào 。)_ → Việc đó, chúng tôi chưa biết. `Tatoeba #3526210`
-  - 💬 我知道相信这一点。 _(wǒ zhī dào xiāng xìn zhè yì diǎn 。)_ → Tôi được biết tin đó. `Tatoeba #6678087`
+  - 💬 那件事我们还不知道。 _(nà jiàn shì wǒ men hái bù zhī dào。)_ → Việc đó, chúng tôi chưa biết. `Tatoeba #3526210`
+  - 💬 我知道相信这一点。 _(wǒ zhī dào xiāng xìn zhè yì diǎn。)_ → Tôi được biết tin đó. `Tatoeba #6678087`
 -  **电话** diàn huà  _(n)_ — HSK1  `zh-电话`
   - Nghĩa: _(chưa làm giàu)_ · EN: telephone; phone call; phone number
-  - 💬 他半夜打了个电话给我。 _(tā bàn yè dǎ le gè diàn huà gěi wǒ 。)_ → Anh ấy đã gọi cho tôi một cuộc vào lúc nửa đêm. `Tatoeba #333194`
-  - 💬 明早九点给我打电话。 _(míng zǎo jiǔ diǎn gěi wǒ dǎ diàn huà 。)_ → _(EN: Call me at nine tomorrow morning.)_ `Tatoeba #332739`
+  - 💬 他半夜打了个电话给我。 _(tā bàn yè dǎ le gè diàn huà gěi wǒ。)_ → Anh ấy đã gọi cho tôi một cuộc vào lúc nửa đêm. `Tatoeba #333194`
+  - 💬 明早九点给我打电话。 _(míng zǎo jiǔ diǎn gěi wǒ dǎ diàn huà。)_ → _(EN: Call me at nine tomorrow morning.)_ `Tatoeba #332739`
 
 ## ZH HSK2 (20/752)
 
 -  **点头** diǎn tóu  _(v)_ — HSK2 (HSK 2.0: 5)  `zh-点头`
   - Nghĩa: _(chưa làm giàu)_ · EN: to nod
-  - 💬 汤姆点头了。 _(tāng mǔ diǎn tóu le 。)_ → _(EN: Tom nodded.)_ `Tatoeba #9409623`
-  - 💬 汤姆点头以示鼓励。 _(tāng mǔ diǎn tóu yǐ shì gǔ lì 。)_ → _(EN: Tom nodded encouragingly.)_ `Tatoeba #10099048`
+  - 💬 汤姆点头了。 _(tāng mǔ diǎn tóu le。)_ → _(EN: Tom nodded.)_ `Tatoeba #9409623`
+  - 💬 汤姆点头以示鼓励。 _(tāng mǔ diǎn tóu yǐ shì gǔ lì。)_ → _(EN: Tom nodded encouragingly.)_ `Tatoeba #10099048`
 -  **练习** liàn xí  _(v, vn)_ — HSK2 (HSK 2.0: 3)  `zh-练习`
   - Nghĩa: _(chưa làm giàu)_ · EN: to practice; exercise; drill
-  - 💬 是的，你需要每天练习。 _(shì de ， nǐ xū yào měi tiān liàn xí 。)_ → _(EN: Yes, you need to practice every day.)_ `Tatoeba #380887`
-  - 💬 她在开始练习。 _(tā zài kāi shǐ liàn xí 。)_ → _(EN: She's starting to practice.)_ `Tatoeba #8932437`
+  - 💬 是的，你需要每天练习。 _(shì de， nǐ xū yào měi tiān liàn xí。)_ → _(EN: Yes, you need to practice every day.)_ `Tatoeba #380887`
+  - 💬 她在开始练习。 _(tā zài kāi shǐ liàn xí。)_ → _(EN: She's starting to practice.)_ `Tatoeba #8932437`
 -  **机会** jī huì  _(n)_ — HSK2 (HSK 2.0: 3)  `zh-机会`
   - Nghĩa: _(chưa làm giàu)_ · EN: opportunity; chance; occasion
-  - 💬 我又失去了一次机会。 _(wǒ yòu shī qù le yí cì jī huì 。)_ → _(EN: I've missed another chance.)_ `Tatoeba #1415794`
-  - 💬 你已经有了很多机会。 _(nǐ yǐ jīng yǒu le hěn duō jī huì 。)_ → _(EN: You've had plenty of chances to do that.)_ `Tatoeba #9408592`
+  - 💬 我又失去了一次机会。 _(wǒ yòu shī qù le yí cì jī huì。)_ → _(EN: I've missed another chance.)_ `Tatoeba #1415794`
+  - 💬 你已经有了很多机会。 _(nǐ yǐ jīng yǒu le hěn duō jī huì。)_ → _(EN: You've had plenty of chances to do that.)_ `Tatoeba #9408592`
 -  **加油** jiā yóu  _(v, vn)_ — HSK2  `zh-加油`
   - Nghĩa: _(chưa làm giàu)_ · EN: to add oil; to top up with gas; to refuel
-  - 💬 考试加油！ _(kǎo shì jiā yóu ！)_ → _(EN: Good luck on your test.)_ `Tatoeba #4885094`
-  - 💬 虽然明天好像会下雨，但我会加油的。 _(suī rán míng tiān hǎo xiàng huì xià yǔ ， dàn wǒ huì jiā yóu de 。)_ → _(EN: It looks like rain tomorrow, but I'll try my best.)_ `Tatoeba #8682684`
+  - 💬 考试加油！ _(kǎo shì jiā yóu！)_ → _(EN: Good luck on your test.)_ `Tatoeba #4885094`
+  - 💬 虽然明天好像会下雨，但我会加油的。 _(suī rán míng tiān hǎo xiàng huì xià yǔ， dàn wǒ huì jiā yóu de。)_ → _(EN: It looks like rain tomorrow, but I'll try my best.)_ `Tatoeba #8682684`
 -  **故事** gù shì  _(n)_ — HSK2 (HSK 2.0: 3)  `zh-故事`
   - Nghĩa: _(chưa làm giàu)_ · EN: old practice
-  - 💬 我非常喜欢这些故事。 _(wǒ fēi cháng xǐ huan zhè xiē gù shì 。)_ → _(EN: I really like these stories.)_ `Tatoeba #686978`
-  - 💬 他的故事不会是假的。 _(tā de gù shì bú huì shì jiǎ de 。)_ → _(EN: His story can't be false.)_ `Tatoeba #713100`
+  - 💬 我非常喜欢这些故事。 _(wǒ fēi cháng xǐ huan zhè xiē gù shì。)_ → _(EN: I really like these stories.)_ `Tatoeba #686978`
+  - 💬 他的故事不会是假的。 _(tā de gù shì bú huì shì jiǎ de。)_ → _(EN: His story can't be false.)_ `Tatoeba #713100`
 -  **可是** kě shì  _(c, d, v)_ — HSK2 (HSK 2.0: 4)  `zh-可是`
   - Nghĩa: _(chưa làm giàu)_ · EN: but; however; (used for emphasis) indeed
-  - 💬 可是太贵了！ _(kě shì tài guì le ！)_ → Nhưng mà nó đắt quá! `Tatoeba #4761402`
-  - 💬 你们的计划很好，可是我的更好。 _(nǐ men de jì huà hěn hǎo ， kě shì wǒ de gèng hǎo 。)_ → _(EN: Your plan is a good one, but mine is a better one.)_ `Tatoeba #676555`
+  - 💬 可是太贵了！ _(kě shì tài guì le！)_ → Nhưng mà nó đắt quá! `Tatoeba #4761402`
+  - 💬 你们的计划很好，可是我的更好。 _(nǐ men de jì huà hěn hǎo， kě shì wǒ de gèng hǎo。)_ → _(EN: Your plan is a good one, but mine is a better one.)_ `Tatoeba #676555`
 -  **那时候** nà shí hou  _()_ — HSK2  `zh-那时候`
   - Nghĩa: _(chưa làm giàu)_ · EN: at that time
-  - 💬 那时候我不喜欢啤酒。 _(nà shí hòu wǒ bù xǐ huan pí jiǔ 。)_ → _(EN: I didn't like beer at that time.)_ `Tatoeba #336274`
-  - 💬 那时候就该听汤姆的。 _(nà shí hòu jiù gāi tīng tāng mǔ de 。)_ → _(EN: I should've listened to Tom at that time.)_ `Tatoeba #4879020`
+  - 💬 那时候我不喜欢啤酒。 _(nà shí hòu wǒ bù xǐ huan pí jiǔ。)_ → _(EN: I didn't like beer at that time.)_ `Tatoeba #336274`
+  - 💬 那时候就该听汤姆的。 _(nà shí hòu jiù gāi tīng tāng mǔ de。)_ → _(EN: I should've listened to Tom at that time.)_ `Tatoeba #4879020`
 -  **眼睛** yǎn jing  _(n)_ — HSK2 (HSK 2.0: 2)  `zh-眼睛`
   - Nghĩa: _(chưa làm giàu)_ · EN: eye
-  - 💬 日本人有黑色的眼睛。 _(rì běn rén yǒu hēi sè de yǎn jīng 。)_ → _(EN: The Japanese have dark eyes.)_ `Tatoeba #794015`
-  - 💬 汤姆的眼睛是蓝色的。 _(tāng mǔ de yǎn jīng shì lán sè de 。)_ → _(EN: Tom's eyes are blue.)_ `Tatoeba #5072398`
+  - 💬 日本人有黑色的眼睛。 _(rì běn rén yǒu hēi sè de yǎn jīng。)_ → _(EN: The Japanese have dark eyes.)_ `Tatoeba #794015`
+  - 💬 汤姆的眼睛是蓝色的。 _(tāng mǔ de yǎn jīng shì lán sè de。)_ → _(EN: Tom's eyes are blue.)_ `Tatoeba #5072398`
 -  **练** liàn  _(v)_ — HSK2  `zh-练`
   - Nghĩa: _(chưa làm giàu)_ · EN: to practice; to train; to drill
-  - 💬 他是个老练的侦查员。 _(tā shì gè lǎo liàn de zhēn chá yuán 。)_ → _(EN: He's a seasoned investigator.)_ `Tatoeba #4764662`
-  - 💬 她花很多时间练钢琴。 _(tā huā hěn duō shí jiān liàn gāng qín 。)_ → _(EN: She spends a lot of time practicing the piano.)_ `Tatoeba #336428`
+  - 💬 他是个老练的侦查员。 _(tā shì gè lǎo liàn de zhēn chá yuán。)_ → _(EN: He's a seasoned investigator.)_ `Tatoeba #4764662`
+  - 💬 她花很多时间练钢琴。 _(tā huā hěn duō shí jiān liàn gāng qín。)_ → _(EN: She spends a lot of time practicing the piano.)_ `Tatoeba #336428`
 -  **碰** pèng  _(v)_ — HSK2  `zh-碰`
   - Nghĩa: _(chưa làm giàu)_ · EN: variant of 碰; to touch; to meet with
-  - 💬 别用你的脏手碰这个。 _(bié yòng nǐ de zāng shǒu pèng zhè ge 。)_ → _(EN: Don't touch this with your dirty hands.)_ `Tatoeba #3783444`
-  - 💬 我没时间跟您碰头。 _(wǒ méi shí jiān gēn nín pèng tóu 。)_ → _(EN: I don't have time to meet up with you.)_ `Tatoeba #461669`
+  - 💬 别用你的脏手碰这个。 _(bié yòng nǐ de zāng shǒu pèng zhè ge。)_ → _(EN: Don't touch this with your dirty hands.)_ `Tatoeba #3783444`
+  - 💬 我没时间跟您碰头。 _(wǒ méi shí jiān gēn nín pèng tóu。)_ → _(EN: I don't have time to meet up with you.)_ `Tatoeba #461669`
 -  **广场** guǎng chǎng  _(n)_ — HSK2 (HSK 2.0: 5)  `zh-广场`
   - Nghĩa: _(chưa làm giàu)_ · EN: public square; plaza
-  - 💬 她住在罗素广场56号。 _(tā zhù zài luó sù guǎng chǎng 56 hào 。)_ → _(EN: She lived at 56 Russell Square.)_ `Tatoeba #332600`
-  - 💬 广场的暴徒被强制驱离。 _(guǎng chǎng de bào tú bèi qiáng zhì qū lí 。)_ → _(EN: The rioters were forcibly removed from the plaza.)_ `Tatoeba #602927`
+  - 💬 她住在罗素广场56号。 _(tā zhù zài luó sù guǎng chǎng 56 hào。)_ → _(EN: She lived at 56 Russell Square.)_ `Tatoeba #332600`
+  - 💬 广场的暴徒被强制驱离。 _(guǎng chǎng de bào tú bèi qiáng zhì qū lí。)_ → _(EN: The rioters were forcibly removed from the plaza.)_ `Tatoeba #602927`
 -  **全年** quán nián  _(n)_ — HSK2  `zh-全年`
   - Nghĩa: _(chưa làm giàu)_ · EN: the whole year; all year long
-  - 💬 和你在一起，全年都是夏天。 _(hé nǐ zài yì qǐ ， quán nián dōu shì xià tiān 。)_ → _(EN: With you it's summer all year round.)_ `Tatoeba #829707`
-  - 💬 这树全年常绿。 _(zhè shù quán nián cháng lǜ 。)_ → _(EN: The tree is green all year round.)_ `Tatoeba #7768333`
+  - 💬 和你在一起，全年都是夏天。 _(hé nǐ zài yì qǐ， quán nián dōu shì xià tiān。)_ → _(EN: With you it's summer all year round.)_ `Tatoeba #829707`
+  - 💬 这树全年常绿。 _(zhè shù quán nián cháng lǜ。)_ → _(EN: The tree is green all year round.)_ `Tatoeba #7768333`
 -  **夜里** yè li  _(t)_ — HSK2  `zh-夜里`
   - Nghĩa: _(chưa làm giàu)_ · EN: during the night; at night; nighttime
-  - 💬 猫在夜里看得更清楚。 _(māo zài yè lǐ kàn dé gèng qīng chǔ 。)_ → _(EN: Cats see better at night.)_ `Tatoeba #346752`
-  - 💬 夜里游泳很危险。 _(yè lǐ yóu yǒng hěn wēi xiǎn 。)_ → _(EN: Swimming at night is dangerous.)_ `Tatoeba #487582`
+  - 💬 猫在夜里看得更清楚。 _(māo zài yè lǐ kàn dé gèng qīng chǔ。)_ → _(EN: Cats see better at night.)_ `Tatoeba #346752`
+  - 💬 夜里游泳很危险。 _(yè lǐ yóu yǒng hěn wēi xiǎn。)_ → _(EN: Swimming at night is dangerous.)_ `Tatoeba #487582`
 -  **以上** yǐ shàng  _(f)_ — HSK2  `zh-以上`
   - Nghĩa: _(chưa làm giàu)_ · EN: that level or higher; that amount or more; the above-mentioned
-  - 💬 他有五本以上的字典。 _(tā yǒu wǔ běn yǐ shàng de zì diǎn 。)_ → _(EN: He has more than five dictionaries.)_ `Tatoeba #802020`
-  - 💬 40%以上的学生去读大学。 _(40% yǐ shàng de xué shēng qù dú dà xué 。)_ → _(EN: More than 40 percent of the students go to university.)_ `Tatoeba #1753097`
+  - 💬 他有五本以上的字典。 _(tā yǒu wǔ běn yǐ shàng de zì diǎn。)_ → _(EN: He has more than five dictionaries.)_ `Tatoeba #802020`
+  - 💬 40%以上的学生去读大学。 _(40% yǐ shàng de xué shēng qù dú dà xué。)_ → _(EN: More than 40 percent of the students go to university.)_ `Tatoeba #1753097`
 -  **院长** yuàn zhǎng  _(n)_ — HSK2  `zh-院长`
   - Nghĩa: _(chưa làm giàu)_ · EN: the head of an institution whose name ends in 院; chair of a board; president of a university
 -  **阴天** yīn tiān  _(n)_ — HSK2  `zh-阴天`
   - Nghĩa: _(chưa làm giàu)_ · EN: cloudy day; overcast sky
-  - 💬 今天是个阴天。 _(jīn tiān shì gè yīn tiān 。)_ → _(EN: Today is a cloudy day.)_ `Tatoeba #4625757`
+  - 💬 今天是个阴天。 _(jīn tiān shì gè yīn tiān。)_ → _(EN: Today is a cloudy day.)_ `Tatoeba #4625757`
 -  **中小学** zhōng xiǎo xué  _(n)_ — HSK2  `zh-中小学`
   - Nghĩa: _(chưa làm giàu)_ · EN: middle and elementary school
 -  **日报** rì bào  _(n)_ — HSK2  `zh-日报`
   - Nghĩa: _(chưa làm giàu)_ · EN: daily newspaper
-  - 💬 我买了一张日报。 _(wǒ mǎi le yì zhāng rì bào 。)_ → _(EN: I bought a Daily News.)_ `Tatoeba #400947`
-  - 💬 今天就去把每日报告写好。 _(jīn tiān jiù qù bǎ měi rì bào gào xiě hǎo 。)_ → _(EN: Write up the daily report today!)_ `Tatoeba #8897469`
+  - 💬 我买了一张日报。 _(wǒ mǎi le yì zhāng rì bào。)_ → _(EN: I bought a Daily News.)_ `Tatoeba #400947`
+  - 💬 今天就去把每日报告写好。 _(jīn tiān jiù qù bǎ měi rì bào gào xiě hǎo。)_ → _(EN: Write up the daily report today!)_ `Tatoeba #8897469`
 -  **有意思** yǒu yì si  _(l)_ — HSK2  `zh-有意思`
   - Nghĩa: _(chưa làm giàu)_ · EN: interesting; meaningful; enjoyable
-  - 💬 我觉得他们很有意思。 _(wǒ jué de tā men hěn yǒu yì sī 。)_ → _(EN: I think that they're a lot of fun.)_ `Tatoeba #455523`
-  - 💬 他讲的笑话很有意思。 _(tā jiǎng de xiào huà hěn yǒu yì sī 。)_ → _(EN: His joke was great.)_ `Tatoeba #788657`
+  - 💬 我觉得他们很有意思。 _(wǒ jué de tā men hěn yǒu yì sī。)_ → _(EN: I think that they're a lot of fun.)_ `Tatoeba #455523`
+  - 💬 他讲的笑话很有意思。 _(tā jiǎng de xiào huà hěn yǒu yì sī。)_ → _(EN: His joke was great.)_ `Tatoeba #788657`
 -  **刻** kè  _(v, qt)_ — HSK2 (HSK 2.0: 3)  `zh-刻`
   - Nghĩa: _(chưa làm giàu)_ · EN: quarter (hour); moment; to carve
-  - 💬 现在是八点一刻。 _(xiàn zài shì bā diǎn yí kè 。)_ → _(EN: It's a quarter past eight.)_ `Tatoeba #410466`
-  - 💬 男孩把他的名字刻在树上。 _(nán hái bǎ tā de míng zì kè zài shù shàng 。)_ → _(EN: The boy carved his name into the tree.)_ `Tatoeba #3487188`
+  - 💬 现在是八点一刻。 _(xiàn zài shì bā diǎn yí kè。)_ → _(EN: It's a quarter past eight.)_ `Tatoeba #410466`
+  - 💬 男孩把他的名字刻在树上。 _(nán hái bǎ tā de míng zì kè zài shù shàng。)_ → _(EN: The boy carved his name into the tree.)_ `Tatoeba #3487188`
 
 ## ZH HSK3 (20/955)
 
 -  **深刻** shēn kè  _(a, ad)_ — HSK3 (HSK 2.0: 5)  `zh-深刻`
   - Nghĩa: _(chưa làm giàu)_ · EN: profound; deep; deep-going
-  - 💬 我对那天的印象很深刻。 _(wǒ duì nà tiān de yìn xiàng hěn shēn kè 。)_ → _(EN: That day left a deep impression on me.)_ `Tatoeba #801919`
-  - 💬 我对她有很深刻的印象。 _(wǒ duì tā yǒu hěn shēn kè de yìn xiàng 。)_ → _(EN: I find her very impressive.)_ `Tatoeba #801982`
+  - 💬 我对那天的印象很深刻。 _(wǒ duì nà tiān de yìn xiàng hěn shēn kè。)_ → _(EN: That day left a deep impression on me.)_ `Tatoeba #801919`
+  - 💬 我对她有很深刻的印象。 _(wǒ duì tā yǒu hěn shēn kè de yìn xiàng。)_ → _(EN: I find her very impressive.)_ `Tatoeba #801982`
 -  **飞行** fēi xíng  _(vn, v)_ — HSK3  `zh-飞行`
   - Nghĩa: _(chưa làm giàu)_ · EN: (of planes etc) to fly; flying; flight
-  - 💬 将来我想做飞行员。 _(jiāng lái wǒ xiǎng zuò fēi xíng yuán 。)_ → _(EN: I want to be a pilot in the future.)_ `Tatoeba #735321`
-  - 💬 我的梦想是成为一名飞行员。 _(wǒ de mèng xiǎng shì chéng wéi yì míng fēi xíng yuán 。)_ → _(EN: My dream is to become a pilot.)_ `Tatoeba #405056`
+  - 💬 将来我想做飞行员。 _(jiāng lái wǒ xiǎng zuò fēi xíng yuán。)_ → _(EN: I want to be a pilot in the future.)_ `Tatoeba #735321`
+  - 💬 我的梦想是成为一名飞行员。 _(wǒ de mèng xiǎng shì chéng wéi yì míng fēi xíng yuán。)_ → _(EN: My dream is to become a pilot.)_ `Tatoeba #405056`
 -  **高速公路** gāo sù gōng lù  _(n)_ — HSK3  `zh-高速公路`
   - Nghĩa: _(chưa làm giàu)_ · EN: expressway; highway; freeway
-  - 💬 奥地利的高速公路是收费的。 _(ào dì lì de gāo sù gōng lù shì shōu fèi de 。)_ → _(EN: In Austria, you have to pay to use the highway.)_ `Tatoeba #2054069`
-  - 💬 今天早上高速公路上的交通状况正常。 _(jīn tiān zǎo shàng gāo sù gōng lù shang de jiāo tōng zhuàng kuàng zhèng cháng 。)_ → _(EN: Traffic conditions on the highway are normal this morning.)_ `Tatoeba #3695643`
+  - 💬 奥地利的高速公路是收费的。 _(ào dì lì de gāo sù gōng lù shì shōu fèi de。)_ → _(EN: In Austria, you have to pay to use the highway.)_ `Tatoeba #2054069`
+  - 💬 今天早上高速公路上的交通状况正常。 _(jīn tiān zǎo shàng gāo sù gōng lù shang de jiāo tōng zhuàng kuàng zhèng cháng。)_ → _(EN: Traffic conditions on the highway are normal this morning.)_ `Tatoeba #3695643`
 -  **当中** dāng zhōng  _(f)_ — HSK3  `zh-当中`
   - Nghĩa: _(chưa làm giàu)_ · EN: among; in the middle; in the center
-  - 💬 他认为我们当中有一个奸细。 _(tā rèn wéi wǒ men dāng zhōng yǒu yí gè jiān xì 。)_ → _(EN: He believes that there is a spy among us.)_ `Tatoeba #2252211`
-  - 💬 你是我的生命当中最重要的人。 _(nǐ shì wǒ de shēng mìng dāng zhōng zuì zhòng yào de rén 。)_ → _(EN: You are the most important person in my life.)_ `Tatoeba #1315976`
+  - 💬 他认为我们当中有一个奸细。 _(tā rèn wéi wǒ men dāng zhōng yǒu yí gè jiān xì。)_ → _(EN: He believes that there is a spy among us.)_ `Tatoeba #2252211`
+  - 💬 你是我的生命当中最重要的人。 _(nǐ shì wǒ de shēng mìng dāng zhōng zuì zhòng yào de rén。)_ → _(EN: You are the most important person in my life.)_ `Tatoeba #1315976`
 -  **精彩** jīng cǎi  _(a)_ — HSK3 (HSK 2.0: 4)  `zh-精彩`
   - Nghĩa: _(chưa làm giàu)_ · EN: wonderful; marvelous; brilliant
-  - 💬 那是场精彩的会议。 _(nà shì chǎng jīng cǎi de huì yì 。)_ → _(EN: That was an excellent meeting.)_ `Tatoeba #5670789`
-  - 💬 汤姆的演讲很精彩。 _(tāng mǔ de yǎn jiǎng hěn jīng cǎi 。)_ → _(EN: Tom's speech was good.)_ `Tatoeba #8756384`
+  - 💬 那是场精彩的会议。 _(nà shì chǎng jīng cǎi de huì yì。)_ → _(EN: That was an excellent meeting.)_ `Tatoeba #5670789`
+  - 💬 汤姆的演讲很精彩。 _(tāng mǔ de yǎn jiǎng hěn jīng cǎi。)_ → _(EN: Tom's speech was good.)_ `Tatoeba #8756384`
 -  **乐** yuè  _(a, g, v, ad, an)_ — HSK3  `zh-乐-yue4`
   - Nghĩa: _(chưa làm giàu)_ · EN: music
-  - 💬 他喜欢爵士乐，我也是。 _(tā xǐ huan jué shì yuè ， wǒ yě shì 。)_ → _(EN: He likes jazz, and so do I.)_ `Tatoeba #345748`
-  - 💬 她喜欢爵士乐，我也是。 _(tā xǐ huan jué shì yuè ， wǒ yě shì 。)_ → _(EN: She likes jazz, and so do I.)_ `Tatoeba #415672`
+  - 💬 他喜欢爵士乐，我也是。 _(tā xǐ huan jué shì yuè， wǒ yě shì。)_ → _(EN: He likes jazz, and so do I.)_ `Tatoeba #345748`
+  - 💬 她喜欢爵士乐，我也是。 _(tā xǐ huan jué shì yuè， wǒ yě shì。)_ → _(EN: She likes jazz, and so do I.)_ `Tatoeba #415672`
 -  **单元** dān yuán  _(n)_ — HSK3 (HSK 2.0: 5)  `zh-单元`
   - Nghĩa: _(chưa làm giàu)_ · EN: unit (forming an entity); element; (in a residential building) entrance or staircase
 -  **防止** fáng zhǐ  _(v)_ — HSK3 (HSK 2.0: 6)  `zh-防止`
   - Nghĩa: _(chưa làm giàu)_ · EN: to prevent; to guard against; to take precautions
-  - 💬 律师是防止别人拿你的钱的人。 _(lǜ shī shì fáng zhǐ bié rén ná nǐ de qián de rén 。)_ → _(EN: A lawyer is a person who prevents someone else from getting your money.)_ `Tatoeba #5631909`
-  - 💬 她穿著一件厚外套以防止冷。 _(tā chuān zhù yí jiàn hòu wài tào yǐ fáng zhǐ lěng 。)_ → _(EN: She was wearing a thick coat against the chill.)_ `Tatoeba #1184101`
+  - 💬 律师是防止别人拿你的钱的人。 _(lǜ shī shì fáng zhǐ bié rén ná nǐ de qián de rén。)_ → _(EN: A lawyer is a person who prevents someone else from getting your money.)_ `Tatoeba #5631909`
+  - 💬 她穿著一件厚外套以防止冷。 _(tā chuān zhù yí jiàn hòu wài tào yǐ fáng zhǐ lěng。)_ → _(EN: She was wearing a thick coat against the chill.)_ `Tatoeba #1184101`
 -  **工程师** gōng chéng shī  _(n)_ — HSK3 (HSK 2.0: 5)  `zh-工程师`
   - Nghĩa: _(chưa làm giàu)_ · EN: engineer
-  - 💬 我决定当个工程师。 _(wǒ jué dìng dāng gè gōng chéng shī 。)_ → _(EN: I've decided to become an engineer.)_ `Tatoeba #9965667`
-  - 💬 相信我，我是工程师! _(xiāng xìn wǒ ， wǒ shì gōng chéng shī !)_ → _(EN: Trust me, I'm an engineer!)_ `Tatoeba #3925270`
+  - 💬 我决定当个工程师。 _(wǒ jué dìng dāng gè gōng chéng shī。)_ → _(EN: I've decided to become an engineer.)_ `Tatoeba #9965667`
+  - 💬 相信我，我是工程师! _(xiāng xìn wǒ， wǒ shì gōng chéng shī!)_ → _(EN: Trust me, I'm an engineer!)_ `Tatoeba #3925270`
 -  **乐观** lè guān  _(a, an)_ — HSK3 (HSK 2.0: 5)  `zh-乐观`
   - Nghĩa: _(chưa làm giàu)_ · EN: optimistic; hopeful
-  - 💬 其他人不那么乐观。 _(qí tā rén bú nà me lè guān 。)_ → _(EN: Others are less optimistic.)_ `Tatoeba #5945159`
-  - 💬 我不像你那么乐观。 _(wǒ bú xiàng nǐ nà me lè guān 。)_ → _(EN: I'm not as optimistic as you.)_ `Tatoeba #8589652`
+  - 💬 其他人不那么乐观。 _(qí tā rén bú nà me lè guān。)_ → _(EN: Others are less optimistic.)_ `Tatoeba #5945159`
+  - 💬 我不像你那么乐观。 _(wǒ bú xiàng nǐ nà me lè guān。)_ → _(EN: I'm not as optimistic as you.)_ `Tatoeba #8589652`
 -  **发达** fā dá  _(a)_ — HSK3 (HSK 2.0: 5)  `zh-发达`
   - Nghĩa: _(chưa làm giàu)_ · EN: well-developed; flourishing; to develop; to promote; to expand; (literary) to achieve fame and fortune; to prosper
-  - 💬 中国大陆的沿海城市普遍比内陆城市发达。 _(zhōng guó dà lù de yán hǎi chéng shì pǔ biàn bǐ nèi lù chéng shì fā dá 。)_ → _(EN: Chinese coastal cities are generally more developed than the inland ones.)_ `Tatoeba #1746077`
-  - 💬 因为缺乏的政府的关注，这个区域还不发达。 _(yīn wèi quē fá de zhèng fǔ de guān zhù ， zhè ge qū yù hái bù fā dá 。)_ → _(EN: This area is still underdeveloped because of a lack of interest from the government.)_ `Tatoeba #1538903`
+  - 💬 中国大陆的沿海城市普遍比内陆城市发达。 _(zhōng guó dà lù de yán hǎi chéng shì pǔ biàn bǐ nèi lù chéng shì fā dá。)_ → _(EN: Chinese coastal cities are generally more developed than the inland ones.)_ `Tatoeba #1746077`
+  - 💬 因为缺乏的政府的关注，这个区域还不发达。 _(yīn wèi quē fá de zhèng fǔ de guān zhù， zhè ge qū yù hái bù fā dá。)_ → _(EN: This area is still underdeveloped because of a lack of interest from the government.)_ `Tatoeba #1538903`
 -  **赶快** gǎn kuài  _(d)_ — HSK3 (HSK 2.0: 5)  `zh-赶快`
   - Nghĩa: _(chưa làm giàu)_ · EN: quickly; at once
-  - 💬 您要赶快些。 _(nín yào gǎn kuài xiē 。)_ → Bạn phải nhanh lên. `Tatoeba #7768202`
-  - 💬 赶快回家。 _(gǎn kuài huí jiā 。)_ → _(EN: Hurry home.)_ `Tatoeba #5092584`
+  - 💬 您要赶快些。 _(nín yào gǎn kuài xiē。)_ → Bạn phải nhanh lên. `Tatoeba #7768202`
+  - 💬 赶快回家。 _(gǎn kuài huí jiā。)_ → _(EN: Hurry home.)_ `Tatoeba #5092584`
 -  **负责** fù zé  _(v, vn, a)_ — HSK3 (HSK 2.0: 4)  `zh-负责`
   - Nghĩa: _(chưa làm giàu)_ · EN: to be in charge of; to take responsibility for; to be to blame
-  - 💬 谁负责这个部门？ _(shuí fù zé zhè ge bù mén ？)_ → Ai phụ trách khâu này? `Tatoeba #811005`
-  - 💬 一个人要为他的行为负责。 _(yí gè rén yào wèi tā de xíng wéi fù zé 。)_ → Một người phải có trách nhiệm với những hành động của mình. `Tatoeba #332831`
+  - 💬 谁负责这个部门？ _(shuí fù zé zhè ge bù mén？)_ → Ai phụ trách khâu này? `Tatoeba #811005`
+  - 💬 一个人要为他的行为负责。 _(yí gè rén yào wèi tā de xíng wéi fù zé。)_ → Một người phải có trách nhiệm với những hành động của mình. `Tatoeba #332831`
 -  **感受** gǎn shòu  _(v, vn)_ — HSK3 (HSK 2.0: 5)  `zh-感受`
   - Nghĩa: _(chưa làm giàu)_ · EN: to sense; perception; to feel (through the senses)
-  - 💬 我不明白他的感受。 _(wǒ bù míng bái tā de gǎn shòu 。)_ → _(EN: I can't understand his feelings.)_ `Tatoeba #833790`
-  - 💬 我明白你的感受。 _(wǒ míng bái nǐ de gǎn shòu 。)_ → _(EN: I understand how you feel.)_ `Tatoeba #334576`
+  - 💬 我不明白他的感受。 _(wǒ bù míng bái tā de gǎn shòu。)_ → _(EN: I can't understand his feelings.)_ `Tatoeba #833790`
+  - 💬 我明白你的感受。 _(wǒ míng bái nǐ de gǎn shòu。)_ → _(EN: I understand how you feel.)_ `Tatoeba #334576`
 -  **赶紧** gǎn jǐn  _(d)_ — HSK3 (HSK 2.0: 5)  `zh-赶紧`
   - Nghĩa: _(chưa làm giàu)_ · EN: hurriedly; without delay
-  - 💬 我觉得你应该赶紧走。 _(wǒ jué de nǐ yīng gāi gǎn jǐn zǒu 。)_ → _(EN: I think you should leave as soon as you can.)_ `Tatoeba #8936382`
-  - 💬 最好赶紧离开！ _(zuì hǎo gǎn jǐn lí kāi ！)_ → _(EN: Better run away immediately!)_ `Tatoeba #4625750`
+  - 💬 我觉得你应该赶紧走。 _(wǒ jué de nǐ yīng gāi gǎn jǐn zǒu。)_ → _(EN: I think you should leave as soon as you can.)_ `Tatoeba #8936382`
+  - 💬 最好赶紧离开！ _(zuì hǎo gǎn jǐn lí kāi！)_ → _(EN: Better run away immediately!)_ `Tatoeba #4625750`
 -  **动力** dòng lì  _(n)_ — HSK3 (HSK 2.0: 6)  `zh-动力`
   - Nghĩa: _(chưa làm giàu)_ · EN: motive power; force; (fig.) motivation
 -  **欢乐** huān lè  _(a, an)_ — HSK3 (HSK 2.0: 6)  `zh-欢乐`
   - Nghĩa: _(chưa làm giàu)_ · EN: gaiety; gladness; glee
 -  **金** jīn  _(b, g, nr, tg)_ — HSK3  `zh-金`
   - Nghĩa: _(chưa làm giàu)_ · EN: gold; chemical element Au; generic term for lustrous and ductile metals
-  - 💬 我的名字叫霍普金斯。 _(wǒ de míng zì jiào huò pǔ jīn sī 。)_ → _(EN: My name is Hopkins.)_ `Tatoeba #482698`
-  - 💬 这酒杯是用金做成的。 _(zhè jiǔ bēi shì yòng jīn zuò chéng de 。)_ → _(EN: This goblet is made of gold.)_ `Tatoeba #1401726`
+  - 💬 我的名字叫霍普金斯。 _(wǒ de míng zì jiào huò pǔ jīn sī。)_ → _(EN: My name is Hopkins.)_ `Tatoeba #482698`
+  - 💬 这酒杯是用金做成的。 _(zhè jiǔ bēi shì yòng jīn zuò chéng de。)_ → _(EN: This goblet is made of gold.)_ `Tatoeba #1401726`
 -  **断** duàn  _(v, vn)_ — HSK3 (HSK 2.0: 4)  `zh-断`
   - Nghĩa: _(chưa làm giàu)_ · EN: to break; to snap; to cut off
-  - 💬 她发现她已经断盐了。 _(tā fā xiàn tā yǐ jīng duàn yán le 。)_ → _(EN: She discovered that she had run out of salt.)_ `Tatoeba #866748`
-  - 💬 一双红筷子破断了。 _(yì shuāng hóng kuài zi pò duàn le 。)_ → _(EN: One pair of red chopsticks broke.)_ `Tatoeba #849530`
+  - 💬 她发现她已经断盐了。 _(tā fā xiàn tā yǐ jīng duàn yán le。)_ → _(EN: She discovered that she had run out of salt.)_ `Tatoeba #866748`
+  - 💬 一双红筷子破断了。 _(yì shuāng hóng kuài zi pò duàn le。)_ → _(EN: One pair of red chopsticks broke.)_ `Tatoeba #849530`
 -  **会议** huì yì  _(n)_ — HSK3 (HSK 2.0: 3)  `zh-会议`
   - Nghĩa: _(chưa làm giàu)_ · EN: meeting; conference
-  - 💬 我会参加下次的会议。 _(wǒ huì cān jiā xià cì de huì yì 。)_ → _(EN: I'll attend the next meeting.)_ `Tatoeba #466200`
-  - 💬 你们准备参加会议吗？ _(nǐ men zhǔn bèi cān jiā huì yì ma ？)_ → _(EN: Are you planning to take part in the meeting?)_ `Tatoeba #819749`
+  - 💬 我会参加下次的会议。 _(wǒ huì cān jiā xià cì de huì yì。)_ → _(EN: I'll attend the next meeting.)_ `Tatoeba #466200`
+  - 💬 你们准备参加会议吗？ _(nǐ men zhǔn bèi cān jiā huì yì ma？)_ → _(EN: Are you planning to take part in the meeting?)_ `Tatoeba #819749`
 
 ## ZH HSK4 (20/977)
 
 -  **台阶** tái jiē  _(n)_ — HSK4 (HSK 2.0: 5)  `zh-台阶`
   - Nghĩa: _(chưa làm giàu)_ · EN: steps; flight of steps; step (over obstacle)
-  - 💬 他俩的爱情，已经上升了一个台阶。 _(tā liǎ de ài qíng ， yǐ jīng shàng shēng le yí gè tái jiē 。)_ → _(EN: Their love has gone to the next level.)_ `Tatoeba #420810`
+  - 💬 他俩的爱情，已经上升了一个台阶。 _(tā liǎ de ài qíng， yǐ jīng shàng shēng le yí gè tái jiē。)_ → _(EN: Their love has gone to the next level.)_ `Tatoeba #420810`
 -  **祝福** zhù fú  _(v, vn)_ — HSK4 (HSK 2.0: 5)  `zh-祝福`
   - Nghĩa: _(chưa làm giàu)_ · EN: blessings; to wish sb well
-  - 💬 我们所有人都祝福你。 _(wǒ men suǒ yǒu rén dōu zhù fú nǐ 。)_ → _(EN: Best wishes from all of us.)_ `Tatoeba #2819988`
-  - 💬 谢谢你的祝福。 _(xiè xiè nǐ de zhù fú 。)_ → _(EN: Thanks for your well-wishes.)_ `Tatoeba #7787475`
+  - 💬 我们所有人都祝福你。 _(wǒ men suǒ yǒu rén dōu zhù fú nǐ。)_ → _(EN: Best wishes from all of us.)_ `Tatoeba #2819988`
+  - 💬 谢谢你的祝福。 _(xiè xiè nǐ de zhù fú。)_ → _(EN: Thanks for your well-wishes.)_ `Tatoeba #7787475`
 -  **透** tòu  _(a, v)_ — HSK4  `zh-透`
   - Nghĩa: _(chưa làm giàu)_ · EN: (bound form) to penetrate; to seep through; to tell secretly; to leak; thoroughly; through and through
-  - 💬 他让人讨厌透顶。 _(tā ràng rén tǎo yàn tòu dǐng 。)_ → _(EN: He is below contempt.)_ `Tatoeba #1565713`
-  - 💬 我看那糟透了。 _(wǒ kàn nà zāo tòu le 。)_ → _(EN: I think that's awful.)_ `Tatoeba #5576797`
+  - 💬 他让人讨厌透顶。 _(tā ràng rén tǎo yàn tòu dǐng。)_ → _(EN: He is below contempt.)_ `Tatoeba #1565713`
+  - 💬 我看那糟透了。 _(wǒ kàn nà zāo tòu le。)_ → _(EN: I think that's awful.)_ `Tatoeba #5576797`
 -  **帅** shuài  _(nr, g)_ — HSK4 (HSK 2.0: 4)  `zh-帅`
   - Nghĩa: _(chưa làm giàu)_ · EN: (bound form) commander-in-chief; (bound form) to lead; to command; handsome; graceful; dashing; elegant
-  - 💬 你男朋友真帅！ _(nǐ nán péng yǒu zhēn shuài ！)_ → Bạn trai của bạn đẹp trai quá! `Tatoeba #3537648`
-  - 💬 他很聪明，而且他很帅。 _(tā hěn cōng ming ， ér qiě tā hěn shuài 。)_ → _(EN: He's very smart, and he's handsome too.)_ `Tatoeba #346771`
+  - 💬 你男朋友真帅！ _(nǐ nán péng yǒu zhēn shuài！)_ → Bạn trai của bạn đẹp trai quá! `Tatoeba #3537648`
+  - 💬 他很聪明，而且他很帅。 _(tā hěn cōng ming， ér qiě tā hěn shuài。)_ → _(EN: He's very smart, and he's handsome too.)_ `Tatoeba #346771`
 -  **投资** tóu zī  _(vn, v, n)_ — HSK4 (HSK 2.0: 5)  `zh-投资`
   - Nghĩa: _(chưa làm giàu)_ · EN: investment; to invest
-  - 💬 她能很准确地评估投资。 _(tā néng hěn zhǔn què dì píng gū tóu zī 。)_ → _(EN: She can assess investments very accurately.)_ `Tatoeba #802914`
-  - 💬 谁来为风险投资提供资金？ _(shuí lái wèi fēng xiǎn tóu zī tí gōng zī jīn ？)_ → _(EN: Who will provide capital for the venture?)_ `Tatoeba #332673`
+  - 💬 她能很准确地评估投资。 _(tā néng hěn zhǔn què dì píng gū tóu zī。)_ → _(EN: She can assess investments very accurately.)_ `Tatoeba #802914`
+  - 💬 谁来为风险投资提供资金？ _(shuí lái wèi fēng xiǎn tóu zī tí gōng zī jīn？)_ → _(EN: Who will provide capital for the venture?)_ `Tatoeba #332673`
 -  **网址** wǎng zhǐ  _(n)_ — HSK4  `zh-网址`
   - Nghĩa: _(chưa làm giàu)_ · EN: website; web address; URL
 -  **塑料** sù liào  _(n)_ — HSK4  `zh-塑料`
   - Nghĩa: _(chưa làm giàu)_ · EN: plastics
-  - 💬 这把椅子是塑料做的。 _(zhè bǎ yǐ zi shì sù liào zuò de 。)_ → _(EN: This chair is made of plastic.)_ `Tatoeba #2915491`
-  - 💬 这把塑料椅子很便宜。 _(zhè bǎ sù liào yǐ zi hěn pián yi 。)_ → _(EN: This plastic chair is very cheap.)_ `Tatoeba #2915788`
+  - 💬 这把椅子是塑料做的。 _(zhè bǎ yǐ zi shì sù liào zuò de。)_ → _(EN: This chair is made of plastic.)_ `Tatoeba #2915491`
+  - 💬 这把塑料椅子很便宜。 _(zhè bǎ sù liào yǐ zi hěn pián yi。)_ → _(EN: This plastic chair is very cheap.)_ `Tatoeba #2915788`
 -  **巧克力** qiǎo kè lì  _(n)_ — HSK4 (HSK 2.0: 4)  `zh-巧克力`
   - Nghĩa: _(chưa làm giàu)_ · EN: chocolate (loanword)
-  - 💬 我的巧克力盒在哪里？ _(wǒ de qiǎo kè lì hé zài nǎ lǐ ？)_ → _(EN: Where's my box of chocolates?)_ `Tatoeba #1192442`
-  - 💬 你喜欢吃什么巧克力？ _(nǐ xǐ huan chī shén me qiǎo kè lì ？)_ → _(EN: What chocolate do you like to eat?)_ `Tatoeba #1201918`
+  - 💬 我的巧克力盒在哪里？ _(wǒ de qiǎo kè lì hé zài nǎ lǐ？)_ → _(EN: Where's my box of chocolates?)_ `Tatoeba #1192442`
+  - 💬 你喜欢吃什么巧克力？ _(nǐ xǐ huan chī shén me qiǎo kè lì？)_ → _(EN: What chocolate do you like to eat?)_ `Tatoeba #1201918`
 -  **似乎** sì hū  _(d)_ — HSK4 (HSK 2.0: 5)  `zh-似乎`
   - Nghĩa: _(chưa làm giàu)_ · EN: it seems; seemingly; as if
-  - 💬 其中一些似乎太难了。 _(qí zhōng yì xiē sì hū tài nán le 。)_ → _(EN: Some of them seem to be too difficult.)_ `Tatoeba #1423331`
-  - 💬 杰夫似乎知道她是谁。 _(jié fū sì hū zhī dào tā shì shuí 。)_ → _(EN: It seems that Jeff knows who she is.)_ `Tatoeba #3087006`
+  - 💬 其中一些似乎太难了。 _(qí zhōng yì xiē sì hū tài nán le。)_ → _(EN: Some of them seem to be too difficult.)_ `Tatoeba #1423331`
+  - 💬 杰夫似乎知道她是谁。 _(jié fū sì hū zhī dào tā shì shuí。)_ → _(EN: It seems that Jeff knows who she is.)_ `Tatoeba #3087006`
 -  **神话** shén huà  _(n)_ — HSK4 (HSK 2.0: 5)  `zh-神话`
   - Nghĩa: _(chưa làm giàu)_ · EN: legend; fairy tale; myth
-  - 💬 保罗的成功是一个神话。 _(bǎo luó de chéng gōng shì yí gè shén huà 。)_ → _(EN: Paul's success was a myth.)_ `Tatoeba #380732`
-  - 💬 在希腊神话中，阿瑞斯是战争之神。 _(zài xī là shén huà zhōng ， ā ruì sī shì zhàn zhēng zhī shén 。)_ → _(EN: In Greek mythology, Ares was the god of war.)_ `Tatoeba #10871961`
+  - 💬 保罗的成功是一个神话。 _(bǎo luó de chéng gōng shì yí gè shén huà。)_ → _(EN: Paul's success was a myth.)_ `Tatoeba #380732`
+  - 💬 在希腊神话中，阿瑞斯是战争之神。 _(zài xī là shén huà zhōng， ā ruì sī shì zhàn zhēng zhī shén。)_ → _(EN: In Greek mythology, Ares was the god of war.)_ `Tatoeba #10871961`
 -  **身份** shēn fèn  _(n)_ — HSK4 (HSK 2.0: 5)  `zh-身份`
   - Nghĩa: _(chưa làm giàu)_ · EN: identity; aspect of one's identity (i.e. sth that one is – mayor, father, permanent resident etc); role
-  - 💬 保镖要求看她的身份证。 _(bǎo biāo yāo qiú kàn tā de shēn fèn zhèng 。)_ → _(EN: The bouncer asked to see her I.D.)_ `Tatoeba #6559052`
-  - 💬 身份证你带来吗？ _(shēn fèn zhèng nǐ dài lái ma ？)_ → _(EN: Have you brought your ID card with you?)_ `Tatoeba #420564`
+  - 💬 保镖要求看她的身份证。 _(bǎo biāo yāo qiú kàn tā de shēn fèn zhèng。)_ → _(EN: The bouncer asked to see her I.D.)_ `Tatoeba #6559052`
+  - 💬 身份证你带来吗？ _(shēn fèn zhèng nǐ dài lái ma？)_ → _(EN: Have you brought your ID card with you?)_ `Tatoeba #420564`
 -  **叔叔** shū shu  _(n)_ — HSK4 (HSK 2.0: 3)  `zh-叔叔`
   - Nghĩa: _(chưa làm giàu)_ · EN: father's younger brother; uncle; Taiwan pr. [shú shu]
-  - 💬 他不是我父亲，他是我叔叔。 _(tā bú shì wǒ fù qīn ， tā shì wǒ shū shu 。)_ → Ông ấy không phải ba tôi, ông ta là chú của tôi. `Tatoeba #4915624`
-  - 💬 我叔叔住在学校附近。 _(wǒ shū shu zhù zài xué xiào fù jìn 。)_ → _(EN: My uncle lives near the school.)_ `Tatoeba #332488`
+  - 💬 他不是我父亲，他是我叔叔。 _(tā bú shì wǒ fù qīn， tā shì wǒ shū shu。)_ → Ông ấy không phải ba tôi, ông ta là chú của tôi. `Tatoeba #4915624`
+  - 💬 我叔叔住在学校附近。 _(wǒ shū shu zhù zài xué xiào fù jìn。)_ → _(EN: My uncle lives near the school.)_ `Tatoeba #332488`
 -  **塑料袋** sù liào dài  _(n)_ — HSK4 (HSK 2.0: 4)  `zh-塑料袋`
   - Nghĩa: _(chưa làm giàu)_ · EN: plastic bag
-  - 💬 不，谢谢。我不需要塑料袋。 _(bù ， xiè xiè 。 wǒ bù xū yào sù liào dài 。)_ → _(EN: No thank you, I don't need a plastic bag.)_ `Tatoeba #1545675`
-  - 💬 不用，谢谢。不需要塑料袋。 _(bú yòng ， xiè xiè 。 bù xū yào sù liào dài 。)_ → _(EN: No thank you, I don't need a plastic bag.)_ `Tatoeba #1635908`
+  - 💬 不，谢谢。我不需要塑料袋。 _(bù， xiè xiè。 wǒ bù xū yào sù liào dài。)_ → _(EN: No thank you, I don't need a plastic bag.)_ `Tatoeba #1545675`
+  - 💬 不用，谢谢。不需要塑料袋。 _(bú yòng， xiè xiè。 bù xū yào sù liào dài。)_ → _(EN: No thank you, I don't need a plastic bag.)_ `Tatoeba #1635908`
 -  **期间** qī jiān  _(f)_ — HSK4 (HSK 2.0: 5)  `zh-期间`
   - Nghĩa: _(chưa làm giàu)_ · EN: period of time; time; time period
-  - 💬 现在是看樱桃树的期间。 _(xiàn zài shì kàn yīng táo shù de qī jiān 。)_ → _(EN: Right now is the time of year to see the cherry blossoms.)_ `Tatoeba #856605`
-  - 💬 汤姆在会议期间打瞌睡。 _(tāng mǔ zài huì yì qī jiān dǎ kē shuì 。)_ → _(EN: Tom dozed off during the meeting.)_ `Tatoeba #9959059`
+  - 💬 现在是看樱桃树的期间。 _(xiàn zài shì kàn yīng táo shù de qī jiān。)_ → _(EN: Right now is the time of year to see the cherry blossoms.)_ `Tatoeba #856605`
+  - 💬 汤姆在会议期间打瞌睡。 _(tāng mǔ zài huì yì qī jiān dǎ kē shuì。)_ → _(EN: Tom dozed off during the meeting.)_ `Tatoeba #9959059`
 -  **爱护** ài hù  _(v, vn)_ — HSK4 (HSK 2.0: 5)  `zh-爱护`
   - Nghĩa: _(chưa làm giàu)_ · EN: to cherish; to treasure; to take care of
-  - 💬 爱护文物, 人人有责。 _(ài hù wén wù ,  rén rén yǒu zé 。)_ → _(EN: It is everyone's duty to cherish cultural relics.)_ `Tatoeba #6089712`
+  - 💬 爱护文物, 人人有责。 _(ài hù wén wù,  rén rén yǒu zé。)_ → _(EN: It is everyone's duty to cherish cultural relics.)_ `Tatoeba #6089712`
 -  **毕业** bì yè  _(v, vn)_ — HSK4 (HSK 2.0: 4)  `zh-毕业`
   - Nghĩa: _(chưa làm giàu)_ · EN: graduation; to graduate; to finish school
-  - 💬 他毕业后回到了农村。 _(tā bì yè hòu huí dào le nóng cūn 。)_ → _(EN: He went back to the village after he graduated.)_ `Tatoeba #3544971`
-  - 💬 您是从哪个学校毕业的？ _(nín shì cóng nǎ gè xué xiào bì yè de ？)_ → _(EN: From what school did you graduate?)_ `Tatoeba #805541`
+  - 💬 他毕业后回到了农村。 _(tā bì yè hòu huí dào le nóng cūn。)_ → _(EN: He went back to the village after he graduated.)_ `Tatoeba #3544971`
+  - 💬 您是从哪个学校毕业的？ _(nín shì cóng nǎ gè xué xiào bì yè de？)_ → _(EN: From what school did you graduate?)_ `Tatoeba #805541`
 -  **燃料** rán liào  _(n)_ — HSK4  `zh-燃料`
   - Nghĩa: _(chưa làm giàu)_ · EN: fuel
-  - 💬 褐煤是一种化石燃料。 _(hè méi shì yì zhǒng huà shí rán liào 。)_ → _(EN: Lignite is a fossil fuel.)_ `Tatoeba #2028045`
-  - 💬 燃料短缺。 _(rán liào duǎn quē 。)_ → _(EN: There was a shortage of fuel.)_ `Tatoeba #801472`
+  - 💬 褐煤是一种化石燃料。 _(hè méi shì yì zhǒng huà shí rán liào。)_ → _(EN: Lignite is a fossil fuel.)_ `Tatoeba #2028045`
+  - 💬 燃料短缺。 _(rán liào duǎn quē。)_ → _(EN: There was a shortage of fuel.)_ `Tatoeba #801472`
 -  **冰箱** bīng xiāng  _(n)_ — HSK4 (HSK 2.0: 3)  `zh-冰箱`
   - Nghĩa: _(chưa làm giàu)_ · EN: icebox; freezer cabinet; refrigerator
-  - 💬 冰箱里什么都没剩下。 _(bīng xiāng lǐ shén me dōu méi shèng xià 。)_ → _(EN: There was nothing left in the refrigerator.)_ `Tatoeba #8635477`
-  - 💬 冰箱里什么也没有了。 _(bīng xiāng lǐ shén me yě méi yǒu le 。)_ → _(EN: There's nothing left in the fridge.)_ `Tatoeba #12686326`
+  - 💬 冰箱里什么都没剩下。 _(bīng xiāng lǐ shén me dōu méi shèng xià。)_ → _(EN: There was nothing left in the refrigerator.)_ `Tatoeba #8635477`
+  - 💬 冰箱里什么也没有了。 _(bīng xiāng lǐ shén me yě méi yǒu le。)_ → _(EN: There's nothing left in the fridge.)_ `Tatoeba #12686326`
 -  **独立** dú lì  _(a, v, ad, an, vn)_ — HSK4 (HSK 2.0: 5)  `zh-独立`
   - Nghĩa: _(chưa làm giàu)_ · EN: independent; independence; to stand alone
-  - 💬 我们的人民渴望独立。 _(wǒ men de rén mín kě wàng dú lì 。)_ → _(EN: Our people thirst for independence.)_ `Tatoeba #1397115`
-  - 💬 他是个独立思考者。 _(tā shì gè dú lì sī kǎo zhě 。)_ → _(EN: He is an independent thinker.)_ `Tatoeba #4757723`
+  - 💬 我们的人民渴望独立。 _(wǒ men de rén mín kě wàng dú lì。)_ → _(EN: Our people thirst for independence.)_ `Tatoeba #1397115`
+  - 💬 他是个独立思考者。 _(tā shì gè dú lì sī kǎo zhě。)_ → _(EN: He is an independent thinker.)_ `Tatoeba #4757723`
 -  **潮湿** cháo shī  _(a, an)_ — HSK4 (HSK 2.0: 6)  `zh-潮湿`
   - Nghĩa: _(chưa làm giàu)_ · EN: damp; moist
-  - 💬 夏天总是闷热而又潮湿。 _(xià tiān zǒng shì mēn rè ér yòu cháo shī 。)_ → _(EN: Summer is always hot and humid.)_ `Tatoeba #10024462`
-  - 💬 这里的夏天很潮湿，另外，冬天很干燥。 _(zhè lǐ de xià tiān hěn cháo shī ， lìng wài ， dōng tiān hěn gān zào 。)_ → _(EN: It gets very humid here in the summer. In the winter, on the other hand, it gets very dry.)_ `Tatoeba #334378`
+  - 💬 夏天总是闷热而又潮湿。 _(xià tiān zǒng shì mēn rè ér yòu cháo shī。)_ → _(EN: Summer is always hot and humid.)_ `Tatoeba #10024462`
+  - 💬 这里的夏天很潮湿，另外，冬天很干燥。 _(zhè lǐ de xià tiān hěn cháo shī， lìng wài， dōng tiān hěn gān zào。)_ → _(EN: It gets very humid here in the summer. In the winter, on the other hand, it gets very dry.)_ `Tatoeba #334378`
 
 ## ZH HSK 2.0 bổ sung (20/112)
 
 -  **孤单** gū dān  _(a, an)_ — HSK7-9 (HSK 2.0: 4)  `zh-孤单`
   - Nghĩa: _(chưa làm giàu)_ · EN: lone; lonely; loneliness
-  - 💬 汤姆又孤单又不幸。 _(tāng mǔ yòu gū dān yòu bú xìng 。)_ → _(EN: Tom is lonely and unhappy.)_ `Tatoeba #8696343`
-  - 💬 我孤单的时候总会想起他。 _(wǒ gū dān de shí hòu zǒng huì xiǎng qǐ tā 。)_ → _(EN: I always think of him when I'm alone.)_ `Tatoeba #5574566`
+  - 💬 汤姆又孤单又不幸。 _(tāng mǔ yòu gū dān yòu bú xìng。)_ → _(EN: Tom is lonely and unhappy.)_ `Tatoeba #8696343`
+  - 💬 我孤单的时候总会想起他。 _(wǒ gū dān de shí hòu zǒng huì xiǎng qǐ tā。)_ → _(EN: I always think of him when I'm alone.)_ `Tatoeba #5574566`
 -  **招聘** zhāo pìn  _(v, vn)_ — HSK6 (HSK 2.0: 4)  `zh-招聘`
   - Nghĩa: _(chưa làm giàu)_ · EN: to invite applications for a job; to recruit
-  - 💬 招聘服务员。 _(zhāo pìn fú wù yuán 。)_ → _(EN: Waiter needed.)_ `Tatoeba #1737894`
-  - 💬 计划是在下月底之前招聘5名Java工程师。 _(jì huà shì zài xià yuè dǐ zhī qián zhāo pìn 5 míng Java gōng chéng shī 。)_ → _(EN: The plan is to recruit 5 Java engineers before the end of next month.)_ `Tatoeba #2938674`
+  - 💬 招聘服务员。 _(zhāo pìn fú wù yuán。)_ → _(EN: Waiter needed.)_ `Tatoeba #1737894`
+  - 💬 计划是在下月底之前招聘5名Java工程师。 _(jì huà shì zài xià yuè dǐ zhī qián zhāo pìn 5 míng Java gōng chéng shī。)_ → _(EN: The plan is to recruit 5 Java engineers before the end of next month.)_ `Tatoeba #2938674`
 -  **尝** cháng  _(v)_ — HSK5 (HSK 2.0: 4)  `zh-尝`
   - Nghĩa: _(chưa làm giàu)_ · EN: to taste; to try (food); to experience; (literary) ever; once
-  - 💬 为什么不尝尝寿司？ _(wèi shén me bù cháng cháng shòu sī ？)_ → _(EN: Why don't you have some sushi?)_ `Tatoeba #427615`
-  - 💬 他们每周尝一次肉。 _(tā men měi zhōu cháng yí cì ròu 。)_ → _(EN: They eat meat once a week.)_ `Tatoeba #1946785`
+  - 💬 为什么不尝尝寿司？ _(wèi shén me bù cháng cháng shòu sī？)_ → _(EN: Why don't you have some sushi?)_ `Tatoeba #427615`
+  - 💬 他们每周尝一次肉。 _(tā men měi zhōu cháng yí cì ròu。)_ → _(EN: They eat meat once a week.)_ `Tatoeba #1946785`
 -  **猜** cāi  _(v)_ — HSK5 (HSK 2.0: 4)  `zh-猜`
   - Nghĩa: _(chưa làm giàu)_ · EN: to guess
-  - 💬 你能猜到我有什么吗？ _(nǐ néng cāi dào wǒ yǒu shén me ma ？)_ → _(EN: Can you guess what I have here?)_ `Tatoeba #333142`
-  - 💬 你能猜到我的年龄吗？ _(nǐ néng cāi dào wǒ de nián líng ma ？)_ → _(EN: Can you guess how old I am?)_ `Tatoeba #333677`
+  - 💬 你能猜到我有什么吗？ _(nǐ néng cāi dào wǒ yǒu shén me ma？)_ → _(EN: Can you guess what I have here?)_ `Tatoeba #333142`
+  - 💬 你能猜到我的年龄吗？ _(nǐ néng cāi dào wǒ de nián líng ma？)_ → _(EN: Can you guess how old I am?)_ `Tatoeba #333677`
 -  **可惜** kě xī  _(v, a)_ — HSK5 (HSK 2.0: 4)  `zh-可惜`
   - Nghĩa: _(chưa làm giàu)_ · EN: it is a pity; what a pity; unfortunately
-  - 💬 可惜这是真的。 _(kě xī zhè shì zhēn de 。)_ → Tiếc rằng cái đó là sự thật. `Tatoeba #38`
-  - 💬 可惜我没看到这个。 _(kě xī wǒ méi kàn dào zhè ge 。)_ → _(EN: What a pity that I did not see it.)_ `Tatoeba #4264571`
+  - 💬 可惜这是真的。 _(kě xī zhè shì zhēn de。)_ → Tiếc rằng cái đó là sự thật. `Tatoeba #38`
+  - 💬 可惜我没看到这个。 _(kě xī wǒ méi kàn dào zhè ge。)_ → _(EN: What a pity that I did not see it.)_ `Tatoeba #4264571`
 -  **干燥** gān zào  _(a, an, ad)_ — HSK7-9 (HSK 2.0: 4)  `zh-干燥`
   - Nghĩa: _(chưa làm giàu)_ · EN: to dry (of weather, paint, cement etc); desiccation; dull
-  - 💬 这是片干燥地区，几乎是一片荒漠。 _(zhè shì piàn gān zào dì qū ， jī hū shì yí piàn huāng mò 。)_ → _(EN: It is an arid region, almost a desert.)_ `Tatoeba #10011733`
-  - 💬 这里的夏天很潮湿，另外，冬天很干燥。 _(zhè lǐ de xià tiān hěn cháo shī ， lìng wài ， dōng tiān hěn gān zào 。)_ → _(EN: It gets very humid here in the summer. In the winter, on the other hand, it gets very dry.)_ `Tatoeba #334378`
+  - 💬 这是片干燥地区，几乎是一片荒漠。 _(zhè shì piàn gān zào dì qū， jī hū shì yí piàn huāng mò。)_ → _(EN: It is an arid region, almost a desert.)_ `Tatoeba #10011733`
+  - 💬 这里的夏天很潮湿，另外，冬天很干燥。 _(zhè lǐ de xià tiān hěn cháo shī， lìng wài， dōng tiān hěn gān zào。)_ → _(EN: It gets very humid here in the summer. In the winter, on the other hand, it gets very dry.)_ `Tatoeba #334378`
 -  **浪漫** làng màn  _(a, an)_ — HSK5 (HSK 2.0: 4)  `zh-浪漫`
   - Nghĩa: _(chưa làm giàu)_ · EN: romantic
-  - 💬 汤姆非常的浪漫。 _(tāng mǔ fēi cháng de làng màn 。)_ → _(EN: Tom is extremely romantic.)_ `Tatoeba #4147268`
-  - 💬 玛丽总是说汤姆不够浪漫。 _(mǎ lì zǒng shì shuō tāng mǔ bú gòu làng màn 。)_ → _(EN: Mary is always saying that Tom isn't romantic enough.)_ `Tatoeba #2332832`
+  - 💬 汤姆非常的浪漫。 _(tāng mǔ fēi cháng de làng màn。)_ → _(EN: Tom is extremely romantic.)_ `Tatoeba #4147268`
+  - 💬 玛丽总是说汤姆不够浪漫。 _(mǎ lì zǒng shì shuō tāng mǔ bú gòu làng màn。)_ → _(EN: Mary is always saying that Tom isn't romantic enough.)_ `Tatoeba #2332832`
 -  **后悔** hòu huǐ  _(v, vn, a)_ — HSK5 (HSK 2.0: 4)  `zh-后悔`
   - Nghĩa: _(chưa làm giàu)_ · EN: to regret; to feel remorse
-  - 💬 我从来不后悔帮过他。 _(wǒ cóng lái bù hòu huǐ bāng guò tā 。)_ → _(EN: I never regretted having helped him.)_ `Tatoeba #4760032`
-  - 💬 马可后悔做了错事。 _(mǎ kě hòu huǐ zuò le cuò shì 。)_ → _(EN: Marc regrets his mistake.)_ `Tatoeba #1944798`
+  - 💬 我从来不后悔帮过他。 _(wǒ cóng lái bù hòu huǐ bāng guò tā。)_ → _(EN: I never regretted having helped him.)_ `Tatoeba #4760032`
+  - 💬 马可后悔做了错事。 _(mǎ kě hòu huǐ zuò le cuò shì。)_ → _(EN: Marc regrets his mistake.)_ `Tatoeba #1944798`
 -  **鼓励** gǔ lì  _(v, vn)_ — HSK5 (HSK 2.0: 4)  `zh-鼓励`
   - Nghĩa: _(chưa làm giàu)_ · EN: to encourage
-  - 💬 爸爸一直都在鼓励他。 _(bà ba yì zhí dōu zài gǔ lì tā 。)_ → _(EN: Dad's always encouraging him.)_ `Tatoeba #382447`
-  - 💬 我正在鼓励我的哥哥。 _(wǒ zhèng zài gǔ lì wǒ de gē ge 。)_ → _(EN: I am encouraging my brother.)_ `Tatoeba #10099062`
+  - 💬 爸爸一直都在鼓励他。 _(bà ba yì zhí dōu zài gǔ lì tā。)_ → _(EN: Dad's always encouraging him.)_ `Tatoeba #382447`
+  - 💬 我正在鼓励我的哥哥。 _(wǒ zhèng zài gǔ lì wǒ de gē ge。)_ → _(EN: I am encouraging my brother.)_ `Tatoeba #10099062`
 -  **放弃** fàng qì  _(v)_ — HSK5 (HSK 2.0: 4)  `zh-放弃`
   - Nghĩa: _(chưa làm giàu)_ · EN: to renounce; to abandon; to give up
-  - 💬 他放弃了所有希望。 _(tā fàng qì le suǒ yǒu xī wàng 。)_ → Anh ta từ bỏ mọi hy vọng `Tatoeba #427597`
-  - 💬 可能你应该放弃。 _(kě néng nǐ yīng gāi fàng qì 。)_ → Có lẽ bạn nên bỏ cuộc. `Tatoeba #5617245`
+  - 💬 他放弃了所有希望。 _(tā fàng qì le suǒ yǒu xī wàng。)_ → Anh ta từ bỏ mọi hy vọng `Tatoeba #427597`
+  - 💬 可能你应该放弃。 _(kě néng nǐ yīng gāi fàng qì。)_ → Có lẽ bạn nên bỏ cuộc. `Tatoeba #5617245`
 -  **汗** hàn  _(n)_ — HSK5 (HSK 2.0: 4)  `zh-汗`
   - Nghĩa: _(chưa làm giàu)_ · EN: perspiration; sweat; to be speechless (out of helplessness, embarrassment etc) (Internet slang used as an interjection)
-  - 💬 擦掉你额头上的汗。 _(cā diào nǐ é tóu shàng de hàn 。)_ → _(EN: Wipe the sweat from your brow.)_ `Tatoeba #2474903`
-  - 💬 喀布尔是阿富汗的首都。 _(kā bù ěr shì ā fù hàn de shǒu dū 。)_ → _(EN: Kabul is the capital of Afghanistan.)_ `Tatoeba #8936653`
+  - 💬 擦掉你额头上的汗。 _(cā diào nǐ é tóu shàng de hàn。)_ → _(EN: Wipe the sweat from your brow.)_ `Tatoeba #2474903`
+  - 💬 喀布尔是阿富汗的首都。 _(kā bù ěr shì ā fù hàn de shǒu dū。)_ → _(EN: Kabul is the capital of Afghanistan.)_ `Tatoeba #8936653`
 -  **朵** duǒ  _(q, g)_ — HSK5 (HSK 2.0: 4)  `zh-朵`
   - Nghĩa: _(chưa làm giàu)_ · EN: flower; earlobe; fig. item on both sides
-  - 💬 我看见书桌上有朵花。 _(wǒ kàn jiàn shū zhuō shàng yǒu duǒ huā 。)_ → _(EN: I see a flower on the desk.)_ `Tatoeba #333005`
-  - 💬 我买了两朵漂亮的花。 _(wǒ mǎi le liǎng duǒ piào liang de huā 。)_ → _(EN: I buy two pretty flowers.)_ `Tatoeba #3378125`
+  - 💬 我看见书桌上有朵花。 _(wǒ kàn jiàn shū zhuō shàng yǒu duǒ huā。)_ → _(EN: I see a flower on the desk.)_ `Tatoeba #333005`
+  - 💬 我买了两朵漂亮的花。 _(wǒ mǎi le liǎng duǒ piào liang de huā。)_ → _(EN: I buy two pretty flowers.)_ `Tatoeba #3378125`
 -  **可怜** kě lián  _(v, a, vn)_ — HSK5 (HSK 2.0: 4)  `zh-可怜`
   - Nghĩa: _(chưa làm giàu)_ · EN: pitiful; pathetic; to have pity on
-  - 💬 她照顾可怜的小鸟。 _(tā zhào gù kě lián de xiǎo niǎo 。)_ → _(EN: She took care of the poor little bird.)_ `Tatoeba #5613613`
-  - 💬 你为什么这么可怜？ _(nǐ wèi shén me zhè me kě lián ？)_ → _(EN: Why are you so unfortunate?)_ `Tatoeba #9958376`
+  - 💬 她照顾可怜的小鸟。 _(tā zhào gù kě lián de xiǎo niǎo。)_ → _(EN: She took care of the poor little bird.)_ `Tatoeba #5613613`
+  - 💬 你为什么这么可怜？ _(nǐ wèi shén me zhè me kě lián？)_ → _(EN: Why are you so unfortunate?)_ `Tatoeba #9958376`
 -  **肯定** kěn dìng  _(d, v, vn, a)_ — HSK5 (HSK 2.0: 4)  `zh-肯定`
   - Nghĩa: _(chưa làm giàu)_ · EN: to be certain; to be positive; assuredly
-  - 💬 我们之间肯定有误会。 _(wǒ men zhī jiān kěn dìng yǒu wù huì 。)_ → _(EN: There must be some misunderstanding between us.)_ `Tatoeba #1328039`
-  - 💬 玛丽承认说她不肯定。 _(mǎ lì chéng rèn shuō tā bù kěn dìng 。)_ → _(EN: Mary admits that she wasn't sure.)_ `Tatoeba #9423271`
+  - 💬 我们之间肯定有误会。 _(wǒ men zhī jiān kěn dìng yǒu wù huì。)_ → _(EN: There must be some misunderstanding between us.)_ `Tatoeba #1328039`
+  - 💬 玛丽承认说她不肯定。 _(mǎ lì chéng rèn shuō tā bù kěn dìng。)_ → _(EN: Mary admits that she wasn't sure.)_ `Tatoeba #9423271`
 -  **害羞** hài xiū  _(a)_ — HSK7-9 (HSK 2.0: 4)  `zh-害羞`
   - Nghĩa: _(chưa làm giàu)_ · EN: shy; embarrassed; bashful
-  - 💬 一般而言，日本人很害羞。 _(yì bān ér yán ， rì běn rén hěn hài xiū 。)_ → _(EN: Generally, Japanese people are shy.)_ `Tatoeba #834350`
-  - 💬 你很害羞。 _(nǐ hěn hài xiū 。)_ → Bạn rất nhút nhát. `Tatoeba #5658826`
+  - 💬 一般而言，日本人很害羞。 _(yì bān ér yán， rì běn rén hěn hài xiū。)_ → _(EN: Generally, Japanese people are shy.)_ `Tatoeba #834350`
+  - 💬 你很害羞。 _(nǐ hěn hài xiū。)_ → Bạn rất nhút nhát. `Tatoeba #5658826`
 -  **出差** chū chāi  _(v, vn)_ — HSK5 (HSK 2.0: 4)  `zh-出差`
   - Nghĩa: _(chưa làm giàu)_ · EN: to go on an official or business trip
-  - 💬 你经常去国外出差吗？ _(nǐ jīng cháng qù guó wài chū chāi ma ？)_ → _(EN: Do you often travel abroad on business?)_ `Tatoeba #609949`
-  - 💬 他因公出差到名古屋。 _(tā yīn gōng chū chāi dào míng gǔ wū 。)_ → _(EN: He's gone to Nagoya on business.)_ `Tatoeba #4953629`
+  - 💬 你经常去国外出差吗？ _(nǐ jīng cháng qù guó wài chū chāi ma？)_ → _(EN: Do you often travel abroad on business?)_ `Tatoeba #609949`
+  - 💬 他因公出差到名古屋。 _(tā yīn gōng chū chāi dào míng gǔ wū。)_ → _(EN: He's gone to Nagoya on business.)_ `Tatoeba #4953629`
 -  **流泪** liú lèi  _(v)_ — HSK7-9 (HSK 2.0: 4)  `zh-流泪`
   - Nghĩa: _(chưa làm giàu)_ · EN: to shed tears
-  - 💬 她流泪看着信。 _(tā liú lèi kàn zhe xìn 。)_ → _(EN: She wept reading the letter.)_ `Tatoeba #336910`
+  - 💬 她流泪看着信。 _(tā liú lèi kàn zhe xìn。)_ → _(EN: She wept reading the letter.)_ `Tatoeba #336910`
 -  **博士** bó shì  _(n)_ — HSK5 (HSK 2.0: 4)  `zh-博士`
   - Nghĩa: _(chưa làm giàu)_ · EN: doctor; court academician (in feudal China); Ph.D.
-  - 💬 我正在在波士顿读博士。 _(wǒ zhèng zài zài bō shì dùn dú bó shì 。)_ → _(EN: I'm in Boston going for my Ph.D. right now.)_ `Tatoeba #440104`
-  - 💬 预定在一点半与博士见面。 _(yù dìng zài yì diǎn bàn yǔ bó shì jiàn miàn 。)_ → _(EN: I planned to meet the professor at 1:30.)_ `Tatoeba #6484890`
+  - 💬 我正在在波士顿读博士。 _(wǒ zhèng zài zài bō shì dùn dú bó shì。)_ → _(EN: I'm in Boston going for my Ph.D. right now.)_ `Tatoeba #440104`
+  - 💬 预定在一点半与博士见面。 _(yù dìng zài yì diǎn bàn yǔ bó shì jiàn miàn。)_ → _(EN: I planned to meet the professor at 1:30.)_ `Tatoeba #6484890`
 -  **即使** jí shǐ  _(c)_ — HSK5 (HSK 2.0: 4)  `zh-即使`
   - Nghĩa: _(chưa làm giàu)_ · EN: even if; even though
-  - 💬 即使是弯树也能遮阴。 _(jí shǐ shì wān shù yě néng zhē yīn 。)_ → _(EN: Even crooked tree gives shade.)_ `Tatoeba #4757598`
-  - 💬 即使我穿得很多仍然是很冷。 _(jí shǐ wǒ chuān dé hěn duō réng rán shì hěn lěng 。)_ → _(EN: Even though I'm wearing a lot of clothing, it is still cold.)_ `Tatoeba #1066571`
+  - 💬 即使是弯树也能遮阴。 _(jí shǐ shì wān shù yě néng zhē yīn。)_ → _(EN: Even crooked tree gives shade.)_ `Tatoeba #4757598`
+  - 💬 即使我穿得很多仍然是很冷。 _(jí shǐ wǒ chuān dé hěn duō réng rán shì hěn lěng。)_ → _(EN: Even though I'm wearing a lot of clothing, it is still cold.)_ `Tatoeba #1066571`
 -  **咳嗽** ké sou  _(v)_ — HSK7-9 (HSK 2.0: 4)  `zh-咳嗽`
   - Nghĩa: _(chưa làm giàu)_ · EN: to cough
-  - 💬 咳嗽什么帮好起来？ _(ké sou shén me bāng hǎo qǐ lái ？)_ → _(EN: What helps cure a cough?)_ `Tatoeba #6744679`
-  - 💬 我咳嗽，还有点发烧。 _(wǒ ké sou ， hái yǒu diǎn fā shāo 。)_ → _(EN: I have a cough and a little fever.)_ `Tatoeba #389812`
+  - 💬 咳嗽什么帮好起来？ _(ké sou shén me bāng hǎo qǐ lái？)_ → _(EN: What helps cure a cough?)_ `Tatoeba #6744679`
+  - 💬 我咳嗽，还有点发烧。 _(wǒ ké sou， hái yǒu diǎn fā shāo。)_ → _(EN: I have a cough and a little fever.)_ `Tatoeba #389812`

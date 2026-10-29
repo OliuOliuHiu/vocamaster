@@ -11,7 +11,10 @@ export default function HomePage() {
     const words = await db.words.filter((w) => enabled.has(w.deckId)).count()
     const sentences = await db.sentences.where('status').equals('active').filter((s) => enabled.has(s.deckId)).count()
     const inbox = await db.sentences.where('status').equals('inbox').count()
-    const due = await db.words.where('due').belowOrEqual(new Date()).count()
+    const now = new Date()
+    const due =
+      (await db.words.where('due').belowOrEqual(now).filter((w) => enabled.has(w.deckId) && !w.suspended).count()) +
+      (await db.sentences.where('due').belowOrEqual(now).filter((s) => enabled.has(s.deckId) && s.status === 'active').count())
     return { decks: decks.length, words, sentences, inbox, due }
   }, [])
 
@@ -44,10 +47,11 @@ export default function HomePage() {
       <Card className="mb-5 bg-gradient-to-br from-indigo-500 to-indigo-600 text-white ring-0">
         <p className="text-indigo-100">Thẻ cần ôn hôm nay</p>
         <p className="text-5xl font-bold">{stats.due}</p>
-        <Button disabled className="mt-5 w-full bg-white py-4 text-lg text-indigo-700 hover:bg-indigo-50 sm:w-auto sm:px-10">
-          <Play className="size-5" /> Bắt đầu học
-        </Button>
-        <p className="mt-2 text-sm text-indigo-100">Phiên học hằng ngày sẽ có ở giai đoạn 4.</p>
+        <Link to="/hoc/phien">
+          <Button variant="light" className="mt-5 w-full py-4 text-lg sm:w-auto sm:px-10">
+            <Play className="size-5" /> Bắt đầu học
+          </Button>
+        </Link>
       </Card>
 
       <div className="grid gap-3 sm:grid-cols-3">
