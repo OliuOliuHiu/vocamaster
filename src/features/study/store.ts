@@ -76,14 +76,31 @@ async function newCards(enabled: Set<string>, wordLimit: number, sentenceLimit: 
   return { words: words.slice(0, wordLimit), sentences: sentences.slice(0, sentenceLimit) }
 }
 
-export async function getDailyCounts(deckId?: string, now = new Date()): Promise<DailyCounts> {
+export interface SessionOptions {
+  /** Chỉ học một bộ (học theo bộ) — không bị trừ phần từ mới đã học hôm nay */
+  deckId?: string
+  /** Học thêm ngoài mục tiêu ngày */
+  extra?: boolean
+  now?: Date
+}
+
+/** Số thẻ mới được lấy: phiên hằng ngày trừ phần đã học hôm nay; học theo bộ/học thêm thì đủ một lượt. */
+function newLimits(settings: AppSettings, today: { words: number; sentences: number }, opts: SessionOptions) {
+  if (opts.deckId || opts.extra) return { words: settings.newWordsPerDay, sentences: settings.newSentencesPerDay }
+  return {
+    words: Math.max(0, settings.newWordsPerDay - today.words),
+    sentences: Math.max(0, settings.newSentencesPerDay - today.sentences),
+  }
+}
+
+export async function getDailyCounts(opts: SessionOptions = {}): Promise<DailyCounts> {
+  const now = opts.now ?? new Date()
   const settings = await getSettings()
-  const enabled = await enabledDeckIds(deckId)
+  const enabled = await enabledDeckIds(opts.deckId)
   const today = await introducedToday(now)
   const due = await dueCards(enabled, now)
-  const wordsLeft = Math.max(0, settings.newWordsPerDay - today.words)
-  const sentencesLeft = Math.max(0, settings.newSentencesPerDay - today.sentences)
-  const fresh = await newCards(enabled, wordsLeft, sentencesLeft)
+  const limits = newLimits(settings, today, opts)
+  const fresh = await newCards(enabled, limits.words, limits.sentences)
   return {
     dueWords: due.words.length,
     dueSentences: due.sentences.length,
@@ -98,17 +115,14 @@ export async function getDailyCounts(deckId?: string, now = new Date()): Promise
 const MAX_DUE = 200
 
 /** Hàng đợi cho phiên học hằng ngày (hoặc theo một bộ). */
-export async function buildSessionQueue(opts: { deckId?: string; now?: Date } = {}): Promise<QueueItem[]> {
+export async function buildSessionQueue(opts: SessionOptions = {}): Promise<QueueItem[]> {
   const now = opts.now ?? new Date()
   const settings = await getSettings()
   const enabled = await enabledDeckIds(opts.deckId)
   const today = await introducedToday(now)
   const due = await dueCards(enabled, now)
-  const fresh = await newCards(
-    enabled,
-    Math.max(0, settings.newWordsPerDay - today.words),
-    Math.max(0, settings.newSentencesPerDay - today.sentences),
-  )
+  const limits = newLimits(settings, today, opts)
+  const fresh = await newCards(enabled, limits.words, limits.sentences)
   return buildQueue({
     dueWords: due.words.slice(0, MAX_DUE).map((w) => w.id),
     dueSentences: due.sentences.slice(0, MAX_DUE).map((s) => s.id),

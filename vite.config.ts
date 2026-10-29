@@ -12,6 +12,11 @@ const usePolling = process.env.VITE_USE_POLLING === '1'
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), ...(useHttps ? [basicSsl({ name: 'vocamaster-dev' })] : [])],
+  // Gom sẵn thư viện khi khởi động dev server — tránh lỗi "Failed to fetch dynamically imported module"
+  // khi Vite phát hiện thư viện mới giữa chừng (vd. pinyin-pro chỉ được import động)
+  optimizeDeps: {
+    include: ['pinyin-pro', 'ts-fsrs', 'dexie', 'dexie-react-hooks', 'zod', 'react-router', 'lucide-react'],
+  },
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },

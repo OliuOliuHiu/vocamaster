@@ -4,9 +4,9 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { Keyboard, Play, RotateCcw, Sparkles } from 'lucide-react'
 import { db } from '@/db/db'
 import { getDailyCounts, type DailyCounts } from '@/features/study/store'
-import { useSettings } from '@/lib/settings'
+import { saveSettings, useSettings } from '@/lib/settings'
 import { Kbd } from '@/features/study/Exercises'
-import { Button, Card, EmptyState, PageHeader, selectClass } from '@/components/ui'
+import { Button, Card, EmptyState, PageHeader, inputClass, selectClass } from '@/components/ui'
 
 export default function LearnPage() {
   const settings = useSettings()
@@ -15,7 +15,7 @@ export default function LearnPage() {
   const [counts, setCounts] = useState<DailyCounts | null>(null)
 
   useEffect(() => {
-    getDailyCounts(deckId || undefined).then(setCounts)
+    getDailyCounts({ deckId: deckId || undefined }).then(setCounts)
   }, [deckId, decks, settings.newWordsPerDay, settings.newSentencesPerDay])
 
   if (decks && decks.length === 0) {
@@ -75,11 +75,59 @@ export default function LearnPage() {
           </div>
         </div>
 
-        <Link to={`/hoc/phien${deckId ? `?bo=${encodeURIComponent(deckId)}` : ''}`}>
-          <Button className="mt-5 w-full py-4 text-lg" disabled={!counts}>
-            <Play className="size-5" /> Bắt đầu học
-          </Button>
-        </Link>
+        {counts && due + fresh === 0 ? (
+          <div className="mt-5 rounded-2xl bg-emerald-50 p-4 text-center dark:bg-emerald-500/10">
+            <p className="font-semibold text-emerald-800 dark:text-emerald-200">🎉 Bạn đã xong mục tiêu hôm nay</p>
+            <p className="mt-1 text-sm text-emerald-700 dark:text-emerald-300">
+              Đã học {counts.newWordsToday} từ và {counts.newSentencesToday} câu mới, không còn thẻ cần ôn.
+            </p>
+            <Link to={`/hoc/phien?them=1${deckId ? `&bo=${encodeURIComponent(deckId)}` : ''}`}>
+              <Button className="mt-3">
+                <Sparkles className="size-4" /> Học thêm {settings.newWordsPerDay} từ, {settings.newSentencesPerDay} câu
+              </Button>
+            </Link>
+          </div>
+        ) : (
+          <Link to={`/hoc/phien${deckId ? `?bo=${encodeURIComponent(deckId)}` : ''}`}>
+            <Button className="mt-5 w-full py-4 text-lg" disabled={!counts}>
+              <Play className="size-5" /> Bắt đầu học
+            </Button>
+          </Link>
+        )}
+        {deckId && (
+          <p className="mt-2 text-center text-xs text-slate-500">
+            Học theo bộ: lấy tối đa {settings.newWordsPerDay} từ và {settings.newSentencesPerDay} câu mới của riêng bộ này, theo tần suất từ cao xuống thấp.
+          </p>
+        )}
+      </Card>
+
+      <Card className="mb-5">
+        <h2 className="mb-3 font-semibold">Mục tiêu mỗi ngày</h2>
+        <div className="grid grid-cols-2 gap-3">
+          <label className="text-sm text-slate-500">
+            Từ mới
+            <input
+              type="number"
+              min={0}
+              max={100}
+              className={inputClass + ' mt-1'}
+              value={settings.newWordsPerDay}
+              onChange={(e) => saveSettings({ newWordsPerDay: Math.max(0, Math.min(100, Number(e.target.value) || 0)) })}
+            />
+          </label>
+          <label className="text-sm text-slate-500">
+            Câu mới
+            <input
+              type="number"
+              min={0}
+              max={100}
+              className={inputClass + ' mt-1'}
+              value={settings.newSentencesPerDay}
+              onChange={(e) => saveSettings({ newSentencesPerDay: Math.max(0, Math.min(100, Number(e.target.value) || 0)) })}
+            />
+          </label>
+        </div>
+        <p className="mt-2 text-xs text-slate-500">Giới hạn tính chung cho mọi bộ đang bật. Các tùy chọn khác sẽ có ở trang Cài đặt (giai đoạn 8).</p>
       </Card>
 
       <Card>

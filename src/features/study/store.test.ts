@@ -36,6 +36,18 @@ describe('phiên học', () => {
     expect(q[0]).toMatchObject({ id: 'en-w1-v', isNew: true, cardType: 'word' })
   })
 
+  it('hết giới hạn ngày: phiên hằng ngày không có từ mới, nhưng học thêm / học theo bộ thì có', async () => {
+    const q = await buildSessionQueue()
+    for (const item of q) {
+      await recordAnswer({ item, card: (await loadStudyCard(item))!, kind: 'intro', rating: 3, correct: true, ms: 1 })
+    }
+    const counts = await getDailyCounts()
+    expect(counts.newWordsToday).toBe(10)
+    expect(counts.newWordsLeft).toBe(0)
+    expect((await getDailyCounts({ extra: true })).newWordsLeft).toBe(5)
+    expect((await getDailyCounts({ deckId: 'en-A2' })).newWordsLeft).toBe(5)
+  })
+
   it('bộ đang tắt không vào phiên học', async () => {
     await db.decks.update('en-A2', { enabled: false })
     expect(await buildSessionQueue()).toHaveLength(0)
