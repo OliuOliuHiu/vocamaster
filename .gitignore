@@ -1,0 +1,17 @@
+node_modules/
+dist/
+dev-dist/
+coverage/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+
+# Dữ liệu gốc tải về (tải lại bằng make data-fetch)
+data/raw/*
+!data/raw/.gitkeep
+
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+*.log
