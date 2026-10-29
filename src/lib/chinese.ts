@@ -51,3 +51,70 @@ export function pinyinToneless(pinyin: string): string {
 export function normalizePinyin(pinyin: string): string {
   return pinyin.normalize('NFC').toLowerCase().replace(/[\s'’·-]/g, '')
 }
+
+// ───────────── Thanh điệu ─────────────
+
+const TONE_MARKS: Record<string, string[]> = {
+  a: ['ā', 'á', 'ǎ', 'à'], e: ['ē', 'é', 'ě', 'è'], i: ['ī', 'í', 'ǐ', 'ì'],
+  o: ['ō', 'ó', 'ǒ', 'ò'], u: ['ū', 'ú', 'ǔ', 'ù'], ü: ['ǖ', 'ǘ', 'ǚ', 'ǜ'],
+}
+const MARK_TO_TONE = new Map<string, [string, number]>()
+for (const [v, marks] of Object.entries(TONE_MARKS)) marks.forEach((m, i) => MARK_TO_TONE.set(m, [v, i + 1]))
+
+/** "hǎo" → { base: "hao", tone: 3 }; thanh nhẹ → tone 5. */
+export function splitTone(syllable: string): { base: string; tone: number } {
+  let tone = 5
+  let base = ''
+  for (const ch of syllable.normalize('NFC')) {
+    const hit = MARK_TO_TONE.get(ch.toLowerCase())
+    if (hit) {
+      tone = hit[1]
+      base += ch === ch.toLowerCase() ? hit[0] : hit[0].toUpperCase()
+    } else base += ch
+  }
+  return { base, tone }
+}
+
+/** Đặt dấu thanh theo quy tắc: a/e trước, rồi "ou", rồi nguyên âm cuối. */
+export function applyTone(base: string, tone: number): string {
+  if (tone < 1 || tone > 4) return base
+  const lower = base.toLowerCase()
+  let idx = lower.search(/[ae]/)
+  if (idx === -1) idx = lower.indexOf('ou')
+  if (idx === -1) {
+    for (let i = lower.length - 1; i >= 0; i--) {
+      if ('iouü'.includes(lower[i])) {
+        idx = i
+        break
+      }
+    }
+  }
+  if (idx === -1) return base
+  const v = lower[idx]
+  const mark = TONE_MARKS[v][tone - 1]
+  const out = base[idx] === v ? mark : mark.toUpperCase()
+  return base.slice(0, idx) + out + base.slice(idx + 1)
+}
+
+/**
+ * Các phương án sai thanh điệu cho bài "chọn đúng thanh điệu".
+ * Đổi thanh của 1–2 âm tiết; không trả về đáp án đúng, không trùng nhau.
+ */
+export function toneVariants(pinyin: string, count: number, rng: () => number = Math.random): string[] {
+  const syllables = pinyin.trim().split(/\s+/)
+  const parts = syllables.map(splitTone)
+  const out = new Set<string>()
+  for (let attempt = 0; attempt < 60 && out.size < count; attempt++) {
+    const changed = parts.map((p) => ({ ...p }))
+    const edits = syllables.length > 1 && rng() < 0.5 ? 2 : 1
+    for (let e = 0; e < edits; e++) {
+      const i = Math.floor(rng() * changed.length)
+      let t = 1 + Math.floor(rng() * 4)
+      if (t === changed[i].tone) t = (t % 4) + 1
+      changed[i].tone = t
+    }
+    const v = changed.map((p) => applyTone(p.base, p.tone)).join(' ')
+    if (v !== syllables.join(' ')) out.add(v)
+  }
+  return [...out]
+}

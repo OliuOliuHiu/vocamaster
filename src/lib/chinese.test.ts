@@ -37,3 +37,24 @@ describe('pinyin', () => {
     expect(countHanzi('我有3个apple。')).toBe(3)
   })
 })
+
+describe('thanh điệu', () => {
+  it('tách và đặt dấu thanh', async () => {
+    const { applyTone, splitTone } = await import('./chinese')
+    expect(splitTone('hǎo')).toEqual({ base: 'hao', tone: 3 })
+    expect(splitTone('ma')).toEqual({ base: 'ma', tone: 5 })
+    expect(applyTone('hao', 3)).toBe('hǎo')
+    expect(applyTone('dou', 1)).toBe('dōu')
+    expect(applyTone('gui', 4)).toBe('guì')
+    expect(applyTone('lü', 4)).toBe('lǜ')
+    expect(applyTone('xue', 2)).toBe('xué')
+  })
+  it('sinh phương án sai thanh, không trùng đáp án', async () => {
+    const { toneVariants } = await import('./chinese')
+    const v = toneVariants('jīng yàn', 3, () => 0.37)
+    expect(v.length).toBeGreaterThan(0)
+    expect(v).not.toContain('jīng yàn')
+    expect(new Set(v).size).toBe(v.length)
+    for (const x of v) expect(x.split(' ')).toHaveLength(2)
+  })
+})
