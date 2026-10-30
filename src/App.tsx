@@ -11,10 +11,15 @@ import SessionPage from '@/features/study/SessionPage'
 import DialoguesPage from '@/pages/DialoguesPage'
 import DialoguePage from '@/pages/DialoguePage'
 import HandsFreePage from '@/pages/HandsFreePage'
+import AddPage from '@/pages/AddPage'
+import ApiKeysPage from '@/pages/ApiKeysPage'
+import ShareReceiverPage from '@/pages/ShareReceiverPage'
 
 const router = createBrowserRouter([
   // Phiên học toàn màn hình (không có thanh điều hướng)
   { path: '/hoc/phien', element: <SessionPage /> },
+  // Nhận câu chia sẻ (bookmarklet, Web Share Target, Shortcuts)
+  { path: '/chia-se', element: <ShareReceiverPage /> },
   {
     element: <Layout />,
     children: [
@@ -23,12 +28,13 @@ const router = createBrowserRouter([
       { path: '/hoc/hoi-thoai', element: <DialoguesPage /> },
       { path: '/hoc/hoi-thoai/:id', element: <DialoguePage /> },
       { path: '/hoc/ranh-tay', element: <HandsFreePage /> },
-      { path: '/them', element: <ComingSoonPage title="Thêm" stage={6}>Thêm từ của bạn, bắt câu, OCR, phụ đề.</ComingSoonPage> },
+      { path: '/them', element: <AddPage /> },
       { path: '/kho', element: <LibraryPage /> },
       { path: '/kho/tu/:id', element: <WordDetailPage /> },
       { path: '/thong-ke', element: <ComingSoonPage title="Thống kê" stage={8}>Streak, heatmap, tiến độ từng cấp, dự báo ôn tập.</ComingSoonPage> },
       { path: '/cai-dat', element: <SettingsPage /> },
       { path: '/cai-dat/du-lieu', element: <DataDecksPage /> },
+      { path: '/cai-dat/api', element: <ApiKeysPage /> },
       { path: '*', element: <ComingSoonPage title="Không tìm thấy trang" stage={0} /> },
     ],
   },

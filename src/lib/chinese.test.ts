@@ -58,3 +58,13 @@ describe('thanh điệu', () => {
     for (const x of v) expect(x.split(' ')).toHaveLength(2)
   })
 })
+
+describe('numericToMarks', () => {
+  it('đổi pinyin số sang có dấu', async () => {
+    const { numericToMarks } = await import('./chinese')
+    expect(numericToMarks('jing1 yan4')).toBe('jīng yàn')
+    expect(numericToMarks('lu:4 se4')).toBe('lǜ sè')
+    expect(numericToMarks('ma5')).toBe('ma')
+    expect(numericToMarks('Bei3 jing1')).toBe('Běi jīng')
+  })
+})

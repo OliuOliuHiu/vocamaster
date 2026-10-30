@@ -310,6 +310,7 @@ async function main() {
       decks: [],
       extras: {
         cedict: 'zh/cedict.json',
+        cvdict: 'zh/cvdict.json',
         tatoebaEn: 'tatoeba/en.json',
         tatoebaZh: 'tatoeba/zh.json',
       },
@@ -329,6 +330,7 @@ async function main() {
     writeJson(join(PUBLIC_DATA_DIR, 'manifest.json'), manifest)
     ensureDir(join(PUBLIC_DATA_DIR, 'zh'))
     copyFileSync(join(NORMALIZED_DIR, 'cedict.json'), join(PUBLIC_DATA_DIR, 'zh/cedict.json'))
+    copyFileSync(join(NORMALIZED_DIR, 'cvdict.json'), join(PUBLIC_DATA_DIR, 'zh/cvdict.json'))
     for (const lang of ['en', 'zh'] as const) {
       const sentences = readJson<TatoebaSentence[]>(join(NORMALIZED_DIR, `tatoeba-${lang}.json`)).filter(
         (t) => sentenceLength(lang, t.text) <= MAX_LENGTH[lang],

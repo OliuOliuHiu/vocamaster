@@ -118,3 +118,16 @@ export function toneVariants(pinyin: string, count: number, rng: () => number = 
   }
   return [...out]
 }
+
+/** Pinyin số (CC-CEDICT) → có dấu: "jing1 yan4" → "jīng yàn", "lu:4" → "lǜ". */
+export function numericToMarks(numeric: string): string {
+  return numeric
+    .trim()
+    .split(/\s+/)
+    .map((syl) => {
+      const m = /^([a-zü:]+?)([1-5])?$/i.exec(syl.replace(/u:/gi, 'ü').replace(/v/g, 'ü'))
+      if (!m) return syl
+      return applyTone(m[1], Number(m[2] ?? 5))
+    })
+    .join(' ')
+}

@@ -2,7 +2,7 @@
 
 Web app học **tiếng Anh (A2–C1)** và **tiếng Trung (HSK 1–4)** cho người Việt: từ vựng gắn với câu thật, lặp lại ngắt quãng bằng FSRS, đích cuối là **nói được**.
 
-> Trạng thái: **Giai đoạn 5** — phiên học (FSRS, thang độ khó 0–4), bài nói chấm bằng micro, hội thoại mini, nghe rảnh tay. Các phần còn lại sẽ được bổ sung theo từng giai đoạn.
+> Trạng thái: **Giai đoạn 6** — phiên học (FSRS, thang 0–4), bài nói, hội thoại mini, nghe rảnh tay, Thêm từ của tôi, Bắt câu (Thêm nhanh, Inbox, OCR, phụ đề, bookmarklet, chia sẻ). Các phần còn lại sẽ được bổ sung theo từng giai đoạn.
 
 ## 1. Cài đặt
 
@@ -74,7 +74,27 @@ Chưa làm giàu thì app vẫn chạy được: mỗi từ có nghĩa tiếng A
 - Câu ví dụ: cặp câu Tatoeba eng–vie, cmn–vie, cmn–eng. Câu tiếng Trung viết phồn thể bị loại.
 - Nghĩa tiếng Việt của từ tiếng Trung khi chưa làm giàu: lấy từ [CVDICT](https://github.com/ph0ngp/CVDICT) (Phong Phan, CC BY-SA 4.0), khớp theo chữ Hán và pinyin, rồi rút gọn còn tối đa 3 nghĩa. Repo gốc hiện không truy cập được nên script tải bản sao nguyên vẹn (có kèm header giấy phép) từ `phucbm/xue-hanzi`. 19 từ không có trong từ điển được viết tay trong `data/overrides/zh-meaning-vi.json`.
 
-## 4. Thử trên điện thoại qua mạng LAN (HTTPS)
+## 4. API key (không bắt buộc)
+
+Trong app: **Cài đặt → API key**. Key lưu cục bộ trong trình duyệt (IndexedDB), gửi thẳng tới dịch vụ tương ứng.
+
+| Dịch vụ | Dùng để | Lấy key |
+|---|---|---|
+| Claude (Anthropic) | Tự điền nghĩa, ghi chú, câu ví dụ; dịch câu bắt được; “Làm giàu từ này” | [console.anthropic.com](https://console.anthropic.com/settings/keys) — trả theo lượng dùng |
+| Unsplash | Tìm ảnh minh họa | [unsplash.com/developers](https://unsplash.com/developers) → New Application → Access Key (miễn phí) |
+| Pexels | Tìm ảnh minh họa | [pexels.com/api](https://www.pexels.com/api/) (miễn phí) |
+| Pixabay | Tìm ảnh minh họa | [pixabay.com/api/docs](https://pixabay.com/api/docs/) (miễn phí) |
+
+Không có key: tiếng Trung vẫn có nghĩa Việt (CVDICT offline), ảnh dùng emoji hoặc ảnh bạn tải lên/chụp.
+
+## 5. Bắt câu
+
+- **Bookmarklet (máy tính):** trong app vào Thêm → “Cách bắt câu”, kéo nút “＋ VocaMaster” lên thanh dấu trang. Bôi đen câu trên web → bấm → câu + link nguồn vào Inbox.
+- **Android (Share Target):** cài app lên màn hình chính (PWA, hoàn thiện ở giai đoạn 8) → bôi đen → Chia sẻ → VocaMaster.
+- **iPhone (Shortcuts):** tạo phím tắt nhận Văn bản từ Bảng chia sẻ → Mã hóa URL → mở `https://<địa-chỉ-app>/chia-se?text=<đầu vào>`. Hướng dẫn chi tiết trong app.
+- **OCR ảnh chụp màn hình** (Tesseract.js, lần đầu cần mạng để tải dữ liệu nhận dạng), **phụ đề .srt/.vtt**, ô **Thêm nhanh** có nút đọc clipboard.
+
+## 6. Thử trên điện thoại qua mạng LAN (HTTPS)
 
 Micro, nhận dạng giọng nói và cài PWA đều cần **secure context** (HTTPS), nên khi mở bằng IP LAN phải bật HTTPS:
 
@@ -84,11 +104,11 @@ Micro, nhận dạng giọng nói và cài PWA đều cần **secure context** (
 4. Trình duyệt sẽ cảnh báo chứng chỉ tự ký. Chọn **Nâng cao → Tiếp tục truy cập** (Chrome) hoặc **Hiển thị chi tiết → truy cập trang web** (Safari).
 5. Nếu không vào được, hãy mở cổng 5173 trên tường lửa của máy tính.
 
-## 5. VS Code Dev Containers
+## 7. VS Code Dev Containers
 
 Mở thư mục bằng VS Code, chọn **Reopen in Container**. VS Code dùng `docker-compose.yml` (service `app`), terminal chạy bên trong container, cổng 5173 được chuyển tiếp tự động.
 
-## 6. Cấu trúc thư mục
+## 8. Cấu trúc thư mục
 
 ```
 scripts/        Pipeline dữ liệu (chạy trong service "tools")

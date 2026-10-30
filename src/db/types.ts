@@ -30,6 +30,8 @@ export interface ImageRef {
 export interface WordCard extends WordEntry, StudyState {
   origin: 'builtin' | 'user'
   deckId: string
+  /** Từ thêm hàng loạt, chờ duyệt trong Inbox — chưa vào lịch học */
+  inbox?: boolean
   image?: ImageRef
   mnemonic?: string
   tags: string[]

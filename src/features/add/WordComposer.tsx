@@ -1,0 +1,389 @@
+import { useEffect, useMemo, useState } from 'react'
+import { Link } from 'react-router'
+import { BookCheck, Check, Loader2, Search, Sparkles, Volume2 } from 'lucide-react'
+import { db } from '@/db/db'
+import type { Language, WordCard } from '@/db/types'
+import { detectLanguage } from '@/lib/detectLanguage'
+import { findInBuiltinDecks, lookupChinese, type ChineseLookup } from '@/lib/dictionary'
+import { shortViMeaning } from '@/lib/cvdict'
+import { emojiKeywords } from '@/lib/emoji'
+import { aiWordInfo } from '@/lib/ai'
+import { levelRank } from '@/lib/data-schema'
+import { storeImage } from '@/lib/images'
+import { useSettings } from '@/lib/settings'
+import { useSpeak } from '@/hooks/useSpeak'
+import { zhFont } from '@/components/DiffView'
+import { Badge, Button, Card, cx, inputClass } from '@/components/ui'
+import { gatherExamples, type ExampleOption } from './examples'
+import { ImagePicker, type ImageChoice } from './ImagePicker'
+import { findExistingWord, loadTatoebaIndex, saveUserWord, toPinyin, type WordDraft } from './store'
+
+const SOURCE_LABEL: Record<ExampleOption['source'], string> = { user: 'Kho của bạn', tatoeba: 'Tatoeba', ai: 'AI tạo' }
+
+const emptyDraft = (language: Language, word: string): WordDraft => ({
+  language,
+  word,
+  pos: [],
+  meaningVi: '',
+  meaningEn: [],
+  isAbstract: false,
+})
+
+/** Đọc sẵn dữ liệu cho một từ (bộ có sẵn → từ điển offline). Trả về bản nháp + câu ví dụ gợi ý. */
+export async function prefillWord(word: string, language: Language): Promise<{ draft: WordDraft; readings: ChineseLookup[] }> {
+  const draft = emptyDraft(language, word)
+  let readings: ChineseLookup[] = []
+  const [builtin] = await findInBuiltinDecks(language, word)
+  if (builtin) {
+    Object.assign(draft, {
+      builtinId: builtin.id,
+      level: builtin.level,
+      pos: builtin.pos,
+      pinyin: builtin.pinyin,
+      ipa: builtin.ipa,
+      meaningVi: builtin.meaningVi ?? '',
+      meaningEn: builtin.meaningEn,
+      hanViet: builtin.hanViet,
+      usageNote: builtin.usageNote,
+      emoji: builtin.emoji,
+      isAbstract: builtin.isAbstract ?? false,
+      enriched: builtin.enriched,
+    })
+  }
+  if (language === 'zh') {
+    readings = await lookupChinese(word).catch(() => [])
+    const r = readings.find((x) => !builtin?.pinyin || x.pinyin.replace(/\s/g, '') === builtin.pinyin.replace(/\s/g, '')) ?? readings[0]
+    if (r) {
+      draft.pinyin ||= r.pinyin
+      draft.meaningVi ||= shortViMeaning(r.meaningVi) ?? ''
+      if (!draft.meaningEn.length) draft.meaningEn = r.meaningEn.slice(0, 4)
+    }
+    draft.pinyin ||= await toPinyin(word)
+  }
+  return { draft, readings }
+}
+
+export function WordComposer({
+  initialWord = '',
+  editing,
+  onSaved,
+}: {
+  initialWord?: string
+  /** Sửa một từ có sẵn (từ trong Inbox) */
+  editing?: WordCard
+  onSaved?: (id: string, word: string) => void
+}) {
+  const settings = useSettings()
+  const { say } = useSpeak()
+  const claudeKey = settings.apiKeys.claude
+  const [input, setInput] = useState(editing?.word ?? initialWord)
+  const [phase, setPhase] = useState<'input' | 'loading' | 'edit' | 'exists'>('input')
+  const [existing, setExisting] = useState<WordCard>()
+  const [draft, setDraft] = useState<WordDraft>(emptyDraft('en', ''))
+  const [readings, setReadings] = useState<ChineseLookup[]>([])
+  const [examples, setExamples] = useState<ExampleOption[]>([])
+  const [selected, setSelected] = useState<Set<string>>(new Set())
+  const [image, setImage] = useState<ImageChoice>({ noImage: false })
+  const [ai, setAi] = useState<'idle' | 'running' | 'done'>('idle')
+  const [error, setError] = useState<string | null>(null)
+  const [saving, setSaving] = useState(false)
+  const lang = draft.language
+  const set = (patch: Partial<WordDraft>) => setDraft((d) => ({ ...d, ...patch }))
+
+  const lookup = async (raw: string) => {
+    const word = raw.trim()
+    const detected = detectLanguage(word)
+    if (!word || detected === 'unknown') return
+    setError(null)
+    setPhase('loading')
+    setAi('idle')
+    try {
+      const found = await findExistingWord(detected, word)
+      if (found && found.id !== editing?.id) {
+        setExisting(found)
+        setPhase('exists')
+        return
+      }
+      const { draft: d, readings: r } = await prefillWord(word, detected)
+      if (editing) Object.assign(d, { ...editing, meaningVi: editing.meaningVi ?? d.meaningVi, pos: editing.pos.length ? editing.pos : d.pos })
+      setDraft(d)
+      setReadings(r)
+      setImage({ emoji: d.emoji, stored: editing?.image, noImage: d.isAbstract })
+
+      // Câu ví dụ: kho của bạn → Tatoeba
+      const userSentences = await db.sentences.where('language').equals(detected).filter((s) => s.status === 'active').toArray()
+      const levels = new Map((await db.words.where('language').equals(detected).toArray()).map((w) => [w.word.toLowerCase(), levelRank(w.level)]))
+      const tatoeba = await loadTatoebaIndex(detected, (t) => levels.has(t)).catch(() => null)
+      const ex = gatherExamples({
+        word,
+        language: detected,
+        pos: d.pos,
+        userSentences,
+        tatoeba,
+        rank: { targetLevel: d.level ? levelRank(d.level) : 3, levelOf: (w) => levels.get(w.toLowerCase()) },
+      })
+      // Câu ví dụ sẵn có của từ (bộ dữ liệu) nếu chưa có trong danh sách
+      const fromEntry = (editing?.examples ?? []).map<ExampleOption>((e, i) => ({ key: `e:${i}`, text: e.text, vi: e.vi, en: e.en, pinyin: e.pinyin, source: e.source, tatoebaId: e.tatoebaId }))
+      const all = [...fromEntry, ...ex.filter((x) => !fromEntry.some((f) => f.text === x.text))]
+      setExamples(all)
+      setSelected(new Set(all.slice(0, 1).map((x) => x.key)))
+      setPhase('edit')
+      if (claudeKey && !d.meaningVi) runAi(d)
+    } catch (e) {
+      setError((e as Error).message)
+      setPhase('input')
+    }
+  }
+
+  const runAi = async (base: WordDraft = draft) => {
+    if (!claudeKey) return
+    setAi('running')
+    setError(null)
+    try {
+      const info = await aiWordInfo(claudeKey, settings.aiModel, { word: base.word, language: base.language, pinyin: base.pinyin })
+      setDraft((d) => ({
+        ...d,
+        meaningVi: d.meaningVi || info.meaningVi,
+        meaningEn: d.meaningEn.length ? d.meaningEn : [info.meaningEn],
+        ipa: d.ipa || info.ipa || undefined,
+        pos: d.pos.length ? d.pos : [info.pos],
+        hanViet: d.hanViet || info.hanViet || undefined,
+        usageNote: d.usageNote || info.usageNote,
+        emoji: d.emoji || info.emoji,
+        isAbstract: info.isAbstract,
+        enriched: true,
+      }))
+      setImage((im) => ({ ...im, emoji: im.emoji || info.emoji, noImage: im.noImage || info.isAbstract }))
+      const pinyins = await Promise.all(info.examples.map((e) => (base.language === 'zh' ? toPinyin(e.text) : Promise.resolve(undefined))))
+      setExamples((list) => {
+        const extra = info.examples
+          .filter((e) => !list.some((x) => x.text === e.text))
+          .map<ExampleOption>((e, i) => ({ key: `a:${Date.now()}:${i}`, text: e.text, vi: e.vi, pinyin: pinyins[i], source: 'ai' }))
+        if (!list.length && extra[0]) setSelected(new Set([extra[0].key]))
+        return [...list, ...extra]
+      })
+      setAi('done')
+    } catch (e) {
+      setError((e as Error).message)
+      setAi('idle')
+    }
+  }
+
+  const save = async () => {
+    setSaving(true)
+    setError(null)
+    try {
+      let imageRef = image.stored
+      if (!image.noImage && image.pending) imageRef = { imageId: await storeImage(image.pending.blob), ...image.pending.meta }
+      const id = await saveUserWord(
+        { ...draft, emoji: image.emoji, isAbstract: image.noImage, image: image.noImage ? undefined : imageRef },
+        examples.filter((e) => selected.has(e.key)),
+        { existingId: editing?.id },
+      )
+      onSaved?.(id, draft.word)
+      if (!editing) {
+        setInput('')
+        setPhase('input')
+        setExamples([])
+      }
+    } catch (e) {
+      setError(`Không lưu được: ${(e as Error).message}`)
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  useEffect(() => {
+    if (editing) lookup(editing.word)
+    else if (initialWord) lookup(initialWord)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [editing?.id, initialWord])
+
+  const keywords = useMemo(() => emojiKeywords(lang === 'en' ? draft.word : '', ...draft.meaningEn.slice(0, 2)), [lang, draft.word, draft.meaningEn])
+  const detected = detectLanguage(input)
+
+  return (
+    <div className="space-y-5">
+      {!editing && (
+        <form
+          onSubmit={(e) => {
+            e.preventDefault()
+            lookup(input)
+          }}
+          className="flex gap-2"
+        >
+          <input
+            className={cx(inputClass, 'py-3 text-lg', zhFont(detected === 'zh' ? 'zh' : undefined))}
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder="Gõ từ tiếng Anh hoặc tiếng Trung…"
+            aria-label="Từ cần thêm"
+            autoFocus
+          />
+          <Button type="submit" disabled={detected === 'unknown' || phase === 'loading'} className="shrink-0">
+            {phase === 'loading' ? <Loader2 className="size-5 animate-spin" /> : <Search className="size-5" />}
+            <span className="hidden sm:inline">Tra</span>
+          </Button>
+        </form>
+      )}
+      {!editing && input && <p className="-mt-3 text-sm text-slate-500">Ngôn ngữ: {detected === 'zh' ? 'Tiếng Trung' : detected === 'en' ? 'Tiếng Anh' : '—'}</p>}
+
+      {error && <p className="rounded-xl bg-rose-50 px-3 py-2 text-sm text-rose-700 dark:bg-rose-500/10 dark:text-rose-300">{error}</p>}
+
+      {phase === 'exists' && existing && (
+        <Card className="flex items-center gap-4 bg-emerald-50/60 dark:bg-emerald-500/5">
+          <BookCheck className="size-8 shrink-0 text-emerald-600" />
+          <div className="flex-1">
+            <p className="font-semibold">
+              “{existing.word}” đã có trong kho ({existing.level}){existing.origin === 'user' ? ' — từ bạn tự thêm' : ''}
+            </p>
+            <p className="text-sm text-slate-500">{existing.meaningVi ?? existing.meaningEn.slice(0, 2).join('; ')}</p>
+          </div>
+          <Link to={`/kho/tu/${encodeURIComponent(existing.id)}`}>
+            <Button variant="secondary">Mở thẻ</Button>
+          </Link>
+        </Card>
+      )}
+
+      {phase === 'edit' && (
+        <>
+          <Card className="space-y-4">
+            <div className="flex flex-wrap items-center gap-3">
+              <p className={cx('text-3xl font-bold', zhFont(lang))}>{draft.word}</p>
+              <button type="button" onClick={() => say(draft.word, lang)} className="rounded-full bg-indigo-50 p-2 text-indigo-600 dark:bg-indigo-500/15" aria-label="Nghe phát âm">
+                <Volume2 className="size-5" />
+              </button>
+              {draft.level && <Badge tone="slate">{draft.level}</Badge>}
+              {draft.builtinId && <Badge tone="emerald">Có trong bộ dữ liệu</Badge>}
+              {claudeKey && (
+                <Button type="button" variant="ghost" className="ml-auto px-3 py-1.5 text-sm" onClick={() => runAi()} disabled={ai === 'running'}>
+                  {ai === 'running' ? <Loader2 className="size-4 animate-spin" /> : <Sparkles className="size-4" />}
+                  {ai === 'done' ? 'AI điền lại' : 'AI điền giúp'}
+                </Button>
+              )}
+            </div>
+
+            {readings.length > 1 && (
+              <div className="flex flex-wrap gap-1.5">
+                <span className="text-sm text-slate-500">Âm đọc:</span>
+                {readings.map((r) => (
+                  <button
+                    key={r.pinyin}
+                    type="button"
+                    onClick={() => set({ pinyin: r.pinyin, meaningVi: shortViMeaning(r.meaningVi) ?? '', meaningEn: r.meaningEn.slice(0, 4) })}
+                    className={cx('rounded-lg px-2 py-1 text-sm', draft.pinyin === r.pinyin ? 'bg-indigo-500 text-white' : 'bg-slate-100 dark:bg-slate-800')}
+                  >
+                    {r.pinyin}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            <div className="grid gap-3 sm:grid-cols-2">
+              {lang === 'zh' ? (
+                <Field label="Pinyin" value={draft.pinyin ?? ''} onChange={(v) => set({ pinyin: v })} />
+              ) : (
+                <Field label="Phiên âm IPA" value={draft.ipa ?? ''} onChange={(v) => set({ ipa: v })} placeholder="/əˈfɔːrd/" />
+              )}
+              <Field label="Loại từ" value={draft.pos.join(', ')} onChange={(v) => set({ pos: v.split(',').map((x) => x.trim()).filter(Boolean) })} placeholder="verb, noun…" />
+            </div>
+            <Field
+              label="Nghĩa tiếng Việt"
+              value={draft.meaningVi}
+              onChange={(v) => set({ meaningVi: v })}
+              placeholder={claudeKey ? 'AI sẽ điền, hoặc tự gõ…' : 'Gõ nghĩa tiếng Việt…'}
+              hint={!draft.meaningVi && draft.meaningEn.length ? `Gợi ý (tiếng Anh): ${draft.meaningEn.slice(0, 3).join('; ')}` : undefined}
+              big
+            />
+            {lang === 'zh' && <Field label="Hán Việt" value={draft.hanViet ?? ''} onChange={(v) => set({ hanViet: v })} placeholder="kinh nghiệm" />}
+            <Field label="Ghi chú cách dùng" value={draft.usageNote ?? ''} onChange={(v) => set({ usageNote: v })} />
+            <Field label="Mẹo nhớ của bạn" value={draft.mnemonic ?? ''} onChange={(v) => set({ mnemonic: v })} />
+          </Card>
+
+          <Card>
+            <h3 className="mb-1 font-semibold">Câu ví dụ</h3>
+            <p className="mb-3 text-sm text-slate-500">Chọn 1–2 câu — câu được chọn sẽ vào kho câu và được học cùng từ.</p>
+            {examples.length === 0 && (
+              <p className="text-sm text-slate-500">
+                Chưa tìm thấy câu nào chứa từ này.{' '}
+                {claudeKey ? 'Bấm “AI điền giúp” để AI tạo câu.' : 'Thêm Claude API key để AI tạo câu, hoặc bắt câu khi gặp ngoài đời.'}
+              </p>
+            )}
+            <ul className="space-y-2">
+              {examples.map((ex) => {
+                const on = selected.has(ex.key)
+                return (
+                  <li key={ex.key}>
+                    <label
+                      className={cx(
+                        'flex cursor-pointer gap-3 rounded-2xl border-2 p-3 transition',
+                        on ? 'border-indigo-500 bg-indigo-50/60 dark:bg-indigo-500/10' : 'border-slate-200 dark:border-slate-700',
+                      )}
+                    >
+                      <input
+                        type="checkbox"
+                        className="mt-1 size-4 accent-indigo-500"
+                        checked={on}
+                        onChange={() =>
+                          setSelected((s) => {
+                            const n = new Set(s)
+                            if (n.has(ex.key)) n.delete(ex.key)
+                            else n.add(ex.key)
+                            return n
+                          })
+                        }
+                      />
+                      <span className="min-w-0 flex-1">
+                        <span className={cx('block text-lg', zhFont(lang))}>{ex.text}</span>
+                        {ex.pinyin && <span className="block text-sm text-slate-500">{ex.pinyin}</span>}
+                        <span className="block text-slate-600 dark:text-slate-300">{ex.vi || (ex.en ? `🇬🇧 ${ex.en}` : '')}</span>
+                      </span>
+                      <span className="shrink-0 self-start">
+                        <Badge tone={ex.source === 'ai' ? 'amber' : ex.source === 'user' ? 'emerald' : 'slate'}>{SOURCE_LABEL[ex.source]}</Badge>
+                      </span>
+                    </label>
+                  </li>
+                )
+              })}
+            </ul>
+          </Card>
+
+          <Card>
+            <h3 className="mb-3 font-semibold">Hình ảnh</h3>
+            <ImagePicker query={(lang === 'en' ? draft.word : draft.meaningEn[0]?.split(/[;,(]/)[0]?.trim()) ?? draft.word} keywords={keywords} value={image} onChange={setImage} />
+          </Card>
+
+          <div className="sticky bottom-20 z-10 flex justify-end md:bottom-4">
+            <Button onClick={save} disabled={saving || !draft.word.trim()} className="px-8 py-3 text-lg shadow-lg">
+              {saving ? <Loader2 className="size-5 animate-spin" /> : <Check className="size-5" />} {editing ? 'Lưu và duyệt' : 'Lưu từ'}
+            </Button>
+          </div>
+        </>
+      )}
+    </div>
+  )
+}
+
+function Field({
+  label,
+  value,
+  onChange,
+  placeholder,
+  hint,
+  big,
+}: {
+  label: string
+  value: string
+  onChange: (v: string) => void
+  placeholder?: string
+  hint?: string
+  big?: boolean
+}) {
+  return (
+    <label className="block">
+      <span className="mb-1 block text-sm font-medium text-slate-500">{label}</span>
+      <input className={cx(inputClass, big && 'py-3 text-lg')} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} />
+      {hint && <span className="mt-1 block text-xs text-slate-500">{hint}</span>}
+    </label>
+  )
+}

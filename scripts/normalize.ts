@@ -12,7 +12,7 @@ import { parse as parseCsv } from 'csv-parse/sync'
 import { pinyin } from 'pinyin-pro'
 import { NORMALIZED_DIR, RAW_DIR, ROOT as ROOT_DIR, log, readLines, writeJson } from './lib/common'
 import { matchesSourcePinyin, readingsInSentence, syllablesInSentence } from './lib/pinyin'
-import { shortViMeaning } from './lib/cvdict'
+import { shortViMeaning } from '../src/lib/cvdict'
 import { RawEntrySchema, levelRank, type Level, type RawEntry, type TatoebaSentence } from '../src/lib/data-schema'
 import { englishWordForms, tokenizeEnglish } from '../src/lib/english'
 import { normalizePinyin } from '../src/lib/chinese'
@@ -473,6 +473,22 @@ async function buildCedict(): Promise<[string, string, string, string][]> {
   return out
 }
 
+/** CVDICT gọn để tra nghĩa tiếng Việt offline trong app (bỏ tên riêng viết hoa). */
+async function buildCvdictCompact(): Promise<[string, string, string, string][]> {
+  const out: [string, string, string, string][] = []
+  const re = /^(\S+) (\S+) \[([^\]]*)\] \/(.*)\/$/
+  for await (const line of readLines(raw('CVDICT.u8'))) {
+    if (line.startsWith('#')) continue
+    const m = re.exec(line)
+    if (!m) continue
+    const [, trad, simp, py, defs] = m
+    if (/^[A-Z]/.test(py)) continue
+    out.push([simp, trad === simp ? '' : trad, py, defs])
+  }
+  log('normalize', `CVDICT gọn: ${out.length} mục`)
+  return out
+}
+
 // ───────────────────────────── Câu ví dụ ứng viên ─────────────────────────────
 
 function buildCandidates(entries: RawEntry[], index: SentenceIndex, levelOf: Record<string, number>) {
@@ -521,6 +537,7 @@ async function main() {
   writeJson(out('candidates-zh.json'), zhCand.result, false)
   writeJson(out('zh-split-readings.json'), zh.splitReport)
   writeJson(out('cedict.json'), await buildCedict(), false)
+  writeJson(out('cvdict.json'), await buildCvdictCompact(), false)
 
   const byLevel = (list: RawEntry[]) =>
     Object.entries(list.reduce<Record<string, number>>((m, e) => ((m[e.level] = (m[e.level] ?? 0) + 1), m), {}))
