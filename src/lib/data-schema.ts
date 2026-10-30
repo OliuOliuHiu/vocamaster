@@ -44,7 +44,7 @@ export const ExampleSchema = z.object({
 })
 export type Example = z.infer<typeof ExampleSchema>
 
-export const ReadingSchema = z.object({ pinyin: z.string(), meaningEn: z.array(z.string()) })
+export const ReadingSchema = z.object({ pinyin: z.string(), meaningEn: z.array(z.string()), meaningVi: z.string().optional() })
 
 /** Mục đã chuẩn hóa từ nguồn gốc (chưa làm giàu). */
 export const RawEntrySchema = z.object({
@@ -65,6 +65,9 @@ export const RawEntrySchema = z.object({
   /** Các âm đọc khác của cùng chữ (zh), giữ nguyên từ nguồn */
   altReadings: z.array(ReadingSchema).optional(),
   meaningEn: z.array(z.string()),
+  /** Nghĩa tiếng Việt từ từ điển (CVDICT) khi chưa làm giàu bằng AI */
+  meaningVi: z.string().optional(),
+  meaningViSource: z.enum(['cvdict', 'manual', 'ai', 'user']).optional(),
   radical: z.string().optional(),
   /** Hạng tần suất, 1 = phổ biến nhất (trong cùng ngôn ngữ) */
   frequencyRank: z.number().int().positive().optional(),
@@ -82,7 +85,6 @@ export const RelatedWordSchema = z.object({ word: z.string(), meaningVi: z.strin
 
 /** Mục hoàn chỉnh đóng gói cho app. Các trường làm giàu là tùy chọn khi enriched=false. */
 export const WordEntrySchema = RawEntrySchema.extend({
-  meaningVi: z.string().optional(),
   ipa: z.string().optional(),
   usageNote: z.string().optional(),
   emoji: z.string().optional(),

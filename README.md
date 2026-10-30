@@ -72,6 +72,7 @@ Chưa làm giàu thì app vẫn chạy được: mỗi từ có nghĩa tiếng A
 - Tiếng Anh: CEFR-J 1.5 (A2–B2) và Octanove C1. Tần suất được đếm trên khoảng 2 triệu câu tiếng Anh của Tatoeba.
 - Tiếng Trung: complete-hsk-vocabulary, dùng HSK 3.0 cấp 1–4 và gắn thêm nhãn HSK 2.0. Có 112 từ thuộc HSK 2.0 cấp 1–4 nhưng nằm ngoài HSK 3.0 cấp 1–4; chúng được để riêng trong `zh/hsk-extra.json`.
 - Câu ví dụ: cặp câu Tatoeba eng–vie, cmn–vie, cmn–eng. Câu tiếng Trung viết phồn thể bị loại.
+- Nghĩa tiếng Việt của từ tiếng Trung khi chưa làm giàu: lấy từ [CVDICT](https://github.com/ph0ngp/CVDICT) (Phong Phan, CC BY-SA 4.0), khớp theo chữ Hán và pinyin, rồi rút gọn còn tối đa 3 nghĩa. Repo gốc hiện không truy cập được nên script tải bản sao nguyên vẹn (có kèm header giấy phép) từ `phucbm/xue-hanzi`. 19 từ không có trong từ điển được viết tay trong `data/overrides/zh-meaning-vi.json`.
 
 ## 4. Thử trên điện thoại qua mạng LAN (HTTPS)
 

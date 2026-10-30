@@ -18,6 +18,8 @@ export interface ManifestDeck {
   level: string
   count: number
   enriched: number
+  /** Số mục có nghĩa tiếng Việt (AI hoặc từ điển CVDICT) */
+  meaningVi?: number
 }
 export interface Manifest {
   generatedAt: string

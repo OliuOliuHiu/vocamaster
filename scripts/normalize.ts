@@ -10,8 +10,9 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { parse as parseCsv } from 'csv-parse/sync'
 import { pinyin } from 'pinyin-pro'
-import { NORMALIZED_DIR, RAW_DIR, log, readLines, writeJson } from './lib/common'
+import { NORMALIZED_DIR, RAW_DIR, ROOT as ROOT_DIR, log, readLines, writeJson } from './lib/common'
 import { matchesSourcePinyin, readingsInSentence, syllablesInSentence } from './lib/pinyin'
+import { shortViMeaning } from './lib/cvdict'
 import { RawEntrySchema, levelRank, type Level, type RawEntry, type TatoebaSentence } from '../src/lib/data-schema'
 import { englishWordForms, tokenizeEnglish } from '../src/lib/english'
 import { normalizePinyin } from '../src/lib/chinese'
@@ -271,6 +272,33 @@ function buildEnglish(tatoeba: TatoebaData) {
   return { entries, levelOf }
 }
 
+// ───────────────────────────── CVDICT (Trung–Việt) ─────────────────────────────
+
+/** Khóa tra: chữ giản thể + pinyin số không khoảng trắng, chữ thường (jing1yan4). */
+export function cvKey(simplified: string, numeric: string) {
+  return `${simplified}|${numeric.toLowerCase().replace(/u:/g, 'v').replace(/ü/g, 'v').replace(/\s+/g, '')}`
+}
+
+async function loadCvdict(): Promise<Map<string, string[]>> {
+  const map = new Map<string, string[]>()
+  const re = /^(\S+) (\S+) \[([^\]]*)\] \/(.*)\/$/
+  for await (const line of readLines(raw('CVDICT.u8'))) {
+    if (line.startsWith('#')) continue
+    const m = re.exec(line)
+    if (!m) continue
+    const [, , simp, py, defs] = m
+    const key = cvKey(simp, py)
+    // Chữ hoa = tên riêng; nếu đã có mục chữ thường cùng âm thì giữ mục chữ thường trước
+    const list = defs.split('/').filter(Boolean)
+    const existing = map.get(key)
+    if (!existing) map.set(key, list)
+    else if (/^[A-Z]/.test(py)) existing.push(...list)
+    else map.set(key, [...list, ...existing])
+  }
+  log('normalize', `CVDICT: ${map.size} mục`)
+  return map
+}
+
 // ───────────────────────────── Tiếng Trung ─────────────────────────────
 
 interface HskForm {
@@ -296,8 +324,10 @@ function isSurnameOnly(f: HskForm): boolean {
   return f.meanings.length > 0 && f.meanings.every((m) => /^(surname|old variant|variant of|used in)/i.test(m))
 }
 
-function buildChinese(tatoebaIndex: SentenceIndex) {
+function buildChinese(tatoebaIndex: SentenceIndex, cvdict: Map<string, string[]>) {
   const hsk = JSON.parse(readFileSync(raw('complete-hsk.json'), 'utf8')) as HskWord[]
+  // Nghĩa viết tay cho từ không có trong CVDICT
+  const manualVi = JSON.parse(readFileSync(join(ROOT_DIR, 'data/overrides/zh-meaning-vi.json'), 'utf8')) as Record<string, string>
 
   // Bảng tra cấp HSK 3.0 của mọi từ (kiểm tra câu ví dụ)
   const levelOf: Record<string, number> = {}
@@ -311,6 +341,7 @@ function buildChinese(tatoebaIndex: SentenceIndex) {
   const entries: RawEntry[] = []
   const splitReport: string[] = []
   let oldOnly = 0
+  let cvHits = 0
   for (const w of hsk) {
     const newLevels = w.level.filter((l) => /^new-[1-4]$/.test(l))
     const oldLevels = w.level.filter((l) => /^old-[1-4]$/.test(l)).map((l) => Number(l.slice(4)))
@@ -369,29 +400,58 @@ function buildChinese(tatoebaIndex: SentenceIndex) {
       ...(w.radical ? { radical: w.radical } : {}),
       ...(w.frequency ? { frequencyRank: w.frequency } : {}),
     }
-    const reading = (f: (typeof forms)[number]) => ({
-      pinyin: f.transcriptions.pinyin,
-      pinyinNumeric: f.transcriptions.numeric,
-      ...(f.traditional !== w.simplified ? { traditional: f.traditional } : {}),
-      meaningEn: f.meaningsAll,
-    })
+    const viOf = (f: (typeof forms)[number]) => {
+      const numeric = f.transcriptions.numeric
+      const lookup = (simp: string, num: string) => {
+        const defs = cvdict.get(cvKey(simp, num))
+        return defs ? shortViMeaning(defs) : undefined
+      }
+      let vi = lookup(w.simplified, numeric)
+      // Từ có 儿 (一点儿, 好玩儿): CVDICT chỉ ghi "biến thể 儿化 của…" → tra từ gốc
+      if (!vi && w.simplified.endsWith('儿') && w.simplified.length > 1) {
+        vi = lookup(w.simplified.slice(0, -1), numeric.replace(/\s*\S+$/, ''))
+      }
+      // Khớp theo pinyin không dấu thanh (khác biệt thanh nhẹ giữa hai nguồn)
+      if (!vi) {
+        const toneless = cvKey(w.simplified, numeric).replace(/[0-9]/g, '')
+        for (const [k, defs] of cvdict) {
+          if (k.startsWith(`${w.simplified}|`) && k.replace(/[0-9]/g, '') === toneless && (vi = shortViMeaning(defs))) break
+        }
+      }
+      return vi
+    }
+    const reading = (f: (typeof forms)[number]) => {
+      const cv = viOf(f)
+      const manual = cv ? undefined : manualVi[w.simplified]
+      if (cv) cvHits++
+      return {
+        pinyin: f.transcriptions.pinyin,
+        pinyinNumeric: f.transcriptions.numeric,
+        ...(f.traditional !== w.simplified ? { traditional: f.traditional } : {}),
+        meaningEn: f.meaningsAll,
+        ...(cv ? { meaningVi: cv, meaningViSource: 'cvdict' as const } : {}),
+        ...(manual ? { meaningVi: manual, meaningViSource: 'manual' as const } : {}),
+      }
+    }
     entries.push({
       id: `zh-${w.simplified}`,
       ...common,
       ...reading(main),
-      ...(alt.length ? { altReadings: alt.map((f) => ({ pinyin: f.transcriptions.pinyin, meaningEn: f.meaningsAll })) } : {}),
+      ...(alt.length
+        ? { altReadings: alt.map((f) => ({ pinyin: f.transcriptions.pinyin, meaningEn: f.meaningsAll, ...(viOf(f) ? { meaningVi: viOf(f) } : {}) })) }
+        : {}),
     })
     for (const f of separate) {
       entries.push({
         id: `zh-${w.simplified}-${f.transcriptions.numeric.replace(/\s+/g, '').toLowerCase()}`,
         ...common,
         ...reading(f),
-        altReadings: [{ pinyin: main.transcriptions.pinyin, meaningEn: main.meaningsAll }],
+        altReadings: [{ pinyin: main.transcriptions.pinyin, meaningEn: main.meaningsAll, ...(viOf(main) ? { meaningVi: viOf(main) } : {}) }],
       })
       splitReport.push(`${w.simplified}: ${main.transcriptions.pinyin} + ${f.transcriptions.pinyin}`)
     }
   }
-  log('normalize', `Tiếng Trung: ${entries.length} mục (${splitReport.length} từ đa âm tách thành mục riêng; bỏ ${oldOnly} từ chỉ có ở HSK 2.0 mà không có trong HSK 3.0)`)
+  log('normalize', `Tiếng Trung: ${entries.length} mục, ${cvHits} có nghĩa tiếng Việt từ CVDICT (${splitReport.length} từ đa âm tách thành mục riêng; bỏ ${oldOnly} từ chỉ có ở HSK 2.0 mà không có trong HSK 3.0)`)
   return { entries, levelOf, splitReport }
 }
 
@@ -448,7 +508,7 @@ async function main() {
     (JSON.parse(readFileSync(raw('complete-hsk.json'), 'utf8')) as HskWord[]).map((w) => w.simplified),
   )
   const zhIndex = buildSentenceIndex('zh', tatoeba.zh, (t) => hskWords.has(t))
-  const zh = buildChinese(zhIndex)
+  const zh = buildChinese(zhIndex, await loadCvdict())
   const zhCand = buildCandidates(zh.entries, zhIndex, zh.levelOf)
 
   for (const e of [...en.entries, ...zh.entries]) RawEntrySchema.parse(e)

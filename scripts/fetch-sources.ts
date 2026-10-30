@@ -37,6 +37,12 @@ export const SOURCES: Source[] = [
     url: 'https://www.mdbg.net/chinese/export/cedict/cedict_1_0_ts_utf-8_mdbg.txt.gz',
     note: 'CC-CEDICT',
   },
+  {
+    // Repo gốc github.com/ph0ngp/CVDICT không còn truy cập được; bản sao nguyên vẹn (kèm header giấy phép)
+    file: 'CVDICT.u8',
+    url: 'https://raw.githubusercontent.com/phucbm/xue-hanzi/HEAD/src/data/CVDICT.u8',
+    note: 'CVDICT — từ điển Trung–Việt (CC BY-SA 4.0, Phong Phan)',
+  },
   { file: 'eng_sentences.tsv.bz2', url: `${TATOEBA}/eng/eng_sentences.tsv.bz2`, note: 'Tatoeba câu tiếng Anh' },
   { file: 'cmn_sentences.tsv.bz2', url: `${TATOEBA}/cmn/cmn_sentences.tsv.bz2`, note: 'Tatoeba câu tiếng Trung' },
   { file: 'vie_sentences.tsv.bz2', url: `${TATOEBA}/vie/vie_sentences.tsv.bz2`, note: 'Tatoeba câu tiếng Việt' },

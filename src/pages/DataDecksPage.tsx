@@ -78,7 +78,9 @@ export default function DataDecksPage() {
                   <DeckRow
                     key={meta.file}
                     title={deckTitle(meta)}
-                    detail={`${meta.count.toLocaleString('vi-VN')} từ · ${meta.enriched ? `${Math.round((meta.enriched / meta.count) * 100)}% có nghĩa tiếng Việt` : 'chưa làm giàu (nghĩa tiếng Anh)'}`}
+                    detail={`${meta.count.toLocaleString('vi-VN')} từ · ${
+                      meta.meaningVi ? `${Math.round((meta.meaningVi / meta.count) * 100)}% có nghĩa tiếng Việt` : 'chưa có nghĩa tiếng Việt (cần làm giàu bằng AI)'
+                    }`}
                     deck={byId.get(wordDeckId(meta))}
                     progress={busy[wordDeckId(meta)]}
                     hasUpdate={byId.get(wordDeckId(meta))?.version !== manifest.generatedAt}

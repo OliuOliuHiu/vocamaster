@@ -97,7 +97,7 @@ function merge(raw: RawEntry, item: Partial<EnrichedItem> | undefined, cands: Ta
   const { id: _id, examples, meaningEn, ...rest } = item ?? {}
   const entry: WordEntry = {
     ...raw,
-    ...(enriched ? rest : {}),
+    ...(enriched ? { ...rest, meaningViSource: 'ai' as const } : {}),
     // en: nghĩa tiếng Anh do AI viết; zh: giữ nghĩa CC-CEDICT từ nguồn
     meaningEn: raw.language === 'en' && meaningEn ? [meaningEn] : raw.meaningEn,
     examples: enriched && examples ? examples : fallbackExamples(cands),
@@ -323,6 +323,7 @@ async function main() {
         level: file.includes('extra') ? 'extra' : list[0].level,
         count: list.length,
         enriched: list.filter((e) => e.enriched).length,
+        meaningVi: list.filter((e) => e.meaningVi).length,
       })
     }
     writeJson(join(PUBLIC_DATA_DIR, 'manifest.json'), manifest)
