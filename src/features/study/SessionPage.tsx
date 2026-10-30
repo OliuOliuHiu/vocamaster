@@ -16,7 +16,7 @@ import {
   ChoiceExercise,
   IntroExercise,
   ReorderExercise,
-  SpeakSelfExercise,
+  SpeakExercise,
   TypeExercise,
   useKeys,
   zhFont,
@@ -101,8 +101,8 @@ export default function SessionPage() {
   const onAnswer = (r: ExerciseResult) => {
     if (!current || result) return
     const ms = Date.now() - current.startedAt
-    const suggested = r.selfRated ? 3 : suggestRating({ ...r, ms, kind: current.kind })
-    if (settings.soundEffects && !r.selfRated) (r.correct ? playCorrect : playWrong)()
+    const suggested = r.suggested ?? (r.selfRated ? 3 : suggestRating({ ...r, ms, kind: current.kind }))
+    if (settings.soundEffects && !r.selfRated && r.speechScore === undefined) (r.correct ? playCorrect : playWrong)()
     setResult({ r, suggested })
   }
 
@@ -111,7 +111,7 @@ export default function SessionPage() {
     setSaving(true)
     try {
       const out = await recordAnswer(
-        { item: current.item, card: current.sc, kind: current.kind, rating, correct: result.r.correct, ms: Date.now() - current.startedAt },
+        { item: current.item, card: current.sc, kind: current.kind, rating, correct: result.r.correct, ms: Date.now() - current.startedAt, speechScore: result.r.speechScore },
         settings,
       )
       if (out.ladder.change === 'up' && settings.soundEffects) playLevelUp()
@@ -225,7 +225,7 @@ export default function SessionPage() {
             spec.kind === 'listen-choose-translation') && <ChoiceExercise {...common} spec={spec} />}
           {spec.kind === 'reorder' && <ReorderExercise {...common} spec={spec} />}
           {(spec.kind === 'type-word' || spec.kind === 'dictation' || spec.kind === 'type-sentence') && <TypeExercise {...common} spec={spec} />}
-          {spec.kind === 'speak-self' && <SpeakSelfExercise {...common} spec={spec} />}
+          {spec.kind === 'speak-self' && <SpeakExercise {...common} spec={spec} />}
         </Card>
       </div>
 
@@ -260,7 +260,7 @@ function Feedback({ current, result }: { current: Current; result: ExerciseResul
       {result.correct ? <CheckCircle2 className="mt-0.5 size-5 shrink-0" /> : <XCircle className="mt-0.5 size-5 shrink-0" />}
       <div className="min-w-0">
         <p className="font-semibold">
-          {result.selfRated ? 'So sánh với câu của bạn rồi tự chấm' : result.correct ? (result.near ? 'Gần đúng!' : 'Chính xác!') : 'Chưa đúng'}
+          {result.selfRated ? 'Bạn tự chấm nhé' : result.speechScore !== undefined ? `Bài nói: ${Math.round(result.speechScore * 100)}%` : result.correct ? (result.near ? 'Gần đúng!' : 'Chính xác!') : 'Chưa đúng'}
         </p>
         {sc.cardType === 'word' ? (
           <p>

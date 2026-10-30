@@ -8,6 +8,9 @@ import DataDecksPage from '@/pages/DataDecksPage'
 import ComingSoonPage from '@/pages/ComingSoonPage'
 import LearnPage from '@/pages/LearnPage'
 import SessionPage from '@/features/study/SessionPage'
+import DialoguesPage from '@/pages/DialoguesPage'
+import DialoguePage from '@/pages/DialoguePage'
+import HandsFreePage from '@/pages/HandsFreePage'
 
 const router = createBrowserRouter([
   // Phiên học toàn màn hình (không có thanh điều hướng)
@@ -17,6 +20,9 @@ const router = createBrowserRouter([
     children: [
       { path: '/', element: <HomePage /> },
       { path: '/hoc', element: <LearnPage /> },
+      { path: '/hoc/hoi-thoai', element: <DialoguesPage /> },
+      { path: '/hoc/hoi-thoai/:id', element: <DialoguePage /> },
+      { path: '/hoc/ranh-tay', element: <HandsFreePage /> },
       { path: '/them', element: <ComingSoonPage title="Thêm" stage={6}>Thêm từ của bạn, bắt câu, OCR, phụ đề.</ComingSoonPage> },
       { path: '/kho', element: <LibraryPage /> },
       { path: '/kho/tu/:id', element: <WordDetailPage /> },
