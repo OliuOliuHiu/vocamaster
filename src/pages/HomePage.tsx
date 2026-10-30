@@ -3,6 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { BookText, Database, Inbox, MessagesSquare, Play, Sparkles } from 'lucide-react'
 import { db } from '@/db/db'
 import { Button, Card } from '@/components/ui'
+import { QuickAdd } from '@/features/capture/QuickAdd'
 
 export default function HomePage() {
   const stats = useLiveQuery(async () => {
@@ -10,7 +11,7 @@ export default function HomePage() {
     const enabled = new Set(decks.filter((d) => d.enabled).map((d) => d.id))
     const words = await db.words.filter((w) => enabled.has(w.deckId)).count()
     const sentences = await db.sentences.where('status').equals('active').filter((s) => enabled.has(s.deckId)).count()
-    const inbox = await db.sentences.where('status').equals('inbox').count()
+    const inbox = (await db.sentences.where('status').equals('inbox').count()) + (await db.words.filter((w) => !!w.inbox).count())
     const now = new Date()
     const due =
       (await db.words.where('due').belowOrEqual(now).filter((w) => enabled.has(w.deckId) && !w.suspended).count()) +
@@ -54,10 +55,15 @@ export default function HomePage() {
         </Link>
       </Card>
 
+      <Card className="mb-5">
+        <h2 className="mb-2 font-semibold">Thêm nhanh</h2>
+        <QuickAdd compact />
+      </Card>
+
       <div className="grid gap-3 sm:grid-cols-3">
         <Stat to="/kho?tab=tu" icon={<BookText className="size-5" />} label="Từ trong bộ đang bật" value={stats.words} />
         <Stat to="/kho?tab=cau" icon={<MessagesSquare className="size-5" />} label="Câu trong kho" value={stats.sentences} />
-        <Stat to="/kho?tab=cau" icon={<Inbox className="size-5" />} label="Câu chờ duyệt (Inbox)" value={stats.inbox} />
+        <Stat to="/them?tab=inbox" icon={<Inbox className="size-5" />} label="Chờ duyệt trong Inbox" value={stats.inbox} />
       </div>
     </>
   )

@@ -1,9 +1,13 @@
 import { Link, useParams } from 'react-router'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { ArrowLeft, Flag, MessagesSquare, Quote } from 'lucide-react'
+import { useState } from 'react'
+import { ArrowLeft, Flag, Loader2, MessagesSquare, Quote, Sparkles } from 'lucide-react'
 import { db } from '@/db/db'
 import { STATUS_LABEL, wordStatus } from '@/lib/status'
-import { Badge, Card, EmptyState, cx } from '@/components/ui'
+import { Badge, Button, Card, EmptyState, cx } from '@/components/ui'
+import { StoredImage } from '@/components/StoredImage'
+import { useSettings } from '@/lib/settings'
+import { enrichWordWithAi } from '@/features/add/enrich'
 import { SentenceItem } from './LibraryPage'
 
 const SOURCE_LABEL = { tatoeba: 'Tatoeba', ai: 'AI tạo', user: 'Của bạn' } as const
@@ -12,6 +16,9 @@ export default function WordDetailPage() {
   const id = decodeURIComponent(useParams().id ?? '')
   const word = useLiveQuery(() => db.words.get(id), [id])
   const sentences = useLiveQuery(() => db.sentences.where('keywordIds').equals(id).toArray(), [id])
+  const settings = useSettings()
+  const [enriching, setEnriching] = useState(false)
+  const [enrichError, setEnrichError] = useState<string | null>(null)
 
   if (word === undefined) return null
   if (!word) return <EmptyState icon={<Quote className="size-10" />} title="Không tìm thấy từ này" />
@@ -49,6 +56,45 @@ export default function WordDetailPage() {
           </div>
         </div>
 
+        {word.image && !word.isAbstract && (
+          <div className="mt-4">
+            <StoredImage image={word.image} className="max-h-56" />
+          </div>
+        )}
+
+        {!word.enriched && (
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            {settings.apiKeys.claude ? (
+              <Button
+                variant="secondary"
+                disabled={enriching}
+                onClick={async () => {
+                  setEnriching(true)
+                  setEnrichError(null)
+                  try {
+                    await enrichWordWithAi(word, settings.apiKeys.claude!, settings.aiModel)
+                  } catch (e) {
+                    setEnrichError((e as Error).message)
+                  } finally {
+                    setEnriching(false)
+                  }
+                }}
+              >
+                {enriching ? <Loader2 className="size-4 animate-spin" /> : <Sparkles className="size-4" />} Làm giàu từ này
+              </Button>
+            ) : (
+              <p className="text-sm text-slate-500">
+                Muốn có nghĩa tiếng Việt, ghi chú và câu ví dụ đầy đủ?{' '}
+                <Link to="/cai-dat/api" className="text-indigo-600 hover:underline">
+                  Thêm Claude API key
+                </Link>{' '}
+                rồi bấm “Làm giàu từ này”.
+              </p>
+            )}
+            {enrichError && <p className="text-sm text-rose-600">{enrichError}</p>}
+          </div>
+        )}
+
         <div className="mt-5 space-y-2">
           {word.senseNote && <p className="text-sm text-slate-500">Nghĩa đang học: {word.senseNote}</p>}
           {word.meaningVi ? (
@@ -60,6 +106,8 @@ export default function WordDetailPage() {
             </p>
           )}
           {word.usageNote && <p className="rounded-2xl bg-amber-50 px-4 py-3 text-sm dark:bg-amber-500/10">💡 {word.usageNote}</p>}
+          {word.mnemonic && <p className="rounded-2xl bg-indigo-50 px-4 py-3 text-sm dark:bg-indigo-500/10">🧠 Mẹo nhớ: {word.mnemonic}</p>}
+          {word.meaningVi && word.meaningViSource === 'cvdict' && <p className="text-xs text-slate-400">Nghĩa tiếng Việt từ từ điển CVDICT</p>}
           {word.radicals && word.radicals.length > 0 && (
             <ul className="flex flex-wrap gap-2 text-sm">
               {word.radicals.map((r) => (

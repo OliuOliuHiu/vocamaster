@@ -61,7 +61,7 @@ async function newCards(enabled: Set<string>, wordLimit: number, sentenceLimit: 
   const words: WordCard[] = []
   if (wordLimit > 0) {
     for (const id of enabled) {
-      words.push(...(await db.words.where('deckId').equals(id).filter((w) => !w.srs && !w.knownAt && !w.suspended && isStudyable(w)).toArray()))
+      words.push(...(await db.words.where('deckId').equals(id).filter((w) => !w.srs && !w.knownAt && !w.suspended && !w.inbox && isStudyable(w)).toArray()))
     }
     // Lộ trình: cấp thấp trước, trong cấp theo tần suất
     words.sort((a, b) => levelRank(a.level) - levelRank(b.level) || (a.frequencyRank ?? 1e9) - (b.frequencyRank ?? 1e9))

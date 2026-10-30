@@ -15,7 +15,10 @@ export default defineConfig({
   // Gom sẵn thư viện khi khởi động dev server — tránh lỗi "Failed to fetch dynamically imported module"
   // khi Vite phát hiện thư viện mới giữa chừng (vd. pinyin-pro chỉ được import động)
   optimizeDeps: {
-    include: ['pinyin-pro', 'ts-fsrs', 'dexie', 'dexie-react-hooks', 'zod', 'react-router', 'lucide-react'],
+    include: [
+      'pinyin-pro', 'ts-fsrs', 'dexie', 'dexie-react-hooks', 'zod', 'react-router', 'lucide-react',
+      'emojilib', 'tesseract.js', '@anthropic-ai/sdk', '@anthropic-ai/sdk/helpers/beta/zod',
+    ],
   },
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
