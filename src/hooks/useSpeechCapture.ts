@@ -4,6 +4,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Language } from '@/lib/data-schema'
+import { createSilenceDetector } from '@/features/speaking/silence'
 
 interface RecognitionAlternative {
   transcript: string
@@ -62,9 +63,7 @@ export function captureErrorMessage(code: string, language: Language): string {
   }
 }
 
-const SILENCE_LEVEL = 0.04
-const SILENCE_MS = 1800
-const MAX_MS = 15000
+const MAX_MS = 12000
 
 export function useSpeechCapture(language: Language) {
   const [status, setStatus] = useState<CaptureStatus>('idle')
@@ -149,26 +148,23 @@ export function useSpeechCapture(language: Language) {
       r.start()
     }
 
-    // Đo mức âm (hiệu ứng sóng) + tự dừng khi im lặng
+    // Đo mức âm (hiệu ứng sóng) + tự dừng khi im lặng (ngưỡng thích nghi theo tiếng ồn nền)
     try {
       audioCtx.current = new AudioContext()
+      await audioCtx.current.resume().catch(() => {})
       const analyser = audioCtx.current.createAnalyser()
-      analyser.fftSize = 512
+      analyser.fftSize = 1024
       audioCtx.current.createMediaStreamSource(stream.current).connect(analyser)
-      const data = new Uint8Array(analyser.fftSize)
-      let spoke = false
-      let quietSince = performance.now()
+      const data = new Float32Array(analyser.fftSize)
+      const detector = createSilenceDetector({ maxMs: MAX_MS })
       const tick = () => {
-        analyser.getByteTimeDomainData(data)
+        analyser.getFloatTimeDomainData(data)
         let sum = 0
-        for (const v of data) sum += ((v - 128) / 128) ** 2
+        for (const v of data) sum += v * v
         const rms = Math.sqrt(sum / data.length)
-        setLevel(Math.min(1, rms * 6))
-        const now = performance.now()
-        if (rms > SILENCE_LEVEL) {
-          spoke = true
-          quietSince = now
-        } else if (spoke && now - quietSince > SILENCE_MS) {
+        setLevel(Math.min(1, rms * 8))
+        const ev = detector.update(rms, performance.now())
+        if (ev?.startsWith('stop')) {
           stop()
           return
         }
@@ -176,7 +172,7 @@ export function useSpeechCapture(language: Language) {
       }
       raf.current = requestAnimationFrame(tick)
     } catch {
-      /* không đo được mức âm cũng không sao */
+      /* không đo được mức âm: vẫn có giới hạn thời gian bên dưới */
     }
     timers.current.push(window.setTimeout(stop, MAX_MS))
 
@@ -196,6 +192,8 @@ export function useSpeechCapture(language: Language) {
             const alts = Array.from({ length: res.length }, (_, k) => res[k].transcript.trim()).filter(Boolean)
             finals.current = finals.current.length ? finals.current.map((f, k) => `${f} ${alts[k] ?? alts[0]}`.trim()) : alts
             setAlternatives([...finals.current])
+            // Đã có kết quả cuối cùng = người học đã nói xong → dừng luôn micro
+            timers.current.push(window.setTimeout(stop, 250))
           } else interimText += res[0].transcript
         }
         setInterim(interimText)
