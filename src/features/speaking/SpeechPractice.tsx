@@ -1,0 +1,314 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { Headphones, Lightbulb, Mic, MicOff, RotateCcw, ShieldCheck, SkipForward, Square, Volume2 } from 'lucide-react'
+import type { Language } from '@/lib/data-schema'
+import { useSpeechCapture } from '@/hooks/useSpeechCapture'
+import { Button, Card, cx } from '@/components/ui'
+import { useKeys } from '@/hooks/useKeys'
+import { DiffView, zhFont } from '@/components/DiffView'
+import type { Rating } from '../study/ladder'
+import { applyHintCap, bestOfAlternatives, ratingFromSpeech, speechHint, type CharPinyin, type SpeechScore } from './score'
+
+export interface SpeechOutcome {
+  passed: boolean
+  /** 0..1 — không có khi tự chấm */
+  score?: number
+  hintUsed: boolean
+  attempts: number
+  skipped?: boolean
+  selfRated?: boolean
+  suggested: Rating
+}
+
+interface Props {
+  language: Language
+  expected: string
+  expectedPinyin?: string
+  /** Nội dung cần nói (tiếng Việt) */
+  prompt?: string
+  sub?: string
+  note?: string
+  threshold: number
+  forceRetry: boolean
+  maxAttempts?: number
+  say: (text: string, rate?: number) => void
+  onDone: (r: SpeechOutcome) => void
+  /** Bật phím tắt (M mic, H gợi ý, Enter tiếp tục) */
+  keyboard?: boolean
+  compact?: boolean
+}
+
+const MIC_EXPLAINED_KEY = 'vm-mic-explained'
+
+function micExplained(): boolean {
+  try {
+    return localStorage.getItem(MIC_EXPLAINED_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+
+let charPinyinFn: CharPinyin | undefined
+async function loadCharPinyin(): Promise<CharPinyin> {
+  if (!charPinyinFn) {
+    const { pinyin } = await import('pinyin-pro')
+    charPinyinFn = (text) => pinyin(text, { type: 'all', toneType: 'none' }).map((x) => ({ ch: x.origin, py: x.pinyin }))
+  }
+  return charPinyinFn
+}
+
+export function SpeechPractice({
+  language,
+  expected,
+  expectedPinyin,
+  prompt,
+  sub,
+  note,
+  threshold,
+  forceRetry,
+  maxAttempts = 3,
+  say,
+  onDone,
+  keyboard = true,
+  compact,
+}: Props) {
+  const cap = useSpeechCapture(language)
+  const [attempt, setAttempt] = useState(1)
+  const [hint, setHint] = useState(0)
+  const [result, setResult] = useState<(SpeechScore & { transcript: string; capped: number }) | null>(null)
+  const [explain, setExplain] = useState(false)
+  const [finished, setFinished] = useState(false)
+  const [charPinyin, setCharPinyin] = useState<CharPinyin | undefined>(charPinyinFn)
+  const audioRef = useRef<HTMLAudioElement>(null)
+  const usedHint = hint > 0
+
+  useEffect(() => {
+    if (language === 'zh' && !charPinyin) loadCharPinyin().then((f) => setCharPinyin(() => f))
+  }, [language, charPinyin])
+
+  // Có kết quả nhận dạng → chấm
+  useEffect(() => {
+    if (cap.status !== 'done' || cap.mode !== 'recognize' || !cap.alternatives.length) return
+    const best = bestOfAlternatives(language, expected, cap.alternatives, charPinyin)
+    setResult({ ...best, capped: applyHintCap(best.score, hint) })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cap.status, cap.alternatives])
+
+  const passed = !!result && result.capped >= threshold
+  const canRetry = !!result && !passed && forceRetry && attempt < maxAttempts
+  const recordOnlyDone = cap.mode === 'record-only' && cap.status === 'done'
+
+  const startMic = () => {
+    if (!micExplained()) return setExplain(true)
+    setResult(null)
+    cap.start()
+  }
+  const toggleMic = () => (cap.status === 'listening' || cap.status === 'starting' ? cap.stop() : startMic())
+
+  const finish = (o: Partial<SpeechOutcome> = {}) => {
+    if (finished) return
+    setFinished(true)
+    const score = result?.capped
+    onDone({
+      passed: o.skipped ? false : (o.selfRated ?? false) || passed,
+      score,
+      hintUsed: usedHint,
+      attempts: attempt,
+      suggested: o.skipped ? 1 : o.selfRated ? 3 : ratingFromSpeech(score ?? 0, usedHint || attempt > 1),
+      ...o,
+    })
+  }
+  const retry = () => {
+    setAttempt((a) => a + 1)
+    setResult(null)
+    cap.reset()
+  }
+
+  useKeys(keyboard && !finished && !explain, (e) => {
+    const k = e.key.toLowerCase()
+    if (k === 'm') toggleMic()
+    else if (k === 'h' && !result) setHint((h) => Math.min(3, h + 1))
+    else if ((k === 'enter' || k === ' ') && (result || recordOnlyDone)) {
+      e.preventDefault()
+      if (canRetry) retry()
+      else finish(recordOnlyDone && !result ? { selfRated: true } : {})
+    } else if (k === 'r') say(expected)
+  })
+
+  const hintText = useMemo(() => speechHint(language, expected, hint), [language, expected, hint])
+  const listening = cap.status === 'listening' || cap.status === 'starting'
+  const showAnswer = !!result || recordOnlyDone
+
+  return (
+    <div className="flex flex-col items-center gap-4 text-center">
+      {prompt && <p className={cx('font-semibold', compact ? 'text-xl' : 'text-2xl')}>{prompt}</p>}
+      {sub && <p className="text-slate-500">{sub}</p>}
+      {note && <p className="text-sm text-slate-500">💡 {note}</p>}
+      {hintText && !showAnswer && <p className={cx('rounded-xl bg-amber-50 px-3 py-1.5 text-amber-900 dark:bg-amber-500/10 dark:text-amber-200', zhFont(language))}>💡 {hintText}</p>}
+
+      {/* Nút micro */}
+      {!finished && !result && !recordOnlyDone && (
+        <div className="flex flex-col items-center gap-2">
+          <button
+            type="button"
+            onClick={toggleMic}
+            aria-label={listening ? 'Dừng thu âm' : 'Bấm để nói'}
+            className={cx(
+              'relative grid size-20 place-items-center rounded-full text-white shadow-lg transition',
+              listening ? 'bg-rose-500 shadow-rose-500/40' : 'bg-indigo-500 shadow-indigo-500/40 hover:bg-indigo-600',
+            )}
+          >
+            {listening && (
+              <>
+                <span className="absolute inset-0 rounded-full bg-rose-400/50" style={{ transform: `scale(${1 + cap.level * 0.8})`, transition: 'transform 80ms' }} />
+                <span className="absolute inset-0 animate-ping rounded-full bg-rose-400/30" />
+              </>
+            )}
+            <span className="relative">{listening ? <Square className="size-7" /> : <Mic className="size-8" />}</span>
+          </button>
+          <p className="text-sm text-slate-500">
+            {listening ? (cap.mode === 'recognize' ? 'Đang nghe… nói xong sẽ tự dừng' : 'Đang ghi âm… nói xong sẽ tự dừng') : 'Bấm micro (phím M) rồi nói'}
+            {attempt > 1 && ` · lần ${attempt}/${maxAttempts}`}
+          </p>
+          {cap.interim && listening && <p className={cx('text-slate-500 italic', zhFont(language))}>{cap.interim}</p>}
+          {!listening && !result && (
+            <div className="flex flex-wrap justify-center gap-2">
+              <Button variant="ghost" className="px-3 py-1.5 text-sm" onClick={() => setHint((h) => Math.min(3, h + 1))} disabled={hint >= 3}>
+                <Lightbulb className="size-4" /> Gợi ý (H){hint ? ` ${hint}/3` : ''}
+              </Button>
+              <Button variant="ghost" className="px-3 py-1.5 text-sm" onClick={() => say(expected)}>
+                <Volume2 className="size-4" /> Nghe mẫu trước
+              </Button>
+            </div>
+          )}
+        </div>
+      )}
+
+      {cap.error && <p className="max-w-md rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:bg-amber-500/10 dark:text-amber-200">{cap.error}</p>}
+
+      {/* Kết quả */}
+      {result && (
+        <div className="flex w-full flex-col items-center gap-3">
+          <p className={cx('text-5xl font-bold tabular-nums', passed ? 'text-emerald-600' : result.capped >= 0.5 ? 'text-amber-600' : 'text-rose-600')}>
+            {Math.round(result.capped * 100)}%
+          </p>
+          {usedHint && result.capped < result.score && <p className="text-xs text-slate-500">Điểm tối đa giảm vì đã dùng gợi ý ({Math.round(result.score * 100)}% → {Math.round(result.capped * 100)}%)</p>}
+          <DiffView ops={result.ops} language={language} />
+          <p className={cx('text-sm text-slate-500', zhFont(language))}>
+            Máy nghe được: “{result.transcript}”
+          </p>
+          {result.homophones.length > 0 && (
+            <p className="text-sm text-indigo-700 dark:text-indigo-300">
+              Đồng âm (vẫn tính đúng): {result.homophones.map((h) => `${h.actual} → ${h.expected}`).join(', ')}
+            </p>
+          )}
+        </div>
+      )}
+
+      {/* Câu đúng: hiện khi đã chấm (hoặc chế độ ghi âm) */}
+      {showAnswer && (
+        <Card className="w-full bg-indigo-50/60 p-4 dark:bg-indigo-500/5">
+          <p className={cx('text-xl font-semibold', zhFont(language))}>{expected}</p>
+          {expectedPinyin && <p className="text-slate-500">{expectedPinyin}</p>}
+        </Card>
+      )}
+
+      {/* Nghe giọng mẫu / giọng tôi — cạnh nhau */}
+      {showAnswer && (
+        <div className="flex flex-wrap justify-center gap-2">
+          <Button variant="secondary" onClick={() => say(expected)}>
+            <Volume2 className="size-4" /> Nghe giọng mẫu
+          </Button>
+          <Button variant="secondary" onClick={() => audioRef.current?.play()} disabled={!cap.audioUrl}>
+            <Headphones className="size-4" /> Nghe giọng tôi
+          </Button>
+          <Button variant="ghost" onClick={() => say(expected, 0.6)}>
+            🐢 Mẫu chậm
+          </Button>
+          {cap.audioUrl && <audio ref={audioRef} src={cap.audioUrl} className="hidden" />}
+        </div>
+      )}
+
+      {/* Điều hướng */}
+      {!finished && result && (
+        <div className="flex flex-wrap justify-center gap-2">
+          {canRetry ? (
+            <>
+              <p className="w-full text-sm text-rose-600 dark:text-rose-400">
+                Chưa đạt {Math.round(threshold * 100)}%. Nghe lại câu đúng rồi nói lại nhé.
+              </p>
+              <Button onClick={retry}>
+                <RotateCcw className="size-4" /> Nói lại (Enter)
+              </Button>
+              <Button variant="ghost" onClick={() => finish({ skipped: true })}>
+                <SkipForward className="size-4" /> Bỏ qua (tính là Quên)
+              </Button>
+            </>
+          ) : (
+            <Button onClick={() => finish()}>Tiếp tục (Enter)</Button>
+          )}
+        </div>
+      )}
+      {!finished && recordOnlyDone && !result && (
+        <div className="flex flex-col items-center gap-2">
+          <p className="text-sm text-slate-500">Nghe lại giọng mình, so với giọng mẫu rồi tự chấm.</p>
+          <Button onClick={() => finish({ selfRated: true })}>Tôi đã so xong (Enter)</Button>
+        </div>
+      )}
+
+      {!finished && !showAnswer && cap.mode === 'recognize' && (
+        <button className="text-xs text-slate-400 hover:text-indigo-600" onClick={() => cap.setMode('record-only')}>
+          <MicOff className="mr-1 inline size-3" /> Chỉ ghi âm và tự chấm (khi nhận dạng không ổn)
+        </button>
+      )}
+      <p className="max-w-md text-xs text-slate-400">
+        Nhận dạng chỉ kiểm tra bạn nói đúng từ, chưa chấm chuẩn phát âm và thanh điệu — hãy luôn so giọng mình với giọng mẫu.
+      </p>
+
+      {explain && (
+        <MicIntro
+          onCancel={() => setExplain(false)}
+          onAccept={() => {
+            try {
+              localStorage.setItem(MIC_EXPLAINED_KEY, '1')
+            } catch {
+              /* không lưu được cũng không sao */
+            }
+            setExplain(false)
+            setResult(null)
+            cap.start()
+          }}
+        />
+      )}
+    </div>
+  )
+}
+
+export function MicIntro({ onAccept, onCancel }: { onAccept: () => void; onCancel: () => void }) {
+  return (
+    <div className="fixed inset-0 z-50 grid place-items-center bg-slate-900/50 p-4" role="dialog" aria-modal="true" aria-labelledby="mic-title">
+      <Card className="max-w-md text-left">
+        <ShieldCheck className="mb-3 size-8 text-indigo-500" />
+        <h2 id="mic-title" className="text-lg font-semibold">
+          Cho phép dùng micro
+        </h2>
+        <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-slate-600 dark:text-slate-300">
+          <li>VocaMaster cần micro để <strong>nghe bạn nói và chấm điểm</strong> từng từ.</li>
+          <li>Đồng thời <strong>ghi âm</strong> để bạn nghe lại giọng mình và so với giọng mẫu. Bản ghi chỉ nằm trên máy bạn, không lưu lại sau khi rời bài.</li>
+          <li>
+            Để chuyển giọng nói thành chữ, trình duyệt (Chrome, Edge…) gửi âm thanh tới dịch vụ nhận dạng của hãng trình duyệt. Không muốn vậy? Chọn
+            “Chỉ ghi âm và tự chấm”.
+          </li>
+          <li>Sau khi bấm nút dưới đây, trình duyệt sẽ hỏi quyền — hãy chọn <strong>Cho phép</strong>.</li>
+        </ul>
+        <div className="mt-5 flex justify-end gap-2">
+          <Button variant="ghost" onClick={onCancel}>
+            Để sau
+          </Button>
+          <Button onClick={onAccept}>
+            <Mic className="size-4" /> Cho phép dùng micro
+          </Button>
+        </div>
+      </Card>
+    </div>
+  )
+}

@@ -1,11 +1,15 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { Check, Eye, Lightbulb, Mic, Volume2, X } from 'lucide-react'
+import { useKeys } from '@/hooks/useKeys'
+import { DiffView, zhFont } from '@/components/DiffView'
+import { useSettings } from '@/lib/settings'
+import { SpeechPractice } from '@/features/speaking/SpeechPractice'
+import { Check, Lightbulb, Volume2, X } from 'lucide-react'
 import type { Language } from '@/lib/data-schema'
 import type { SentenceCard, WordCard } from '@/db/types'
 import { Badge, Button, cx, inputClass } from '@/components/ui'
-import { FlipCard } from '@/components/FlipCard'
 import { Highlighted } from '@/components/Highlighted'
 import { checkSentence, checkWord, type AlignOp } from './answers'
+import type { Rating } from './ladder'
 import { meaningOf, type ChoiceSpec, type ExampleRef, type IntroSpec, type Prompt, type ReorderSpec, type SpeakSelfSpec, type TypeSpec } from './spec'
 import type { StudyCard } from './spec'
 
@@ -14,7 +18,12 @@ export interface ExerciseResult {
   near?: boolean
   hintUsed?: boolean
   selfRated?: boolean
+  /** Bài nói: điểm 0..1 và mức FSRS gợi ý theo điểm */
+  speechScore?: number
+  suggested?: Rating
 }
+
+export { useKeys, DiffView, zhFont }
 
 interface BaseProps {
   language: Language
@@ -24,27 +33,6 @@ interface BaseProps {
   autoPlay: boolean
 }
 
-export const zhFont = (lang?: Language) => (lang === 'zh' ? 'font-zh' : '')
-
-function isTyping(e: KeyboardEvent) {
-  const t = e.target as HTMLElement | null
-  return !!t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)
-}
-
-/** Lắng nghe phím tắt khi `active`, bỏ qua khi đang gõ trong ô nhập. */
-export function useKeys(active: boolean, handler: (e: KeyboardEvent) => void) {
-  const ref = useRef(handler)
-  ref.current = handler
-  useEffect(() => {
-    if (!active) return
-    const on = (e: KeyboardEvent) => {
-      if (isTyping(e) || e.ctrlKey || e.metaKey || e.altKey) return
-      ref.current(e)
-    }
-    window.addEventListener('keydown', on)
-    return () => window.removeEventListener('keydown', on)
-  }, [active])
-}
 
 export function AudioButton({ onClick, label = 'Nghe', size = 'md' }: { onClick: () => void; label?: string; size?: 'md' | 'lg' }) {
   return (
@@ -226,44 +214,6 @@ export function ReorderExercise({ spec, language, answered, onAnswer, say }: Bas
 
 // ───────────────────────────── Gõ từ / câu ─────────────────────────────
 
-export function DiffView({ ops, language }: { ops: AlignOp[]; language: Language }) {
-  const sep = language === 'en' ? ' ' : ''
-  return (
-    <p className={cx('flex flex-wrap justify-center gap-x-1 text-xl leading-loose', zhFont(language))} aria-label="So sánh với câu đúng">
-      {ops.map((o, i) => {
-        if (o.type === 'match')
-          return (
-            <span key={i} className={cx('text-emerald-600 dark:text-emerald-400', o.near && 'underline decoration-wavy decoration-amber-500')}>
-              {o.expected}
-              {sep}
-            </span>
-          )
-        if (o.type === 'sub')
-          return (
-            <span key={i} className="text-rose-600 dark:text-rose-400" title={`Bạn gõ: ${o.actual}`}>
-              {o.expected}
-              <sup className="text-xs line-through opacity-70">{o.actual}</sup>
-              {sep}
-            </span>
-          )
-        if (o.type === 'missing')
-          return (
-            <span key={i} className="text-slate-500 underline decoration-rose-500 decoration-2 underline-offset-4" title="Bạn bỏ sót">
-              {o.expected}
-              {sep}
-            </span>
-          )
-        return (
-          <span key={i} className="text-slate-400 line-through" title="Từ thừa">
-            {o.actual}
-            {sep}
-          </span>
-        )
-      })}
-    </p>
-  )
-}
-
 export function TypeExercise({ spec, language, answered, onAnswer, say, autoPlay }: BaseProps & { spec: TypeSpec }) {
   const [value, setValue] = useState('')
   const [hint, setHint] = useState(0)
@@ -367,52 +317,33 @@ export function TypeExercise({ spec, language, answered, onAnswer, say, autoPlay
   )
 }
 
-// ───────────────────────────── Nói (tự chấm) ─────────────────────────────
+// ───────────────────────────── Nói (bậc 4) ─────────────────────────────
 
-export function SpeakSelfExercise({ spec, language, answered, onAnswer, say }: BaseProps & { spec: SpeakSelfSpec }) {
-  const reveal = () => {
-    if (answered) return
-    say(spec.audio)
-    onAnswer({ correct: true, selfRated: true })
-  }
-  useKeys(!answered, (e) => {
-    if (e.key === ' ' || e.key === 'Enter') {
-      e.preventDefault()
-      reveal()
-    }
-  })
-  const face = 'flex min-h-56 flex-col items-center justify-center gap-3 rounded-3xl p-6 text-center shadow-sm ring-1'
+export function SpeakExercise({ spec, language, answered, onAnswer, say }: BaseProps & { spec: SpeakSelfSpec }) {
+  const settings = useSettings()
   return (
-    <div className="flex flex-col gap-4">
-      <FlipCard
-        flipped={answered}
-        front={
-          <div className={cx(face, 'bg-white ring-slate-200 dark:bg-slate-900 dark:ring-slate-800')}>
-            <Mic className="size-8 text-indigo-400" />
-            <p className="text-2xl font-semibold">{spec.prompt.main}</p>
-            <p className="text-slate-500">{spec.prompt.sub}</p>
-            {spec.prompt.note && <p className="text-sm text-slate-500">💡 {spec.prompt.note}</p>}
-          </div>
-        }
-        back={
-          <div className={cx(face, 'bg-indigo-50 ring-indigo-200 dark:bg-indigo-500/10 dark:ring-indigo-500/30')}>
-            <p className={cx('text-2xl font-semibold', zhFont(language))}>{spec.answer}</p>
-            {spec.answerPinyin && <p className="text-slate-500">{spec.answerPinyin}</p>}
-            <p className="text-slate-500">{spec.prompt.main}</p>
-            <AudioButton onClick={() => say(spec.audio)} />
-          </div>
-        }
-      />
-      {!answered && (
-        <>
-          <p className="text-center text-sm text-slate-500">Nói to câu trả lời, rồi lật thẻ để so sánh và tự chấm.</p>
-          <Button onClick={reveal} className="self-center px-8">
-            <Eye className="size-4" /> Lật thẻ (Space)
-          </Button>
-          <p className="text-center text-xs text-slate-400">Chấm nói tự động bằng micro sẽ có ở giai đoạn 5.</p>
-        </>
-      )}
-    </div>
+    <SpeechPractice
+      key={spec.answer}
+      language={language}
+      expected={spec.answer}
+      expectedPinyin={spec.answerPinyin}
+      prompt={spec.prompt.main}
+      sub={spec.prompt.sub}
+      note={spec.prompt.note}
+      threshold={settings.speakingThreshold}
+      forceRetry={settings.forceRetry}
+      say={say}
+      keyboard={!answered}
+      onDone={(r) =>
+        onAnswer({
+          correct: r.passed,
+          hintUsed: r.hintUsed,
+          selfRated: r.selfRated,
+          speechScore: r.score,
+          suggested: r.suggested,
+        })
+      }
+    />
   )
 }
 

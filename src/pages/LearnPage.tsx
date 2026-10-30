@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { Keyboard, Play, RotateCcw, Sparkles } from 'lucide-react'
+import { Headphones, Keyboard, MessagesSquare, Play, RotateCcw, Sparkles } from 'lucide-react'
 import { db } from '@/db/db'
 import { getDailyCounts, type DailyCounts } from '@/features/study/store'
 import { saveSettings, useSettings } from '@/lib/settings'
@@ -101,6 +101,27 @@ export default function LearnPage() {
         )}
       </Card>
 
+      <div className="mb-5 grid gap-3 sm:grid-cols-2">
+        <Link to="/hoc/hoi-thoai">
+          <Card className="flex h-full items-center gap-4 transition hover:ring-indigo-300">
+            <MessagesSquare className="size-8 shrink-0 text-indigo-500" />
+            <div>
+              <p className="font-semibold">Hội thoại mini</p>
+              <p className="text-sm text-slate-500">Nghe cả đoạn rồi đóng vai, nói và được chấm điểm</p>
+            </div>
+          </Card>
+        </Link>
+        <Link to="/hoc/ranh-tay">
+          <Card className="flex h-full items-center gap-4 transition hover:ring-indigo-300">
+            <Headphones className="size-8 shrink-0 text-indigo-500" />
+            <div>
+              <p className="font-semibold">Nghe rảnh tay</p>
+              <p className="text-sm text-slate-500">Câu → dừng tự dịch → nghĩa → câu chậm</p>
+            </div>
+          </Card>
+        </Link>
+      </div>
+
       <Card className="mb-5">
         <h2 className="mb-3 font-semibold">Mục tiêu mỗi ngày</h2>
         <div className="grid grid-cols-2 gap-3">
@@ -139,6 +160,7 @@ export default function LearnPage() {
           <li><Kbd>Space</Kbd> lật thẻ, tiếp tục, chấp nhận mức gợi ý</li>
           <li><Kbd>R</Kbd> nghe lại</li>
           <li><Kbd>Enter</Kbd> kiểm tra câu trả lời đã gõ</li>
+          <li><Kbd>M</Kbd> bật/tắt micro · <Kbd>H</Kbd> gợi ý khi nói</li>
           <li>Điện thoại: vuốt phải = chấp nhận, vuốt trái = Quên</li>
         </ul>
       </Card>

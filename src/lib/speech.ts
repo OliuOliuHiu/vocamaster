@@ -61,3 +61,61 @@ export async function speak(
 export function stopSpeaking() {
   if (speechSupported()) speechSynthesis.cancel()
 }
+
+/** Có giọng đọc tiếng Việt không (dùng cho nghe rảnh tay: đọc nghĩa). */
+export async function hasVoice(lang: 'vi' | Language): Promise<boolean> {
+  const voices = await loadVoices()
+  return voices.some((v) => v.lang.toLowerCase().replace('_', '-').startsWith(lang === 'zh' ? 'zh' : lang))
+}
+
+/**
+ * Đọc rồi chờ đọc xong (để nối các câu trong hội thoại / nghe rảnh tay).
+ * Không có giọng phù hợp hoặc trình duyệt không báo kết thúc → chờ theo độ dài câu.
+ */
+export async function speakAndWait(
+  text: string,
+  lang: 'vi' | Language,
+  opts: { rate?: number; enVoice?: 'en-US' | 'en-GB'; signal?: AbortSignal } = {},
+): Promise<void> {
+  const rate = opts.rate ?? 1
+  const estimate = Math.max(1200, ((lang === 'zh' ? [...text].length * 260 : text.length * 70) / rate) + 600)
+  if (!speechSupported()) return sleep(estimate, opts.signal)
+  const voices = await loadVoices()
+  const voice =
+    lang === 'vi'
+      ? voices.find((v) => v.lang.toLowerCase().replace('_', '-').startsWith('vi'))
+      : pickVoice(voices, lang, opts.enVoice)
+  if (!voice && lang === 'vi') return sleep(estimate, opts.signal)
+  speechSynthesis.cancel()
+  return new Promise((resolve) => {
+    const u = new SpeechSynthesisUtterance(text)
+    u.lang = lang === 'vi' ? 'vi-VN' : lang === 'zh' ? 'zh-CN' : (opts.enVoice ?? 'en-US')
+    if (voice) u.voice = voice
+    u.rate = rate
+    let done = false
+    const end = () => {
+      if (done) return
+      done = true
+      clearTimeout(timer)
+      resolve()
+    }
+    const timer = setTimeout(end, estimate * 2.5)
+    u.onend = end
+    u.onerror = end
+    opts.signal?.addEventListener('abort', () => {
+      speechSynthesis.cancel()
+      end()
+    })
+    speechSynthesis.speak(u)
+  })
+}
+
+export function sleep(ms: number, signal?: AbortSignal): Promise<void> {
+  return new Promise((resolve) => {
+    const t = setTimeout(resolve, ms)
+    signal?.addEventListener('abort', () => {
+      clearTimeout(t)
+      resolve()
+    })
+  })
+}

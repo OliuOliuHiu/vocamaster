@@ -2,7 +2,7 @@
 
 Web app học **tiếng Anh (A2–C1)** và **tiếng Trung (HSK 1–4)** cho người Việt: từ vựng gắn với câu thật, lặp lại ngắt quãng bằng FSRS, đích cuối là **nói được**.
 
-> Trạng thái: **Giai đoạn 4** — phiên học hằng ngày, FSRS, thang độ khó, bài tập bậc 0–3 (bậc 4 tạm thời tự chấm). Các phần còn lại sẽ được bổ sung theo từng giai đoạn.
+> Trạng thái: **Giai đoạn 5** — phiên học (FSRS, thang độ khó 0–4), bài nói chấm bằng micro, hội thoại mini, nghe rảnh tay. Các phần còn lại sẽ được bổ sung theo từng giai đoạn.
 
 ## 1. Cài đặt
 
