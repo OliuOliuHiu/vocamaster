@@ -101,6 +101,11 @@ export function meaningOf(w: Pick<WordCard, 'meaningVi' | 'meaningEn'>): string 
   return w.meaningEn.length ? w.meaningEn.slice(0, 2).join('; ') : undefined
 }
 
+/** Nghĩa của x chỉ dùng làm đáp án nhiễu khi cùng ngôn ngữ (Việt/Anh) với nghĩa của w. */
+const sameLangMeaning = (w: WordCard) => (x: WordCard) => (!!x.meaningVi?.trim() === !!w.meaningVi?.trim() ? meaningOf(x) : undefined)
+
+const isEnglishTranslation = (t: string) => t.startsWith('🇬🇧')
+
 function wordSub(w: WordCard): string | undefined {
   return w.language === 'zh' ? w.pinyin : w.ipa
 }
@@ -184,7 +189,7 @@ function buildWordSpec(w: WordCard, kind: ExerciseKind, ctx: SpecContext): Exerc
         kind,
         { main: w.word, mainLang: lang, sub: wordSub(w), hidden: listen },
         { label: meaning! },
-        wordDistractors(w, ctx, meaningOf).map((d) => ({ label: meaningOf(d)! })),
+        wordDistractors(w, ctx, sameLangMeaning(w)).map((d) => ({ label: meaningOf(d)! })),
         ctx.rng,
         { audio: w.word, autoplay: true },
       )
@@ -263,7 +268,14 @@ function buildSentenceSpec(s: SentenceCard, kind: ExerciseKind, ctx: SpecContext
     case 'listen-choose-translation': {
       const listen = kind === 'listen-choose-translation'
       const pool = ctx.sentencePool.map((x) => ({ ...x, pos: [] as string[], topic: x.situation }))
-      const wrong = chooseDistractors({ ...s, pos: [], topic: s.situation }, pool, 3, (x) => x.translationVi, ctx.rng)
+      const en = isEnglishTranslation(s.translationVi)
+      const wrong = chooseDistractors(
+        { ...s, pos: [], topic: s.situation },
+        pool,
+        3,
+        (x) => (isEnglishTranslation(x.translationVi) === en ? x.translationVi : undefined),
+        ctx.rng,
+      )
       return choice(
         kind,
         { main: s.text, mainLang: lang, sub: s.pinyin, hidden: listen },

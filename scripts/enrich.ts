@@ -120,6 +120,7 @@ Chinese-specific rules:
 - The input "pinyin" and "level" come from the official HSK list and are FINAL. Use the headword with exactly that reading in both examples (e.g. 行 xíng ≠ 行 háng). Do NOT output pinyin anywhere.
 - Prefer colloquial spoken Mandarin (没问题, 还可以, 怎么了, 你先忙吧…) over written style. Simplified characters only.
 - Tatoeba candidates often have only an English translation ("en"); then write the Vietnamese yourself.
+- "dictionaryVi" (if present) is a machine-translated dictionary gloss: use it as a starting point but fix it when unnatural or wrong for this HSK sense.
 - hanViet: Sino-Vietnamese reading of the whole word in lowercase, syllables separated by spaces (经验 → "kinh nghiệm"). For characters with no common Hán Việt reading, use the closest accepted one.
 - radicals: one object per character of the headword: "char", its "hanViet" reading, short Vietnamese "meaningVi", and "parts" = the 1–3 meaningful components a learner can see (好 → 女 "phụ nữ" + 子 "con"); use the semantic radical and phonetic component, with short Vietnamese meanings. For simple pictographs (人, 口) give one part: the character itself with its meaning.
 - relatedWords: 2–4 common words that share a character with the headword, at most one HSK level higher, with Vietnamese meaning (e.g. 经验 → 经常 "thường xuyên", 经济 "kinh tế").
@@ -175,6 +176,7 @@ function batchInput(entry: RawEntry, candidates: TatoebaSentence[]) {
     level: entry.level,
     pos: entry.pos.join(', '),
     meaningEn: entry.meaningEn.slice(0, 5),
+    ...(entry.meaningVi ? { dictionaryVi: entry.meaningVi } : {}),
     ...(entry.altReadings ? { otherReadings: entry.altReadings.map((r) => r.pinyin) } : {}),
     tatoeba,
   }

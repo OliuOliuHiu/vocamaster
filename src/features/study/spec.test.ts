@@ -60,6 +60,31 @@ describe('buildSpec', () => {
   })
 })
 
+describe('đáp án nhiễu cùng ngôn ngữ', () => {
+  it('nghĩa tiếng Việt không trộn với nghĩa tiếng Anh', () => {
+    const mixed = [
+      ...pool,
+      word('en1', 'x1', undefined, { meaningEn: ['to eat'] }),
+      word('en2', 'x2', undefined, { meaningEn: ['to drink'] }),
+    ]
+    for (let i = 0; i < 20; i++) {
+      const spec = buildSpec({ cardType: 'word', card: pool[0] }, 'choose-meaning', ctx({ wordPool: mixed })) as ChoiceSpec
+      expect(spec.options.map((o) => o.label)).not.toContain('to eat')
+      expect(spec.options.map((o) => o.label)).not.toContain('to drink')
+    }
+    const enWord = mixed[5]
+    const spec = buildSpec({ cardType: 'word', card: enWord }, 'choose-meaning', ctx({ wordPool: mixed })) as ChoiceSpec
+    expect(spec.options.map((o) => o.label).sort()).toEqual(['to drink', 'to eat'])
+  })
+  it('bản dịch câu tiếng Việt không trộn với bản dịch tiếng Anh', () => {
+    const sp = [...ctx().sentencePool, sentence('e1', '他来了。', '🇬🇧 He came.'), sentence('e2', '我走了。', '🇬🇧 I left.')]
+    for (let i = 0; i < 20; i++) {
+      const spec = buildSpec({ cardType: 'sentence', card: sentence('s0', 'I am on my way.', 'Mình đang tới đây.') }, 'choose-translation', ctx({ sentencePool: sp })) as ChoiceSpec
+      expect(spec.options.some((o) => o.label.startsWith('🇬🇧'))).toBe(false)
+    }
+  })
+})
+
 describe('capabilities', () => {
   it('từ không có câu ví dụ chứa từ → không làm bài dựa trên câu', () => {
     const c = capabilities({ cardType: 'word', card: pool[1] }, ctx())
