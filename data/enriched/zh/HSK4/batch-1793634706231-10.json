@@ -1,0 +1,188 @@
+{
+  "model": "claude-sonnet-5-5",
+  "createdAt": "2026-11-02T15:51:46.231Z",
+  "usage": {
+    "input": 8144,
+    "output": 1143,
+    "cacheRead": 3000,
+    "cacheWrite": 0
+  },
+  "items": [
+    {
+      "id": "zh-妻子",
+      "meaningVi": "vợ",
+      "usageNote": "Dùng được cả văn nói lẫn văn viết, hơi trang trọng hơn 老婆 (thân mật). Lưu ý: ở HSK4 nghĩa là 'vợ', không phải 'vợ và con'.",
+      "emoji": "👩",
+      "isAbstract": false,
+      "topic": "family",
+      "hanViet": "thê tử",
+      "radicals": [
+        {
+          "char": "妻",
+          "hanViet": "thê",
+          "meaningVi": "vợ",
+          "parts": [
+            {
+              "part": "女",
+              "meaningVi": "phụ nữ"
+            },
+            {
+              "part": "⺕",
+              "meaningVi": "bàn tay"
+            }
+          ]
+        },
+        {
+          "char": "子",
+          "hanViet": "tử",
+          "meaningVi": "con; người",
+          "parts": [
+            {
+              "part": "子",
+              "meaningVi": "đứa trẻ"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "丈夫",
+          "meaningVi": "chồng"
+        },
+        {
+          "word": "夫妻",
+          "meaningVi": "vợ chồng"
+        },
+        {
+          "word": "孩子",
+          "meaningVi": "con cái"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "我的妻子",
+          "vi": "vợ của tôi"
+        },
+        {
+          "text": "娶妻子",
+          "vi": "lấy vợ"
+        },
+        {
+          "text": "妻子和孩子",
+          "vi": "vợ và con"
+        }
+      ],
+      "synonyms": [
+        "老婆",
+        "太太"
+      ],
+      "examples": [
+        {
+          "text": "我妻子是澳大利亚人。",
+          "vi": "Vợ tôi là người Úc.",
+          "en": "My wife is from Australia.",
+          "source": "tatoeba",
+          "tatoebaId": 6956912,
+          "viSource": "ai"
+        },
+        {
+          "text": "我的妻子在试图睡觉。",
+          "vi": "Vợ tôi đang cố ngủ đấy.",
+          "en": "My wife's trying to sleep.",
+          "source": "tatoeba",
+          "tatoebaId": 939776,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-亲爱",
+      "meaningVi": "thân yêu; yêu quý",
+      "usageNote": "Thường dùng dạng 亲爱的 để gọi người yêu, người thân hoặc mở đầu thư. Không dùng 亲爱 đứng một mình khi gọi người khác.",
+      "emoji": "💕",
+      "isAbstract": true,
+      "topic": "emotions",
+      "hanViet": "thân ái",
+      "radicals": [
+        {
+          "char": "亲",
+          "hanViet": "thân",
+          "meaningVi": "thân thiết; cha mẹ",
+          "parts": [
+            {
+              "part": "立",
+              "meaningVi": "đứng"
+            },
+            {
+              "part": "木",
+              "meaningVi": "cây"
+            },
+            {
+              "part": "见",
+              "meaningVi": "nhìn thấy"
+            }
+          ]
+        },
+        {
+          "char": "爱",
+          "hanViet": "ái",
+          "meaningVi": "yêu",
+          "parts": [
+            {
+              "part": "爫",
+              "meaningVi": "bàn tay"
+            },
+            {
+              "part": "冖",
+              "meaningVi": "che phủ"
+            },
+            {
+              "part": "友",
+              "meaningVi": "bạn"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "亲切",
+          "meaningVi": "thân thiết"
+        },
+        {
+          "word": "爱情",
+          "meaningVi": "tình yêu"
+        },
+        {
+          "word": "亲人",
+          "meaningVi": "người thân"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "亲爱的",
+          "vi": "em yêu; anh yêu; bạn thân mến"
+        },
+        {
+          "text": "亲爱的朋友",
+          "vi": "người bạn thân mến"
+        },
+        {
+          "text": "亲爱的妈妈",
+          "vi": "mẹ yêu quý"
+        }
+      ],
+      "synonyms": [
+        "亲密",
+        "心爱"
+      ],
+      "examples": [
+        {
+          "text": "",
+          "vi": "",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "model": "claude-sonnet-5-5",
+  "createdAt": "2026-11-02T15:48:07.883Z",
+  "usage": {
+    "input": 8572,
+    "output": 990,
+    "cacheRead": 3000,
+    "cacheWrite": 0
+  },
+  "items": [
+    {
+      "id": "zh-站",
+      "meaningVi": "đứng; ga, trạm",
+      "usageNote": "Vừa là động từ \"đứng\" vừa là danh từ \"ga, trạm\" (火车站, 地铁站). Khác 坐 là ngồi.",
+      "emoji": "🧍",
+      "isAbstract": false,
+      "topic": "travel-transport",
+      "hanViet": "trạm",
+      "radicals": [
+        {
+          "char": "站",
+          "hanViet": "trạm",
+          "meaningVi": "đứng; trạm",
+          "parts": [
+            {
+              "part": "立",
+              "meaningVi": "đứng"
+            },
+            {
+              "part": "占",
+              "meaningVi": "chiếm (thành phần chỉ âm)"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "火车站",
+          "meaningVi": "ga tàu hỏa"
+        },
+        {
+          "word": "车站",
+          "meaningVi": "bến xe, nhà ga"
+        },
+        {
+          "word": "站起来",
+          "meaningVi": "đứng dậy"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "地铁站",
+          "vi": "ga tàu điện ngầm"
+        },
+        {
+          "text": "站起来",
+          "vi": "đứng dậy"
+        },
+        {
+          "text": "站着",
+          "vi": "đứng (trong trạng thái)"
+        }
+      ],
+      "synonyms": [],
+      "examples": [
+        {
+          "text": "他说完就站起来走了。",
+          "vi": "Nói xong, anh ấy đứng dậy bỏ đi.",
+          "en": "When he finished speaking, he stood up and walked away.",
+          "source": "tatoeba",
+          "tatoebaId": 3541778,
+          "viSource": "ai"
+        },
+        {
+          "text": "最近的地铁站在哪里？",
+          "vi": "Ga tàu điện ngầm gần nhất ở đâu vậy?",
+          "en": "Where is the closest metro stop?",
+          "source": "tatoeba",
+          "tatoebaId": 623171,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-路",
+      "meaningVi": "đường; lộ trình, tuyến (xe buýt)",
+      "usageNote": "Dùng cho cả đường đi lẫn tuyến xe buýt (几路车). Hỏi đường hay nói 怎么走 hoặc 问路.",
+      "emoji": "🛣️",
+      "isAbstract": false,
+      "topic": "travel-transport",
+      "hanViet": "lộ",
+      "radicals": [
+        {
+          "char": "路",
+          "hanViet": "lộ",
+          "meaningVi": "con đường",
+          "parts": [
+            {
+              "part": "足",
+              "meaningVi": "chân"
+            },
+            {
+              "part": "各",
+              "meaningVi": "mỗi (thành phần chỉ âm)"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "马路",
+          "meaningVi": "đường phố"
+        },
+        {
+          "word": "走路",
+          "meaningVi": "đi bộ"
+        },
+        {
+          "word": "路上",
+          "meaningVi": "trên đường"
+        },
+        {
+          "word": "铁路",
+          "meaningVi": "đường sắt"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "走路",
+          "vi": "đi bộ"
+        },
+        {
+          "text": "问路",
+          "vi": "hỏi đường"
+        },
+        {
+          "text": "回家的路",
+          "vi": "đường về nhà"
+        },
+        {
+          "text": "迷路",
+          "vi": "lạc đường"
+        }
+      ],
+      "synonyms": [
+        "道路"
+      ],
+      "examples": [
+        {
+          "text": "",
+          "vi": "",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    }
+  ]
+}

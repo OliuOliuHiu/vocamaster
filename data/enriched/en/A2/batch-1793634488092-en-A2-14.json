@@ -1,0 +1,1235 @@
+{
+  "model": "claude-sonnet-5-5",
+  "createdAt": "2026-11-02T15:48:08.092Z",
+  "usage": {
+    "input": 7855,
+    "output": 10082,
+    "cacheRead": 2265,
+    "cacheWrite": 0
+  },
+  "items": [
+    {
+      "id": "en-customer-n",
+      "meaningVi": "khách hàng",
+      "meaningEn": "a person who buys goods or services from a shop or business",
+      "ipa": "/ˈkʌstəmər/",
+      "usageNote": "Customer là người mua hàng hoặc dùng dịch vụ; 'guest' dùng cho khách ở khách sạn hoặc khách được mời. Đừng nhầm với 'client' (khách hàng của dịch vụ chuyên nghiệp như luật sư).",
+      "emoji": "🛒",
+      "isAbstract": false,
+      "topic": "shopping-money",
+      "collocations": [
+        {
+          "text": "regular customer",
+          "vi": "khách quen"
+        },
+        {
+          "text": "customer service",
+          "vi": "dịch vụ chăm sóc khách hàng"
+        },
+        {
+          "text": "attract customers",
+          "vi": "thu hút khách hàng"
+        }
+      ],
+      "wordFamily": [
+        "customize (v)",
+        "custom (n)",
+        "customary (adj)"
+      ],
+      "synonyms": [
+        "client",
+        "shopper"
+      ],
+      "antonyms": [
+        "seller"
+      ],
+      "examples": [
+        {
+          "text": "There are several customers in the restaurant.",
+          "vi": "Có mấy vị khách đang ở trong nhà hàng.",
+          "source": "tatoeba",
+          "tatoebaId": 29511,
+          "viSource": "ai"
+        },
+        {
+          "text": "Our customers love this new flavor.",
+          "vi": "Khách hàng của tụi mình rất thích vị mới này.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-gather-v",
+      "meaningVi": "tụ họp, tập trung; thu thập",
+      "meaningEn": "to come together, or to collect things or information",
+      "ipa": "/ˈɡæðər/",
+      "usageNote": "Gather có thể không cần tân ngữ (people gather = mọi người tụ họp) hoặc có tân ngữ (gather information = thu thập thông tin). Hay đi với 'around' hoặc 'together'.",
+      "emoji": "👥",
+      "isAbstract": false,
+      "topic": "communication",
+      "collocations": [
+        {
+          "text": "gather around",
+          "vi": "tụ lại quanh"
+        },
+        {
+          "text": "gather information",
+          "vi": "thu thập thông tin"
+        },
+        {
+          "text": "gather together",
+          "vi": "tụ họp lại"
+        }
+      ],
+      "wordFamily": [
+        "gathering (n)"
+      ],
+      "synonyms": [
+        "collect",
+        "assemble"
+      ],
+      "antonyms": [
+        "scatter"
+      ],
+      "examples": [
+        {
+          "text": "They will give us time to gather more information.",
+          "vi": "Họ sẽ cho mình thời gian để thu thập thêm thông tin.",
+          "source": "tatoeba",
+          "tatoebaId": 11296906,
+          "viSource": "ai"
+        },
+        {
+          "text": "Many of my friends still gather at the same spot after all these years.",
+          "vi": "Nhiều người bạn của mình vẫn tụ tập ở chỗ cũ sau bao nhiêu năm.",
+          "source": "tatoeba",
+          "tatoebaId": 13483519,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-further-adj",
+      "meaningVi": "thêm nữa; bổ sung",
+      "meaningEn": "additional; more than what already exists",
+      "ipa": "/ˈfɜːrðər/",
+      "usageNote": "Dùng trước danh từ với nghĩa 'thêm', khá trang trọng: further questions, further information. Trong văn nói thường dùng 'more' hoặc 'extra'.",
+      "emoji": "➕",
+      "isAbstract": true,
+      "topic": "function-words",
+      "collocations": [
+        {
+          "text": "further information",
+          "vi": "thông tin thêm"
+        },
+        {
+          "text": "further questions",
+          "vi": "những câu hỏi thêm"
+        },
+        {
+          "text": "until further notice",
+          "vi": "cho đến khi có thông báo mới"
+        }
+      ],
+      "wordFamily": [
+        "furthermore (adv)",
+        "further (adv)"
+      ],
+      "synonyms": [
+        "additional",
+        "more",
+        "extra"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Do you have any further questions?",
+          "vi": "Bạn còn câu hỏi nào nữa không?",
+          "source": "tatoeba",
+          "tatoebaId": 53974,
+          "viSource": "ai"
+        },
+        {
+          "text": "You’re officially on leave until further notice.",
+          "vi": "Bạn chính thức được nghỉ phép cho đến khi có thông báo tiếp.",
+          "source": "tatoeba",
+          "tatoebaId": 11444648,
+          "viSource": "tatoeba"
+        }
+      ]
+    },
+    {
+      "id": "en-center-n",
+      "meaningVi": "trung tâm; chính giữa",
+      "meaningEn": "the middle of something, or a place for a particular activity",
+      "ipa": "/ˈsentər/",
+      "usageNote": "Center là cách viết Mỹ, centre là cách viết Anh. Vừa là điểm chính giữa, vừa là nơi có chức năng riêng như shopping center, health center.",
+      "emoji": "🎯",
+      "isAbstract": false,
+      "topic": "places",
+      "collocations": [
+        {
+          "text": "shopping center",
+          "vi": "trung tâm mua sắm"
+        },
+        {
+          "text": "city center",
+          "vi": "trung tâm thành phố"
+        },
+        {
+          "text": "in the center of",
+          "vi": "ở giữa"
+        }
+      ],
+      "wordFamily": [
+        "central (adj)",
+        "centralize (v)"
+      ],
+      "synonyms": [
+        "middle",
+        "heart"
+      ],
+      "antonyms": [
+        "edge"
+      ],
+      "examples": [
+        {
+          "text": "She is going to the shopping center to buy clothes.",
+          "vi": "Cô ấy đang đi đến trung tâm mua sắm để mua quần áo.",
+          "source": "tatoeba",
+          "tatoebaId": 11314546,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "It was once believed that the earth was the center of the universe.",
+          "vi": "Ngày xưa người ta từng tin Trái Đất là trung tâm của vũ trụ.",
+          "source": "tatoeba",
+          "tatoebaId": 63678,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-hey-interj",
+      "meaningVi": "này; chào (thân mật)",
+      "meaningEn": "used to get attention or to greet someone informally",
+      "ipa": "/heɪ/",
+      "usageNote": "Dùng thân mật để gọi ai đó hoặc chào hỏi. Không nên dùng với người lớn tuổi hay trong tình huống trang trọng vì có thể nghe hơi thiếu lịch sự.",
+      "emoji": "👋",
+      "isAbstract": true,
+      "topic": "greetings",
+      "collocations": [],
+      "wordFamily": [],
+      "synonyms": [
+        "hi",
+        "hello"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Hey, wait a second.",
+          "vi": "Này, chờ chút đã.",
+          "source": "tatoeba",
+          "tatoebaId": 3575395,
+          "viSource": "ai"
+        },
+        {
+          "text": "Hey, what are you laughing at?",
+          "vi": "Này, bạn đang cười gì vậy?",
+          "source": "tatoeba",
+          "tatoebaId": 3575499,
+          "viSource": "tatoeba"
+        }
+      ]
+    },
+    {
+      "id": "en-roof-n",
+      "meaningVi": "mái nhà; nóc",
+      "meaningEn": "the top outer covering of a building or car",
+      "ipa": "/ruːf/",
+      "usageNote": "Giới từ thường dùng là 'on the roof' (trên mái nhà). Phát âm /ruːf/, không đọc như 'rúp'.",
+      "emoji": "🏠",
+      "isAbstract": false,
+      "topic": "home",
+      "collocations": [
+        {
+          "text": "on the roof",
+          "vi": "trên mái nhà"
+        },
+        {
+          "text": "roof of a house",
+          "vi": "mái của ngôi nhà"
+        },
+        {
+          "text": "leaking roof",
+          "vi": "mái dột"
+        }
+      ],
+      "wordFamily": [
+        "rooftop (n)"
+      ],
+      "synonyms": [],
+      "antonyms": [
+        "floor"
+      ],
+      "examples": [
+        {
+          "text": "Look at that cat on the roof.",
+          "vi": "Nhìn con mèo trên mái nhà kìa.",
+          "source": "tatoeba",
+          "tatoebaId": 68559,
+          "viSource": "ai"
+        },
+        {
+          "text": "The typhoon blew our roof off.",
+          "vi": "Cơn bão thổi bay mất mái nhà của nhà mình.",
+          "source": "tatoeba",
+          "tatoebaId": 10673599,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-research-n",
+      "meaningVi": "nghiên cứu; sự điều tra",
+      "meaningEn": "careful study to find facts or new information",
+      "ipa": "/ˈriːsɜːrtʃ/",
+      "usageNote": "Research là danh từ không đếm được, không nói 'a research' hay 'researches' thông thường; nói 'a piece of research' hoặc 'some research'.",
+      "emoji": "🔬",
+      "isAbstract": true,
+      "topic": "science",
+      "collocations": [
+        {
+          "text": "do research",
+          "vi": "làm nghiên cứu"
+        },
+        {
+          "text": "research project",
+          "vi": "dự án nghiên cứu"
+        },
+        {
+          "text": "cancer research",
+          "vi": "nghiên cứu về ung thư"
+        }
+      ],
+      "wordFamily": [
+        "research (v)",
+        "researcher (n)"
+      ],
+      "synonyms": [
+        "study"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I like to carry out historical research.",
+          "vi": "Mình thích nghiên cứu về lịch sử.",
+          "source": "tatoeba",
+          "tatoebaId": 1939384,
+          "viSource": "ai"
+        },
+        {
+          "text": "FAIR data improves research quality.",
+          "vi": "Dữ liệu FAIR giúp nâng cao chất lượng nghiên cứu.",
+          "source": "tatoeba",
+          "tatoebaId": 13964375,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-private-adj",
+      "meaningVi": "riêng tư; tư nhân",
+      "meaningEn": "for one person or group only, not public",
+      "ipa": "/ˈpraɪvət/",
+      "usageNote": "Nghĩa là riêng, không công khai (private message) hoặc thuộc tư nhân (private club). 'in private' nghĩa là nói chuyện riêng với ai.",
+      "emoji": "🔒",
+      "isAbstract": true,
+      "topic": "society",
+      "collocations": [
+        {
+          "text": "private message",
+          "vi": "tin nhắn riêng"
+        },
+        {
+          "text": "private school",
+          "vi": "trường tư"
+        },
+        {
+          "text": "in private",
+          "vi": "một cách riêng tư"
+        }
+      ],
+      "wordFamily": [
+        "privacy (n)",
+        "privately (adv)"
+      ],
+      "synonyms": [
+        "personal"
+      ],
+      "antonyms": [
+        "public"
+      ],
+      "examples": [
+        {
+          "text": "Send me a private message.",
+          "vi": "Nhắn riêng cho mình nhé.",
+          "source": "tatoeba",
+          "tatoebaId": 13578591,
+          "viSource": "ai"
+        },
+        {
+          "text": "This is a private club.",
+          "vi": "Đây là câu lạc bộ tư nhân.",
+          "source": "tatoeba",
+          "tatoebaId": 3732228,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-website-n",
+      "meaningVi": "trang web; website",
+      "meaningEn": "a place on the internet with pages about a topic or company",
+      "ipa": "/ˈwebsaɪt/",
+      "usageNote": "Dùng 'on a website' hoặc 'on the website'. Người Việt hay nói 'web' hoặc 'website' cho ngắn gọn; tiếng Anh cũng có 'site'.",
+      "emoji": "🌐",
+      "isAbstract": false,
+      "topic": "technology",
+      "collocations": [
+        {
+          "text": "visit a website",
+          "vi": "truy cập một trang web"
+        },
+        {
+          "text": "company website",
+          "vi": "trang web của công ty"
+        },
+        {
+          "text": "check the website",
+          "vi": "xem trên trang web"
+        }
+      ],
+      "wordFamily": [
+        "web (n)",
+        "webpage (n)"
+      ],
+      "synonyms": [
+        "site"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Let me check their website.",
+          "vi": "Để mình xem trang web của họ đã.",
+          "source": "tatoeba",
+          "tatoebaId": 11277727,
+          "viSource": "ai"
+        },
+        {
+          "text": "We have a website.",
+          "vi": "Bọn mình có một trang web.",
+          "source": "tatoeba",
+          "tatoebaId": 4493732,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-argument-n",
+      "meaningVi": "cuộc cãi nhau; lý lẽ",
+      "meaningEn": "an angry disagreement, or a reason given to support an idea",
+      "ipa": "/ˈɑːrɡjəmənt/",
+      "usageNote": "Argument có thể là cãi vã (have an argument with someone) hoặc lập luận (a good argument). Đừng nhầm với 'arguement', cách viết sai thường gặp.",
+      "emoji": "🗣️",
+      "isAbstract": true,
+      "topic": "communication",
+      "collocations": [
+        {
+          "text": "have an argument",
+          "vi": "cãi nhau"
+        },
+        {
+          "text": "win an argument",
+          "vi": "thắng trong tranh luận"
+        },
+        {
+          "text": "strong argument",
+          "vi": "lập luận thuyết phục"
+        }
+      ],
+      "wordFamily": [
+        "argue (v)",
+        "argumentative (adj)"
+      ],
+      "synonyms": [
+        "quarrel",
+        "debate"
+      ],
+      "antonyms": [
+        "agreement"
+      ],
+      "examples": [
+        {
+          "text": "He was floored by my argument.",
+          "vi": "Anh ấy cứng họng trước lý lẽ của mình.",
+          "source": "tatoeba",
+          "tatoebaId": 298021,
+          "viSource": "ai"
+        },
+        {
+          "text": "We had an argument about money last night.",
+          "vi": "Tối qua tụi mình cãi nhau chuyện tiền bạc.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-effect-n",
+      "meaningVi": "tác động, ảnh hưởng; hiệu quả",
+      "meaningEn": "a change caused by something",
+      "ipa": "/ɪˈfekt/",
+      "usageNote": "Effect là danh từ (have an effect on), còn 'affect' là động từ. Hay nhầm hai từ này, nhớ: an effect, to affect.",
+      "emoji": "💥",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "side effect",
+          "vi": "tác dụng phụ"
+        },
+        {
+          "text": "have an effect on",
+          "vi": "có ảnh hưởng đến"
+        },
+        {
+          "text": "special effects",
+          "vi": "hiệu ứng đặc biệt"
+        }
+      ],
+      "wordFamily": [
+        "effective (adj)",
+        "effectively (adv)"
+      ],
+      "synonyms": [
+        "result",
+        "impact"
+      ],
+      "antonyms": [
+        "cause"
+      ],
+      "examples": [
+        {
+          "text": "What are the side effects of this medicine?",
+          "vi": "Thuốc này có tác dụng phụ gì vậy?",
+          "source": "tatoeba",
+          "tatoebaId": 5076539,
+          "viSource": "ai"
+        },
+        {
+          "text": "The new medicine demonstrated an immediate effect.",
+          "vi": "Loại thuốc mới có tác dụng ngay lập tức.",
+          "source": "tatoeba",
+          "tatoebaId": 46072,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-strength-n",
+      "meaningVi": "sức mạnh; điểm mạnh",
+      "meaningEn": "physical power, or a good quality someone has",
+      "ipa": "/streŋkθ/",
+      "usageNote": "Là danh từ của 'strong'. Số nhiều 'strengths' nghĩa là điểm mạnh, đối lập với 'weaknesses'. Âm cuối /ŋkθ/ khó đọc, hãy luyện kỹ.",
+      "emoji": "💪",
+      "isAbstract": true,
+      "topic": "body-health",
+      "collocations": [
+        {
+          "text": "physical strength",
+          "vi": "sức mạnh thể chất"
+        },
+        {
+          "text": "strengths and weaknesses",
+          "vi": "điểm mạnh và điểm yếu"
+        },
+        {
+          "text": "have the strength to",
+          "vi": "có đủ sức để"
+        }
+      ],
+      "wordFamily": [
+        "strong (adj)",
+        "strengthen (v)"
+      ],
+      "synonyms": [
+        "power",
+        "force"
+      ],
+      "antonyms": [
+        "weakness"
+      ],
+      "examples": [
+        {
+          "text": "I don't have the strength to keep trying.",
+          "vi": "Mình không còn sức để tiếp tục cố gắng nữa.",
+          "source": "tatoeba",
+          "tatoebaId": 2125,
+          "viSource": "ai"
+        },
+        {
+          "text": "Everyone has strengths and weaknesses.",
+          "vi": "Ai cũng có điểm mạnh và điểm yếu.",
+          "source": "tatoeba",
+          "tatoebaId": 1453,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-weak-adj",
+      "meaningVi": "yếu; kém",
+      "meaningEn": "not strong in body, power or ability",
+      "ipa": "/wiːk/",
+      "usageNote": "Weak dùng cho cơ thể, người, mắt, tinh thần hoặc kỹ năng. Đừng nhầm phát âm với 'week' (tuần), hai từ đọc giống hệt nhau.",
+      "emoji": "🥱",
+      "isAbstract": false,
+      "topic": "body-health",
+      "collocations": [
+        {
+          "text": "weak point",
+          "vi": "điểm yếu"
+        },
+        {
+          "text": "feel weak",
+          "vi": "cảm thấy yếu"
+        },
+        {
+          "text": "weak eyes",
+          "vi": "mắt yếu"
+        }
+      ],
+      "wordFamily": [
+        "weakness (n)",
+        "weaken (v)",
+        "weakly (adv)"
+      ],
+      "synonyms": [
+        "feeble",
+        "frail"
+      ],
+      "antonyms": [
+        "strong"
+      ],
+      "examples": [
+        {
+          "text": "She is too weak.",
+          "vi": "Cô ấy yếu quá.",
+          "source": "tatoeba",
+          "tatoebaId": 1551163,
+          "viSource": "ai"
+        },
+        {
+          "text": "A person with weak eyes can't see far.",
+          "vi": "Người mắt yếu thì không nhìn xa được.",
+          "source": "tatoeba",
+          "tatoebaId": 20799,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-achieve-v",
+      "meaningVi": "đạt được; hoàn thành",
+      "meaningEn": "to succeed in getting a result by effort",
+      "ipa": "/əˈtʃiːv/",
+      "usageNote": "Hay đi với goal, success, result. Nhấn mạnh việc đạt được nhờ nỗ lực, thường dùng với mục tiêu lớn.",
+      "emoji": "🏆",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "achieve a goal",
+          "vi": "đạt được mục tiêu"
+        },
+        {
+          "text": "achieve success",
+          "vi": "đạt được thành công"
+        },
+        {
+          "text": "achieve results",
+          "vi": "đạt kết quả"
+        }
+      ],
+      "wordFamily": [
+        "achievement (n)",
+        "achiever (n)"
+      ],
+      "synonyms": [
+        "accomplish",
+        "reach"
+      ],
+      "antonyms": [
+        "fail"
+      ],
+      "examples": [
+        {
+          "text": "I've achieved success.",
+          "vi": "Mình đã đạt được thành công rồi.",
+          "source": "tatoeba",
+          "tatoebaId": 13844770,
+          "viSource": "ai"
+        },
+        {
+          "text": "Nothing is achieved without effort.",
+          "vi": "Không nỗ lực thì chẳng đạt được gì cả.",
+          "source": "tatoeba",
+          "tatoebaId": 1607,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-permission-n",
+      "meaningVi": "sự cho phép; sự đồng ý",
+      "meaningEn": "agreement that allows someone to do something",
+      "ipa": "/pərˈmɪʃən/",
+      "usageNote": "Là danh từ không đếm được. Hay dùng 'ask for permission' (xin phép) và 'give permission' (cho phép). Không nói 'a permission'.",
+      "emoji": "✅",
+      "isAbstract": true,
+      "topic": "society",
+      "collocations": [
+        {
+          "text": "ask for permission",
+          "vi": "xin phép"
+        },
+        {
+          "text": "give permission",
+          "vi": "cho phép"
+        },
+        {
+          "text": "without permission",
+          "vi": "không có sự cho phép"
+        }
+      ],
+      "wordFamily": [
+        "permit (v)",
+        "permissible (adj)"
+      ],
+      "synonyms": [
+        "approval",
+        "consent"
+      ],
+      "antonyms": [
+        "ban"
+      ],
+      "examples": [
+        {
+          "text": "Did you ask for your parents' permission?",
+          "vi": "Bạn đã xin phép bố mẹ chưa?",
+          "source": "tatoeba",
+          "tatoebaId": 13880804,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "I don't need your permission.",
+          "vi": "Mình không cần bạn cho phép.",
+          "source": "tatoeba",
+          "tatoebaId": 1625171,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-garage-n",
+      "meaningVi": "ga-ra; nhà để xe",
+      "meaningEn": "a building or room for keeping a car",
+      "ipa": "/ɡəˈrɑːʒ/",
+      "usageNote": "Garage còn có nghĩa là tiệm sửa xe (nhất là ở Anh). Trọng âm ở âm tiết thứ hai trong tiếng Anh Mỹ.",
+      "emoji": "🚗",
+      "isAbstract": false,
+      "topic": "home",
+      "collocations": [
+        {
+          "text": "in the garage",
+          "vi": "trong ga-ra"
+        },
+        {
+          "text": "garage door",
+          "vi": "cửa ga-ra"
+        },
+        {
+          "text": "clean the garage",
+          "vi": "dọn ga-ra"
+        }
+      ],
+      "wordFamily": [],
+      "synonyms": [],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "The car's in the garage.",
+          "vi": "Xe ô tô đang ở trong ga-ra.",
+          "source": "tatoeba",
+          "tatoebaId": 14038205,
+          "viSource": "ai"
+        },
+        {
+          "text": "Yanni's garage door was closed.",
+          "vi": "Cửa ga-ra của Yanni đã đóng.",
+          "source": "tatoeba",
+          "tatoebaId": 9133481,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-crowd-n",
+      "meaningVi": "đám đông",
+      "meaningEn": "a large group of people in one place",
+      "ipa": "/kraʊd/",
+      "usageNote": "Crowd là danh từ tập hợp; hay dùng 'a crowd of people'. Dùng 'crowded' (tính từ) để nói nơi nào đó đông đúc.",
+      "emoji": "👥",
+      "isAbstract": false,
+      "topic": "people",
+      "collocations": [
+        {
+          "text": "a large crowd",
+          "vi": "một đám đông lớn"
+        },
+        {
+          "text": "a crowd of people",
+          "vi": "một đám đông người"
+        },
+        {
+          "text": "crowd gathers",
+          "vi": "đám đông tụ tập"
+        }
+      ],
+      "wordFamily": [
+        "crowded (adj)",
+        "crowd (v)"
+      ],
+      "synonyms": [
+        "mob",
+        "group"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "There is a crowd of people on the street.",
+          "vi": "Có một đám đông người trên đường.",
+          "source": "tatoeba",
+          "tatoebaId": 278350,
+          "viSource": "ai"
+        },
+        {
+          "text": "I hate crowds.",
+          "vi": "Mình ghét chỗ đông người lắm.",
+          "source": "tatoeba",
+          "tatoebaId": 3825514,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-forever-adv",
+      "meaningVi": "mãi mãi; mãi không thôi",
+      "meaningEn": "for all time, or for a very long time",
+      "ipa": "/fərˈevər/",
+      "usageNote": "Viết liền là 'forever'. Trong văn nói còn dùng để than chờ rất lâu: 'I waited forever' (chờ mãi).",
+      "emoji": "♾️",
+      "isAbstract": true,
+      "topic": "time",
+      "collocations": [
+        {
+          "text": "last forever",
+          "vi": "kéo dài mãi mãi"
+        },
+        {
+          "text": "live forever",
+          "vi": "sống mãi"
+        },
+        {
+          "text": "love someone forever",
+          "vi": "yêu ai mãi mãi"
+        }
+      ],
+      "wordFamily": [],
+      "synonyms": [
+        "always",
+        "permanently"
+      ],
+      "antonyms": [
+        "briefly"
+      ],
+      "examples": [
+        {
+          "text": "I want to love you forever!",
+          "vi": "Anh muốn yêu em mãi mãi!",
+          "source": "tatoeba",
+          "tatoebaId": 2707974,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "I waited forever, and finally, John came.",
+          "vi": "Mình đợi mãi, cuối cùng John cũng đến.",
+          "source": "tatoeba",
+          "tatoebaId": 2819529,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-ancient-adj",
+      "meaningVi": "cổ xưa; cổ đại",
+      "meaningEn": "very old, from a time long ago",
+      "ipa": "/ˈeɪnʃənt/",
+      "usageNote": "Dùng cho thứ rất xưa như ancient Rome, ancient history. Nói đùa cũng có thể dùng cho đồ rất cũ: 'my ancient phone'. Đừng nhầm với 'old'.",
+      "emoji": "🏛️",
+      "isAbstract": false,
+      "topic": "society",
+      "collocations": [
+        {
+          "text": "ancient history",
+          "vi": "lịch sử cổ đại"
+        },
+        {
+          "text": "ancient times",
+          "vi": "thời cổ đại"
+        },
+        {
+          "text": "ancient city",
+          "vi": "thành phố cổ"
+        }
+      ],
+      "wordFamily": [
+        "anciently (adv)"
+      ],
+      "synonyms": [
+        "old",
+        "antique"
+      ],
+      "antonyms": [
+        "modern"
+      ],
+      "examples": [
+        {
+          "text": "I want to be a monk in an ancient monastery.",
+          "vi": "Mình muốn làm nhà sư trong một tu viện cổ.",
+          "source": "tatoeba",
+          "tatoebaId": 10371955,
+          "viSource": "ai"
+        },
+        {
+          "text": "Some ancient peoples thought of the sun as their god.",
+          "vi": "Một vài dân tộc cổ đại coi mặt trời là thần của họ.",
+          "source": "tatoeba",
+          "tatoebaId": 13887405,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-wet-adj",
+      "meaningVi": "ướt; ẩm ướt",
+      "meaningEn": "covered with water or another liquid",
+      "ipa": "/wet/",
+      "usageNote": "Dùng cho vật hoặc thời tiết (mưa nhiều). 'Get wet' nghĩa là bị ướt. Trái nghĩa là dry.",
+      "emoji": "💧",
+      "isAbstract": false,
+      "topic": "nature-weather",
+      "collocations": [
+        {
+          "text": "get wet",
+          "vi": "bị ướt"
+        },
+        {
+          "text": "wet clothes",
+          "vi": "quần áo ướt"
+        },
+        {
+          "text": "wet weather",
+          "vi": "thời tiết ẩm ướt"
+        }
+      ],
+      "wordFamily": [
+        "wetness (n)",
+        "wet (v)"
+      ],
+      "synonyms": [
+        "damp",
+        "soaked"
+      ],
+      "antonyms": [
+        "dry"
+      ],
+      "examples": [
+        {
+          "text": "He got wet from the rain.",
+          "vi": "Anh ấy bị ướt vì mưa.",
+          "source": "tatoeba",
+          "tatoebaId": 11353420,
+          "viSource": "ai"
+        },
+        {
+          "text": "Outside, it's cold and wet.",
+          "vi": "Ngoài trời vừa lạnh vừa ẩm ướt.",
+          "source": "tatoeba",
+          "tatoebaId": 10736337,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-education-n",
+      "meaningVi": "giáo dục; học vấn",
+      "meaningEn": "the process of teaching and learning, usually at school",
+      "ipa": "/ˌedʒuˈkeɪʃən/",
+      "usageNote": "Là danh từ không đếm được, không nói 'an education system' kiểu số nhiều. Có thể chỉ hệ thống giáo dục hoặc trình độ học vấn của một người.",
+      "emoji": "🎓",
+      "isAbstract": true,
+      "topic": "education",
+      "collocations": [
+        {
+          "text": "higher education",
+          "vi": "giáo dục đại học"
+        },
+        {
+          "text": "education system",
+          "vi": "hệ thống giáo dục"
+        },
+        {
+          "text": "get an education",
+          "vi": "được đi học"
+        }
+      ],
+      "wordFamily": [
+        "educate (v)",
+        "educational (adj)",
+        "educator (n)"
+      ],
+      "synonyms": [
+        "schooling",
+        "learning"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "The government doesn't invest much in education.",
+          "vi": "Chính phủ không đầu tư nhiều cho giáo dục.",
+          "source": "tatoeba",
+          "tatoebaId": 1567903,
+          "viSource": "ai"
+        },
+        {
+          "text": "Our education system is very poor.",
+          "vi": "Hệ thống giáo dục của nước mình còn rất yếu kém.",
+          "source": "tatoeba",
+          "tatoebaId": 2656692,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-modern-adj",
+      "meaningVi": "hiện đại; mới",
+      "meaningEn": "of the present time, using the newest ideas or methods",
+      "ipa": "/ˈmɑːdərn/",
+      "usageNote": "Chỉ cái thuộc thời nay hoặc dùng công nghệ mới: modern life, modern technology. Khác với 'new' ở chỗ nhấn mạnh phong cách thời nay.",
+      "emoji": "🏙️",
+      "isAbstract": false,
+      "topic": "society",
+      "collocations": [
+        {
+          "text": "modern technology",
+          "vi": "công nghệ hiện đại"
+        },
+        {
+          "text": "modern art",
+          "vi": "nghệ thuật hiện đại"
+        },
+        {
+          "text": "modern life",
+          "vi": "cuộc sống hiện đại"
+        }
+      ],
+      "wordFamily": [
+        "modernize (v)",
+        "modernity (n)"
+      ],
+      "synonyms": [
+        "up-to-date",
+        "contemporary"
+      ],
+      "antonyms": [
+        "ancient",
+        "old-fashioned"
+      ],
+      "examples": [
+        {
+          "text": "A computer is a modern device.",
+          "vi": "Máy tính là một thiết bị hiện đại.",
+          "source": "tatoeba",
+          "tatoebaId": 756660,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "Modern medicine treats the symptoms of diseases.",
+          "vi": "Y học hiện đại điều trị các triệu chứng của bệnh.",
+          "source": "tatoeba",
+          "tatoebaId": 14055485,
+          "viSource": "tatoeba"
+        }
+      ]
+    },
+    {
+      "id": "en-east-adj",
+      "meaningVi": "thuộc phía đông; ở phía đông",
+      "meaningEn": "located in or coming from the east",
+      "ipa": "/iːst/",
+      "usageNote": "Làm tính từ đứng trước danh từ: the east coast, east side. Khi chỉ tên riêng viết hoa như East Coast.",
+      "emoji": "🧭",
+      "isAbstract": false,
+      "topic": "places",
+      "collocations": [
+        {
+          "text": "east coast",
+          "vi": "bờ biển phía đông"
+        },
+        {
+          "text": "east side",
+          "vi": "phía đông"
+        },
+        {
+          "text": "east wind",
+          "vi": "gió đông"
+        }
+      ],
+      "wordFamily": [
+        "eastern (adj)",
+        "easterly (adj)"
+      ],
+      "synonyms": [
+        "eastern"
+      ],
+      "antonyms": [
+        "west"
+      ],
+      "examples": [
+        {
+          "text": "The ship sank in a storm somewhere along the East Coast.",
+          "vi": "Con tàu bị chìm trong bão ở đâu đó dọc Bờ Đông.",
+          "source": "tatoeba",
+          "tatoebaId": 11299682,
+          "viSource": "ai"
+        },
+        {
+          "text": "Zhejiang is a coastal province in East China.",
+          "vi": "Chiết Giang là một tỉnh ven biển ở miền Đông Trung Quốc.",
+          "source": "tatoeba",
+          "tatoebaId": 13953762,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-east-adv",
+      "meaningVi": "về phía đông; hướng đông",
+      "meaningEn": "toward the east",
+      "ipa": "/iːst/",
+      "usageNote": "Làm trạng từ, không cần giới từ 'to': go east, head east. Còn 'in the east' là danh từ chỉ vùng phía đông.",
+      "emoji": "➡️",
+      "isAbstract": false,
+      "topic": "travel-transport",
+      "collocations": [
+        {
+          "text": "head east",
+          "vi": "đi về hướng đông"
+        },
+        {
+          "text": "travel east",
+          "vi": "đi về phía đông"
+        },
+        {
+          "text": "face east",
+          "vi": "quay mặt về hướng đông"
+        }
+      ],
+      "wordFamily": [
+        "eastern (adj)",
+        "eastward (adv)"
+      ],
+      "synonyms": [
+        "eastward"
+      ],
+      "antonyms": [
+        "west"
+      ],
+      "examples": [
+        {
+          "text": "The wind is blowing east.",
+          "vi": "Gió đang thổi về hướng đông.",
+          "source": "tatoeba",
+          "tatoebaId": 319679,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "If you drive east, you'll reach the beach.",
+          "vi": "Nếu đi xe về hướng đông thì bạn sẽ ra tới bãi biển.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-unfortunately-adv",
+      "meaningVi": "tiếc là; không may",
+      "meaningEn": "used to say something bad or sad has happened",
+      "ipa": "/ʌnˈfɔːrtʃənətli/",
+      "usageNote": "Thường đứng đầu câu để báo tin không vui hoặc từ chối nhẹ nhàng: 'Unfortunately, I can't come.' Lịch sự hơn khi nói thẳng.",
+      "emoji": "😕",
+      "isAbstract": true,
+      "topic": "communication",
+      "collocations": [
+        {
+          "text": "Unfortunately, I can't",
+          "vi": "Tiếc là mình không thể"
+        },
+        {
+          "text": "unfortunately for me",
+          "vi": "thật không may cho mình"
+        }
+      ],
+      "wordFamily": [
+        "unfortunate (adj)",
+        "fortunately (adv)"
+      ],
+      "synonyms": [
+        "sadly",
+        "regrettably"
+      ],
+      "antonyms": [
+        "fortunately"
+      ],
+      "examples": [
+        {
+          "text": "Unfortunately, my cat is sick.",
+          "vi": "Tiếc là con mèo của mình đang bị ốm.",
+          "source": "tatoeba",
+          "tatoebaId": 14039040,
+          "viSource": "ai"
+        },
+        {
+          "text": "Unfortunately, it rained that day.",
+          "vi": "Không may là hôm đó trời mưa.",
+          "source": "tatoeba",
+          "tatoebaId": 10987967,
+          "viSource": "ai"
+        }
+      ]
+    }
+  ]
+}

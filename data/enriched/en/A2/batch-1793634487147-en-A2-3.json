@@ -1,0 +1,1225 @@
+{
+  "model": "claude-sonnet-5-5",
+  "createdAt": "2026-11-02T15:48:07.147Z",
+  "usage": {
+    "input": 8089,
+    "output": 10126,
+    "cacheRead": 2265,
+    "cacheWrite": 0
+  },
+  "items": [
+    {
+      "id": "en-enter-v",
+      "meaningVi": "vào; đi vào; nhập (dữ liệu)",
+      "meaningEn": "to go into a place; to type information into a device",
+      "ipa": "/ˈentər/",
+      "usageNote": "Khi là động từ chỉ nơi chốn, 'enter' không cần giới từ: enter the room (không nói 'enter into the room'). Cũng dùng với nghĩa nhập thông tin.",
+      "emoji": "🚪",
+      "isAbstract": false,
+      "topic": "travel-transport",
+      "collocations": [
+        {
+          "text": "enter the room",
+          "vi": "vào phòng"
+        },
+        {
+          "text": "enter a password",
+          "vi": "nhập mật khẩu"
+        },
+        {
+          "text": "enter a contest",
+          "vi": "tham gia cuộc thi"
+        }
+      ],
+      "wordFamily": [
+        "entrance (n)",
+        "entry (n)"
+      ],
+      "synonyms": [
+        "go in",
+        "come in"
+      ],
+      "antonyms": [
+        "exit",
+        "leave"
+      ],
+      "examples": [
+        {
+          "text": "He warned us not to enter the room.",
+          "vi": "Anh ấy dặn tụi mình đừng vào phòng đó.",
+          "source": "tatoeba",
+          "tatoebaId": 294542,
+          "viSource": "ai"
+        },
+        {
+          "text": "Enter your username, followed by your password.",
+          "vi": "Nhập tên đăng nhập trước, rồi đến mật khẩu nhé.",
+          "source": "tatoeba",
+          "tatoebaId": 3742339,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-attention-n",
+      "meaningVi": "sự chú ý; sự quan tâm",
+      "meaningEn": "the act of focusing your mind on someone or something",
+      "ipa": "/əˈtenʃən/",
+      "usageNote": "Hay dùng 'pay attention (to)' = chú ý đến. Đừng nói 'give attention' hay 'make attention'. 'Attention!' cũng dùng để gọi mọi người chú ý.",
+      "emoji": "👀",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "pay attention to",
+          "vi": "chú ý đến"
+        },
+        {
+          "text": "get someone's attention",
+          "vi": "thu hút sự chú ý của ai"
+        },
+        {
+          "text": "attract attention",
+          "vi": "gây chú ý"
+        }
+      ],
+      "wordFamily": [
+        "attentive (adj)",
+        "attentively (adv)",
+        "attend (v)"
+      ],
+      "synonyms": [
+        "focus",
+        "notice"
+      ],
+      "antonyms": [
+        "neglect"
+      ],
+      "examples": [
+        {
+          "text": "We must pay attention to the traffic light.",
+          "vi": "Mình phải chú ý đèn giao thông nhé.",
+          "source": "tatoeba",
+          "tatoebaId": 4471998,
+          "viSource": "ai"
+        },
+        {
+          "text": "I've been trying to get your attention.",
+          "vi": "Nãy giờ mình cố gọi bạn mà bạn không để ý.",
+          "source": "tatoeba",
+          "tatoebaId": 1839544,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-power-n",
+      "meaningVi": "sức mạnh; quyền lực; năng lượng, điện",
+      "meaningEn": "strength, control over others, or energy such as electricity",
+      "ipa": "/ˈpaʊər/",
+      "usageNote": "Nghĩa rất rộng: sức mạnh, quyền lực hoặc điện. 'Power cut' = mất điện, 'power on' = bật nguồn.",
+      "emoji": "💪",
+      "isAbstract": true,
+      "topic": "society",
+      "collocations": [
+        {
+          "text": "nuclear power",
+          "vi": "năng lượng hạt nhân"
+        },
+        {
+          "text": "power cut",
+          "vi": "cúp điện"
+        },
+        {
+          "text": "in power",
+          "vi": "nắm quyền"
+        }
+      ],
+      "wordFamily": [
+        "powerful (adj)",
+        "powerless (adj)",
+        "empower (v)"
+      ],
+      "synonyms": [
+        "strength",
+        "energy"
+      ],
+      "antonyms": [
+        "weakness"
+      ],
+      "examples": [
+        {
+          "text": "Knowledge is power.",
+          "vi": "Tri thức là sức mạnh.",
+          "source": "tatoeba",
+          "tatoebaId": 277046,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "The king abused his power.",
+          "vi": "Nhà vua đã lạm dụng quyền lực của mình.",
+          "source": "tatoeba",
+          "tatoebaId": 25640,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-accept-v",
+      "meaningVi": "chấp nhận; nhận; đồng ý",
+      "meaningEn": "to agree to take or receive something offered",
+      "ipa": "/əkˈsept/",
+      "usageNote": "Dễ nhầm với 'except' (ngoại trừ). 'Accept' là nhận/chấp nhận, còn 'agree' thường đi với 'to' hoặc 'with'.",
+      "emoji": "🤝",
+      "isAbstract": false,
+      "topic": "communication",
+      "collocations": [
+        {
+          "text": "accept an offer",
+          "vi": "chấp nhận lời đề nghị"
+        },
+        {
+          "text": "accept a gift",
+          "vi": "nhận quà"
+        },
+        {
+          "text": "accept the fact",
+          "vi": "chấp nhận sự thật"
+        }
+      ],
+      "wordFamily": [
+        "acceptable (adj)",
+        "acceptance (n)",
+        "accepted (adj)"
+      ],
+      "synonyms": [
+        "take",
+        "agree to"
+      ],
+      "antonyms": [
+        "refuse",
+        "reject"
+      ],
+      "examples": [
+        {
+          "text": "I cannot accept this gift.",
+          "vi": "Mình không thể nhận món quà này đâu.",
+          "source": "tatoeba",
+          "tatoebaId": 58011,
+          "viSource": "ai"
+        },
+        {
+          "text": "I was accepted into Harvard.",
+          "vi": "Mình được nhận vào Harvard rồi.",
+          "source": "tatoeba",
+          "tatoebaId": 10908865,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-sense-n",
+      "meaningVi": "giác quan; cảm giác; khiếu, ý thức",
+      "meaningEn": "a natural ability or feeling, such as taste or humor",
+      "ipa": "/sens/",
+      "usageNote": "'Sense of humor' = khiếu hài hước. 'Make sense' = có nghĩa, hợp lý. Đừng nhầm với 'sensitive' (nhạy cảm).",
+      "emoji": "👃",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "sense of humor",
+          "vi": "khiếu hài hước"
+        },
+        {
+          "text": "make sense",
+          "vi": "có lý, dễ hiểu"
+        },
+        {
+          "text": "common sense",
+          "vi": "lẽ thường"
+        }
+      ],
+      "wordFamily": [
+        "sensible (adj)",
+        "sensitive (adj)",
+        "senseless (adj)"
+      ],
+      "synonyms": [
+        "feeling"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "You have a good sense of humor.",
+          "vi": "Bạn hài hước thật đấy.",
+          "source": "tatoeba",
+          "tatoebaId": 16344,
+          "viSource": "ai"
+        },
+        {
+          "text": "He has a good sense of style.",
+          "vi": "Anh ấy có gu thời trang tốt.",
+          "source": "tatoeba",
+          "tatoebaId": 11314612,
+          "viSource": "tatoeba"
+        }
+      ]
+    },
+    {
+      "id": "en-shall-modal",
+      "meaningVi": "sẽ (đi với I/we); để mình... nhé?",
+      "meaningEn": "used to make offers or suggestions, or talk about the future",
+      "ipa": "/ʃæl/",
+      "usageNote": "Trong đời thường chủ yếu dùng 'Shall we...?' / 'Shall I...?' để đề nghị hoặc gợi ý. Nghĩa 'sẽ' khá trang trọng; người Mỹ hay dùng 'will'.",
+      "emoji": "🤔",
+      "isAbstract": true,
+      "topic": "function-words",
+      "collocations": [
+        {
+          "text": "Shall we go?",
+          "vi": "Mình đi nhé?"
+        },
+        {
+          "text": "Shall I help you?",
+          "vi": "Để mình giúp bạn nhé?"
+        }
+      ],
+      "wordFamily": [],
+      "synonyms": [
+        "will"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Shall we go now?",
+          "vi": "Mình đi luôn nhé?",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "Shall I open the window?",
+          "vi": "Để mình mở cửa sổ nhé?",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-secret-n",
+      "meaningVi": "bí mật",
+      "meaningEn": "something known by only a few people and kept hidden",
+      "ipa": "/ˈsiːkrət/",
+      "usageNote": "Hay dùng 'keep a secret' = giữ bí mật, 'tell a secret' = kể bí mật. Cũng là tính từ: a secret door.",
+      "emoji": "🤫",
+      "isAbstract": false,
+      "topic": "communication",
+      "collocations": [
+        {
+          "text": "keep a secret",
+          "vi": "giữ bí mật"
+        },
+        {
+          "text": "tell a secret",
+          "vi": "kể một bí mật"
+        },
+        {
+          "text": "top secret",
+          "vi": "tuyệt mật"
+        }
+      ],
+      "wordFamily": [
+        "secretly (adv)",
+        "secrecy (n)"
+      ],
+      "synonyms": [
+        "mystery"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Your secret will be safe with me.",
+          "vi": "Bí mật của bạn mình sẽ giữ kín.",
+          "source": "tatoeba",
+          "tatoebaId": 2121,
+          "viSource": "ai"
+        },
+        {
+          "text": "Let us tell you a secret.",
+          "vi": "Để tụi mình kể bạn nghe một bí mật nhé.",
+          "source": "tatoeba",
+          "tatoebaId": 10459903,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-remain-v",
+      "meaningVi": "vẫn còn; giữ nguyên; ở lại",
+      "meaningEn": "to stay in the same place or condition",
+      "ipa": "/rɪˈmeɪn/",
+      "usageNote": "Hơi trang trọng hơn 'stay'. Không dùng thể tiếp diễn thường xuyên; hay đi với tính từ: remain calm, remain silent.",
+      "emoji": "⏳",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "remain calm",
+          "vi": "giữ bình tĩnh"
+        },
+        {
+          "text": "remain silent",
+          "vi": "im lặng"
+        },
+        {
+          "text": "remain unchanged",
+          "vi": "không thay đổi"
+        }
+      ],
+      "wordFamily": [
+        "remaining (adj)",
+        "remainder (n)"
+      ],
+      "synonyms": [
+        "stay"
+      ],
+      "antonyms": [
+        "leave",
+        "change"
+      ],
+      "examples": [
+        {
+          "text": "You must remain calm.",
+          "vi": "Bạn phải giữ bình tĩnh nhé.",
+          "source": "tatoeba",
+          "tatoebaId": 1989819,
+          "viSource": "ai"
+        },
+        {
+          "text": "The event still remains vivid in my memory.",
+          "vi": "Chuyện đó đến giờ mình vẫn nhớ rất rõ.",
+          "source": "tatoeba",
+          "tatoebaId": 46676,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-prefer-v",
+      "meaningVi": "thích hơn; ưa hơn",
+      "meaningEn": "to like one thing or person more than another",
+      "ipa": "/prɪˈfɜːr/",
+      "usageNote": "Cấu trúc: prefer A to B, hoặc prefer to do something. Không nói 'prefer than'. Dùng khi chọn giữa hai thứ.",
+      "emoji": "👍",
+      "isAbstract": false,
+      "topic": "emotions",
+      "collocations": [
+        {
+          "text": "prefer tea to coffee",
+          "vi": "thích trà hơn cà phê"
+        },
+        {
+          "text": "prefer to stay home",
+          "vi": "thích ở nhà hơn"
+        }
+      ],
+      "wordFamily": [
+        "preference (n)",
+        "preferable (adj)",
+        "preferred (adj)"
+      ],
+      "synonyms": [
+        "like better"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Do you prefer tea or coffee?",
+          "vi": "Bạn thích trà hay cà phê hơn?",
+          "source": "tatoeba",
+          "tatoebaId": 463870,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "I prefer to do it by myself.",
+          "vi": "Mình thích tự làm hơn.",
+          "source": "tatoeba",
+          "tatoebaId": 4296864,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-apartment-n",
+      "meaningVi": "căn hộ; chung cư",
+      "meaningEn": "a set of rooms for living in, in a larger building",
+      "ipa": "/əˈpɑːrtmənt/",
+      "usageNote": "Tiếng Anh Mỹ dùng 'apartment', người Anh hay nói 'flat'. 'Apartment building' là tòa chung cư.",
+      "emoji": "🏢",
+      "isAbstract": false,
+      "topic": "home",
+      "collocations": [
+        {
+          "text": "rent an apartment",
+          "vi": "thuê căn hộ"
+        },
+        {
+          "text": "apartment building",
+          "vi": "tòa chung cư"
+        },
+        {
+          "text": "small apartment",
+          "vi": "căn hộ nhỏ"
+        }
+      ],
+      "wordFamily": [],
+      "synonyms": [
+        "flat"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I live in an apartment.",
+          "vi": "Mình sống ở chung cư.",
+          "source": "tatoeba",
+          "tatoebaId": 252968,
+          "viSource": "ai"
+        },
+        {
+          "text": "I live by myself in a small apartment.",
+          "vi": "Mình sống một mình trong một căn hộ nhỏ.",
+          "source": "tatoeba",
+          "tatoebaId": 5915339,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-somebody-pron",
+      "meaningVi": "ai đó; một người nào đó",
+      "meaningEn": "an unknown or unnamed person",
+      "ipa": "/ˈsʌmbɑːdi/",
+      "usageNote": "Giống 'someone'. Dùng trong câu khẳng định hoặc lời mời/đề nghị; câu phủ định và nghi vấn thường dùng 'anybody'. Đi với động từ số ít.",
+      "emoji": "🧑",
+      "isAbstract": true,
+      "topic": "people",
+      "collocations": [
+        {
+          "text": "somebody else",
+          "vi": "một người khác"
+        },
+        {
+          "text": "somebody special",
+          "vi": "một người đặc biệt"
+        }
+      ],
+      "wordFamily": [
+        "someone (pron)"
+      ],
+      "synonyms": [
+        "someone"
+      ],
+      "antonyms": [
+        "nobody"
+      ],
+      "examples": [
+        {
+          "text": "Somebody will have to stand watch.",
+          "vi": "Phải có ai đó đứng canh thôi.",
+          "source": "tatoeba",
+          "tatoebaId": 2997102,
+          "viSource": "ai"
+        },
+        {
+          "text": "Is there somebody sitting in this seat here?",
+          "vi": "Chỗ này có ai ngồi chưa ạ?",
+          "source": "tatoeba",
+          "tatoebaId": 1008009,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-experience-n",
+      "meaningVi": "kinh nghiệm; trải nghiệm",
+      "meaningEn": "knowledge from doing something, or something that happened to you",
+      "ipa": "/ɪkˈspɪriəns/",
+      "usageNote": "Nghĩa 'kinh nghiệm' là danh từ không đếm được (a lot of experience). Nghĩa 'trải nghiệm' thì đếm được (a great experience).",
+      "emoji": "🌟",
+      "isAbstract": true,
+      "topic": "work",
+      "collocations": [
+        {
+          "text": "work experience",
+          "vi": "kinh nghiệm làm việc"
+        },
+        {
+          "text": "a great experience",
+          "vi": "một trải nghiệm tuyệt vời"
+        },
+        {
+          "text": "learn from experience",
+          "vi": "học từ kinh nghiệm"
+        }
+      ],
+      "wordFamily": [
+        "experience (v)",
+        "experienced (adj)",
+        "inexperienced (adj)"
+      ],
+      "synonyms": [
+        "practice"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "We had an unpleasant experience there.",
+          "vi": "Tụi mình đã có trải nghiệm không vui ở đó.",
+          "source": "tatoeba",
+          "tatoebaId": 262527,
+          "viSource": "ai"
+        },
+        {
+          "text": "She's a woman of experience.",
+          "vi": "Cô ấy là người từng trải.",
+          "source": "tatoeba",
+          "tatoebaId": 13505693,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-promise-n",
+      "meaningVi": "lời hứa",
+      "meaningEn": "a statement that you will definitely do something",
+      "ipa": "/ˈprɑːməs/",
+      "usageNote": "Nói 'make a promise' (hứa) và 'keep a promise' (giữ lời), 'break a promise' (thất hứa). Cũng là động từ: I promise.",
+      "emoji": "🤞",
+      "isAbstract": true,
+      "topic": "communication",
+      "collocations": [
+        {
+          "text": "keep a promise",
+          "vi": "giữ lời hứa"
+        },
+        {
+          "text": "break a promise",
+          "vi": "thất hứa"
+        },
+        {
+          "text": "make a promise",
+          "vi": "hứa"
+        }
+      ],
+      "wordFamily": [
+        "promise (v)",
+        "promising (adj)"
+      ],
+      "synonyms": [
+        "pledge",
+        "word"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I want you to keep your promise.",
+          "vi": "Mình muốn bạn giữ lời hứa nhé.",
+          "source": "tatoeba",
+          "tatoebaId": 324195,
+          "viSource": "ai"
+        },
+        {
+          "text": "You must keep the promises you make.",
+          "vi": "Đã hứa thì phải giữ lời.",
+          "source": "tatoeba",
+          "tatoebaId": 495466,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-shot-n",
+      "meaningVi": "phát bắn; mũi tiêm; cú sút",
+      "meaningEn": "an act of firing a gun, an injection, or an attempt to hit a ball",
+      "ipa": "/ʃɑːt/",
+      "usageNote": "Nghĩa hay gặp hằng ngày: 'flu shot' (tiêm cúm), 'a shot' (cú sút/ảnh chụp). 'Give it a shot' = thử xem.",
+      "emoji": "💉",
+      "isAbstract": false,
+      "topic": "body-health",
+      "collocations": [
+        {
+          "text": "flu shot",
+          "vi": "mũi tiêm cúm"
+        },
+        {
+          "text": "give it a shot",
+          "vi": "thử xem"
+        },
+        {
+          "text": "good shot",
+          "vi": "cú đánh hay"
+        }
+      ],
+      "wordFamily": [
+        "shoot (v)"
+      ],
+      "synonyms": [
+        "injection",
+        "attempt"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I got a flu shot yesterday.",
+          "vi": "Hôm qua mình đi tiêm phòng cúm rồi.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "Come on, give it a shot!",
+          "vi": "Thôi nào, thử một lần đi!",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-government-n",
+      "meaningVi": "chính phủ; chính quyền",
+      "meaningEn": "the group of people who rule a country",
+      "ipa": "/ˈɡʌvərnmənt/",
+      "usageNote": "Không dùng mạo từ 'the' khi nói chung về hệ thống, nhưng thường 'the government' khi chỉ chính phủ cụ thể. Phát âm có âm 'n' trước 'm'.",
+      "emoji": "🏛️",
+      "isAbstract": false,
+      "topic": "society",
+      "collocations": [
+        {
+          "text": "local government",
+          "vi": "chính quyền địa phương"
+        },
+        {
+          "text": "government policy",
+          "vi": "chính sách của chính phủ"
+        },
+        {
+          "text": "the government says",
+          "vi": "chính phủ cho biết"
+        }
+      ],
+      "wordFamily": [
+        "govern (v)",
+        "governor (n)",
+        "governmental (adj)"
+      ],
+      "synonyms": [
+        "administration"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "The government is trying to find a solution.",
+          "vi": "Chính phủ đang cố tìm giải pháp.",
+          "source": "tatoeba",
+          "tatoebaId": 14026839,
+          "viSource": "ai"
+        },
+        {
+          "text": "The government is promising to create new jobs.",
+          "vi": "Chính phủ hứa sẽ tạo thêm việc làm mới.",
+          "source": "tatoeba",
+          "tatoebaId": 13954181,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-opinion-n",
+      "meaningVi": "ý kiến; quan điểm",
+      "meaningEn": "what you think or believe about something",
+      "ipa": "/əˈpɪnjən/",
+      "usageNote": "Nói 'in my opinion' = theo ý mình, hoặc 'ask for someone's opinion'. Dùng 'opinion about/on', không nói 'opinion of' trong nghĩa hỏi ý kiến.",
+      "emoji": "💭",
+      "isAbstract": true,
+      "topic": "communication",
+      "collocations": [
+        {
+          "text": "in my opinion",
+          "vi": "theo ý mình"
+        },
+        {
+          "text": "ask for an opinion",
+          "vi": "hỏi ý kiến"
+        },
+        {
+          "text": "public opinion",
+          "vi": "dư luận"
+        }
+      ],
+      "wordFamily": [
+        "opinionated (adj)"
+      ],
+      "synonyms": [
+        "view",
+        "thought"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "In my opinion, soccer is a great sport.",
+          "vi": "Theo mình, bóng đá là môn thể thao tuyệt vời.",
+          "source": "tatoeba",
+          "tatoebaId": 54115,
+          "viSource": "ai"
+        },
+        {
+          "text": "Yanni asked Skura for her opinion.",
+          "vi": "Yanni hỏi ý kiến của Skura.",
+          "source": "tatoeba",
+          "tatoebaId": 10096552,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-system-n",
+      "meaningVi": "hệ thống; hệ",
+      "meaningEn": "a set of connected parts that work together",
+      "ipa": "/ˈsɪstəm/",
+      "usageNote": "Rất hay gặp trong công nghệ: operating system (hệ điều hành). Cũng dùng cho cơ thể và tổ chức: nervous system.",
+      "emoji": "⚙️",
+      "isAbstract": true,
+      "topic": "technology",
+      "collocations": [
+        {
+          "text": "operating system",
+          "vi": "hệ điều hành"
+        },
+        {
+          "text": "school system",
+          "vi": "hệ thống trường học"
+        },
+        {
+          "text": "nervous system",
+          "vi": "hệ thần kinh"
+        }
+      ],
+      "wordFamily": [
+        "systematic (adj)",
+        "systematically (adv)"
+      ],
+      "synonyms": [
+        "network"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "What operating system do you use?",
+          "vi": "Bạn dùng hệ điều hành nào vậy?",
+          "source": "tatoeba",
+          "tatoebaId": 6011140,
+          "viSource": "ai"
+        },
+        {
+          "text": "Just how bad is this system?",
+          "vi": "Hệ thống này tệ đến mức nào vậy?",
+          "source": "tatoeba",
+          "tatoebaId": 7126393,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-suggest-v",
+      "meaningVi": "gợi ý; đề nghị; đề xuất",
+      "meaningEn": "to offer an idea or plan for someone to consider",
+      "ipa": "/səɡˈdʒest/",
+      "usageNote": "Không nói 'suggest someone to do'. Dùng: suggest + V-ing hoặc suggest (that) + S + V: 'I suggest going' / 'I suggest we go'.",
+      "emoji": "💡",
+      "isAbstract": false,
+      "topic": "communication",
+      "collocations": [
+        {
+          "text": "suggest an idea",
+          "vi": "đề xuất ý tưởng"
+        },
+        {
+          "text": "suggest going",
+          "vi": "gợi ý đi"
+        },
+        {
+          "text": "I suggest that you...",
+          "vi": "mình gợi ý bạn nên..."
+        }
+      ],
+      "wordFamily": [
+        "suggestion (n)",
+        "suggestive (adj)"
+      ],
+      "synonyms": [
+        "recommend",
+        "propose"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I suggest you talk to him.",
+          "vi": "Mình gợi ý bạn nên nói chuyện với anh ấy.",
+          "source": "tatoeba",
+          "tatoebaId": 3906119,
+          "viSource": "ai"
+        },
+        {
+          "text": "I suggest we go out to have dinner.",
+          "vi": "Mình đề nghị tụi mình ra ngoài ăn tối nhé.",
+          "source": "tatoeba",
+          "tatoebaId": 11377502,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-raise-v",
+      "meaningVi": "giơ lên; nâng lên; tăng; nuôi (con, gia súc)",
+      "meaningEn": "to lift something up, increase it, or take care of a child or animal",
+      "ipa": "/reɪz/",
+      "usageNote": "'Raise' cần có tân ngữ (raise your hand), khác 'rise' (tự tăng lên, không có tân ngữ). Cũng dùng: raise a child (nuôi con).",
+      "emoji": "🙋",
+      "isAbstract": false,
+      "topic": "communication",
+      "collocations": [
+        {
+          "text": "raise your hand",
+          "vi": "giơ tay"
+        },
+        {
+          "text": "raise prices",
+          "vi": "tăng giá"
+        },
+        {
+          "text": "raise a child",
+          "vi": "nuôi dạy con"
+        }
+      ],
+      "wordFamily": [
+        "raise (n)"
+      ],
+      "synonyms": [
+        "lift",
+        "increase"
+      ],
+      "antonyms": [
+        "lower"
+      ],
+      "examples": [
+        {
+          "text": "Raise your hand to speak.",
+          "vi": "Muốn phát biểu thì giơ tay nhé.",
+          "source": "tatoeba",
+          "tatoebaId": 13826951,
+          "viSource": "ai"
+        },
+        {
+          "text": "In the tourist season, many hotels raise prices.",
+          "vi": "Vào mùa du lịch, nhiều khách sạn tăng giá.",
+          "source": "tatoeba",
+          "tatoebaId": 2979593,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-manage-v",
+      "meaningVi": "quản lý; xoay xở được; cố gắng làm được",
+      "meaningEn": "to be in charge of something, or succeed in doing something difficult",
+      "ipa": "/ˈmænɪdʒ/",
+      "usageNote": "'Manage to do' = xoay xở làm được (việc khó). 'Manage' + danh từ = quản lý. Không dùng 'manage' cho việc dễ dàng.",
+      "emoji": "📋",
+      "isAbstract": false,
+      "topic": "work",
+      "collocations": [
+        {
+          "text": "manage to do",
+          "vi": "xoay xở làm được"
+        },
+        {
+          "text": "manage a team",
+          "vi": "quản lý một nhóm"
+        },
+        {
+          "text": "manage time",
+          "vi": "quản lý thời gian"
+        }
+      ],
+      "wordFamily": [
+        "manager (n)",
+        "management (n)",
+        "manageable (adj)"
+      ],
+      "synonyms": [
+        "run",
+        "handle"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I managed to get there just in time.",
+          "vi": "Mình đã đến đó kịp lúc.",
+          "source": "tatoeba",
+          "tatoebaId": 11014457,
+          "viSource": "ai"
+        },
+        {
+          "text": "She manages a shoe store.",
+          "vi": "Cô ấy quản lý một cửa hàng giày.",
+          "source": "tatoeba",
+          "tatoebaId": 313352,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-space-n",
+      "meaningVi": "không gian; chỗ trống; vũ trụ",
+      "meaningEn": "empty room or area; the universe beyond Earth",
+      "ipa": "/speɪs/",
+      "usageNote": "Nghĩa 'chỗ trống' là danh từ không đếm được: 'There's no space'. 'Outer space' là vũ trụ. Khác với 'room' khi nói về chỗ chứa.",
+      "emoji": "🌌",
+      "isAbstract": false,
+      "topic": "science",
+      "collocations": [
+        {
+          "text": "outer space",
+          "vi": "không gian vũ trụ"
+        },
+        {
+          "text": "parking space",
+          "vi": "chỗ đậu xe"
+        },
+        {
+          "text": "make space",
+          "vi": "tạo thêm chỗ"
+        }
+      ],
+      "wordFamily": [
+        "spacious (adj)",
+        "spaceship (n)"
+      ],
+      "synonyms": [
+        "room"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "We have space for two beds.",
+          "vi": "Tụi mình có chỗ cho hai cái giường.",
+          "source": "tatoeba",
+          "tatoebaId": 680349,
+          "viSource": "ai"
+        },
+        {
+          "text": "I cleared the room to make space.",
+          "vi": "Mình dọn phòng cho có thêm chỗ.",
+          "source": "tatoeba",
+          "tatoebaId": 11452883,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-mad-adj",
+      "meaningVi": "tức giận; điên",
+      "meaningEn": "angry; or crazy",
+      "ipa": "/mæd/",
+      "usageNote": "Trong tiếng Anh Mỹ, 'mad at someone' = giận ai. Người Anh hay dùng 'mad' với nghĩa 'điên'. Đi với 'at' hoặc 'about'.",
+      "emoji": "😠",
+      "isAbstract": false,
+      "topic": "emotions",
+      "collocations": [
+        {
+          "text": "mad at someone",
+          "vi": "giận ai"
+        },
+        {
+          "text": "get mad",
+          "vi": "nổi giận"
+        },
+        {
+          "text": "go mad",
+          "vi": "phát điên"
+        }
+      ],
+      "wordFamily": [
+        "madly (adv)",
+        "madness (n)"
+      ],
+      "synonyms": [
+        "angry",
+        "crazy"
+      ],
+      "antonyms": [
+        "calm"
+      ],
+      "examples": [
+        {
+          "text": "Why are you mad at them?",
+          "vi": "Sao bạn lại giận họ vậy?",
+          "source": "tatoeba",
+          "tatoebaId": 3919651,
+          "viSource": "ai"
+        },
+        {
+          "text": "You have every right to be mad at me.",
+          "vi": "Bạn giận mình là đúng rồi.",
+          "source": "tatoeba",
+          "tatoebaId": 3561905,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-couple-n",
+      "meaningVi": "cặp đôi; cặp vợ chồng; vài, đôi ba",
+      "meaningEn": "two people together, or a small number of things",
+      "ipa": "/ˈkʌpəl/",
+      "usageNote": "'A couple of' = vài (khoảng hai, ba) và luôn có 'of' trước danh từ. Khi nói về cặp đôi, động từ có thể số ít hoặc số nhiều.",
+      "emoji": "👫",
+      "isAbstract": false,
+      "topic": "people",
+      "collocations": [
+        {
+          "text": "a married couple",
+          "vi": "cặp vợ chồng"
+        },
+        {
+          "text": "a couple of days",
+          "vi": "vài ngày"
+        },
+        {
+          "text": "young couple",
+          "vi": "cặp đôi trẻ"
+        }
+      ],
+      "wordFamily": [
+        "couple (v)"
+      ],
+      "synonyms": [
+        "pair"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I won't be back for a couple of days.",
+          "vi": "Vài ngày nữa mình mới về.",
+          "source": "tatoeba",
+          "tatoebaId": 6248052,
+          "viSource": "ai"
+        },
+        {
+          "text": "The couple next door are always arguing.",
+          "vi": "Cặp vợ chồng nhà bên lúc nào cũng cãi nhau.",
+          "source": "tatoeba",
+          "tatoebaId": 11374376,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-pass-n",
+      "meaningVi": "vé, thẻ (ra vào); sự đỗ; đường chuyền",
+      "meaningEn": "a ticket or card that allows entry; a successful result; a ball kick or throw",
+      "ipa": "/pæs/",
+      "usageNote": "Danh từ hay gặp: bus pass (vé xe buýt), boarding pass (thẻ lên máy bay), 'a pass' trong thi cử là đỗ, trong thể thao là đường chuyền.",
+      "emoji": "🎫",
+      "isAbstract": false,
+      "topic": "travel-transport",
+      "collocations": [
+        {
+          "text": "boarding pass",
+          "vi": "thẻ lên máy bay"
+        },
+        {
+          "text": "bus pass",
+          "vi": "vé xe buýt tháng"
+        },
+        {
+          "text": "a good pass",
+          "vi": "đường chuyền hay"
+        }
+      ],
+      "wordFamily": [
+        "pass (v)",
+        "passing (adj)"
+      ],
+      "synonyms": [
+        "ticket",
+        "permit"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Don't forget your boarding pass.",
+          "vi": "Đừng quên thẻ lên máy bay nhé.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "I need to buy a bus pass.",
+          "vi": "Mình cần mua vé xe buýt tháng.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-fact-n",
+      "meaningVi": "sự thật; thực tế",
+      "meaningEn": "something that is true and can be proved",
+      "ipa": "/fækt/",
+      "usageNote": "'In fact' / 'as a matter of fact' = thực ra. Đừng nhầm 'fact' (sự thật) với 'opinion' (ý kiến).",
+      "emoji": "📌",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "in fact",
+          "vi": "thực ra"
+        },
+        {
+          "text": "the fact that",
+          "vi": "việc mà"
+        },
+        {
+          "text": "a known fact",
+          "vi": "sự thật đã biết"
+        }
+      ],
+      "wordFamily": [
+        "factual (adj)",
+        "actually (adv)"
+      ],
+      "synonyms": [
+        "truth"
+      ],
+      "antonyms": [
+        "lie",
+        "opinion"
+      ],
+      "examples": [
+        {
+          "text": "The fact is we were not invited.",
+          "vi": "Sự thật là tụi mình không được mời.",
+          "source": "tatoeba",
+          "tatoebaId": 265069,
+          "viSource": "ai"
+        },
+        {
+          "text": "As a matter of fact, I did it.",
+          "vi": "Thật ra thì mình là người làm đó.",
+          "source": "tatoeba",
+          "tatoebaId": 265101,
+          "viSource": "ai"
+        }
+      ]
+    }
+  ]
+}

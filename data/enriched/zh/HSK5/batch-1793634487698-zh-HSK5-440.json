@@ -1,0 +1,343 @@
+{
+  "model": "claude-sonnet-5-5",
+  "createdAt": "2026-11-02T15:48:07.698Z",
+  "usage": {
+    "input": 8420,
+    "output": 2282,
+    "cacheRead": 3000,
+    "cacheWrite": 0
+  },
+  "items": [
+    {
+      "id": "zh-暂时",
+      "meaningVi": "tạm thời; trước mắt",
+      "usageNote": "Thường đứng trước động từ: 暂时不… = tạm thời chưa… Khác 临时 (lâm thời, đột xuất).",
+      "emoji": "⏳",
+      "isAbstract": true,
+      "topic": "time",
+      "hanViet": "tạm thời",
+      "radicals": [
+        {
+          "char": "暂",
+          "hanViet": "tạm",
+          "meaningVi": "tạm, chốc lát",
+          "parts": [
+            {
+              "part": "斩",
+              "meaningVi": "chém, cắt (âm)"
+            },
+            {
+              "part": "日",
+              "meaningVi": "mặt trời, thời gian"
+            }
+          ]
+        },
+        {
+          "char": "时",
+          "hanViet": "thời",
+          "meaningVi": "thời gian",
+          "parts": [
+            {
+              "part": "日",
+              "meaningVi": "mặt trời"
+            },
+            {
+              "part": "寸",
+              "meaningVi": "tấc, đo lường"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "暂停",
+          "meaningVi": "tạm dừng"
+        },
+        {
+          "word": "临时",
+          "meaningVi": "tạm thời, lâm thời"
+        },
+        {
+          "word": "时间",
+          "meaningVi": "thời gian"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "暂时不用",
+          "vi": "tạm thời chưa cần"
+        },
+        {
+          "text": "暂时的",
+          "vi": "mang tính tạm thời"
+        },
+        {
+          "text": "暂时无法",
+          "vi": "tạm thời không thể"
+        }
+      ],
+      "synonyms": [
+        "临时",
+        "一时"
+      ],
+      "examples": [
+        {
+          "text": "暂时不需要，谢谢。",
+          "vi": "Hiện giờ chưa cần đâu, cảm ơn bạn.",
+          "en": "Not needed at the moment, thank you.",
+          "source": "tatoeba",
+          "tatoebaId": 11454822,
+          "viSource": "ai"
+        },
+        {
+          "text": "他们说情况只是暂时的。",
+          "vi": "Họ nói tình hình chỉ là tạm thời thôi.",
+          "en": "They said the situation was only temporary.",
+          "source": "tatoeba",
+          "tatoebaId": 5911616,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-仔细",
+      "meaningVi": "cẩn thận; kỹ lưỡng",
+      "usageNote": "Dùng khi nhìn, nghe, nghĩ, kiểm tra một cách kỹ càng. Có thể nói 仔细地 + động từ hoặc 很仔细.",
+      "emoji": "🔍",
+      "isAbstract": true,
+      "topic": "abstract",
+      "hanViet": "tử tế",
+      "radicals": [
+        {
+          "char": "仔",
+          "hanViet": "tử",
+          "meaningVi": "nhỏ, tỉ mỉ",
+          "parts": [
+            {
+              "part": "亻",
+              "meaningVi": "người"
+            },
+            {
+              "part": "子",
+              "meaningVi": "con"
+            }
+          ]
+        },
+        {
+          "char": "细",
+          "hanViet": "tế",
+          "meaningVi": "mảnh, nhỏ, kỹ",
+          "parts": [
+            {
+              "part": "纟",
+              "meaningVi": "sợi tơ"
+            },
+            {
+              "part": "田",
+              "meaningVi": "ruộng (âm)"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "细心",
+          "meaningVi": "cẩn thận, chu đáo"
+        },
+        {
+          "word": "详细",
+          "meaningVi": "chi tiết"
+        },
+        {
+          "word": "小心",
+          "meaningVi": "cẩn thận"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "仔细看",
+          "vi": "nhìn kỹ"
+        },
+        {
+          "text": "仔细检查",
+          "vi": "kiểm tra kỹ"
+        },
+        {
+          "text": "仔细想想",
+          "vi": "nghĩ kỹ xem"
+        }
+      ],
+      "synonyms": [
+        "认真",
+        "细心"
+      ],
+      "examples": [
+        {
+          "text": "你仔细看看，太新鲜啦！",
+          "vi": "Bạn nhìn kỹ đi, tươi lắm luôn!",
+          "en": "Take a good look, it's really fresh!",
+          "source": "tatoeba",
+          "tatoebaId": 420266,
+          "viSource": "ai"
+        },
+        {
+          "text": "我必须仔细做。",
+          "vi": "Mình phải làm cho cẩn thận mới được.",
+          "en": "I must do that carefully.",
+          "source": "tatoeba",
+          "tatoebaId": 9970232,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-尤其",
+      "meaningVi": "đặc biệt là; nhất là",
+      "usageNote": "Hay dùng 尤其是 + danh từ/cụm từ để nhấn mạnh một phần trong tổng thể. Mức độ nhấn mạnh nhẹ hơn 特别 khi đứng riêng.",
+      "emoji": "⭐",
+      "isAbstract": true,
+      "topic": "function-words",
+      "hanViet": "vưu kỳ",
+      "radicals": [
+        {
+          "char": "尤",
+          "hanViet": "vưu",
+          "meaningVi": "đặc biệt, hơn hẳn",
+          "parts": [
+            {
+              "part": "尤",
+              "meaningVi": "nổi bật, vượt trội"
+            }
+          ]
+        },
+        {
+          "char": "其",
+          "hanViet": "kỳ",
+          "meaningVi": "đó, nó",
+          "parts": [
+            {
+              "part": "其",
+              "meaningVi": "cái sàng; mượn nghĩa là 'đó'"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "尤为",
+          "meaningVi": "đặc biệt là"
+        },
+        {
+          "word": "其实",
+          "meaningVi": "thực ra"
+        },
+        {
+          "word": "其他",
+          "meaningVi": "cái khác"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "尤其是",
+          "vi": "đặc biệt là"
+        },
+        {
+          "text": "尤其喜欢",
+          "vi": "đặc biệt thích"
+        }
+      ],
+      "synonyms": [
+        "特别",
+        "特别是"
+      ],
+      "examples": [
+        {
+          "text": "尤其是要有耐心。",
+          "vi": "Nhất là phải có kiên nhẫn.",
+          "en": "Above all, be patient.",
+          "source": "tatoeba",
+          "tatoebaId": 343936,
+          "viSource": "ai"
+        },
+        {
+          "text": "我喜欢水果，尤其是西瓜。",
+          "vi": "Mình thích trái cây, nhất là dưa hấu.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-扔",
+      "meaningVi": "ném; vứt đi",
+      "usageNote": "扔 là ném hoặc vứt bỏ. 扔掉 nhấn mạnh việc vứt đi; 往/朝 + nơi chốn để chỉ hướng ném.",
+      "emoji": "🗑️",
+      "isAbstract": false,
+      "topic": "home",
+      "hanViet": "nhưng",
+      "radicals": [
+        {
+          "char": "扔",
+          "hanViet": "nhưng",
+          "meaningVi": "ném, vứt",
+          "parts": [
+            {
+              "part": "扌",
+              "meaningVi": "tay"
+            },
+            {
+              "part": "乃",
+              "meaningVi": "bèn (âm)"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "扔掉",
+          "meaningVi": "vứt đi"
+        },
+        {
+          "word": "丢",
+          "meaningVi": "vứt, đánh mất"
+        },
+        {
+          "word": "垃圾",
+          "meaningVi": "rác"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "扔垃圾",
+          "vi": "vứt rác"
+        },
+        {
+          "text": "扔掉",
+          "vi": "vứt đi"
+        },
+        {
+          "text": "扔东西",
+          "vi": "ném đồ"
+        }
+      ],
+      "synonyms": [
+        "丢",
+        "抛"
+      ],
+      "examples": [
+        {
+          "text": "",
+          "vi": "",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "别乱扔垃圾。",
+          "vi": "Đừng vứt rác bừa bãi nhé.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    }
+  ]
+}

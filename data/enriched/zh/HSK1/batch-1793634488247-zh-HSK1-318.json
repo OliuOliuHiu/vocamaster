@@ -1,0 +1,1973 @@
+{
+  "model": "claude-sonnet-5-5",
+  "createdAt": "2026-11-02T15:48:08.247Z",
+  "usage": {
+    "input": 8695,
+    "output": 12493,
+    "cacheRead": 3000,
+    "cacheWrite": 0
+  },
+  "items": [
+    {
+      "id": "zh-睡觉",
+      "meaningVi": "đi ngủ; ngủ",
+      "usageNote": "睡觉 là động từ tách được: 睡了一觉, 睡不着觉. Không nói 睡觉床, hãy nói 在床上睡觉.",
+      "emoji": "😴",
+      "isAbstract": false,
+      "topic": "home",
+      "hanViet": "thụy giác",
+      "radicals": [
+        {
+          "char": "睡",
+          "hanViet": "thụy",
+          "meaningVi": "ngủ",
+          "parts": [
+            {
+              "part": "目",
+              "meaningVi": "mắt"
+            },
+            {
+              "part": "垂",
+              "meaningVi": "rủ xuống"
+            }
+          ]
+        },
+        {
+          "char": "觉",
+          "hanViet": "giác",
+          "meaningVi": "giấc ngủ; cảm thấy",
+          "parts": [
+            {
+              "part": "见",
+              "meaningVi": "thấy"
+            },
+            {
+              "part": "冖",
+              "meaningVi": "mái che"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "睡着",
+          "meaningVi": "ngủ thiếp đi"
+        },
+        {
+          "word": "午睡",
+          "meaningVi": "ngủ trưa"
+        },
+        {
+          "word": "感觉",
+          "meaningVi": "cảm giác"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "去睡觉",
+          "vi": "đi ngủ"
+        },
+        {
+          "text": "睡不着觉",
+          "vi": "không ngủ được"
+        },
+        {
+          "text": "睡个好觉",
+          "vi": "ngủ một giấc ngon"
+        }
+      ],
+      "synonyms": [
+        "休息"
+      ],
+      "examples": [
+        {
+          "text": "我该去睡觉了。",
+          "vi": "Mình phải đi ngủ đây.",
+          "en": "I have to go to sleep.",
+          "source": "tatoeba",
+          "tatoebaId": 2,
+          "viSource": "ai"
+        },
+        {
+          "text": "他白天睡觉，晚上工作。",
+          "vi": "Anh ấy ngủ ban ngày, ban đêm thì làm việc.",
+          "en": "He sleeps during the day and works at night.",
+          "source": "tatoeba",
+          "tatoebaId": 333994,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-电脑",
+      "meaningVi": "máy tính",
+      "usageNote": "Chỉ máy vi tính (PC, laptop). Laptop nói 笔记本电脑; điện thoại là 手机, đừng nhầm.",
+      "emoji": "💻",
+      "isAbstract": false,
+      "topic": "technology",
+      "hanViet": "điện não",
+      "radicals": [
+        {
+          "char": "电",
+          "hanViet": "điện",
+          "meaningVi": "điện",
+          "parts": [
+            {
+              "part": "电",
+              "meaningVi": "tia chớp, điện"
+            }
+          ]
+        },
+        {
+          "char": "脑",
+          "hanViet": "não",
+          "meaningVi": "não",
+          "parts": [
+            {
+              "part": "月",
+              "meaningVi": "thịt, cơ thể"
+            },
+            {
+              "part": "囟",
+              "meaningVi": "đỉnh đầu"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "电话",
+          "meaningVi": "điện thoại"
+        },
+        {
+          "word": "电视",
+          "meaningVi": "ti vi"
+        },
+        {
+          "word": "电影",
+          "meaningVi": "phim"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "开电脑",
+          "vi": "bật máy tính"
+        },
+        {
+          "text": "笔记本电脑",
+          "vi": "laptop"
+        },
+        {
+          "text": "电脑坏了",
+          "vi": "máy tính hỏng rồi"
+        }
+      ],
+      "synonyms": [
+        "计算机"
+      ],
+      "examples": [
+        {
+          "text": "你的电脑有什么问题？",
+          "vi": "Máy tính của bạn bị làm sao vậy?",
+          "en": "What's the problem with your computer?",
+          "source": "tatoeba",
+          "tatoebaId": 5842674,
+          "viSource": "ai"
+        },
+        {
+          "text": "我的笔记本电脑坏了。",
+          "vi": "Laptop của mình hỏng rồi.",
+          "en": "My laptop is broken.",
+          "source": "tatoeba",
+          "tatoebaId": 13889281,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-票",
+      "meaningVi": "vé; phiếu",
+      "usageNote": "Dùng cho vé xe, vé phim, vé máy bay: 买票, 火车票. Cũng có nghĩa phiếu bầu.",
+      "emoji": "🎫",
+      "isAbstract": false,
+      "topic": "travel-transport",
+      "hanViet": "phiếu",
+      "radicals": [
+        {
+          "char": "票",
+          "hanViet": "phiếu",
+          "meaningVi": "vé; phiếu",
+          "parts": [
+            {
+              "part": "西",
+              "meaningVi": "phần trên (hình đơn giản)"
+            },
+            {
+              "part": "示",
+              "meaningVi": "bày ra, chỉ"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "门票",
+          "meaningVi": "vé vào cửa"
+        },
+        {
+          "word": "机票",
+          "meaningVi": "vé máy bay"
+        },
+        {
+          "word": "火车票",
+          "meaningVi": "vé tàu"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "买票",
+          "vi": "mua vé"
+        },
+        {
+          "text": "电影票",
+          "vi": "vé xem phim"
+        },
+        {
+          "text": "一张票",
+          "vi": "một tấm vé"
+        }
+      ],
+      "synonyms": [],
+      "examples": [
+        {
+          "text": "我找不到我的票。",
+          "vi": "Mình không tìm thấy vé của mình.",
+          "en": "I can't find my ticket.",
+          "source": "tatoeba",
+          "tatoebaId": 926811,
+          "viSource": "ai"
+        },
+        {
+          "text": "你已经买了票吗？",
+          "vi": "Bạn mua vé chưa?",
+          "en": "Have you already bought the tickets?",
+          "source": "tatoeba",
+          "tatoebaId": 10058527,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-西",
+      "meaningVi": "tây; phía tây",
+      "usageNote": "Thường đi với 边/面: 西边. Ghép từ: 西瓜, 西餐, 西班牙. Chữ 东西 (dōngxi) nghĩa là đồ vật.",
+      "emoji": "🧭",
+      "isAbstract": false,
+      "topic": "places",
+      "hanViet": "tây",
+      "radicals": [
+        {
+          "char": "西",
+          "hanViet": "tây",
+          "meaningVi": "tây",
+          "parts": [
+            {
+              "part": "西",
+              "meaningVi": "chim đậu trong tổ lúc mặt trời lặn"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "西边",
+          "meaningVi": "phía tây"
+        },
+        {
+          "word": "西餐",
+          "meaningVi": "món Tây"
+        },
+        {
+          "word": "西瓜",
+          "meaningVi": "dưa hấu"
+        },
+        {
+          "word": "东西",
+          "meaningVi": "đồ vật"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "西边",
+          "vi": "phía tây"
+        },
+        {
+          "text": "向西走",
+          "vi": "đi về hướng tây"
+        },
+        {
+          "text": "西班牙语",
+          "vi": "tiếng Tây Ban Nha"
+        }
+      ],
+      "synonyms": [],
+      "examples": [
+        {
+          "text": "超市在学校的西边。",
+          "vi": "Siêu thị ở phía tây của trường.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "我们在学习西班牙语。",
+          "vi": "Bọn mình đang học tiếng Tây Ban Nha.",
+          "en": "We're learning Spanish.",
+          "source": "tatoeba",
+          "tatoebaId": 1878338,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-床",
+      "meaningVi": "giường; lượng từ cho chăn, giường",
+      "usageNote": "Lượng từ thường dùng: 一张床. Nằm/lên giường: 上床, xuống giường: 下床, dậy: 起床.",
+      "emoji": "🛏️",
+      "isAbstract": false,
+      "topic": "home",
+      "hanViet": "sàng",
+      "radicals": [
+        {
+          "char": "床",
+          "hanViet": "sàng",
+          "meaningVi": "giường",
+          "parts": [
+            {
+              "part": "广",
+              "meaningVi": "mái nhà"
+            },
+            {
+              "part": "木",
+              "meaningVi": "gỗ"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "起床",
+          "meaningVi": "thức dậy"
+        },
+        {
+          "word": "上床",
+          "meaningVi": "lên giường"
+        },
+        {
+          "word": "床单",
+          "meaningVi": "ga giường"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "起床",
+          "vi": "thức dậy"
+        },
+        {
+          "text": "在床上",
+          "vi": "trên giường"
+        },
+        {
+          "text": "一张床",
+          "vi": "một cái giường"
+        }
+      ],
+      "synonyms": [],
+      "examples": [
+        {
+          "text": "我累得只想躺在床上。",
+          "vi": "Mình mệt đến mức chỉ muốn nằm trên giường.",
+          "en": "I was too tired to care for anything but bed.",
+          "source": "tatoeba",
+          "tatoebaId": 1869879,
+          "viSource": "ai"
+        },
+        {
+          "text": "我有时早上不想下床。",
+          "vi": "Đôi khi buổi sáng mình không muốn rời giường.",
+          "en": "I sometimes just don't want to get out of bed in the morning.",
+          "source": "tatoeba",
+          "tatoebaId": 5640758,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-第",
+      "meaningVi": "thứ (tiền tố số thứ tự)",
+      "usageNote": "Đặt trước số để tạo số thứ tự: 第一, 第二次. Không dùng một mình.",
+      "emoji": "🥇",
+      "isAbstract": true,
+      "topic": "function-words",
+      "hanViet": "đệ",
+      "radicals": [
+        {
+          "char": "第",
+          "hanViet": "đệ",
+          "meaningVi": "thứ tự",
+          "parts": [
+            {
+              "part": "竹",
+              "meaningVi": "tre"
+            },
+            {
+              "part": "弟",
+              "meaningVi": "em trai; thứ tự"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "第一",
+          "meaningVi": "thứ nhất"
+        },
+        {
+          "word": "第二",
+          "meaningVi": "thứ hai"
+        },
+        {
+          "word": "第一次",
+          "meaningVi": "lần đầu tiên"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "第一次",
+          "vi": "lần đầu tiên"
+        },
+        {
+          "text": "第二天",
+          "vi": "ngày hôm sau"
+        },
+        {
+          "text": "第三名",
+          "vi": "hạng ba"
+        }
+      ],
+      "synonyms": [],
+      "examples": [
+        {
+          "text": "这是我第一次看牙医。",
+          "vi": "Đây là lần đầu mình đi khám răng.",
+          "en": "This is my first time seeing a dentist.",
+          "source": "tatoeba",
+          "tatoebaId": 462001,
+          "viSource": "ai"
+        },
+        {
+          "text": "他十年中第一次回家。",
+          "vi": "Mười năm nay anh ấy mới về nhà lần đầu.",
+          "en": "He returned home for the first time in ten years.",
+          "source": "tatoeba",
+          "tatoebaId": 335890,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-回到",
+      "meaningVi": "trở về; quay lại",
+      "usageNote": "Theo sau là nơi chốn hoặc thời điểm: 回到家, 回到过去. Nhấn mạnh việc đã đến nơi.",
+      "emoji": "🔙",
+      "isAbstract": false,
+      "topic": "travel-transport",
+      "hanViet": "hồi đáo",
+      "radicals": [
+        {
+          "char": "回",
+          "hanViet": "hồi",
+          "meaningVi": "quay về",
+          "parts": [
+            {
+              "part": "囗",
+              "meaningVi": "vòng khép kín"
+            },
+            {
+              "part": "口",
+              "meaningVi": "miệng, xoáy vào trong"
+            }
+          ]
+        },
+        {
+          "char": "到",
+          "hanViet": "đáo",
+          "meaningVi": "đến",
+          "parts": [
+            {
+              "part": "至",
+              "meaningVi": "đến"
+            },
+            {
+              "part": "刂",
+              "meaningVi": "dao (thành phần chữ)"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "回家",
+          "meaningVi": "về nhà"
+        },
+        {
+          "word": "回来",
+          "meaningVi": "trở lại"
+        },
+        {
+          "word": "来到",
+          "meaningVi": "đến nơi"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "回到家",
+          "vi": "về đến nhà"
+        },
+        {
+          "text": "回到座位",
+          "vi": "quay lại chỗ ngồi"
+        },
+        {
+          "text": "回到过去",
+          "vi": "quay về quá khứ"
+        }
+      ],
+      "synonyms": [
+        "返回"
+      ],
+      "examples": [
+        {
+          "text": "我一回到家就打电话给你。",
+          "vi": "Mình về đến nhà là gọi cho bạn ngay.",
+          "en": "I will give you a call as soon as I get home.",
+          "source": "tatoeba",
+          "tatoebaId": 401127,
+          "viSource": "ai"
+        },
+        {
+          "text": "回到你的座位。",
+          "vi": "Quay về chỗ của bạn đi.",
+          "en": "Go back to your seat.",
+          "source": "tatoeba",
+          "tatoebaId": 834384,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-差",
+      "meaningVi": "kém; tệ; thiếu",
+      "usageNote": "Đọc chà: kém (质量差) hoặc thiếu (差五分八点: 8 giờ kém 5). 差不多 là gần như, đọc chàbuduō.",
+      "emoji": "👎",
+      "isAbstract": true,
+      "topic": "abstract",
+      "hanViet": "sai",
+      "radicals": [
+        {
+          "char": "差",
+          "hanViet": "sai",
+          "meaningVi": "sai khác; kém",
+          "parts": [
+            {
+              "part": "羊",
+              "meaningVi": "con dê"
+            },
+            {
+              "part": "工",
+              "meaningVi": "công việc"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "差不多",
+          "meaningVi": "gần như; tạm được"
+        },
+        {
+          "word": "差点儿",
+          "meaningVi": "suýt nữa"
+        },
+        {
+          "word": "出差",
+          "meaningVi": "đi công tác"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "很差",
+          "vi": "rất tệ"
+        },
+        {
+          "text": "差得远",
+          "vi": "còn kém xa"
+        },
+        {
+          "text": "差五分八点",
+          "vi": "8 giờ kém 5 phút"
+        }
+      ],
+      "synonyms": [
+        "坏",
+        "不好"
+      ],
+      "examples": [
+        {
+          "text": "我的英文很差。",
+          "vi": "Tiếng Anh của mình rất tệ.",
+          "en": "I was poor at English.",
+          "source": "tatoeba",
+          "tatoebaId": 4933767,
+          "viSource": "ai"
+        },
+        {
+          "text": "现在差十分三点。",
+          "vi": "Bây giờ là 3 giờ kém 10.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-家里",
+      "meaningVi": "trong nhà; ở nhà",
+      "usageNote": "Chỉ nơi chốn, hay đứng sau 在: 在家里. Cũng chỉ gia đình: 家里人.",
+      "emoji": "🏠",
+      "isAbstract": false,
+      "topic": "home",
+      "hanViet": "gia lý",
+      "radicals": [
+        {
+          "char": "家",
+          "hanViet": "gia",
+          "meaningVi": "nhà",
+          "parts": [
+            {
+              "part": "宀",
+              "meaningVi": "mái nhà"
+            },
+            {
+              "part": "豕",
+              "meaningVi": "con heo"
+            }
+          ]
+        },
+        {
+          "char": "里",
+          "hanViet": "lý",
+          "meaningVi": "bên trong",
+          "parts": [
+            {
+              "part": "田",
+              "meaningVi": "ruộng"
+            },
+            {
+              "part": "土",
+              "meaningVi": "đất"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "家人",
+          "meaningVi": "người nhà"
+        },
+        {
+          "word": "家庭",
+          "meaningVi": "gia đình"
+        },
+        {
+          "word": "家",
+          "meaningVi": "nhà"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "在家里",
+          "vi": "ở nhà"
+        },
+        {
+          "text": "家里人",
+          "vi": "người nhà"
+        },
+        {
+          "text": "回家里",
+          "vi": "về nhà"
+        }
+      ],
+      "synonyms": [
+        "家中"
+      ],
+      "examples": [
+        {
+          "text": "明天我会呆在家里。",
+          "vi": "Ngày mai mình sẽ ở nhà.",
+          "en": "I'll stay at home tomorrow.",
+          "source": "tatoeba",
+          "tatoebaId": 343905,
+          "viSource": "ai"
+        },
+        {
+          "text": "你家里都有谁？",
+          "vi": "Nhà bạn có những ai?",
+          "en": "Who do you live with?",
+          "source": "tatoeba",
+          "tatoebaId": 3537983,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-教",
+      "meaningVi": "dạy",
+      "usageNote": "Đọc jiào theo mức HSK1 trong danh sách, nhưng khi nghĩa là dạy thường đọc jiāo. Ở đây dùng theo cách đọc đã cho.",
+      "emoji": "👩‍🏫",
+      "isAbstract": false,
+      "topic": "education",
+      "hanViet": "giáo",
+      "radicals": [
+        {
+          "char": "教",
+          "hanViet": "giáo",
+          "meaningVi": "dạy",
+          "parts": [
+            {
+              "part": "孝",
+              "meaningVi": "hiếu; học theo"
+            },
+            {
+              "part": "攵",
+              "meaningVi": "tay cầm roi"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "教室",
+          "meaningVi": "lớp học"
+        },
+        {
+          "word": "教师",
+          "meaningVi": "giáo viên"
+        },
+        {
+          "word": "教育",
+          "meaningVi": "giáo dục"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "教书",
+          "vi": "dạy học"
+        },
+        {
+          "text": "教室",
+          "vi": "phòng học"
+        },
+        {
+          "text": "教育",
+          "vi": "giáo dục"
+        }
+      ],
+      "synonyms": [],
+      "examples": [
+        {
+          "text": "老师教我们汉语。",
+          "vi": "Thầy giáo dạy tụi mình tiếng Trung.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "这个房间是教室。",
+          "vi": "Phòng này là lớp học.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-不用",
+      "meaningVi": "không cần",
+      "usageNote": "Dùng khi từ chối lịch sự: 不用了, 不用谢 (đừng khách sáo). Thân mật hơn 不必.",
+      "emoji": "🙅",
+      "isAbstract": true,
+      "topic": "function-words",
+      "hanViet": "bất dụng",
+      "radicals": [
+        {
+          "char": "不",
+          "hanViet": "bất",
+          "meaningVi": "không",
+          "parts": [
+            {
+              "part": "不",
+              "meaningVi": "phủ định"
+            }
+          ]
+        },
+        {
+          "char": "用",
+          "hanViet": "dụng",
+          "meaningVi": "dùng",
+          "parts": [
+            {
+              "part": "用",
+              "meaningVi": "dùng"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "不好",
+          "meaningVi": "không tốt"
+        },
+        {
+          "word": "用",
+          "meaningVi": "dùng"
+        },
+        {
+          "word": "有用",
+          "meaningVi": "có ích"
+        }
+      ],
+      "collocations": [],
+      "synonyms": [
+        "不必",
+        "不需要"
+      ],
+      "examples": [
+        {
+          "text": "不用了，谢谢。",
+          "vi": "Không cần đâu, cảm ơn nhé.",
+          "en": "It's OK, thanks.",
+          "source": "tatoeba",
+          "tatoebaId": 3710652,
+          "viSource": "ai"
+        },
+        {
+          "text": "“谢谢你的帮助。”　“不用谢。”",
+          "vi": "“Cảm ơn bạn đã giúp.” “Không có gì đâu.”",
+          "en": "\"Thanks for the help.\" \"Don't mention it.\"",
+          "source": "tatoeba",
+          "tatoebaId": 507335,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-读",
+      "meaningVi": "đọc; đọc to; học (ở trường)",
+      "usageNote": "读书 là đọc sách hoặc đi học. Đọc to là 读出来. Đọc lướt hay xem thường dùng 看.",
+      "emoji": "📖",
+      "isAbstract": false,
+      "topic": "education",
+      "hanViet": "độc",
+      "radicals": [
+        {
+          "char": "读",
+          "hanViet": "độc",
+          "meaningVi": "đọc",
+          "parts": [
+            {
+              "part": "讠",
+              "meaningVi": "lời nói"
+            },
+            {
+              "part": "卖",
+              "meaningVi": "bán (thành phần âm)"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "读书",
+          "meaningVi": "đọc sách; đi học"
+        },
+        {
+          "word": "读音",
+          "meaningVi": "cách đọc"
+        },
+        {
+          "word": "朗读",
+          "meaningVi": "đọc to"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "读书",
+          "vi": "đọc sách; đi học"
+        },
+        {
+          "text": "读一下",
+          "vi": "đọc thử"
+        },
+        {
+          "text": "读完",
+          "vi": "đọc xong"
+        }
+      ],
+      "synonyms": [
+        "看",
+        "念"
+      ],
+      "examples": [
+        {
+          "text": "你读完那本小说了吗？",
+          "vi": "Bạn đọc xong cuốn tiểu thuyết đó chưa?",
+          "en": "Have you finished reading that novel?",
+          "source": "tatoeba",
+          "tatoebaId": 476580,
+          "viSource": "ai"
+        },
+        {
+          "text": "我想你读一下这封信。",
+          "vi": "Mình muốn bạn đọc thử lá thư này.",
+          "en": "I want you to read this letter.",
+          "source": "tatoeba",
+          "tatoebaId": 487728,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-忘",
+      "meaningVi": "quên",
+      "usageNote": "Hay dùng 忘了 (đã quên). Phủ định: 别忘了 (đừng quên), 忘不了 (không thể quên).",
+      "emoji": "🤷",
+      "isAbstract": false,
+      "topic": "communication",
+      "hanViet": "vong",
+      "radicals": [
+        {
+          "char": "忘",
+          "hanViet": "vong",
+          "meaningVi": "quên",
+          "parts": [
+            {
+              "part": "亡",
+              "meaningVi": "mất"
+            },
+            {
+              "part": "心",
+              "meaningVi": "tim, tâm trí"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "忘记",
+          "meaningVi": "quên"
+        },
+        {
+          "word": "难忘",
+          "meaningVi": "khó quên"
+        },
+        {
+          "word": "忘不了",
+          "meaningVi": "không thể quên"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "忘了",
+          "vi": "quên rồi"
+        },
+        {
+          "text": "别忘了",
+          "vi": "đừng quên nhé"
+        },
+        {
+          "text": "忘不了",
+          "vi": "không quên được"
+        }
+      ],
+      "synonyms": [
+        "忘记"
+      ],
+      "examples": [
+        {
+          "text": "我已经忘了他的名字。",
+          "vi": "Mình quên mất tên anh ấy rồi.",
+          "en": "I've forgotten his name.",
+          "source": "tatoeba",
+          "tatoebaId": 1746065,
+          "viSource": "ai"
+        },
+        {
+          "text": "我把它忘在车库里了。",
+          "vi": "Mình để quên nó trong ga-ra rồi.",
+          "en": "I forgot it in the garage.",
+          "source": "tatoeba",
+          "tatoebaId": 847830,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-认真",
+      "meaningVi": "nghiêm túc; chăm chú; coi trọng",
+      "usageNote": "Làm tính từ (很认真) hoặc trạng ngữ (认真学习). Cũng nghĩa là 'cho là thật': 别认真.",
+      "emoji": "🧐",
+      "isAbstract": true,
+      "topic": "abstract",
+      "hanViet": "nhận chân",
+      "radicals": [
+        {
+          "char": "认",
+          "hanViet": "nhận",
+          "meaningVi": "nhận ra",
+          "parts": [
+            {
+              "part": "讠",
+              "meaningVi": "lời nói"
+            },
+            {
+              "part": "人",
+              "meaningVi": "người"
+            }
+          ]
+        },
+        {
+          "char": "真",
+          "hanViet": "chân",
+          "meaningVi": "thật",
+          "parts": [
+            {
+              "part": "十",
+              "meaningVi": "mười"
+            },
+            {
+              "part": "具",
+              "meaningVi": "dụng cụ"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "认识",
+          "meaningVi": "quen biết"
+        },
+        {
+          "word": "认为",
+          "meaningVi": "cho rằng"
+        },
+        {
+          "word": "真的",
+          "meaningVi": "thật sự"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "认真学习",
+          "vi": "học hành nghiêm túc"
+        },
+        {
+          "text": "很认真",
+          "vi": "rất chăm chỉ"
+        },
+        {
+          "text": "认真听",
+          "vi": "chăm chú nghe"
+        }
+      ],
+      "synonyms": [
+        "仔细",
+        "严肃"
+      ],
+      "examples": [
+        {
+          "text": "她哥哥很认真学习。",
+          "vi": "Anh trai cô ấy học rất nghiêm túc.",
+          "en": "Her brother studies hard.",
+          "source": "tatoeba",
+          "tatoebaId": 3488737,
+          "viSource": "ai"
+        },
+        {
+          "text": "他做事很认真。",
+          "vi": "Anh ấy làm việc rất tận tâm.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-电",
+      "meaningVi": "điện; sét",
+      "usageNote": "Thường nằm trong từ ghép: 电话, 电视, 电影. Nói hết pin: 没电了.",
+      "emoji": "⚡",
+      "isAbstract": false,
+      "topic": "technology",
+      "hanViet": "điện",
+      "radicals": [
+        {
+          "char": "电",
+          "hanViet": "điện",
+          "meaningVi": "điện; sét",
+          "parts": [
+            {
+              "part": "电",
+              "meaningVi": "tia chớp"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "电话",
+          "meaningVi": "điện thoại"
+        },
+        {
+          "word": "电视",
+          "meaningVi": "ti vi"
+        },
+        {
+          "word": "电影",
+          "meaningVi": "phim"
+        },
+        {
+          "word": "电脑",
+          "meaningVi": "máy tính"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "没电了",
+          "vi": "hết điện/pin rồi"
+        },
+        {
+          "text": "充电",
+          "vi": "sạc điện"
+        },
+        {
+          "text": "停电",
+          "vi": "mất điện"
+        }
+      ],
+      "synonyms": [],
+      "examples": [
+        {
+          "text": "我的手机没电了。",
+          "vi": "Điện thoại mình hết pin rồi.",
+          "en": "My phone is out of battery.",
+          "source": "tatoeba",
+          "tatoebaId": 984472,
+          "viSource": "ai"
+        },
+        {
+          "text": "很快电就又来了。",
+          "vi": "Một lát sau điện có lại.",
+          "en": "The electricity came on again in a few minutes.",
+          "source": "tatoeba",
+          "tatoebaId": 1974795,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-房子",
+      "meaningVi": "nhà; căn nhà; căn hộ",
+      "usageNote": "Chỉ tòa nhà hoặc nhà ở nói chung: 买房子, 租房子. Chữ 房间 là phòng.",
+      "emoji": "🏡",
+      "isAbstract": false,
+      "topic": "home",
+      "hanViet": "phòng tử",
+      "radicals": [
+        {
+          "char": "房",
+          "hanViet": "phòng",
+          "meaningVi": "phòng; nhà",
+          "parts": [
+            {
+              "part": "户",
+              "meaningVi": "cửa"
+            },
+            {
+              "part": "方",
+              "meaningVi": "vuông (âm)"
+            }
+          ]
+        },
+        {
+          "char": "子",
+          "hanViet": "tử",
+          "meaningVi": "con; hậu tố",
+          "parts": [
+            {
+              "part": "子",
+              "meaningVi": "đứa trẻ"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "房间",
+          "meaningVi": "phòng"
+        },
+        {
+          "word": "租房",
+          "meaningVi": "thuê nhà"
+        },
+        {
+          "word": "房东",
+          "meaningVi": "chủ nhà"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "买房子",
+          "vi": "mua nhà"
+        },
+        {
+          "text": "租房子",
+          "vi": "thuê nhà"
+        },
+        {
+          "text": "大房子",
+          "vi": "nhà lớn"
+        }
+      ],
+      "synonyms": [
+        "住宅"
+      ],
+      "examples": [
+        {
+          "text": "我买房子有两年了。",
+          "vi": "Mình mua nhà được hai năm rồi.",
+          "en": "I bought my house two years ago.",
+          "source": "tatoeba",
+          "tatoebaId": 799225,
+          "viSource": "ai"
+        },
+        {
+          "text": "我住的房子不是太大。",
+          "vi": "Căn nhà mình ở không to lắm.",
+          "en": "The house I'm living in isn't very large.",
+          "source": "tatoeba",
+          "tatoebaId": 785037,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-冷",
+      "meaningVi": "lạnh",
+      "usageNote": "Dùng cho thời tiết và cảm giác: 今天很冷, 我很冷. Trái nghĩa là 热.",
+      "emoji": "🥶",
+      "isAbstract": false,
+      "topic": "nature-weather",
+      "hanViet": "lãnh",
+      "radicals": [
+        {
+          "char": "冷",
+          "hanViet": "lãnh",
+          "meaningVi": "lạnh",
+          "parts": [
+            {
+              "part": "冫",
+              "meaningVi": "băng"
+            },
+            {
+              "part": "令",
+              "meaningVi": "lệnh (âm)"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "冷水",
+          "meaningVi": "nước lạnh"
+        },
+        {
+          "word": "冷饮",
+          "meaningVi": "đồ uống lạnh"
+        },
+        {
+          "word": "冷静",
+          "meaningVi": "bình tĩnh"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "很冷",
+          "vi": "rất lạnh"
+        },
+        {
+          "text": "变冷",
+          "vi": "trở lạnh"
+        },
+        {
+          "text": "怕冷",
+          "vi": "sợ lạnh"
+        }
+      ],
+      "synonyms": [
+        "寒冷"
+      ],
+      "examples": [
+        {
+          "text": "今晚天气会变冷。",
+          "vi": "Tối nay trời sẽ trở lạnh.",
+          "en": "It's going to get cold tonight.",
+          "source": "tatoeba",
+          "tatoebaId": 8969845,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "今天早上很冷，不是吗?",
+          "vi": "Sáng nay lạnh quá, đúng không?",
+          "en": "It's very cold this morning, isn't it?",
+          "source": "tatoeba",
+          "tatoebaId": 414225,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-山",
+      "meaningVi": "núi",
+      "usageNote": "Lượng từ thường dùng: 一座山. Ghép từ: 爬山 (leo núi), 山上 (trên núi).",
+      "emoji": "⛰️",
+      "isAbstract": false,
+      "topic": "nature-weather",
+      "hanViet": "sơn",
+      "radicals": [
+        {
+          "char": "山",
+          "hanViet": "sơn",
+          "meaningVi": "núi",
+          "parts": [
+            {
+              "part": "山",
+              "meaningVi": "hình ba đỉnh núi"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "爬山",
+          "meaningVi": "leo núi"
+        },
+        {
+          "word": "山上",
+          "meaningVi": "trên núi"
+        },
+        {
+          "word": "火山",
+          "meaningVi": "núi lửa"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "爬山",
+          "vi": "leo núi"
+        },
+        {
+          "text": "一座山",
+          "vi": "một ngọn núi"
+        },
+        {
+          "text": "山里",
+          "vi": "trong núi"
+        }
+      ],
+      "synonyms": [],
+      "examples": [
+        {
+          "text": "他们累得爬不动山了。",
+          "vi": "Họ mệt đến mức không leo núi nổi nữa.",
+          "en": "They are too tired to keep climbing the mountain.",
+          "source": "tatoeba",
+          "tatoebaId": 469551,
+          "viSource": "ai"
+        },
+        {
+          "text": "这座山没有富士山高。",
+          "vi": "Ngọn núi này không cao bằng núi Phú Sĩ.",
+          "en": "The mountain is not as high as Mt. Fuji.",
+          "source": "tatoeba",
+          "tatoebaId": 1882101,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-常",
+      "meaningVi": "thường; hay",
+      "usageNote": "Là phó từ đứng trước động từ: 常去. Khẩu ngữ hay dùng 常常 hoặc 经常. Phủ định: 不常.",
+      "emoji": "🔁",
+      "isAbstract": true,
+      "topic": "time",
+      "hanViet": "thường",
+      "radicals": [
+        {
+          "char": "常",
+          "hanViet": "thường",
+          "meaningVi": "thường; bình thường",
+          "parts": [
+            {
+              "part": "尚",
+              "meaningVi": "còn; chuộng"
+            },
+            {
+              "part": "巾",
+              "meaningVi": "khăn vải"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "常常",
+          "meaningVi": "thường xuyên"
+        },
+        {
+          "word": "经常",
+          "meaningVi": "thường xuyên"
+        },
+        {
+          "word": "正常",
+          "meaningVi": "bình thường"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "常来",
+          "vi": "hay đến"
+        },
+        {
+          "text": "不常",
+          "vi": "không thường"
+        },
+        {
+          "text": "常去",
+          "vi": "hay đi"
+        }
+      ],
+      "synonyms": [
+        "常常",
+        "经常"
+      ],
+      "examples": [
+        {
+          "text": "他常和她一起去看电影。",
+          "vi": "Anh ấy hay đi xem phim với cô ấy.",
+          "en": "He often goes with her to watch movies.",
+          "source": "tatoeba",
+          "tatoebaId": 993776,
+          "viSource": "ai"
+        },
+        {
+          "text": "我常对自己这么说。",
+          "vi": "Mình hay tự nhủ như vậy.",
+          "en": "I often say that to myself.",
+          "source": "tatoeba",
+          "tatoebaId": 10713937,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-飞机",
+      "meaningVi": "máy bay",
+      "usageNote": "Nói đi máy bay: 坐飞机. Cất cánh: 起飞, hạ cánh: 降落. Lượng từ: 架.",
+      "emoji": "✈️",
+      "isAbstract": false,
+      "topic": "travel-transport",
+      "hanViet": "phi cơ",
+      "radicals": [
+        {
+          "char": "飞",
+          "hanViet": "phi",
+          "meaningVi": "bay",
+          "parts": [
+            {
+              "part": "飞",
+              "meaningVi": "cánh đang bay"
+            }
+          ]
+        },
+        {
+          "char": "机",
+          "hanViet": "cơ",
+          "meaningVi": "máy",
+          "parts": [
+            {
+              "part": "木",
+              "meaningVi": "gỗ"
+            },
+            {
+              "part": "几",
+              "meaningVi": "cái bàn nhỏ (âm)"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "飞",
+          "meaningVi": "bay"
+        },
+        {
+          "word": "机场",
+          "meaningVi": "sân bay"
+        },
+        {
+          "word": "手机",
+          "meaningVi": "điện thoại di động"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "坐飞机",
+          "vi": "đi máy bay"
+        },
+        {
+          "text": "飞机票",
+          "vi": "vé máy bay"
+        },
+        {
+          "text": "飞机起飞",
+          "vi": "máy bay cất cánh"
+        }
+      ],
+      "synonyms": [],
+      "examples": [
+        {
+          "text": "我们坐飞机去纽约了。",
+          "vi": "Tụi mình đi máy bay đến New York.",
+          "en": "We went to New York by plane.",
+          "source": "tatoeba",
+          "tatoebaId": 9961396,
+          "viSource": "ai"
+        },
+        {
+          "text": "飞机十分钟前起飞了。",
+          "vi": "Máy bay đã cất cánh mười phút trước rồi.",
+          "en": "The airplane took off ten minutes ago.",
+          "source": "tatoeba",
+          "tatoebaId": 10002074,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-早上",
+      "meaningVi": "buổi sáng",
+      "usageNote": "Chỉ khoảng sáng sớm đến trước trưa. Chào buổi sáng: 早上好. Khác 上午 (buổi sáng muộn hơn).",
+      "emoji": "🌅",
+      "isAbstract": false,
+      "topic": "time",
+      "hanViet": "tảo thượng",
+      "radicals": [
+        {
+          "char": "早",
+          "hanViet": "tảo",
+          "meaningVi": "sớm",
+          "parts": [
+            {
+              "part": "日",
+              "meaningVi": "mặt trời"
+            },
+            {
+              "part": "十",
+              "meaningVi": "mười (hình dạng)"
+            }
+          ]
+        },
+        {
+          "char": "上",
+          "hanViet": "thượng",
+          "meaningVi": "trên",
+          "parts": [
+            {
+              "part": "上",
+              "meaningVi": "phía trên"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "早饭",
+          "meaningVi": "bữa sáng"
+        },
+        {
+          "word": "早点",
+          "meaningVi": "sớm hơn"
+        },
+        {
+          "word": "晚上",
+          "meaningVi": "buổi tối"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "每天早上",
+          "vi": "mỗi sáng"
+        },
+        {
+          "text": "早上好",
+          "vi": "chào buổi sáng"
+        },
+        {
+          "text": "今天早上",
+          "vi": "sáng nay"
+        }
+      ],
+      "synonyms": [
+        "早晨"
+      ],
+      "examples": [
+        {
+          "text": "他每天早上八点起床。",
+          "vi": "Mỗi sáng anh ấy dậy lúc tám giờ.",
+          "en": "He gets up at 8 a.m. every morning.",
+          "source": "tatoeba",
+          "tatoebaId": 3695640,
+          "viSource": "ai"
+        },
+        {
+          "text": "我今天早上看了电视。",
+          "vi": "Sáng nay mình có xem ti vi.",
+          "en": "I watched TV this morning.",
+          "source": "tatoeba",
+          "tatoebaId": 389795,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-回答",
+      "meaningVi": "trả lời; câu trả lời",
+      "usageNote": "Trả lời câu hỏi: 回答问题. Có thể là danh từ: 你的回答. Khẩu ngữ hay nói 答.",
+      "emoji": "💬",
+      "isAbstract": false,
+      "topic": "communication",
+      "hanViet": "hồi đáp",
+      "radicals": [
+        {
+          "char": "回",
+          "hanViet": "hồi",
+          "meaningVi": "quay về",
+          "parts": [
+            {
+              "part": "囗",
+              "meaningVi": "vòng khép kín"
+            },
+            {
+              "part": "口",
+              "meaningVi": "miệng"
+            }
+          ]
+        },
+        {
+          "char": "答",
+          "hanViet": "đáp",
+          "meaningVi": "đáp",
+          "parts": [
+            {
+              "part": "竹",
+              "meaningVi": "tre"
+            },
+            {
+              "part": "合",
+              "meaningVi": "hợp"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "回来",
+          "meaningVi": "quay lại"
+        },
+        {
+          "word": "回家",
+          "meaningVi": "về nhà"
+        },
+        {
+          "word": "答案",
+          "meaningVi": "đáp án"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "回答问题",
+          "vi": "trả lời câu hỏi"
+        },
+        {
+          "text": "不回答",
+          "vi": "không trả lời"
+        },
+        {
+          "text": "他的回答",
+          "vi": "câu trả lời của anh ấy"
+        }
+      ],
+      "synonyms": [
+        "答复"
+      ],
+      "examples": [
+        {
+          "text": "你为什么不回答？",
+          "vi": "Sao bạn không trả lời?",
+          "en": "Why do you not answer?",
+          "source": "tatoeba",
+          "tatoebaId": 5158829,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "你能回答他的问题吗？",
+          "vi": "Bạn trả lời được câu hỏi của anh ấy không?",
+          "en": "Are you capable of answering his question?",
+          "source": "tatoeba",
+          "tatoebaId": 11294951,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-记",
+      "meaningVi": "nhớ; ghi chép",
+      "usageNote": "Hay dùng: 记住 (nhớ kỹ), 记不得/记不清 (không nhớ rõ), 记笔记 (ghi chép).",
+      "emoji": "📝",
+      "isAbstract": false,
+      "topic": "education",
+      "hanViet": "ký",
+      "radicals": [
+        {
+          "char": "记",
+          "hanViet": "ký",
+          "meaningVi": "ghi nhớ",
+          "parts": [
+            {
+              "part": "讠",
+              "meaningVi": "lời nói"
+            },
+            {
+              "part": "己",
+              "meaningVi": "bản thân (âm)"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "记得",
+          "meaningVi": "nhớ"
+        },
+        {
+          "word": "记者",
+          "meaningVi": "phóng viên"
+        },
+        {
+          "word": "日记",
+          "meaningVi": "nhật ký"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "记住",
+          "vi": "nhớ kỹ"
+        },
+        {
+          "text": "记不住",
+          "vi": "không nhớ nổi"
+        },
+        {
+          "text": "记笔记",
+          "vi": "ghi chép"
+        }
+      ],
+      "synonyms": [
+        "记住"
+      ],
+      "examples": [
+        {
+          "text": "汤姆什么都记不住。",
+          "vi": "Tom chẳng nhớ được gì cả.",
+          "en": "Tom can't remember anything.",
+          "source": "tatoeba",
+          "tatoebaId": 4759973,
+          "viSource": "ai"
+        },
+        {
+          "text": "我记不清奶奶的脸。",
+          "vi": "Mình không nhớ rõ mặt bà nữa.",
+          "en": "I don't remember my grandmother's face accurately.",
+          "source": "tatoeba",
+          "tatoebaId": 4757648,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-关",
+      "meaningVi": "đóng; tắt",
+      "usageNote": "Dùng cho cửa, đèn, máy: 关门, 关灯, 关机. Trái nghĩa là 开. Cũng có nghĩa liên quan: 不关我的事.",
+      "emoji": "🚪",
+      "isAbstract": false,
+      "topic": "home",
+      "hanViet": "quan",
+      "radicals": [
+        {
+          "char": "关",
+          "hanViet": "quan",
+          "meaningVi": "đóng; cửa ải",
+          "parts": [
+            {
+              "part": "丷",
+              "meaningVi": "nét phẩy"
+            },
+            {
+              "part": "天",
+              "meaningVi": "trời (hình đơn giản)"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "关门",
+          "meaningVi": "đóng cửa"
+        },
+        {
+          "word": "关系",
+          "meaningVi": "quan hệ"
+        },
+        {
+          "word": "关心",
+          "meaningVi": "quan tâm"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "关门",
+          "vi": "đóng cửa"
+        },
+        {
+          "text": "关灯",
+          "vi": "tắt đèn"
+        },
+        {
+          "text": "关机",
+          "vi": "tắt máy"
+        }
+      ],
+      "synonyms": [
+        "闭"
+      ],
+      "examples": [
+        {
+          "text": "帮我关下窗可以吗？",
+          "vi": "Đóng giúp mình cái cửa sổ được không?",
+          "en": "May I ask you to close the window?",
+          "source": "tatoeba",
+          "tatoebaId": 8511417,
+          "viSource": "ai"
+        },
+        {
+          "text": "银行什么时候关门？",
+          "vi": "Ngân hàng mấy giờ đóng cửa vậy?",
+          "en": "When does the bank close?",
+          "source": "tatoeba",
+          "tatoebaId": 10193696,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-哥",
+      "meaningVi": "anh trai",
+      "usageNote": "Thường nói 哥哥. Dùng 哥 khi gọi trực tiếp hoặc thân mật; gọi người lớn hơn chút cũng có thể 大哥.",
+      "emoji": "👨",
+      "isAbstract": false,
+      "topic": "family",
+      "hanViet": "ca",
+      "radicals": [
+        {
+          "char": "哥",
+          "hanViet": "ca",
+          "meaningVi": "anh",
+          "parts": [
+            {
+              "part": "可",
+              "meaningVi": "có thể"
+            },
+            {
+              "part": "可",
+              "meaningVi": "lặp lại (hát)"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "哥哥",
+          "meaningVi": "anh trai"
+        },
+        {
+          "word": "大哥",
+          "meaningVi": "anh cả"
+        },
+        {
+          "word": "弟弟",
+          "meaningVi": "em trai"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "我哥",
+          "vi": "anh trai mình"
+        },
+        {
+          "text": "大哥",
+          "vi": "anh cả"
+        },
+        {
+          "text": "哥哥",
+          "vi": "anh trai"
+        }
+      ],
+      "synonyms": [
+        "哥哥"
+      ],
+      "examples": [
+        {
+          "text": "我不和我哥住一起。",
+          "vi": "Mình không sống chung với anh trai.",
+          "en": "I don't live with my brother.",
+          "source": "tatoeba",
+          "tatoebaId": 9971539,
+          "viSource": "ai"
+        },
+        {
+          "text": "哥，你在哪儿？",
+          "vi": "Anh ơi, anh đang ở đâu vậy?",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    }
+  ]
+}

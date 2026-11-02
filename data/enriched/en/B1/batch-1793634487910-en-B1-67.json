@@ -1,0 +1,1264 @@
+{
+  "model": "claude-sonnet-5-5",
+  "createdAt": "2026-11-02T15:48:07.910Z",
+  "usage": {
+    "input": 6129,
+    "output": 10180,
+    "cacheRead": 2265,
+    "cacheWrite": 0
+  },
+  "items": [
+    {
+      "id": "en-confidence-n",
+      "meaningVi": "sự tự tin; sự tin tưởng",
+      "meaningEn": "belief in yourself or trust in someone or something",
+      "ipa": "/ˈkɑːnfɪdəns/",
+      "usageNote": "Hay đi với 'have confidence in' (tin tưởng ai/cái gì). Đừng nhầm với 'confident' (tính từ: tự tin).",
+      "emoji": "😎",
+      "isAbstract": true,
+      "topic": "emotions",
+      "collocations": [
+        {
+          "text": "have confidence in",
+          "vi": "tin tưởng vào"
+        },
+        {
+          "text": "lose confidence",
+          "vi": "mất tự tin"
+        },
+        {
+          "text": "self-confidence",
+          "vi": "sự tự tin vào bản thân"
+        }
+      ],
+      "wordFamily": [
+        "confident (adj)",
+        "confidently (adv)",
+        "confide (v)"
+      ],
+      "synonyms": [
+        "self-assurance",
+        "trust"
+      ],
+      "antonyms": [
+        "doubt"
+      ],
+      "examples": [
+        {
+          "text": "Have confidence in yourself.",
+          "vi": "Hãy tự tin vào bản thân nhé.",
+          "source": "tatoeba",
+          "tatoebaId": 264834,
+          "viSource": "ai"
+        },
+        {
+          "text": "Tom said that he didn't have the confidence to do that.",
+          "vi": "Tom nói cậu ấy không đủ tự tin để làm việc đó.",
+          "source": "tatoeba",
+          "tatoebaId": 6654955,
+          "viSource": "tatoeba"
+        }
+      ]
+    },
+    {
+      "id": "en-horrible-adj",
+      "meaningVi": "kinh khủng; tồi tệ; khó chịu",
+      "meaningEn": "very bad or unpleasant",
+      "ipa": "/ˈhɔːrəbəl/",
+      "usageNote": "Dùng rất thường ngày để nói điều gì đó rất tệ (mùi, thời tiết, cảm giác), không nhất thiết là đáng sợ.",
+      "emoji": "🤢",
+      "isAbstract": true,
+      "topic": "emotions",
+      "collocations": [
+        {
+          "text": "horrible smell",
+          "vi": "mùi kinh khủng"
+        },
+        {
+          "text": "horrible weather",
+          "vi": "thời tiết tồi tệ"
+        },
+        {
+          "text": "feel horrible",
+          "vi": "cảm thấy tệ"
+        }
+      ],
+      "wordFamily": [
+        "horribly (adv)",
+        "horror (n)",
+        "horrify (v)"
+      ],
+      "synonyms": [
+        "terrible",
+        "awful"
+      ],
+      "antonyms": [
+        "wonderful",
+        "lovely"
+      ],
+      "examples": [
+        {
+          "text": "This soup smells horrible. Do you think it's gone off?",
+          "vi": "Món súp này có mùi kinh khủng quá. Bạn nghĩ nó bị thiu rồi không?",
+          "source": "tatoeba",
+          "tatoebaId": 449137,
+          "viSource": "ai"
+        },
+        {
+          "text": "The weather was horrible all weekend.",
+          "vi": "Cả cuối tuần thời tiết tệ thật.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-capable-adj",
+      "meaningVi": "có năng lực; giỏi; có khả năng",
+      "meaningEn": "having the ability or skill to do something",
+      "ipa": "/ˈkeɪpəbəl/",
+      "usageNote": "Cấu trúc 'be capable of + V-ing'. Đừng nói 'capable to do'.",
+      "emoji": "💪",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "capable of doing",
+          "vi": "có khả năng làm"
+        },
+        {
+          "text": "a capable person",
+          "vi": "người có năng lực"
+        },
+        {
+          "text": "perfectly capable",
+          "vi": "hoàn toàn có thể"
+        }
+      ],
+      "wordFamily": [
+        "capability (n)",
+        "capably (adv)",
+        "incapable (adj)"
+      ],
+      "synonyms": [
+        "able",
+        "skilled"
+      ],
+      "antonyms": [
+        "incapable",
+        "unable"
+      ],
+      "examples": [
+        {
+          "text": "He is a capable lawyer.",
+          "vi": "Anh ấy là một luật sư giỏi.",
+          "source": "tatoeba",
+          "tatoebaId": 304446,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "I don't think Tom and Mary are capable of doing that.",
+          "vi": "Tôi không nghĩ Tom và Mary có đủ khả năng làm việc đó.",
+          "source": "tatoeba",
+          "tatoebaId": 6503268,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-mission-n",
+      "meaningVi": "nhiệm vụ; sứ mệnh",
+      "meaningEn": "an important job or task that someone is sent to do",
+      "ipa": "/ˈmɪʃən/",
+      "usageNote": "Dùng cho nhiệm vụ quan trọng hoặc mục tiêu lớn; 'Mission accomplished' là câu nói vui khi xong việc.",
+      "emoji": "🎯",
+      "isAbstract": false,
+      "topic": "work",
+      "collocations": [
+        {
+          "text": "complete a mission",
+          "vi": "hoàn thành nhiệm vụ"
+        },
+        {
+          "text": "mission statement",
+          "vi": "tuyên bố sứ mệnh"
+        },
+        {
+          "text": "secret mission",
+          "vi": "nhiệm vụ bí mật"
+        }
+      ],
+      "wordFamily": [
+        "missionary (n)"
+      ],
+      "synonyms": [
+        "task",
+        "assignment"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Mission accomplished.",
+          "vi": "Nhiệm vụ hoàn thành.",
+          "source": "tatoeba",
+          "tatoebaId": 4706619,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "Tom couldn't understand what the purpose of the mission was.",
+          "vi": "Tom không hiểu mục đích của nhiệm vụ là gì.",
+          "source": "tatoeba",
+          "tatoebaId": 1095037,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-wound-n",
+      "meaningVi": "vết thương",
+      "meaningEn": "an injury to the body, such as a cut",
+      "ipa": "/wuːnd/",
+      "usageNote": "Đọc là /wuːnd/ (vần với 'tuned'), khác với 'wound' quá khứ của 'wind'. Chỉ vết thương hở do va chạm, vật sắc.",
+      "emoji": "🩹",
+      "isAbstract": false,
+      "topic": "body-health",
+      "collocations": [
+        {
+          "text": "heal a wound",
+          "vi": "chữa lành vết thương"
+        },
+        {
+          "text": "clean a wound",
+          "vi": "làm sạch vết thương"
+        },
+        {
+          "text": "deep wound",
+          "vi": "vết thương sâu"
+        }
+      ],
+      "wordFamily": [
+        "wound (v)",
+        "wounded (adj)"
+      ],
+      "synonyms": [
+        "injury",
+        "cut"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "She put honey in his wound.",
+          "vi": "Cô ấy bôi mật ong lên vết thương của anh ấy.",
+          "source": "tatoeba",
+          "tatoebaId": 13842609,
+          "viSource": "ai"
+        },
+        {
+          "text": "Wash the wound with clean water first.",
+          "vi": "Trước tiên hãy rửa vết thương bằng nước sạch nhé.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-guide-v",
+      "meaningVi": "hướng dẫn; dẫn đường",
+      "meaningEn": "to show someone the way or help them do something",
+      "ipa": "/ɡaɪd/",
+      "usageNote": "Hay dùng 'guide someone through' (hướng dẫn ai từng bước). Nhấn mạnh việc dẫn dắt, khác với 'teach'.",
+      "emoji": "🧭",
+      "isAbstract": false,
+      "topic": "travel-transport",
+      "collocations": [
+        {
+          "text": "guide someone through",
+          "vi": "hướng dẫn ai qua"
+        },
+        {
+          "text": "guide tourists",
+          "vi": "dẫn khách du lịch"
+        },
+        {
+          "text": "be guided by",
+          "vi": "được định hướng bởi"
+        }
+      ],
+      "wordFamily": [
+        "guide (n)",
+        "guidance (n)",
+        "guidebook (n)"
+      ],
+      "synonyms": [
+        "lead",
+        "direct"
+      ],
+      "antonyms": [
+        "mislead"
+      ],
+      "examples": [
+        {
+          "text": "He guided the tourists around the city.",
+          "vi": "Anh ấy dẫn khách du lịch đi quanh thành phố.",
+          "source": "tatoeba",
+          "tatoebaId": 11325097,
+          "viSource": "ai"
+        },
+        {
+          "text": "This video will guide you through creating your profile.",
+          "vi": "Video này sẽ hướng dẫn bạn cách tạo hồ sơ.",
+          "source": "tatoeba",
+          "tatoebaId": 13879535,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-rely-v",
+      "meaningVi": "dựa vào; tin cậy vào",
+      "meaningEn": "to depend on someone or something with trust",
+      "ipa": "/rɪˈlaɪ/",
+      "usageNote": "Luôn đi với 'on': rely on. Đừng nói 'rely to' hay 'rely at'.",
+      "emoji": "🤝",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "rely on someone",
+          "vi": "tin cậy vào ai"
+        },
+        {
+          "text": "rely heavily on",
+          "vi": "phụ thuộc nhiều vào"
+        },
+        {
+          "text": "can rely on",
+          "vi": "có thể trông cậy vào"
+        }
+      ],
+      "wordFamily": [
+        "reliable (adj)",
+        "reliability (n)",
+        "reliance (n)"
+      ],
+      "synonyms": [
+        "depend",
+        "count on"
+      ],
+      "antonyms": [
+        "doubt"
+      ],
+      "examples": [
+        {
+          "text": "We can rely on Tom.",
+          "vi": "Chúng ta có thể trông cậy vào Tom.",
+          "source": "tatoeba",
+          "tatoebaId": 3196562,
+          "viSource": "ai"
+        },
+        {
+          "text": "Don't rely on the weather forecast too much.",
+          "vi": "Đừng tin vào dự báo thời tiết quá nhé.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-cave-n",
+      "meaningVi": "hang; hang động",
+      "meaningEn": "a large natural hole in a hill or under the ground",
+      "ipa": "/keɪv/",
+      "usageNote": "Chỉ hang tự nhiên. Hay đi với giới từ 'in a cave'.",
+      "emoji": "🕳️",
+      "isAbstract": false,
+      "topic": "nature-weather",
+      "collocations": [
+        {
+          "text": "explore a cave",
+          "vi": "khám phá hang động"
+        },
+        {
+          "text": "in a cave",
+          "vi": "trong hang"
+        },
+        {
+          "text": "cave entrance",
+          "vi": "cửa hang"
+        }
+      ],
+      "wordFamily": [
+        "cave in (phr v)",
+        "caveman (n)"
+      ],
+      "synonyms": [
+        "cavern"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "We got lost in the cave.",
+          "vi": "Chúng tôi bị lạc trong hang.",
+          "source": "tatoeba",
+          "tatoebaId": 8967901,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "I found the cave.",
+          "vi": "Tôi tìm thấy cái hang rồi.",
+          "source": "tatoeba",
+          "tatoebaId": 12235281,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-organization-n",
+      "meaningVi": "tổ chức; cơ quan",
+      "meaningEn": "a group of people working together for a purpose",
+      "ipa": "/ˌɔːrɡənəˈzeɪʃən/",
+      "usageNote": "Cũng có nghĩa 'sự sắp xếp, tổ chức' nhưng ở đây là nhóm/cơ quan. Anh-Anh viết 'organisation'.",
+      "emoji": "🏢",
+      "isAbstract": false,
+      "topic": "society",
+      "collocations": [
+        {
+          "text": "non-profit organization",
+          "vi": "tổ chức phi lợi nhuận"
+        },
+        {
+          "text": "join an organization",
+          "vi": "tham gia một tổ chức"
+        },
+        {
+          "text": "international organization",
+          "vi": "tổ chức quốc tế"
+        }
+      ],
+      "wordFamily": [
+        "organize (v)",
+        "organized (adj)",
+        "organizer (n)"
+      ],
+      "synonyms": [
+        "group",
+        "association"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Have you heard anything about the organization?",
+          "vi": "Bạn có nghe gì về tổ chức này không?",
+          "source": "tatoeba",
+          "tatoebaId": 45640,
+          "viSource": "ai"
+        },
+        {
+          "text": "She works for a charity organization.",
+          "vi": "Chị ấy làm cho một tổ chức từ thiện.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-proposal-n",
+      "meaningVi": "đề xuất; đề nghị; lời cầu hôn",
+      "meaningEn": "a plan or idea suggested for others to consider",
+      "ipa": "/prəˈpoʊzəl/",
+      "usageNote": "Hay dùng trong công việc: 'make a proposal'. Cũng có thể là lời cầu hôn (marriage proposal).",
+      "emoji": "📝",
+      "isAbstract": true,
+      "topic": "work",
+      "collocations": [
+        {
+          "text": "make a proposal",
+          "vi": "đưa ra đề xuất"
+        },
+        {
+          "text": "accept a proposal",
+          "vi": "chấp nhận đề xuất"
+        },
+        {
+          "text": "marriage proposal",
+          "vi": "lời cầu hôn"
+        }
+      ],
+      "wordFamily": [
+        "propose (v)"
+      ],
+      "synonyms": [
+        "suggestion",
+        "plan"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I thought that Tom's proposal was a good one.",
+          "vi": "Mình nghĩ đề xuất của Tom khá hay.",
+          "source": "tatoeba",
+          "tatoebaId": 7511438,
+          "viSource": "ai"
+        },
+        {
+          "text": "He reluctantly agreed to my proposal.",
+          "vi": "Anh ấy miễn cưỡng đồng ý với đề nghị của tôi.",
+          "source": "tatoeba",
+          "tatoebaId": 303762,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-department-n",
+      "meaningVi": "phòng; ban; bộ phận; sở",
+      "meaningEn": "a part of a company, school, or government",
+      "ipa": "/dɪˈpɑːrtmənt/",
+      "usageNote": "Dịch tùy ngữ cảnh: phòng ban trong công ty, khoa ở trường, sở/cục ở chính quyền. 'Department store' là trung tâm bách hóa.",
+      "emoji": "🏬",
+      "isAbstract": false,
+      "topic": "work",
+      "collocations": [
+        {
+          "text": "sales department",
+          "vi": "phòng kinh doanh"
+        },
+        {
+          "text": "fire department",
+          "vi": "đội cứu hỏa"
+        },
+        {
+          "text": "department manager",
+          "vi": "trưởng phòng"
+        }
+      ],
+      "wordFamily": [
+        "departmental (adj)"
+      ],
+      "synonyms": [
+        "division",
+        "section"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Hello, is this the personnel department?",
+          "vi": "Xin chào, đây có phải phòng nhân sự không ạ?",
+          "source": "tatoeba",
+          "tatoebaId": 30974,
+          "viSource": "ai"
+        },
+        {
+          "text": "Please call the fire department.",
+          "vi": "Làm ơn gọi cứu hỏa đi.",
+          "source": "tatoeba",
+          "tatoebaId": 268171,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-prize-n",
+      "meaningVi": "giải thưởng; phần thưởng",
+      "meaningEn": "something given to the winner of a contest",
+      "ipa": "/praɪz/",
+      "usageNote": "Hay dùng với 'win a prize' (đoạt giải). Đừng nhầm với 'price' (giá tiền).",
+      "emoji": "🏆",
+      "isAbstract": false,
+      "topic": "sports-hobbies",
+      "collocations": [
+        {
+          "text": "win a prize",
+          "vi": "đoạt giải"
+        },
+        {
+          "text": "first prize",
+          "vi": "giải nhất"
+        },
+        {
+          "text": "prize money",
+          "vi": "tiền thưởng"
+        }
+      ],
+      "wordFamily": [
+        "prize (v)",
+        "prized (adj)"
+      ],
+      "synonyms": [
+        "award",
+        "reward"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I was surprised that you won the prize.",
+          "vi": "Mình bất ngờ khi bạn thắng giải đấy.",
+          "source": "tatoeba",
+          "tatoebaId": 2611092,
+          "viSource": "ai"
+        },
+        {
+          "text": "Luckily, I won first prize.",
+          "vi": "May quá, tôi đoạt giải nhất.",
+          "source": "tatoeba",
+          "tatoebaId": 240793,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-drown-v",
+      "meaningVi": "chết đuối; dìm chết",
+      "meaningEn": "to die or kill by being under water",
+      "ipa": "/draʊn/",
+      "usageNote": "'Almost drowned' = suýt chết đuối. Nghĩa bóng: 'drown in work' là ngập đầu trong công việc.",
+      "emoji": "🌊",
+      "isAbstract": false,
+      "topic": "body-health",
+      "collocations": [
+        {
+          "text": "almost drown",
+          "vi": "suýt chết đuối"
+        },
+        {
+          "text": "drown in the sea",
+          "vi": "chết đuối dưới biển"
+        },
+        {
+          "text": "drown in work",
+          "vi": "ngập trong công việc"
+        }
+      ],
+      "wordFamily": [
+        "drowning (n)"
+      ],
+      "synonyms": [],
+      "antonyms": [
+        "survive"
+      ],
+      "examples": [
+        {
+          "text": "Tom almost drowned in the sea.",
+          "vi": "Tom suýt chết đuối dưới biển.",
+          "source": "tatoeba",
+          "tatoebaId": 13480225,
+          "viSource": "ai"
+        },
+        {
+          "text": "She almost drowned.",
+          "vi": "Cô ấy suýt chết đuối.",
+          "source": "tatoeba",
+          "tatoebaId": 313091,
+          "viSource": "tatoeba"
+        }
+      ]
+    },
+    {
+      "id": "en-limit-n",
+      "meaningVi": "giới hạn; mức tối đa",
+      "meaningEn": "the greatest amount or point that is allowed",
+      "ipa": "/ˈlɪmɪt/",
+      "usageNote": "Hay dùng 'speed limit' (giới hạn tốc độ), 'off limits' (cấm vào). Đi với 'limit on/to'.",
+      "emoji": "🚧",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "speed limit",
+          "vi": "giới hạn tốc độ"
+        },
+        {
+          "text": "time limit",
+          "vi": "giới hạn thời gian"
+        },
+        {
+          "text": "off limits",
+          "vi": "khu vực cấm"
+        }
+      ],
+      "wordFamily": [
+        "limit (v)",
+        "limited (adj)",
+        "limitation (n)",
+        "unlimited (adj)"
+      ],
+      "synonyms": [
+        "maximum",
+        "boundary"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Everything has its limit.",
+          "vi": "Cái gì cũng có giới hạn của nó.",
+          "source": "tatoeba",
+          "tatoebaId": 319883,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "There is no limit.",
+          "vi": "Không có giới hạn nào cả.",
+          "source": "tatoeba",
+          "tatoebaId": 4495134,
+          "viSource": "tatoeba"
+        }
+      ]
+    },
+    {
+      "id": "en-nearby-adj",
+      "meaningVi": "gần đây; ở gần",
+      "meaningEn": "not far away",
+      "ipa": "/ˌnɪrˈbaɪ/",
+      "usageNote": "Khi là tính từ, thường đứng trước danh từ: 'a nearby shop'. Đứng sau động từ thì thường là trạng từ.",
+      "emoji": "📍",
+      "isAbstract": false,
+      "topic": "places",
+      "collocations": [
+        {
+          "text": "nearby town",
+          "vi": "thị trấn gần đó"
+        },
+        {
+          "text": "nearby restaurant",
+          "vi": "nhà hàng gần đây"
+        },
+        {
+          "text": "nearby park",
+          "vi": "công viên gần đó"
+        }
+      ],
+      "wordFamily": [
+        "near (adj)",
+        "nearly (adv)"
+      ],
+      "synonyms": [
+        "close",
+        "neighboring"
+      ],
+      "antonyms": [
+        "distant",
+        "faraway"
+      ],
+      "examples": [
+        {
+          "text": "We had lunch at a nearby restaurant.",
+          "vi": "Tụi mình ăn trưa ở một nhà hàng gần đây.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "There's a nearby park we can walk to.",
+          "vi": "Có một công viên gần đây mình đi bộ tới được.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-nearby-adv",
+      "meaningVi": "gần đây; ở gần",
+      "meaningEn": "in a place that is close",
+      "ipa": "/ˌnɪrˈbaɪ/",
+      "usageNote": "Đứng sau động từ, không cần giới từ: 'lives nearby'. Đừng nói 'nearby of'.",
+      "emoji": "📍",
+      "isAbstract": true,
+      "topic": "places",
+      "collocations": [
+        {
+          "text": "live nearby",
+          "vi": "sống gần đây"
+        },
+        {
+          "text": "stay nearby",
+          "vi": "ở gần đây"
+        },
+        {
+          "text": "somewhere nearby",
+          "vi": "đâu đó gần đây"
+        }
+      ],
+      "wordFamily": [
+        "near (adv)",
+        "nearly (adv)"
+      ],
+      "synonyms": [
+        "close by",
+        "around"
+      ],
+      "antonyms": [
+        "far away"
+      ],
+      "examples": [
+        {
+          "text": "Tom lives nearby.",
+          "vi": "Tom sống ở gần đây.",
+          "source": "tatoeba",
+          "tatoebaId": 3360524,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "Are you nearby?",
+          "vi": "Bạn có ở gần đây không?",
+          "source": "tatoeba",
+          "tatoebaId": 11897820,
+          "viSource": "tatoeba"
+        }
+      ]
+    },
+    {
+      "id": "en-witness-v",
+      "meaningVi": "chứng kiến; làm chứng",
+      "meaningEn": "to see something happen, especially an accident or crime",
+      "ipa": "/ˈwɪtnəs/",
+      "usageNote": "Là động từ có tân ngữ trực tiếp: 'witness an accident', không cần giới từ.",
+      "emoji": "👀",
+      "isAbstract": false,
+      "topic": "society",
+      "collocations": [
+        {
+          "text": "witness an accident",
+          "vi": "chứng kiến tai nạn"
+        },
+        {
+          "text": "witness a crime",
+          "vi": "chứng kiến vụ phạm tội"
+        },
+        {
+          "text": "witness a change",
+          "vi": "chứng kiến sự thay đổi"
+        }
+      ],
+      "wordFamily": [
+        "witness (n)",
+        "eyewitness (n)"
+      ],
+      "synonyms": [
+        "see",
+        "observe"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Dan witnessed the train crash.",
+          "vi": "Dan đã chứng kiến vụ tai nạn tàu hỏa.",
+          "source": "tatoeba",
+          "tatoebaId": 3930938,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "If anyone witnessed the accident, please come forward.",
+          "vi": "Nếu ai đã chứng kiến vụ tai nạn, xin hãy đứng ra cung cấp thông tin.",
+          "source": "tatoeba",
+          "tatoebaId": 13865297,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-tire-v",
+      "meaningVi": "làm mệt; mệt mỏi; chán",
+      "meaningEn": "to become or make someone feel weak and need rest",
+      "ipa": "/taɪr/",
+      "usageNote": "'Tire of' = chán điều gì. Thường gặp dạng tính từ 'tired' (mệt), 'tired of' (chán, ngán).",
+      "emoji": "😴",
+      "isAbstract": false,
+      "topic": "body-health",
+      "collocations": [
+        {
+          "text": "tire easily",
+          "vi": "dễ mệt"
+        },
+        {
+          "text": "tire of",
+          "vi": "chán, ngán"
+        },
+        {
+          "text": "tire out",
+          "vi": "làm kiệt sức"
+        }
+      ],
+      "wordFamily": [
+        "tired (adj)",
+        "tiring (adj)",
+        "tireless (adj)"
+      ],
+      "synonyms": [
+        "exhaust",
+        "wear out"
+      ],
+      "antonyms": [
+        "refresh"
+      ],
+      "examples": [
+        {
+          "text": "In a word, he tires of everything.",
+          "vi": "Nói tóm lại, anh ấy chán mọi thứ.",
+          "source": "tatoeba",
+          "tatoebaId": 324900,
+          "viSource": "ai"
+        },
+        {
+          "text": "Long walks tire me out quickly.",
+          "vi": "Đi bộ đường dài làm mình mệt nhanh lắm.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-threat-n",
+      "meaningVi": "mối đe dọa; lời đe dọa",
+      "meaningEn": "a statement or sign that something bad may happen",
+      "ipa": "/θrɛt/",
+      "usageNote": "Hay đi với 'threat to' (mối đe dọa đối với) và 'make a threat'. Đọc âm /θ/ bằng cách đặt lưỡi giữa hai hàm răng.",
+      "emoji": "⚠️",
+      "isAbstract": true,
+      "topic": "society",
+      "collocations": [
+        {
+          "text": "a threat to",
+          "vi": "mối đe dọa đối với"
+        },
+        {
+          "text": "make a threat",
+          "vi": "đe dọa"
+        },
+        {
+          "text": "under threat",
+          "vi": "bị đe dọa"
+        }
+      ],
+      "wordFamily": [
+        "threaten (v)",
+        "threatening (adj)"
+      ],
+      "synonyms": [
+        "danger",
+        "risk"
+      ],
+      "antonyms": [
+        "safety"
+      ],
+      "examples": [
+        {
+          "text": "I'm going to take this as a threat.",
+          "vi": "Tôi sẽ coi đây là một lời đe dọa.",
+          "source": "tatoeba",
+          "tatoebaId": 13495937,
+          "viSource": "ai"
+        },
+        {
+          "text": "Pollution is a threat to our health.",
+          "vi": "Ô nhiễm là mối đe dọa đối với sức khỏe của chúng ta.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-connect-v",
+      "meaningVi": "kết nối; nối",
+      "meaningEn": "to join two things together or link to a network",
+      "ipa": "/kəˈnɛkt/",
+      "usageNote": "Hay dùng 'connect to' (kết nối vào) mạng/thiết bị, 'connect with' (hợp, gắn kết với ai).",
+      "emoji": "🔗",
+      "isAbstract": false,
+      "topic": "technology",
+      "collocations": [
+        {
+          "text": "connect to the Internet",
+          "vi": "kết nối mạng"
+        },
+        {
+          "text": "connect with someone",
+          "vi": "gắn kết với ai"
+        },
+        {
+          "text": "connect the dots",
+          "vi": "nối các ý lại"
+        }
+      ],
+      "wordFamily": [
+        "connection (n)",
+        "connected (adj)",
+        "disconnect (v)"
+      ],
+      "synonyms": [
+        "link",
+        "join"
+      ],
+      "antonyms": [
+        "disconnect",
+        "separate"
+      ],
+      "examples": [
+        {
+          "text": "I can't connect to the Internet.",
+          "vi": "Mình không kết nối được mạng.",
+          "source": "tatoeba",
+          "tatoebaId": 680571,
+          "viSource": "ai"
+        },
+        {
+          "text": "Everything is connected.",
+          "vi": "Mọi thứ đều có liên quan với nhau.",
+          "source": "tatoeba",
+          "tatoebaId": 4827671,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-ashamed-adj",
+      "meaningVi": "xấu hổ; hổ thẹn",
+      "meaningEn": "feeling guilty or embarrassed because of something you did",
+      "ipa": "/əˈʃeɪmd/",
+      "usageNote": "Đi với 'ashamed of' (xấu hổ về) hoặc 'ashamed to + V'. Mạnh hơn 'embarrassed': thường liên quan đến lỗi lầm.",
+      "emoji": "😳",
+      "isAbstract": true,
+      "topic": "emotions",
+      "collocations": [
+        {
+          "text": "ashamed of",
+          "vi": "xấu hổ về"
+        },
+        {
+          "text": "feel ashamed",
+          "vi": "cảm thấy xấu hổ"
+        },
+        {
+          "text": "ashamed of yourself",
+          "vi": "thấy xấu hổ về bản thân"
+        }
+      ],
+      "wordFamily": [
+        "shame (n)",
+        "shameful (adj)"
+      ],
+      "synonyms": [
+        "embarrassed",
+        "guilty"
+      ],
+      "antonyms": [
+        "proud"
+      ],
+      "examples": [
+        {
+          "text": "I am ashamed of having been rude to her.",
+          "vi": "Tôi thấy xấu hổ vì đã cư xử thô lỗ với cô ấy.",
+          "source": "tatoeba",
+          "tatoebaId": 308818,
+          "viSource": "ai"
+        },
+        {
+          "text": "You should be ashamed of yourself!",
+          "vi": "Bạn nên thấy xấu hổ về bản thân đi!",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-engine-n",
+      "meaningVi": "động cơ; máy",
+      "meaningEn": "a machine that makes a vehicle or tool move",
+      "ipa": "/ˈɛndʒɪn/",
+      "usageNote": "Chỉ động cơ của xe, máy bay. Còn có 'search engine' (công cụ tìm kiếm). Đừng nhầm với 'machine'.",
+      "emoji": "⚙️",
+      "isAbstract": false,
+      "topic": "technology",
+      "collocations": [
+        {
+          "text": "start the engine",
+          "vi": "nổ máy"
+        },
+        {
+          "text": "car engine",
+          "vi": "động cơ ô tô"
+        },
+        {
+          "text": "search engine",
+          "vi": "công cụ tìm kiếm"
+        }
+      ],
+      "wordFamily": [
+        "engineer (n)",
+        "engineering (n)"
+      ],
+      "synonyms": [
+        "motor"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I use different search engines.",
+          "vi": "Mình dùng nhiều công cụ tìm kiếm khác nhau.",
+          "source": "tatoeba",
+          "tatoebaId": 13865256,
+          "viSource": "ai"
+        },
+        {
+          "text": "The engine won't start this morning.",
+          "vi": "Sáng nay máy không nổ được.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-sharp-adj",
+      "meaningVi": "sắc; nhọn; sắc sảo",
+      "meaningEn": "having a thin edge or point that can cut",
+      "ipa": "/ʃɑːrp/",
+      "usageNote": "Nói về dao, kim, vật nhọn. Còn nghĩa khác: 'a sharp mind' (đầu óc nhanh nhạy), 'a sharp turn' (khúc cua gắt).",
+      "emoji": "🔪",
+      "isAbstract": false,
+      "topic": "home",
+      "collocations": [
+        {
+          "text": "sharp knife",
+          "vi": "con dao sắc"
+        },
+        {
+          "text": "sharp turn",
+          "vi": "khúc cua gắt"
+        },
+        {
+          "text": "sharp mind",
+          "vi": "đầu óc sắc sảo"
+        }
+      ],
+      "wordFamily": [
+        "sharpen (v)",
+        "sharply (adv)",
+        "sharpness (n)"
+      ],
+      "synonyms": [
+        "pointed",
+        "keen"
+      ],
+      "antonyms": [
+        "dull",
+        "blunt"
+      ],
+      "examples": [
+        {
+          "text": "That knife is really sharp.",
+          "vi": "Con dao đó sắc lắm.",
+          "source": "tatoeba",
+          "tatoebaId": 10796333,
+          "viSource": "ai"
+        },
+        {
+          "text": "I need something sharp.",
+          "vi": "Mình cần một thứ gì đó sắc nhọn.",
+          "source": "tatoeba",
+          "tatoebaId": 8669913,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-properly-adv",
+      "meaningVi": "đúng cách; đàng hoàng; chuẩn",
+      "meaningEn": "in the correct or right way",
+      "ipa": "/ˈprɑːpərli/",
+      "usageNote": "Đặt sau động từ: 'work properly' (hoạt động bình thường), 'eat properly' (ăn uống đàng hoàng).",
+      "emoji": "✅",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "work properly",
+          "vi": "hoạt động đúng"
+        },
+        {
+          "text": "eat properly",
+          "vi": "ăn uống đầy đủ"
+        },
+        {
+          "text": "dress properly",
+          "vi": "ăn mặc chỉnh tề"
+        }
+      ],
+      "wordFamily": [
+        "proper (adj)",
+        "improperly (adv)"
+      ],
+      "synonyms": [
+        "correctly",
+        "appropriately"
+      ],
+      "antonyms": [
+        "wrongly",
+        "improperly"
+      ],
+      "examples": [
+        {
+          "text": "In this video, I will tell you how to drink water properly.",
+          "vi": "Trong video này, mình sẽ hướng dẫn các bạn cách uống nước đúng cách.",
+          "source": "tatoeba",
+          "tatoebaId": 13888123,
+          "viSource": "ai"
+        },
+        {
+          "text": "My phone isn't working properly.",
+          "vi": "Điện thoại của mình không chạy bình thường.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-wrap-v",
+      "meaningVi": "gói; bọc; quấn",
+      "meaningEn": "to cover something by putting paper or cloth around it",
+      "ipa": "/ræp/",
+      "usageNote": "Chữ 'w' không đọc. Hay gặp 'wrap up' (gói lại; kết thúc công việc) và 'wrap a gift' (gói quà).",
+      "emoji": "🎁",
+      "isAbstract": false,
+      "topic": "home",
+      "collocations": [
+        {
+          "text": "wrap a present",
+          "vi": "gói quà"
+        },
+        {
+          "text": "wrap up",
+          "vi": "gói lại; kết thúc"
+        },
+        {
+          "text": "wrap around",
+          "vi": "quấn quanh"
+        }
+      ],
+      "wordFamily": [
+        "wrapper (n)",
+        "wrapping (n)"
+      ],
+      "synonyms": [
+        "cover",
+        "pack"
+      ],
+      "antonyms": [
+        "unwrap"
+      ],
+      "examples": [
+        {
+          "text": "Have you finished wrapping your Christmas presents yet?",
+          "vi": "Bạn gói xong quà Giáng sinh chưa?",
+          "source": "tatoeba",
+          "tatoebaId": 13656453,
+          "viSource": "ai"
+        },
+        {
+          "text": "Wrap it, please.",
+          "vi": "Gói giúp mình với nhé.",
+          "source": "tatoeba",
+          "tatoebaId": 11167279,
+          "viSource": "ai"
+        }
+      ]
+    }
+  ]
+}

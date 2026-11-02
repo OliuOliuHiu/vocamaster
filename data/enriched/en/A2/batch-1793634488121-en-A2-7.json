@@ -1,0 +1,1197 @@
+{
+  "model": "claude-sonnet-5-5",
+  "createdAt": "2026-11-02T15:48:08.121Z",
+  "usage": {
+    "input": 8393,
+    "output": 9933,
+    "cacheRead": 2265,
+    "cacheWrite": 0
+  },
+  "items": [
+    {
+      "id": "en-recently-adv",
+      "meaningVi": "gần đây; mới đây",
+      "meaningEn": "not long ago; in the past few days or weeks",
+      "ipa": "/ˈriːsntli/",
+      "usageNote": "Thường dùng với thì hiện tại hoàn thành hoặc quá khứ đơn. Đứng đầu câu hoặc trước động từ chính đều được.",
+      "emoji": "🕒",
+      "isAbstract": true,
+      "topic": "time",
+      "collocations": [
+        {
+          "text": "until recently",
+          "vi": "cho đến gần đây"
+        },
+        {
+          "text": "only recently",
+          "vi": "mới gần đây thôi"
+        },
+        {
+          "text": "recently moved",
+          "vi": "mới chuyển đến"
+        }
+      ],
+      "wordFamily": [
+        "recent (adj)"
+      ],
+      "synonyms": [
+        "lately"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "How have you been recently?",
+          "vi": "Dạo này bạn thế nào?",
+          "source": "tatoeba",
+          "tatoebaId": 372787,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "I gained weight recently.",
+          "vi": "Gần đây tôi tăng cân rồi.",
+          "source": "tatoeba",
+          "tatoebaId": 5401659,
+          "viSource": "tatoeba"
+        }
+      ]
+    },
+    {
+      "id": "en-include-v",
+      "meaningVi": "bao gồm; kèm theo",
+      "meaningEn": "to have something as one part of a whole",
+      "ipa": "/ɪnˈkluːd/",
+      "usageNote": "Không dùng ở dạng tiếp diễn với nghĩa này. Hay gặp ở dạng bị động: \"is included\" (đã bao gồm).",
+      "emoji": "➕",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "price includes",
+          "vi": "giá đã bao gồm"
+        },
+        {
+          "text": "tax included",
+          "vi": "đã gồm thuế"
+        },
+        {
+          "text": "including you",
+          "vi": "tính cả bạn"
+        }
+      ],
+      "wordFamily": [
+        "including (prep)",
+        "inclusion (n)",
+        "inclusive (adj)"
+      ],
+      "synonyms": [
+        "contain"
+      ],
+      "antonyms": [
+        "exclude"
+      ],
+      "examples": [
+        {
+          "text": "Is breakfast included?",
+          "vi": "Có kèm bữa sáng không?",
+          "source": "tatoeba",
+          "tatoebaId": 4870573,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "Mei has been to every US state, including Alaska and Hawaii.",
+          "vi": "Mei đã đi qua tất cả các bang của Mỹ, kể cả Alaska và Hawaii.",
+          "source": "tatoeba",
+          "tatoebaId": 13249527,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-instead-adv",
+      "meaningVi": "thay vào đó; thay vì",
+      "meaningEn": "in place of something just mentioned",
+      "ipa": "/ɪnˈstɛd/",
+      "usageNote": "\"instead\" đứng một mình ở cuối/đầu câu; \"instead of\" phải theo sau bởi danh từ hoặc V-ing.",
+      "emoji": "🔁",
+      "isAbstract": true,
+      "topic": "function-words",
+      "collocations": [
+        {
+          "text": "do something else instead",
+          "vi": "làm việc khác thay vào đó"
+        },
+        {
+          "text": "instead of going",
+          "vi": "thay vì đi"
+        }
+      ],
+      "wordFamily": [],
+      "synonyms": [
+        "rather"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Would you like to do something else instead?",
+          "vi": "Bạn có muốn làm việc gì khác thay vào đó không?",
+          "source": "tatoeba",
+          "tatoebaId": 7734604,
+          "viSource": "ai"
+        },
+        {
+          "text": "I usually use a credit card instead of cash.",
+          "vi": "Bình thường mình dùng thẻ tín dụng thay vì tiền mặt.",
+          "source": "tatoeba",
+          "tatoebaId": 5904763,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-notice-n",
+      "meaningVi": "thông báo; bảng thông báo",
+      "meaningEn": "a written or spoken announcement or warning",
+      "ipa": "/ˈnoʊtɪs/",
+      "usageNote": "Hay gặp trong \"until further notice\" (cho đến khi có thông báo mới) và \"at short notice\" (báo gấp). Đừng nhầm với động từ notice (để ý).",
+      "emoji": "📋",
+      "isAbstract": false,
+      "topic": "communication",
+      "collocations": [
+        {
+          "text": "until further notice",
+          "vi": "cho đến khi có thông báo mới"
+        },
+        {
+          "text": "at short notice",
+          "vi": "báo trước rất gấp"
+        },
+        {
+          "text": "give notice",
+          "vi": "báo trước; xin thôi việc"
+        }
+      ],
+      "wordFamily": [
+        "notice (v)",
+        "noticeable (adj)"
+      ],
+      "synonyms": [
+        "announcement"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "You’re officially on leave until further notice.",
+          "vi": "Bạn chính thức được nghỉ phép cho đến khi có thông báo mới.",
+          "source": "tatoeba",
+          "tatoebaId": 11444648,
+          "viSource": "ai"
+        },
+        {
+          "text": "The notice was put on the front page.",
+          "vi": "Thông báo đó được đăng ở trang nhất.",
+          "source": "tatoeba",
+          "tatoebaId": 2890322,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-improve-v",
+      "meaningVi": "cải thiện; tiến bộ",
+      "meaningEn": "to become better or make something better",
+      "ipa": "/ɪmˈpruːv/",
+      "usageNote": "Dùng được cả có tân ngữ (improve my English) lẫn không (my English improved). Đừng nói \"improve up\".",
+      "emoji": "📈",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "improve your English",
+          "vi": "cải thiện tiếng Anh"
+        },
+        {
+          "text": "improve quickly",
+          "vi": "tiến bộ nhanh"
+        },
+        {
+          "text": "room for improvement",
+          "vi": "còn chỗ để cải thiện"
+        }
+      ],
+      "wordFamily": [
+        "improvement (n)",
+        "improved (adj)"
+      ],
+      "synonyms": [
+        "get better"
+      ],
+      "antonyms": [
+        "worsen"
+      ],
+      "examples": [
+        {
+          "text": "He is improving little by little.",
+          "vi": "Anh ấy đang tiến bộ từng chút một.",
+          "source": "tatoeba",
+          "tatoebaId": 13478543,
+          "viSource": "ai"
+        },
+        {
+          "text": "I would like to improve my French pronunciation.",
+          "vi": "Mình muốn cải thiện cách phát âm tiếng Pháp.",
+          "source": "tatoeba",
+          "tatoebaId": 6125978,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-view-n",
+      "meaningVi": "cảnh; tầm nhìn; quan điểm",
+      "meaningEn": "what you can see from a place; an opinion",
+      "ipa": "/vjuː/",
+      "usageNote": "Dùng cho cảnh đẹp nhìn từ một nơi (sea view) và cho quan điểm (in my view). Khách sạn hay ghi \"room with a view\".",
+      "emoji": "🏞️",
+      "isAbstract": false,
+      "topic": "places",
+      "collocations": [
+        {
+          "text": "a view of the sea",
+          "vi": "cảnh nhìn ra biển"
+        },
+        {
+          "text": "in my view",
+          "vi": "theo quan điểm của tôi"
+        },
+        {
+          "text": "beautiful view",
+          "vi": "cảnh đẹp"
+        }
+      ],
+      "wordFamily": [
+        "view (v)",
+        "viewer (n)"
+      ],
+      "synonyms": [
+        "scene",
+        "opinion"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "This room has a view of the ocean.",
+          "vi": "Phòng này nhìn ra biển.",
+          "source": "tatoeba",
+          "tatoebaId": 7872088,
+          "viSource": "ai"
+        },
+        {
+          "text": "The view from the mountain top was spectacular.",
+          "vi": "Cảnh nhìn từ đỉnh núi xuống đẹp tuyệt.",
+          "source": "tatoeba",
+          "tatoebaId": 245097,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-hardly-adv",
+      "meaningVi": "hầu như không; khó mà",
+      "meaningEn": "almost not at all; only with great difficulty",
+      "ipa": "/ˈhɑːrdli/",
+      "usageNote": "\"hardly\" KHÔNG phải là trạng từ của \"hard\" (chăm chỉ). Nó mang nghĩa phủ định nên không dùng thêm \"not\".",
+      "emoji": "😮‍💨",
+      "isAbstract": true,
+      "topic": "function-words",
+      "collocations": [
+        {
+          "text": "hardly ever",
+          "vi": "hầu như không bao giờ"
+        },
+        {
+          "text": "can hardly wait",
+          "vi": "nóng lòng chờ"
+        },
+        {
+          "text": "hardly any",
+          "vi": "hầu như không có"
+        }
+      ],
+      "wordFamily": [
+        "hard (adj)"
+      ],
+      "synonyms": [
+        "barely",
+        "scarcely"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I could hardly see the traffic lights.",
+          "vi": "Mình gần như không nhìn thấy đèn giao thông.",
+          "source": "tatoeba",
+          "tatoebaId": 10536819,
+          "viSource": "ai"
+        },
+        {
+          "text": "I hardly ever speak French nowadays.",
+          "vi": "Dạo này mình hầu như không nói tiếng Pháp.",
+          "source": "tatoeba",
+          "tatoebaId": 2952100,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-member-n",
+      "meaningVi": "thành viên; hội viên",
+      "meaningEn": "a person who belongs to a group or club",
+      "ipa": "/ˈmɛmbər/",
+      "usageNote": "Hay dùng với \"member of + nhóm\": member of a club, family member. Trong gia đình thì dùng \"family member\".",
+      "emoji": "🧑‍🤝‍🧑",
+      "isAbstract": false,
+      "topic": "people",
+      "collocations": [
+        {
+          "text": "family member",
+          "vi": "thành viên gia đình"
+        },
+        {
+          "text": "member of a club",
+          "vi": "thành viên câu lạc bộ"
+        },
+        {
+          "text": "staff member",
+          "vi": "nhân viên"
+        }
+      ],
+      "wordFamily": [
+        "membership (n)"
+      ],
+      "synonyms": [
+        "participant"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Tom is a member of the choir.",
+          "vi": "Tom là thành viên của dàn hợp xướng.",
+          "source": "tatoeba",
+          "tatoebaId": 6268036,
+          "viSource": "ai"
+        },
+        {
+          "text": "My family has four members.",
+          "vi": "Nhà mình có bốn người.",
+          "source": "tatoeba",
+          "tatoebaId": 13480495,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-speaker-n",
+      "meaningVi": "người nói; diễn giả; loa",
+      "meaningEn": "a person who speaks; a device that produces sound",
+      "ipa": "/ˈspiːkər/",
+      "usageNote": "\"native speaker\" là người bản ngữ. Ngoài ra speaker còn là cái loa (Bluetooth speaker).",
+      "emoji": "🗣️",
+      "isAbstract": false,
+      "topic": "communication",
+      "collocations": [
+        {
+          "text": "native speaker",
+          "vi": "người bản ngữ"
+        },
+        {
+          "text": "English speaker",
+          "vi": "người nói tiếng Anh"
+        },
+        {
+          "text": "guest speaker",
+          "vi": "diễn giả khách mời"
+        }
+      ],
+      "wordFamily": [
+        "speak (v)",
+        "speech (n)"
+      ],
+      "synonyms": [],
+      "antonyms": [
+        "listener"
+      ],
+      "examples": [
+        {
+          "text": "She is a fluent speaker of English.",
+          "vi": "Cô ấy nói tiếng Anh rất trôi chảy.",
+          "source": "tatoeba",
+          "tatoebaId": 313036,
+          "viSource": "ai"
+        },
+        {
+          "text": "This sentence needs to be checked by a native speaker.",
+          "vi": "Câu này cần người bản xứ kiểm tra lại.",
+          "source": "tatoeba",
+          "tatoebaId": 1520374,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-lead-n",
+      "meaningVi": "chì (kim loại)",
+      "meaningEn": "a soft, heavy, gray metal",
+      "ipa": "/lɛd/",
+      "usageNote": "Chú ý phát âm: lead (kim loại) đọc /lɛd/, khác với lead (dẫn dắt) đọc /liːd/.",
+      "emoji": "🔩",
+      "isAbstract": false,
+      "topic": "science",
+      "collocations": [
+        {
+          "text": "lead pipe",
+          "vi": "ống chì"
+        },
+        {
+          "text": "lead poisoning",
+          "vi": "nhiễm độc chì"
+        }
+      ],
+      "wordFamily": [],
+      "synonyms": [],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Gold is more expensive than lead.",
+          "vi": "Vàng đắt hơn chì.",
+          "source": "tatoeba",
+          "tatoebaId": 2847993,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "Lead is metal.",
+          "vi": "Chì là kim loại.",
+          "source": "tatoeba",
+          "tatoebaId": 8916571,
+          "viSource": "tatoeba"
+        }
+      ]
+    },
+    {
+      "id": "en-issue-n",
+      "meaningVi": "vấn đề; chủ đề đang bàn",
+      "meaningEn": "a problem or an important topic people discuss",
+      "ipa": "/ˈɪʃuː/",
+      "usageNote": "Trong đời thường \"issue\" nhẹ hơn \"problem\", nghe lịch sự hơn. Hay dùng: have an issue with, deal with an issue.",
+      "emoji": "⚠️",
+      "isAbstract": true,
+      "topic": "society",
+      "collocations": [
+        {
+          "text": "deal with an issue",
+          "vi": "giải quyết vấn đề"
+        },
+        {
+          "text": "raise an issue",
+          "vi": "nêu ra vấn đề"
+        },
+        {
+          "text": "a big issue",
+          "vi": "vấn đề lớn"
+        }
+      ],
+      "wordFamily": [
+        "issue (v)"
+      ],
+      "synonyms": [
+        "problem",
+        "matter"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "We have to deal with this issue.",
+          "vi": "Chúng ta phải giải quyết vấn đề này.",
+          "source": "tatoeba",
+          "tatoebaId": 5728829,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "I care about the issue of global warming.",
+          "vi": "Mình quan tâm đến vấn đề trái đất nóng lên.",
+          "source": "tatoeba",
+          "tatoebaId": 11395320,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-extremely-adv",
+      "meaningVi": "cực kỳ; vô cùng",
+      "meaningEn": "to a very high degree",
+      "ipa": "/ɪkˈstriːmli/",
+      "usageNote": "Mạnh hơn \"very\", dùng trước tính từ: extremely hot, extremely tired. Không dùng với tính từ đã mang nghĩa cực đoan như \"huge\".",
+      "emoji": "🔥",
+      "isAbstract": true,
+      "topic": "function-words",
+      "collocations": [
+        {
+          "text": "extremely important",
+          "vi": "cực kỳ quan trọng"
+        },
+        {
+          "text": "extremely difficult",
+          "vi": "vô cùng khó"
+        },
+        {
+          "text": "extremely careful",
+          "vi": "cực kỳ cẩn thận"
+        }
+      ],
+      "wordFamily": [
+        "extreme (adj)"
+      ],
+      "synonyms": [
+        "very",
+        "really"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "The sauce is extremely spicy!",
+          "vi": "Nước sốt này cay kinh khủng!",
+          "source": "tatoeba",
+          "tatoebaId": 14031923,
+          "viSource": "ai"
+        },
+        {
+          "text": "It was extremely hot, so I took my coat off.",
+          "vi": "Trời nóng cực kỳ nên mình cởi áo khoác ra.",
+          "source": "tatoeba",
+          "tatoebaId": 37793,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-oil-n",
+      "meaningVi": "dầu (ăn); dầu mỏ",
+      "meaningEn": "a thick liquid used for cooking, fuel or machines",
+      "ipa": "/ɔɪl/",
+      "usageNote": "Danh từ không đếm được: \"some oil\", \"a bottle of oil\". Dùng cho cả dầu ăn (olive oil) lẫn dầu mỏ (oil price).",
+      "emoji": "🛢️",
+      "isAbstract": false,
+      "topic": "food-drink",
+      "collocations": [
+        {
+          "text": "olive oil",
+          "vi": "dầu ô liu"
+        },
+        {
+          "text": "cooking oil",
+          "vi": "dầu ăn"
+        },
+        {
+          "text": "oil price",
+          "vi": "giá dầu"
+        }
+      ],
+      "wordFamily": [
+        "oily (adj)"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I bought a bottle of salad oil.",
+          "vi": "Mình đã mua một chai dầu trộn salad.",
+          "source": "tatoeba",
+          "tatoebaId": 253864,
+          "viSource": "ai"
+        },
+        {
+          "text": "What about the price of oil?",
+          "vi": "Còn giá dầu thì sao?",
+          "source": "tatoeba",
+          "tatoebaId": 11267975,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-tear-n",
+      "meaningVi": "nước mắt; giọt lệ",
+      "meaningEn": "a drop of water that falls from your eye",
+      "ipa": "/tɪr/",
+      "usageNote": "Nghĩa này đọc /tɪr/ (nước mắt), khác với tear /tɛr/ (xé). Hay dùng dạng số nhiều: in tears (đang khóc).",
+      "emoji": "😢",
+      "isAbstract": false,
+      "topic": "emotions",
+      "collocations": [
+        {
+          "text": "in tears",
+          "vi": "đang khóc"
+        },
+        {
+          "text": "burst into tears",
+          "vi": "bật khóc"
+        },
+        {
+          "text": "tears of joy",
+          "vi": "nước mắt hạnh phúc"
+        }
+      ],
+      "wordFamily": [
+        "tearful (adj)"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I'm at the point of tears.",
+          "vi": "Mình sắp khóc tới nơi rồi.",
+          "source": "tatoeba",
+          "tatoebaId": 12901444,
+          "viSource": "ai"
+        },
+        {
+          "text": "Some students looked at her with tears in their eyes.",
+          "vi": "Vài học sinh nhìn cô ấy với đôi mắt đẫm lệ.",
+          "source": "tatoeba",
+          "tatoebaId": 323749,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-simple-adj",
+      "meaningVi": "đơn giản; dễ",
+      "meaningEn": "easy to understand or do; not complicated",
+      "ipa": "/ˈsɪmpl/",
+      "usageNote": "Mang nghĩa tích cực là dễ hiểu, gọn gàng. Khác với \"easy\": simple nhấn mạnh không phức tạp.",
+      "emoji": "✨",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "simple question",
+          "vi": "câu hỏi đơn giản"
+        },
+        {
+          "text": "keep it simple",
+          "vi": "cứ giữ đơn giản thôi"
+        },
+        {
+          "text": "simple plan",
+          "vi": "kế hoạch đơn giản"
+        }
+      ],
+      "wordFamily": [
+        "simply (adv)",
+        "simplify (v)",
+        "simplicity (n)"
+      ],
+      "synonyms": [
+        "easy",
+        "basic"
+      ],
+      "antonyms": [
+        "complicated",
+        "difficult"
+      ],
+      "examples": [
+        {
+          "text": "The second lesson is very simple.",
+          "vi": "Bài thứ hai rất đơn giản.",
+          "source": "tatoeba",
+          "tatoebaId": 692595,
+          "viSource": "ai"
+        },
+        {
+          "text": "Here's a simple example.",
+          "vi": "Đây là một ví dụ đơn giản.",
+          "source": "tatoeba",
+          "tatoebaId": 10930674,
+          "viSource": "tatoeba"
+        }
+      ]
+    },
+    {
+      "id": "en-crime-n",
+      "meaningVi": "tội ác; tội phạm",
+      "meaningEn": "an illegal act that can be punished by law",
+      "ipa": "/kraɪm/",
+      "usageNote": "\"a crime\" là một vụ phạm tội (đếm được); \"crime\" nói chung là tình trạng tội phạm (không đếm được).",
+      "emoji": "🚔",
+      "isAbstract": false,
+      "topic": "society",
+      "collocations": [
+        {
+          "text": "commit a crime",
+          "vi": "phạm tội"
+        },
+        {
+          "text": "crime rate",
+          "vi": "tỷ lệ tội phạm"
+        },
+        {
+          "text": "scene of the crime",
+          "vi": "hiện trường vụ án"
+        }
+      ],
+      "wordFamily": [
+        "criminal (n/adj)"
+      ],
+      "synonyms": [
+        "offense"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Tom was the victim of a crime.",
+          "vi": "Tom là nạn nhân của một vụ phạm tội.",
+          "source": "tatoeba",
+          "tatoebaId": 6297914,
+          "viSource": "ai"
+        },
+        {
+          "text": "The glove suggests that she was at the scene of the crime.",
+          "vi": "Chiếc găng tay cho thấy cô ấy đã có mặt ở hiện trường.",
+          "source": "tatoeba",
+          "tatoebaId": 11377682,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-easily-adv",
+      "meaningVi": "dễ dàng; dễ",
+      "meaningEn": "without difficulty or effort",
+      "ipa": "/ˈiːzəli/",
+      "usageNote": "Đứng sau động từ hoặc trước tính từ: get tired easily, easily the best (chắc chắn là nhất).",
+      "emoji": "😌",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "easily done",
+          "vi": "dễ làm"
+        },
+        {
+          "text": "win easily",
+          "vi": "thắng dễ dàng"
+        },
+        {
+          "text": "give up easily",
+          "vi": "bỏ cuộc dễ dàng"
+        }
+      ],
+      "wordFamily": [
+        "easy (adj)",
+        "ease (n)"
+      ],
+      "synonyms": [
+        "effortlessly"
+      ],
+      "antonyms": [
+        "with difficulty"
+      ],
+      "examples": [
+        {
+          "text": "My eyes get tired very easily.",
+          "vi": "Mắt mình rất dễ bị mỏi.",
+          "source": "tatoeba",
+          "tatoebaId": 323731,
+          "viSource": "ai"
+        },
+        {
+          "text": "I adapt easily to change.",
+          "vi": "Mình dễ thích nghi với sự thay đổi.",
+          "source": "tatoeba",
+          "tatoebaId": 13675594,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-nation-n",
+      "meaningVi": "quốc gia; dân tộc",
+      "meaningEn": "a country and its people",
+      "ipa": "/ˈneɪʃn/",
+      "usageNote": "Nhấn vào người dân và chính phủ hơn là lãnh thổ (country). Hay gặp trong tin tức: address the nation.",
+      "emoji": "🏳️",
+      "isAbstract": false,
+      "topic": "society",
+      "collocations": [
+        {
+          "text": "the whole nation",
+          "vi": "cả quốc gia"
+        },
+        {
+          "text": "address the nation",
+          "vi": "phát biểu trước toàn quốc"
+        },
+        {
+          "text": "United Nations",
+          "vi": "Liên Hợp Quốc"
+        }
+      ],
+      "wordFamily": [
+        "national (adj)",
+        "nationality (n)"
+      ],
+      "synonyms": [
+        "country"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "The hero offered his life for his nation.",
+          "vi": "Vị anh hùng đã hiến dâng cuộc đời mình cho tổ quốc.",
+          "source": "tatoeba",
+          "tatoebaId": 14026124,
+          "viSource": "ai"
+        },
+        {
+          "text": "The President will address the nation on Tuesday.",
+          "vi": "Tổng thống sẽ phát biểu trước toàn quốc vào thứ Ba.",
+          "source": "tatoeba",
+          "tatoebaId": 11273447,
+          "viSource": "tatoeba"
+        }
+      ]
+    },
+    {
+      "id": "en-lawyer-n",
+      "meaningVi": "luật sư",
+      "meaningEn": "a person whose job is to give legal advice",
+      "ipa": "/ˈlɔːjər/",
+      "usageNote": "Từ thông dụng chỉ luật sư nói chung. Hay dùng: hire a lawyer, talk to a lawyer.",
+      "emoji": "⚖️",
+      "isAbstract": false,
+      "topic": "work",
+      "collocations": [
+        {
+          "text": "hire a lawyer",
+          "vi": "thuê luật sư"
+        },
+        {
+          "text": "defense lawyer",
+          "vi": "luật sư bào chữa"
+        },
+        {
+          "text": "talk to a lawyer",
+          "vi": "nói chuyện với luật sư"
+        }
+      ],
+      "wordFamily": [
+        "law (n)",
+        "legal (adj)"
+      ],
+      "synonyms": [
+        "attorney"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "His son wants to be a lawyer.",
+          "vi": "Con trai ông ấy muốn làm luật sư.",
+          "source": "tatoeba",
+          "tatoebaId": 287062,
+          "viSource": "ai"
+        },
+        {
+          "text": "I may need a lawyer.",
+          "vi": "Có thể mình sẽ cần một luật sư.",
+          "source": "tatoeba",
+          "tatoebaId": 3374738,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-record-v",
+      "meaningVi": "ghi lại; thu âm; quay lại",
+      "meaningEn": "to save sound, video or information so you can use it later",
+      "ipa": "/rɪˈkɔːrd/",
+      "usageNote": "Động từ nhấn âm 2 /rɪˈkɔːrd/, còn danh từ record nhấn âm 1 /ˈrɛkərd/. Dùng cho thu âm, quay video, ghi chép.",
+      "emoji": "🎙️",
+      "isAbstract": false,
+      "topic": "technology",
+      "collocations": [
+        {
+          "text": "record a video",
+          "vi": "quay video"
+        },
+        {
+          "text": "record a song",
+          "vi": "thu âm bài hát"
+        },
+        {
+          "text": "record the meeting",
+          "vi": "ghi lại cuộc họp"
+        }
+      ],
+      "wordFamily": [
+        "record (n)",
+        "recording (n)",
+        "recorder (n)"
+      ],
+      "synonyms": [
+        "tape"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I recorded this video yesterday.",
+          "vi": "Hôm qua mình đã quay video này.",
+          "source": "tatoeba",
+          "tatoebaId": 13740647,
+          "viSource": "ai"
+        },
+        {
+          "text": "The whole tape was recorded in one session.",
+          "vi": "Cả cuộn băng được thu trong một lần.",
+          "source": "tatoeba",
+          "tatoebaId": 11260605,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-wedding-n",
+      "meaningVi": "đám cưới; lễ cưới",
+      "meaningEn": "a ceremony where two people get married",
+      "ipa": "/ˈwɛdɪŋ/",
+      "usageNote": "Chỉ buổi lễ/đám cưới. Hay nói: go to a wedding, wedding dress, wedding invitation.",
+      "emoji": "💒",
+      "isAbstract": false,
+      "topic": "family",
+      "collocations": [
+        {
+          "text": "wedding dress",
+          "vi": "váy cưới"
+        },
+        {
+          "text": "wedding ceremony",
+          "vi": "lễ cưới"
+        },
+        {
+          "text": "go to a wedding",
+          "vi": "đi dự đám cưới"
+        }
+      ],
+      "wordFamily": [
+        "wed (v)"
+      ],
+      "synonyms": [
+        "marriage ceremony"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I didn't want to go to your wedding.",
+          "vi": "Lúc đó mình không muốn đi dự đám cưới của bạn.",
+          "source": "tatoeba",
+          "tatoebaId": 1887206,
+          "viSource": "ai"
+        },
+        {
+          "text": "The bride is wearing a white wedding dress.",
+          "vi": "Cô dâu đang mặc váy cưới màu trắng.",
+          "source": "tatoeba",
+          "tatoebaId": 11276065,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-impress-v",
+      "meaningVi": "gây ấn tượng; làm cho khâm phục",
+      "meaningEn": "to make someone feel admiration or respect",
+      "ipa": "/ɪmˈprɛs/",
+      "usageNote": "Hay dùng bị động: \"I'm impressed\" (mình thấy ấn tượng). Người gây ấn tượng dùng impress, người cảm nhận dùng impressed.",
+      "emoji": "🤩",
+      "isAbstract": true,
+      "topic": "emotions",
+      "collocations": [
+        {
+          "text": "impress someone",
+          "vi": "gây ấn tượng với ai"
+        },
+        {
+          "text": "be impressed by",
+          "vi": "bị ấn tượng bởi"
+        },
+        {
+          "text": "impress the boss",
+          "vi": "gây ấn tượng với sếp"
+        }
+      ],
+      "wordFamily": [
+        "impression (n)",
+        "impressive (adj)",
+        "impressed (adj)"
+      ],
+      "synonyms": [
+        "amaze"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "How am I going to impress Tom?",
+          "vi": "Làm sao để mình gây ấn tượng với Tom đây?",
+          "source": "tatoeba",
+          "tatoebaId": 3448857,
+          "viSource": "ai"
+        },
+        {
+          "text": "I'm very impressed.",
+          "vi": "Mình rất ấn tượng.",
+          "source": "tatoeba",
+          "tatoebaId": 2173911,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-interest-n",
+      "meaningVi": "sự quan tâm; sở thích; tiền lãi",
+      "meaningEn": "a feeling of wanting to know more; a hobby; money paid on savings or loans",
+      "ipa": "/ˈɪntrəst/",
+      "usageNote": "Dùng \"interest in\" (không phải \"interest about\"): an interest in music. Còn có nghĩa là tiền lãi ngân hàng.",
+      "emoji": "🤔",
+      "isAbstract": true,
+      "topic": "emotions",
+      "collocations": [
+        {
+          "text": "interest in",
+          "vi": "quan tâm đến"
+        },
+        {
+          "text": "lose interest",
+          "vi": "mất hứng thú"
+        },
+        {
+          "text": "interest rate",
+          "vi": "lãi suất"
+        }
+      ],
+      "wordFamily": [
+        "interest (v)",
+        "interesting (adj)",
+        "interested (adj)"
+      ],
+      "synonyms": [
+        "curiosity"
+      ],
+      "antonyms": [
+        "boredom"
+      ],
+      "examples": [
+        {
+          "text": "I have no interest in politics.",
+          "vi": "Mình không quan tâm đến chính trị.",
+          "source": "tatoeba",
+          "tatoebaId": 2360150,
+          "viSource": "ai"
+        },
+        {
+          "text": "Before coming to Berlin, I had very little interest in German history.",
+          "vi": "Trước khi đến Berlin, mình gần như không hứng thú gì với lịch sử Đức.",
+          "source": "tatoeba",
+          "tatoebaId": 3129230,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-success-n",
+      "meaningVi": "sự thành công; thành tựu",
+      "meaningEn": "the achievement of what you wanted to do",
+      "ipa": "/səkˈsɛs/",
+      "usageNote": "Danh từ; tính từ là successful, động từ là succeed. Thường nói \"success in/at\" hoặc \"a success\" (một thành công).",
+      "emoji": "🏆",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "achieve success",
+          "vi": "đạt được thành công"
+        },
+        {
+          "text": "key to success",
+          "vi": "chìa khóa thành công"
+        },
+        {
+          "text": "great success",
+          "vi": "thành công lớn"
+        }
+      ],
+      "wordFamily": [
+        "succeed (v)",
+        "successful (adj)",
+        "successfully (adv)"
+      ],
+      "synonyms": [
+        "achievement"
+      ],
+      "antonyms": [
+        "failure"
+      ],
+      "examples": [
+        {
+          "text": "His success was largely due to hard work.",
+          "vi": "Thành công của anh ấy phần lớn là nhờ làm việc chăm chỉ.",
+          "source": "tatoeba",
+          "tatoebaId": 11260603,
+          "viSource": "ai"
+        },
+        {
+          "text": "Let's drink to his success.",
+          "vi": "Cùng nâng ly chúc mừng thành công của anh ấy nào.",
+          "source": "tatoeba",
+          "tatoebaId": 286946,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-mosque-n",
+      "meaningVi": "nhà thờ Hồi giáo",
+      "meaningEn": "a building where Muslims go to pray",
+      "ipa": "/mɑːsk/",
+      "usageNote": "Đừng dịch là \"nhà thờ\" (church là nhà thờ Thiên Chúa giáo). Mosque là nơi cầu nguyện của người Hồi giáo.",
+      "emoji": "🕌",
+      "isAbstract": false,
+      "topic": "places",
+      "collocations": [
+        {
+          "text": "go to the mosque",
+          "vi": "đến nhà thờ Hồi giáo"
+        },
+        {
+          "text": "visit a mosque",
+          "vi": "tham quan nhà thờ Hồi giáo"
+        }
+      ],
+      "wordFamily": [],
+      "synonyms": [],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "He decided to go to the mosque.",
+          "vi": "Anh ấy quyết định đến nhà thờ Hồi giáo.",
+          "source": "tatoeba",
+          "tatoebaId": 8230724,
+          "viSource": "ai"
+        },
+        {
+          "text": "The mosque is very old and beautiful.",
+          "vi": "Nhà thờ Hồi giáo này rất cổ kính và đẹp.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    }
+  ]
+}

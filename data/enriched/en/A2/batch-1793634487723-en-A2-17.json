@@ -1,0 +1,1242 @@
+{
+  "model": "claude-sonnet-5-5",
+  "createdAt": "2026-11-02T15:48:07.723Z",
+  "usage": {
+    "input": 6335,
+    "output": 10212,
+    "cacheRead": 2265,
+    "cacheWrite": 0
+  },
+  "items": [
+    {
+      "id": "en-medical-adj",
+      "meaningVi": "thuộc về y học; y tế",
+      "meaningEn": "related to medicine and the treatment of illness",
+      "ipa": "/ˈmedɪkəl/",
+      "usageNote": "Chỉ đứng trước danh từ: medical care, medical school. Đừng nhầm với 'medicine' (thuốc, ngành y).",
+      "emoji": "🩺",
+      "isAbstract": false,
+      "topic": "body-health",
+      "collocations": [
+        {
+          "text": "medical treatment",
+          "vi": "điều trị y tế"
+        },
+        {
+          "text": "medical school",
+          "vi": "trường y"
+        },
+        {
+          "text": "medical team",
+          "vi": "đội ngũ y tế"
+        },
+        {
+          "text": "medical insurance",
+          "vi": "bảo hiểm y tế"
+        }
+      ],
+      "wordFamily": [
+        "medicine (n)",
+        "medically (adv)",
+        "medic (n)"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "The dog received medical treatment.",
+          "vi": "Con chó đã được điều trị y tế.",
+          "source": "tatoeba",
+          "tatoebaId": 13813516,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "I need to get a medical check-up.",
+          "vi": "Mình cần đi khám sức khỏe tổng quát.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-express-n",
+      "meaningVi": "tàu tốc hành; dịch vụ chuyển phát nhanh",
+      "meaningEn": "a fast train or bus, or a fast delivery service",
+      "ipa": "/ɪkˈspres/",
+      "usageNote": "Danh từ 'express' thường chỉ tàu/xe tốc hành hoặc giao hàng nhanh; khác với động từ 'express' (bày tỏ). Hay gặp trong 'express train', 'express delivery'.",
+      "emoji": "🚄",
+      "isAbstract": false,
+      "topic": "travel-transport",
+      "collocations": [
+        {
+          "text": "express train",
+          "vi": "tàu tốc hành"
+        },
+        {
+          "text": "express delivery",
+          "vi": "giao hàng nhanh"
+        },
+        {
+          "text": "by express",
+          "vi": "bằng chuyển phát nhanh"
+        }
+      ],
+      "wordFamily": [
+        "express (adj)",
+        "express (v)",
+        "expressly (adv)"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "We took the express to Hanoi.",
+          "vi": "Tụi mình đi tàu tốc hành ra Hà Nội.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "I sent the package by express.",
+          "vi": "Mình gửi bưu kiện bằng chuyển phát nhanh.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-track-n",
+      "meaningVi": "đường mòn; đường ray; đường đua",
+      "meaningEn": "a path, a railway line, or a racing course",
+      "ipa": "/træk/",
+      "usageNote": "Hay gặp trong thành ngữ: on track (đúng hướng), lose track of (quên mất, không theo dõi được). Cũng chỉ một bài hát trong album.",
+      "emoji": "🛤️",
+      "isAbstract": false,
+      "topic": "travel-transport",
+      "collocations": [
+        {
+          "text": "railway track",
+          "vi": "đường ray"
+        },
+        {
+          "text": "on the right track",
+          "vi": "đi đúng hướng"
+        },
+        {
+          "text": "lose track of time",
+          "vi": "quên mất thời gian"
+        },
+        {
+          "text": "race track",
+          "vi": "đường đua"
+        }
+      ],
+      "wordFamily": [
+        "track (v)",
+        "tracker (n)",
+        "tracking (n)"
+      ],
+      "synonyms": [
+        "path",
+        "trail"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I think this project is moving on the right track.",
+          "vi": "Mình thấy dự án này đang đi đúng hướng.",
+          "source": "tatoeba",
+          "tatoebaId": 60558,
+          "viSource": "ai"
+        },
+        {
+          "text": "I was supposed to phone him today, but I lost track of time.",
+          "vi": "Lẽ ra hôm nay mình phải gọi cho anh ấy, nhưng mình quên mất thời gian.",
+          "source": "tatoeba",
+          "tatoebaId": 13512059,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-beg-v",
+      "meaningVi": "van xin; cầu xin",
+      "meaningEn": "to ask for something in an urgent, emotional way",
+      "ipa": "/beg/",
+      "usageNote": "'I beg your pardon?' là cách lịch sự để nhờ người khác nhắc lại. Cấu trúc: beg someone to do something.",
+      "emoji": "🙏",
+      "isAbstract": false,
+      "topic": "communication",
+      "collocations": [
+        {
+          "text": "beg for help",
+          "vi": "van xin sự giúp đỡ"
+        },
+        {
+          "text": "beg for money",
+          "vi": "xin tiền"
+        },
+        {
+          "text": "I beg your pardon",
+          "vi": "xin lỗi, anh nói gì ạ?"
+        }
+      ],
+      "wordFamily": [
+        "beggar (n)"
+      ],
+      "synonyms": [
+        "plead",
+        "implore"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Tom begged Mary not to say anything.",
+          "vi": "Tom van xin Mary đừng nói gì cả.",
+          "source": "tatoeba",
+          "tatoebaId": 5012758,
+          "viSource": "ai"
+        },
+        {
+          "text": "I beg your pardon?",
+          "vi": "Xin lỗi, anh/chị có thể nói lại được không ạ?",
+          "source": "tatoeba",
+          "tatoebaId": 24940,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-favor-n",
+      "meaningVi": "việc giúp đỡ; ân huệ; sự ưu ái",
+      "meaningEn": "a kind act you do to help someone",
+      "ipa": "/ˈfeɪvər/",
+      "usageNote": "Dùng 'do someone a favor' hoặc 'ask a favor' để nhờ vả. Anh-Anh viết 'favour'.",
+      "emoji": "🤝",
+      "isAbstract": true,
+      "topic": "communication",
+      "collocations": [
+        {
+          "text": "do me a favor",
+          "vi": "giúp mình một việc"
+        },
+        {
+          "text": "ask a favor",
+          "vi": "nhờ một việc"
+        },
+        {
+          "text": "in favor of",
+          "vi": "ủng hộ"
+        },
+        {
+          "text": "return the favor",
+          "vi": "đền đáp lại"
+        }
+      ],
+      "wordFamily": [
+        "favorite (adj)",
+        "favorable (adj)",
+        "favor (v)"
+      ],
+      "synonyms": [
+        "service",
+        "kindness"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Can you do me a favor?",
+          "vi": "Bạn giúp mình một việc được không?",
+          "source": "tatoeba",
+          "tatoebaId": 1675186,
+          "viSource": "ai"
+        },
+        {
+          "text": "I want to ask you a big favor.",
+          "vi": "Mình muốn nhờ bạn một việc lớn.",
+          "source": "tatoeba",
+          "tatoebaId": 272501,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-bury-v",
+      "meaningVi": "chôn; chôn cất; vùi",
+      "meaningEn": "to put something in the ground and cover it",
+      "ipa": "/ˈberi/",
+      "usageNote": "Phát âm 'bury' giống 'berry', không giống 'bu-ry'. Dùng cả cho chôn người, chôn đồ vật.",
+      "emoji": "⚰️",
+      "isAbstract": false,
+      "topic": "society",
+      "collocations": [
+        {
+          "text": "bury a body",
+          "vi": "chôn thi thể"
+        },
+        {
+          "text": "buried treasure",
+          "vi": "kho báu bị chôn"
+        },
+        {
+          "text": "bury your face in",
+          "vi": "vùi mặt vào"
+        }
+      ],
+      "wordFamily": [
+        "burial (n)",
+        "buried (adj)"
+      ],
+      "synonyms": [
+        "hide"
+      ],
+      "antonyms": [
+        "dig up"
+      ],
+      "examples": [
+        {
+          "text": "Where was Michael Jackson buried?",
+          "vi": "Michael Jackson được chôn cất ở đâu vậy?",
+          "source": "tatoeba",
+          "tatoebaId": 1837533,
+          "viSource": "ai"
+        },
+        {
+          "text": "Squirrels bury nuts.",
+          "vi": "Sóc hay chôn hạt.",
+          "source": "tatoeba",
+          "tatoebaId": 10471427,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-explore-v",
+      "meaningVi": "khám phá; thăm dò",
+      "meaningEn": "to travel around or study a place or idea to learn about it",
+      "ipa": "/ɪkˈsplɔːr/",
+      "usageNote": "Dùng cho cả địa điểm lẫn ý tưởng: explore a city, explore options. Danh từ là 'exploration'.",
+      "emoji": "🧭",
+      "isAbstract": false,
+      "topic": "travel-transport",
+      "collocations": [
+        {
+          "text": "explore a city",
+          "vi": "khám phá một thành phố"
+        },
+        {
+          "text": "explore options",
+          "vi": "tìm hiểu các lựa chọn"
+        },
+        {
+          "text": "explore the world",
+          "vi": "khám phá thế giới"
+        }
+      ],
+      "wordFamily": [
+        "explorer (n)",
+        "exploration (n)",
+        "exploratory (adj)"
+      ],
+      "synonyms": [
+        "discover"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I want to explore the old town tomorrow.",
+          "vi": "Mai mình muốn đi khám phá khu phố cổ.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "Let's explore other options first.",
+          "vi": "Mình tìm hiểu các lựa chọn khác trước đã nhé.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-wave-n",
+      "meaningVi": "sóng (biển); đợt (nhiệt, lạnh)",
+      "meaningEn": "a moving line of water, or a sudden increase of something",
+      "ipa": "/weɪv/",
+      "usageNote": "'Wave' là sóng biển và cũng là 'đợt': heat wave (đợt nóng). Đừng nhầm với động từ 'wave' (vẫy tay).",
+      "emoji": "🌊",
+      "isAbstract": false,
+      "topic": "nature-weather",
+      "collocations": [
+        {
+          "text": "heat wave",
+          "vi": "đợt nắng nóng"
+        },
+        {
+          "text": "big waves",
+          "vi": "sóng lớn"
+        },
+        {
+          "text": "a wave of",
+          "vi": "một làn sóng"
+        }
+      ],
+      "wordFamily": [
+        "wave (v)",
+        "wavy (adj)"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "The waves were huge at the beach today.",
+          "vi": "Hôm nay sóng ở bãi biển lớn lắm.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "A heat wave is coming this week.",
+          "vi": "Tuần này sắp có đợt nắng nóng đấy.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-thirsty-adj",
+      "meaningVi": "khát nước",
+      "meaningEn": "wanting or needing to drink something",
+      "ipa": "/ˈθɜːrsti/",
+      "usageNote": "Dùng 'be thirsty', không dùng 'have thirsty'. Âm /θ/ đặt lưỡi giữa hai hàm răng.",
+      "emoji": "🥤",
+      "isAbstract": false,
+      "topic": "body-health",
+      "collocations": [
+        {
+          "text": "feel thirsty",
+          "vi": "thấy khát"
+        },
+        {
+          "text": "really thirsty",
+          "vi": "khát lắm"
+        },
+        {
+          "text": "thirsty work",
+          "vi": "việc làm người ta khát"
+        }
+      ],
+      "wordFamily": [
+        "thirst (n)",
+        "thirstily (adv)"
+      ],
+      "synonyms": [],
+      "antonyms": [
+        "hungry"
+      ],
+      "examples": [
+        {
+          "text": "\"Are you thirsty?\" \"Yes, I am.\"",
+          "vi": "\"Bạn khát không?\" \"Có.\"",
+          "source": "tatoeba",
+          "tatoebaId": 6607987,
+          "viSource": "ai"
+        },
+        {
+          "text": "Right now I'm not thirsty.",
+          "vi": "Giờ mình không khát.",
+          "source": "tatoeba",
+          "tatoebaId": 5069682,
+          "viSource": "tatoeba"
+        }
+      ]
+    },
+    {
+      "id": "en-citizen-n",
+      "meaningVi": "công dân; người dân",
+      "meaningEn": "a person who legally belongs to a country or city",
+      "ipa": "/ˈsɪtɪzən/",
+      "usageNote": "Chỉ người có quốc tịch: a Vietnamese citizen. Khác 'resident' (người cư trú) không nhất thiết có quốc tịch.",
+      "emoji": "🪪",
+      "isAbstract": false,
+      "topic": "society",
+      "collocations": [
+        {
+          "text": "a US citizen",
+          "vi": "công dân Mỹ"
+        },
+        {
+          "text": "senior citizen",
+          "vi": "người cao tuổi"
+        },
+        {
+          "text": "ordinary citizens",
+          "vi": "người dân thường"
+        }
+      ],
+      "wordFamily": [
+        "citizenship (n)"
+      ],
+      "synonyms": [
+        "national"
+      ],
+      "antonyms": [
+        "foreigner"
+      ],
+      "examples": [
+        {
+          "text": "Alvaro is a Cuban citizen.",
+          "vi": "Alvaro là công dân Cuba.",
+          "source": "tatoeba",
+          "tatoebaId": 7840877,
+          "viSource": "ai"
+        },
+        {
+          "text": "My grandfather is a senior citizen.",
+          "vi": "Ông của mình là người cao tuổi.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-compare-v",
+      "meaningVi": "so sánh",
+      "meaningEn": "to look at things to see how they are similar or different",
+      "ipa": "/kəmˈper/",
+      "usageNote": "Dùng 'compare A with B' hoặc 'compare A to B'. 'Compared to/with' nghĩa là 'so với'.",
+      "emoji": "⚖️",
+      "isAbstract": false,
+      "topic": "communication",
+      "collocations": [
+        {
+          "text": "compare prices",
+          "vi": "so sánh giá"
+        },
+        {
+          "text": "compare with",
+          "vi": "so sánh với"
+        },
+        {
+          "text": "compared to",
+          "vi": "so với"
+        }
+      ],
+      "wordFamily": [
+        "comparison (n)",
+        "comparable (adj)",
+        "comparative (adj)"
+      ],
+      "synonyms": [
+        "contrast"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Don't compare me to Tom, please.",
+          "vi": "Làm ơn đừng so sánh mình với Tom.",
+          "source": "tatoeba",
+          "tatoebaId": 8943578,
+          "viSource": "ai"
+        },
+        {
+          "text": "Compared with yours, my car is small.",
+          "vi": "So với xe của bạn thì xe mình nhỏ hơn.",
+          "source": "tatoeba",
+          "tatoebaId": 17084,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-schedule-n",
+      "meaningVi": "lịch trình; thời khóa biểu",
+      "meaningEn": "a plan of times when things will happen",
+      "ipa": "/ˈskedʒuːl/",
+      "usageNote": "Anh-Mỹ đọc 'sked-jool'. Hay dùng: on schedule (đúng giờ), behind schedule (trễ so với kế hoạch).",
+      "emoji": "📅",
+      "isAbstract": false,
+      "topic": "time",
+      "collocations": [
+        {
+          "text": "busy schedule",
+          "vi": "lịch trình bận rộn"
+        },
+        {
+          "text": "ahead of schedule",
+          "vi": "sớm hơn kế hoạch"
+        },
+        {
+          "text": "behind schedule",
+          "vi": "trễ so với kế hoạch"
+        },
+        {
+          "text": "class schedule",
+          "vi": "lịch học"
+        }
+      ],
+      "wordFamily": [
+        "schedule (v)",
+        "scheduled (adj)"
+      ],
+      "synonyms": [
+        "timetable",
+        "plan"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I can't change my schedule.",
+          "vi": "Mình không thể đổi lịch được.",
+          "source": "tatoeba",
+          "tatoebaId": 6266763,
+          "viSource": "ai"
+        },
+        {
+          "text": "Let me check their class schedule.",
+          "vi": "Để mình xem lịch học của họ.",
+          "source": "tatoeba",
+          "tatoebaId": 11277752,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-bother-v",
+      "meaningVi": "làm phiền; quấy rầy; bận tâm",
+      "meaningEn": "to annoy or disturb someone, or to make an effort",
+      "ipa": "/ˈbɑːðər/",
+      "usageNote": "'Sorry to bother you' là câu lịch sự khi nhờ vả. 'Don't bother' nghĩa là 'khỏi cần đâu'.",
+      "emoji": "😣",
+      "isAbstract": false,
+      "topic": "communication",
+      "collocations": [
+        {
+          "text": "sorry to bother you",
+          "vi": "xin lỗi đã làm phiền"
+        },
+        {
+          "text": "don't bother",
+          "vi": "khỏi cần mất công"
+        },
+        {
+          "text": "bother to do",
+          "vi": "chịu khó làm"
+        }
+      ],
+      "wordFamily": [
+        "bothered (adj)",
+        "bothersome (adj)"
+      ],
+      "synonyms": [
+        "annoy",
+        "disturb"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "She says that doesn't bother her.",
+          "vi": "Cô ấy nói chuyện đó không làm phiền cô ấy.",
+          "source": "tatoeba",
+          "tatoebaId": 7383999,
+          "viSource": "ai"
+        },
+        {
+          "text": "The fly kept bothering us during our meal.",
+          "vi": "Con ruồi cứ quấy rầy tụi mình suốt bữa ăn.",
+          "source": "tatoeba",
+          "tatoebaId": 11352187,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-final-n",
+      "meaningVi": "trận chung kết; kỳ thi cuối kỳ",
+      "meaningEn": "the last game in a competition, or a last exam",
+      "ipa": "/ˈfaɪnəl/",
+      "usageNote": "Là danh từ khi chỉ trận chung kết hoặc bài thi cuối kỳ, thường dùng số nhiều: 'finals'. Dạng tính từ nghĩa là 'cuối cùng'.",
+      "emoji": "🏆",
+      "isAbstract": false,
+      "topic": "sports-hobbies",
+      "collocations": [
+        {
+          "text": "reach the final",
+          "vi": "vào chung kết"
+        },
+        {
+          "text": "World Cup final",
+          "vi": "chung kết World Cup"
+        },
+        {
+          "text": "final exams",
+          "vi": "kỳ thi cuối kỳ"
+        }
+      ],
+      "wordFamily": [
+        "final (adj)",
+        "finally (adv)",
+        "finalist (n)"
+      ],
+      "synonyms": [],
+      "antonyms": [
+        "semifinal"
+      ],
+      "examples": [
+        {
+          "text": "Our team made it to the final!",
+          "vi": "Đội mình vào được chung kết rồi!",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "I have my finals next week.",
+          "vi": "Tuần sau mình thi cuối kỳ.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-quality-n",
+      "meaningVi": "chất lượng; phẩm chất",
+      "meaningEn": "how good or bad something is; a personal characteristic",
+      "ipa": "/ˈkwɑːləti/",
+      "usageNote": "Là danh từ không đếm được khi nói 'chất lượng'; đếm được khi nói 'phẩm chất'. Đừng nhầm với tính từ 'quality' (chất lượng cao).",
+      "emoji": "⭐",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "high quality",
+          "vi": "chất lượng cao"
+        },
+        {
+          "text": "quality of life",
+          "vi": "chất lượng cuộc sống"
+        },
+        {
+          "text": "sound quality",
+          "vi": "chất lượng âm thanh"
+        },
+        {
+          "text": "good qualities",
+          "vi": "phẩm chất tốt"
+        }
+      ],
+      "wordFamily": [
+        "qualify (v)",
+        "qualified (adj)"
+      ],
+      "synonyms": [
+        "standard"
+      ],
+      "antonyms": [
+        "quantity"
+      ],
+      "examples": [
+        {
+          "text": "Sound quality matters.",
+          "vi": "Chất lượng âm thanh rất quan trọng.",
+          "source": "tatoeba",
+          "tatoebaId": 5748217,
+          "viSource": "ai"
+        },
+        {
+          "text": "I put quantity after quality.",
+          "vi": "Mình đặt số lượng sau chất lượng.",
+          "source": "tatoeba",
+          "tatoebaId": 262239,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-plate-n",
+      "meaningVi": "cái đĩa; đĩa thức ăn",
+      "meaningEn": "a flat dish used for eating food from",
+      "ipa": "/pleɪt/",
+      "usageNote": "'Plate' là đĩa phẳng để ăn, còn 'dish' rộng hơn, gồm cả món ăn. Hay nói 'a plate of' (một đĩa).",
+      "emoji": "🍽️",
+      "isAbstract": false,
+      "topic": "home",
+      "collocations": [
+        {
+          "text": "a plate of",
+          "vi": "một đĩa"
+        },
+        {
+          "text": "paper plate",
+          "vi": "đĩa giấy"
+        },
+        {
+          "text": "dinner plate",
+          "vi": "đĩa ăn"
+        },
+        {
+          "text": "wash the plates",
+          "vi": "rửa đĩa"
+        }
+      ],
+      "wordFamily": [
+        "plated (adj)"
+      ],
+      "synonyms": [
+        "dish"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Who broke the plate?",
+          "vi": "Ai làm vỡ cái đĩa vậy?",
+          "source": "tatoeba",
+          "tatoebaId": 5401661,
+          "viSource": "ai"
+        },
+        {
+          "text": "Please put a plate on the table.",
+          "vi": "Bạn đặt giúp mình một cái đĩa lên bàn nhé.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-thief-n",
+      "meaningVi": "kẻ trộm; tên trộm",
+      "meaningEn": "a person who steals things",
+      "ipa": "/θiːf/",
+      "usageNote": "Số nhiều bất quy tắc: thief → thieves. Khác 'robber' (cướp, dùng vũ lực) và 'burglar' (trộm đột nhập nhà).",
+      "emoji": "🦹",
+      "isAbstract": false,
+      "topic": "society",
+      "collocations": [
+        {
+          "text": "catch a thief",
+          "vi": "bắt trộm"
+        },
+        {
+          "text": "a car thief",
+          "vi": "kẻ trộm xe"
+        },
+        {
+          "text": "a thief broke in",
+          "vi": "trộm đột nhập"
+        }
+      ],
+      "wordFamily": [
+        "thieves (n)",
+        "theft (n)",
+        "steal (v)"
+      ],
+      "synonyms": [
+        "robber",
+        "burglar"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Yesterday, a thief entered the house.",
+          "vi": "Hôm qua có tên trộm đột nhập vào nhà.",
+          "source": "tatoeba",
+          "tatoebaId": 244393,
+          "viSource": "ai"
+        },
+        {
+          "text": "The policeman is running to catch the thief.",
+          "vi": "Anh cảnh sát đang chạy đuổi theo tên trộm.",
+          "source": "tatoeba",
+          "tatoebaId": 11328435,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-credit-n",
+      "meaningVi": "tín dụng; sự tin tưởng; công trạng",
+      "meaningEn": "a way of buying now and paying later; praise for something",
+      "ipa": "/ˈkredɪt/",
+      "usageNote": "Hay gặp nhất trong 'credit card' (thẻ tín dụng). 'Give someone credit' nghĩa là ghi nhận công lao của ai.",
+      "emoji": "💳",
+      "isAbstract": false,
+      "topic": "shopping-money",
+      "collocations": [
+        {
+          "text": "credit card",
+          "vi": "thẻ tín dụng"
+        },
+        {
+          "text": "on credit",
+          "vi": "mua chịu"
+        },
+        {
+          "text": "give credit to",
+          "vi": "ghi nhận công lao"
+        }
+      ],
+      "wordFamily": [
+        "credit (v)",
+        "creditor (n)",
+        "incredible (adj)"
+      ],
+      "synonyms": [],
+      "antonyms": [
+        "debt"
+      ],
+      "examples": [
+        {
+          "text": "I'd like to pay with a credit card.",
+          "vi": "Mình muốn thanh toán bằng thẻ tín dụng.",
+          "source": "tatoeba",
+          "tatoebaId": 10286261,
+          "viSource": "ai"
+        },
+        {
+          "text": "You should get credit for your hard work.",
+          "vi": "Bạn xứng đáng được ghi nhận vì đã làm việc chăm chỉ.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-admire-v",
+      "meaningVi": "ngưỡng mộ; khâm phục; chiêm ngưỡng",
+      "meaningEn": "to respect and like someone or something very much",
+      "ipa": "/ədˈmaɪər/",
+      "usageNote": "Dùng 'admire someone for something': ngưỡng mộ ai vì điều gì. Còn có nghĩa ngắm nhìn một cách thích thú.",
+      "emoji": "🤩",
+      "isAbstract": false,
+      "topic": "emotions",
+      "collocations": [
+        {
+          "text": "admire someone for",
+          "vi": "ngưỡng mộ ai vì"
+        },
+        {
+          "text": "admire the view",
+          "vi": "ngắm cảnh"
+        },
+        {
+          "text": "greatly admire",
+          "vi": "rất khâm phục"
+        }
+      ],
+      "wordFamily": [
+        "admiration (n)",
+        "admirable (adj)",
+        "admirer (n)"
+      ],
+      "synonyms": [
+        "respect"
+      ],
+      "antonyms": [
+        "despise"
+      ],
+      "examples": [
+        {
+          "text": "I admire you.",
+          "vi": "Mình rất ngưỡng mộ bạn.",
+          "source": "tatoeba",
+          "tatoebaId": 68937,
+          "viSource": "ai"
+        },
+        {
+          "text": "They admired the fine view from the hill.",
+          "vi": "Họ ngắm cảnh đẹp từ trên đồi.",
+          "source": "tatoeba",
+          "tatoebaId": 305334,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-journey-n",
+      "meaningVi": "chuyến đi; hành trình",
+      "meaningEn": "an act of traveling from one place to another",
+      "ipa": "/ˈdʒɜːrni/",
+      "usageNote": "'Journey' thường là chuyến đi dài; 'trip' là chuyến đi nói chung (có đi và về). Cũng dùng ẩn dụ: a journey of learning.",
+      "emoji": "🧳",
+      "isAbstract": false,
+      "topic": "travel-transport",
+      "collocations": [
+        {
+          "text": "a long journey",
+          "vi": "một chuyến đi dài"
+        },
+        {
+          "text": "safe journey",
+          "vi": "chúc đi bình an"
+        },
+        {
+          "text": "journey home",
+          "vi": "hành trình về nhà"
+        }
+      ],
+      "wordFamily": [
+        "journey (v)"
+      ],
+      "synonyms": [
+        "trip",
+        "voyage"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Is she equal to a long journey?",
+          "vi": "Cô ấy có đủ sức đi một chuyến dài không?",
+          "source": "tatoeba",
+          "tatoebaId": 315871,
+          "viSource": "ai"
+        },
+        {
+          "text": "The journey home took three hours.",
+          "vi": "Chuyến về nhà mất ba tiếng.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-military-adj",
+      "meaningVi": "thuộc quân đội; quân sự",
+      "meaningEn": "related to soldiers or the armed forces",
+      "ipa": "/ˈmɪləteri/",
+      "usageNote": "Thường đứng trước danh từ: military service, military base. Đừng nhầm với 'militant' (hiếu chiến).",
+      "emoji": "🪖",
+      "isAbstract": false,
+      "topic": "society",
+      "collocations": [
+        {
+          "text": "military service",
+          "vi": "nghĩa vụ quân sự"
+        },
+        {
+          "text": "military base",
+          "vi": "căn cứ quân sự"
+        },
+        {
+          "text": "military force",
+          "vi": "lực lượng quân sự"
+        }
+      ],
+      "wordFamily": [
+        "military (n)",
+        "militarily (adv)"
+      ],
+      "synonyms": [
+        "army"
+      ],
+      "antonyms": [
+        "civilian"
+      ],
+      "examples": [
+        {
+          "text": "What a nice military parade!",
+          "vi": "Buổi diễu binh đẹp quá!",
+          "source": "tatoeba",
+          "tatoebaId": 13714284,
+          "viSource": "ai"
+        },
+        {
+          "text": "My brother is doing his military service.",
+          "vi": "Anh trai mình đang đi nghĩa vụ quân sự.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-bite-n",
+      "meaningVi": "vết cắn; miếng cắn; một miếng (ăn)",
+      "meaningEn": "a wound from teeth, or a small amount of food",
+      "ipa": "/baɪt/",
+      "usageNote": "'Have a bite' nghĩa là ăn nhẹ một chút. 'Mosquito bite' là vết muỗi đốt.",
+      "emoji": "🦟",
+      "isAbstract": false,
+      "topic": "food-drink",
+      "collocations": [
+        {
+          "text": "mosquito bite",
+          "vi": "vết muỗi đốt"
+        },
+        {
+          "text": "take a bite",
+          "vi": "cắn một miếng"
+        },
+        {
+          "text": "a bite to eat",
+          "vi": "chút gì đó để ăn"
+        }
+      ],
+      "wordFamily": [
+        "bite (v)",
+        "bitten (adj)"
+      ],
+      "synonyms": [
+        "nibble"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Mosquito's bite can cause malaria.",
+          "vi": "Muỗi đốt có thể gây bệnh sốt rét.",
+          "source": "tatoeba",
+          "tatoebaId": 11399230,
+          "viSource": "ai"
+        },
+        {
+          "text": "Let's grab a bite to eat.",
+          "vi": "Mình đi ăn chút gì đó đi.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-material-n",
+      "meaningVi": "vật liệu; tài liệu; chất liệu",
+      "meaningEn": "a substance used to make things, or information used for work",
+      "ipa": "/məˈtɪriəl/",
+      "usageNote": "Nghĩa 'vật liệu' đếm được: building materials. Nghĩa 'tài liệu' thường là 'study materials' (tài liệu học tập).",
+      "emoji": "🧱",
+      "isAbstract": false,
+      "topic": "science",
+      "collocations": [
+        {
+          "text": "building materials",
+          "vi": "vật liệu xây dựng"
+        },
+        {
+          "text": "raw material",
+          "vi": "nguyên liệu thô"
+        },
+        {
+          "text": "study materials",
+          "vi": "tài liệu học tập"
+        }
+      ],
+      "wordFamily": [
+        "material (adj)",
+        "materialize (v)"
+      ],
+      "synonyms": [
+        "substance"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I haven't yet collected sufficient materials to write a book.",
+          "vi": "Mình chưa thu thập đủ tư liệu để viết sách.",
+          "source": "tatoeba",
+          "tatoebaId": 10284752,
+          "viSource": "ai"
+        },
+        {
+          "text": "This bag is made of a soft material.",
+          "vi": "Cái túi này làm từ chất liệu mềm.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-wide-adj",
+      "meaningVi": "rộng; bề ngang rộng",
+      "meaningEn": "measuring a large distance from side to side",
+      "ipa": "/waɪd/",
+      "usageNote": "Chỉ bề ngang: 'two meters wide' (rộng hai mét). Danh từ tương ứng là 'width'; trái nghĩa là 'narrow'.",
+      "emoji": "↔️",
+      "isAbstract": false,
+      "topic": "places",
+      "collocations": [
+        {
+          "text": "wide river",
+          "vi": "con sông rộng"
+        },
+        {
+          "text": "wide range of",
+          "vi": "nhiều loại"
+        },
+        {
+          "text": "two meters wide",
+          "vi": "rộng hai mét"
+        }
+      ],
+      "wordFamily": [
+        "width (n)",
+        "widen (v)",
+        "widely (adv)"
+      ],
+      "synonyms": [
+        "broad"
+      ],
+      "antonyms": [
+        "narrow"
+      ],
+      "examples": [
+        {
+          "text": "Is that river wide?",
+          "vi": "Con sông đó có rộng không?",
+          "source": "tatoeba",
+          "tatoebaId": 13881626,
+          "viSource": "ai"
+        },
+        {
+          "text": "Wide and straight roads make me want to drive fast.",
+          "vi": "Đường rộng và thẳng làm mình muốn chạy nhanh.",
+          "source": "tatoeba",
+          "tatoebaId": 14025046,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-wide-adv",
+      "meaningVi": "hết cỡ; rộng ra",
+      "meaningEn": "as far or as fully as possible",
+      "ipa": "/waɪd/",
+      "usageNote": "Trạng từ 'wide' đứng sau động từ: open wide (mở rộng hết cỡ), wide awake (tỉnh hẳn). Đừng nhầm với 'widely' (rộng rãi, phổ biến).",
+      "emoji": "😮",
+      "isAbstract": false,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "open wide",
+          "vi": "mở rộng hết cỡ"
+        },
+        {
+          "text": "wide awake",
+          "vi": "tỉnh táo hẳn"
+        },
+        {
+          "text": "wide open",
+          "vi": "mở toang"
+        }
+      ],
+      "wordFamily": [
+        "wide (adj)",
+        "widely (adv)",
+        "width (n)"
+      ],
+      "synonyms": [
+        "fully"
+      ],
+      "antonyms": [
+        "narrowly"
+      ],
+      "examples": [
+        {
+          "text": "Open your mouth wide.",
+          "vi": "Há miệng ra thật to nhé.",
+          "source": "tatoeba",
+          "tatoebaId": 240560,
+          "viSource": "ai"
+        },
+        {
+          "text": "I'm wide awake, so I can't sleep.",
+          "vi": "Mình tỉnh như sáo nên không ngủ được.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    }
+  ]
+}

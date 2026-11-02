@@ -100,7 +100,8 @@ function merge(raw: RawEntry, item: Partial<EnrichedItem> | undefined, cands: Ta
     ...(enriched ? { ...rest, meaningViSource: 'ai' as const } : {}),
     // en: nghĩa tiếng Anh do AI viết; zh: giữ nghĩa CC-CEDICT từ nguồn
     meaningEn: raw.language === 'en' && meaningEn ? [meaningEn] : raw.meaningEn,
-    examples: enriched && examples ? examples : fallbackExamples(cands),
+    // AI đôi khi trả câu rỗng → bỏ đi (kiểm tra bên dưới sẽ đánh dấu nếu thiếu câu)
+    examples: enriched && examples ? examples.filter((e) => e.text?.trim()) : fallbackExamples(cands),
     enriched,
     flagged: false,
     flags: [],

@@ -1,0 +1,2288 @@
+{
+  "model": "claude-sonnet-5-5",
+  "createdAt": "2026-11-02T15:48:08.029Z",
+  "usage": {
+    "input": 7610,
+    "output": 15183,
+    "cacheRead": 3000,
+    "cacheWrite": 0
+  },
+  "items": [
+    {
+      "id": "zh-想念",
+      "meaningVi": "nhớ; nhớ nhung (người, nơi chốn)",
+      "usageNote": "Dùng cho người hoặc nơi đã xa, mang sắc thái tình cảm hơn 想. Có thể mang tân ngữ trực tiếp: 想念你.",
+      "emoji": "🥺",
+      "isAbstract": false,
+      "topic": "emotions",
+      "hanViet": "tưởng niệm",
+      "radicals": [
+        {
+          "char": "想",
+          "hanViet": "tưởng",
+          "meaningVi": "nghĩ, nhớ",
+          "parts": [
+            {
+              "part": "相",
+              "meaningVi": "cùng nhau (phần gợi âm)"
+            },
+            {
+              "part": "心",
+              "meaningVi": "tim"
+            }
+          ]
+        },
+        {
+          "char": "念",
+          "hanViet": "niệm",
+          "meaningVi": "nhớ, niệm",
+          "parts": [
+            {
+              "part": "今",
+              "meaningVi": "bây giờ (gợi âm)"
+            },
+            {
+              "part": "心",
+              "meaningVi": "tim"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "想",
+          "meaningVi": "muốn; nghĩ; nhớ"
+        },
+        {
+          "word": "思念",
+          "meaningVi": "tưởng nhớ"
+        },
+        {
+          "word": "怀念",
+          "meaningVi": "hoài niệm"
+        },
+        {
+          "word": "纪念",
+          "meaningVi": "kỷ niệm"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "想念家人",
+          "vi": "nhớ người nhà"
+        },
+        {
+          "text": "非常想念",
+          "vi": "rất nhớ"
+        },
+        {
+          "text": "想念你",
+          "vi": "nhớ bạn"
+        }
+      ],
+      "synonyms": [
+        "思念",
+        "怀念"
+      ],
+      "examples": [
+        {
+          "text": "我昨天非常想念你。",
+          "vi": "Hôm qua mình nhớ bạn lắm.",
+          "en": "I missed you very much yesterday.",
+          "source": "tatoeba",
+          "tatoebaId": 848418,
+          "viSource": "ai"
+        },
+        {
+          "text": "我们想念我们的孩子。",
+          "vi": "Chúng tôi nhớ các con của mình.",
+          "en": "We miss our children.",
+          "source": "tatoeba",
+          "tatoebaId": 13880775,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-预测",
+      "meaningVi": "dự đoán; dự báo",
+      "usageNote": "Vừa là động từ vừa là danh từ (一个预测). Dùng cho thời tiết, kinh tế, kết quả; trang trọng hơn 猜.",
+      "emoji": "🔮",
+      "isAbstract": true,
+      "topic": "science",
+      "hanViet": "dự trắc",
+      "radicals": [
+        {
+          "char": "预",
+          "hanViet": "dự",
+          "meaningVi": "trước, sớm",
+          "parts": [
+            {
+              "part": "予",
+              "meaningVi": "cho (gợi âm)"
+            },
+            {
+              "part": "页",
+              "meaningVi": "đầu, trang"
+            }
+          ]
+        },
+        {
+          "char": "测",
+          "hanViet": "trắc",
+          "meaningVi": "đo, đoán",
+          "parts": [
+            {
+              "part": "氵",
+              "meaningVi": "nước"
+            },
+            {
+              "part": "则",
+              "meaningVi": "quy tắc (gợi âm)"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "预报",
+          "meaningVi": "dự báo"
+        },
+        {
+          "word": "预习",
+          "meaningVi": "học trước"
+        },
+        {
+          "word": "测试",
+          "meaningVi": "kiểm tra"
+        },
+        {
+          "word": "预防",
+          "meaningVi": "phòng ngừa"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "预测天气",
+          "vi": "dự báo thời tiết"
+        },
+        {
+          "text": "准确的预测",
+          "vi": "dự đoán chính xác"
+        },
+        {
+          "text": "难以预测",
+          "vi": "khó đoán trước"
+        }
+      ],
+      "synonyms": [
+        "预料",
+        "预计"
+      ],
+      "examples": [
+        {
+          "text": "他预测会下雨。",
+          "vi": "Anh ấy dự đoán trời sẽ mưa.",
+          "en": "He predicted there would be rain.",
+          "source": "tatoeba",
+          "tatoebaId": 8936352,
+          "viSource": "ai"
+        },
+        {
+          "text": "我希望汤姆的预测是错的。",
+          "vi": "Mình mong dự đoán của Tom là sai.",
+          "en": "I hope Tom's predictions are wrong.",
+          "source": "tatoeba",
+          "tatoebaId": 5684082,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-固定",
+      "meaningVi": "cố định; đều đặn, ổn định; cố định lại",
+      "usageNote": "Làm tính từ: 固定工作 (việc làm ổn định), 固定时间 (giờ giấc cố định). Làm động từ: cố định, gắn chặt vật gì đó.",
+      "emoji": "📌",
+      "isAbstract": false,
+      "topic": "abstract",
+      "hanViet": "cố định",
+      "radicals": [
+        {
+          "char": "固",
+          "hanViet": "cố",
+          "meaningVi": "vững chắc",
+          "parts": [
+            {
+              "part": "囗",
+              "meaningVi": "khung bao quanh"
+            },
+            {
+              "part": "古",
+              "meaningVi": "cũ, xưa"
+            }
+          ]
+        },
+        {
+          "char": "定",
+          "hanViet": "định",
+          "meaningVi": "định, yên",
+          "parts": [
+            {
+              "part": "宀",
+              "meaningVi": "mái nhà"
+            },
+            {
+              "part": "正",
+              "meaningVi": "đúng, ngay ngắn"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "固体",
+          "meaningVi": "thể rắn"
+        },
+        {
+          "word": "坚固",
+          "meaningVi": "vững chắc"
+        },
+        {
+          "word": "决定",
+          "meaningVi": "quyết định"
+        },
+        {
+          "word": "肯定",
+          "meaningVi": "khẳng định"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "固定工作",
+          "vi": "công việc ổn định"
+        },
+        {
+          "text": "固定收入",
+          "vi": "thu nhập cố định"
+        },
+        {
+          "text": "固定时间",
+          "vi": "giờ giấc cố định"
+        },
+        {
+          "text": "固定在墙上",
+          "vi": "gắn cố định lên tường"
+        }
+      ],
+      "synonyms": [
+        "稳定"
+      ],
+      "examples": [
+        {
+          "text": "我在找一些固定工作。",
+          "vi": "Mình đang tìm một công việc ổn định.",
+          "en": "I'm looking for some regular work.",
+          "source": "tatoeba",
+          "tatoebaId": 802005,
+          "viSource": "ai"
+        },
+        {
+          "text": "我们每周有固定的时间练习。",
+          "vi": "Mỗi tuần tụi mình có giờ cố định để luyện tập.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-勇气",
+      "meaningVi": "dũng khí; lòng can đảm",
+      "usageNote": "Hay đi với 有 / 鼓起 / 没有: 鼓起勇气 (lấy hết can đảm). Là danh từ, không dùng như tính từ.",
+      "emoji": "🦁",
+      "isAbstract": true,
+      "topic": "emotions",
+      "hanViet": "dũng khí",
+      "radicals": [
+        {
+          "char": "勇",
+          "hanViet": "dũng",
+          "meaningVi": "dũng cảm",
+          "parts": [
+            {
+              "part": "甬",
+              "meaningVi": "lối đi (gợi âm)"
+            },
+            {
+              "part": "力",
+              "meaningVi": "sức mạnh"
+            }
+          ]
+        },
+        {
+          "char": "气",
+          "hanViet": "khí",
+          "meaningVi": "hơi, khí",
+          "parts": [
+            {
+              "part": "气",
+              "meaningVi": "hơi nước bốc lên"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "勇敢",
+          "meaningVi": "dũng cảm"
+        },
+        {
+          "word": "生气",
+          "meaningVi": "tức giận"
+        },
+        {
+          "word": "运气",
+          "meaningVi": "vận may"
+        },
+        {
+          "word": "客气",
+          "meaningVi": "khách sáo"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "鼓起勇气",
+          "vi": "lấy hết can đảm"
+        },
+        {
+          "text": "有勇气",
+          "vi": "có dũng khí"
+        },
+        {
+          "text": "失去勇气",
+          "vi": "mất đi dũng khí"
+        }
+      ],
+      "synonyms": [
+        "胆量"
+      ],
+      "examples": [
+        {
+          "text": "你一定要鼓起勇气。",
+          "vi": "Bạn nhất định phải lấy hết can đảm.",
+          "en": "You must build up your courage.",
+          "source": "tatoeba",
+          "tatoebaId": 1783777,
+          "viSource": "ai"
+        },
+        {
+          "text": "她有勇气去查询考试的结果。",
+          "vi": "Cô ấy đủ can đảm để đi xem kết quả thi.",
+          "en": "She had the courage to go and inquire about the results of the exam.",
+          "source": "tatoeba",
+          "tatoebaId": 1324993,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-位于",
+      "meaningVi": "nằm ở; tọa lạc tại",
+      "usageNote": "Hơi trang trọng, dùng để nói vị trí của địa điểm: A位于B. Trong nói chuyện hằng ngày thường dùng 在.",
+      "emoji": "📍",
+      "isAbstract": false,
+      "topic": "places",
+      "hanViet": "vị vu",
+      "radicals": [
+        {
+          "char": "位",
+          "hanViet": "vị",
+          "meaningVi": "vị trí",
+          "parts": [
+            {
+              "part": "亻",
+              "meaningVi": "người"
+            },
+            {
+              "part": "立",
+              "meaningVi": "đứng"
+            }
+          ]
+        },
+        {
+          "char": "于",
+          "hanViet": "vu",
+          "meaningVi": "ở, tại",
+          "parts": [
+            {
+              "part": "于",
+              "meaningVi": "ở, tại (giới từ)"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "位置",
+          "meaningVi": "vị trí"
+        },
+        {
+          "word": "座位",
+          "meaningVi": "chỗ ngồi"
+        },
+        {
+          "word": "由于",
+          "meaningVi": "bởi vì"
+        },
+        {
+          "word": "关于",
+          "meaningVi": "về, liên quan đến"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "位于市中心",
+          "vi": "nằm ở trung tâm thành phố"
+        },
+        {
+          "text": "位于东边",
+          "vi": "nằm ở phía đông"
+        }
+      ],
+      "synonyms": [
+        "在",
+        "坐落于"
+      ],
+      "examples": [
+        {
+          "text": "图书馆位于城市中心。",
+          "vi": "Thư viện nằm ở trung tâm thành phố.",
+          "en": "The library is in the center of the city.",
+          "source": "tatoeba",
+          "tatoebaId": 4264881,
+          "viSource": "ai"
+        },
+        {
+          "text": "印度位于亚洲。",
+          "vi": "Ấn Độ nằm ở châu Á.",
+          "en": "India is in Asia.",
+          "source": "tatoeba",
+          "tatoebaId": 3378179,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-摇",
+      "meaningVi": "lắc; đung đưa; chèo",
+      "usageNote": "Hay dùng: 摇头 (lắc đầu = không đồng ý), 摇手, 摇尾巴. Đừng nhầm với 晃 (lắc lư nhẹ).",
+      "emoji": "🤷",
+      "isAbstract": false,
+      "topic": "body-health",
+      "hanViet": "dao",
+      "radicals": [
+        {
+          "char": "摇",
+          "hanViet": "dao",
+          "meaningVi": "lắc, lay",
+          "parts": [
+            {
+              "part": "扌",
+              "meaningVi": "tay"
+            },
+            {
+              "part": "䍃",
+              "meaningVi": "phần gợi âm"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "摇头",
+          "meaningVi": "lắc đầu"
+        },
+        {
+          "word": "摇晃",
+          "meaningVi": "lắc lư"
+        },
+        {
+          "word": "摇滚",
+          "meaningVi": "nhạc rock"
+        },
+        {
+          "word": "摇篮",
+          "meaningVi": "cái nôi"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "摇头",
+          "vi": "lắc đầu"
+        },
+        {
+          "text": "摇手",
+          "vi": "vẫy tay"
+        },
+        {
+          "text": "摇尾巴",
+          "vi": "vẫy đuôi"
+        }
+      ],
+      "synonyms": [
+        "晃",
+        "摆"
+      ],
+      "examples": [
+        {
+          "text": "汤姆只是摇摇头。",
+          "vi": "Tom chỉ lắc đầu.",
+          "en": "Tom just shook his head.",
+          "source": "tatoeba",
+          "tatoebaId": 10086129,
+          "viSource": "ai"
+        },
+        {
+          "text": "狗跟着主人，摇着尾巴。",
+          "vi": "Con chó đi theo chủ, vẫy đuôi.",
+          "en": "The dog followed its owner, wagging its tail.",
+          "source": "tatoeba",
+          "tatoebaId": 9518684,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-密码",
+      "meaningVi": "mật khẩu; mã PIN; mật mã",
+      "usageNote": "Rất hay dùng cho mật khẩu điện thoại, tài khoản: 输入密码, 忘记密码, 改密码.",
+      "emoji": "🔐",
+      "isAbstract": false,
+      "topic": "technology",
+      "hanViet": "mật mã",
+      "radicals": [
+        {
+          "char": "密",
+          "hanViet": "mật",
+          "meaningVi": "kín, bí mật",
+          "parts": [
+            {
+              "part": "宓",
+              "meaningVi": "yên lặng (gợi âm)"
+            },
+            {
+              "part": "山",
+              "meaningVi": "núi"
+            }
+          ]
+        },
+        {
+          "char": "码",
+          "hanViet": "mã",
+          "meaningVi": "mã số, con số",
+          "parts": [
+            {
+              "part": "石",
+              "meaningVi": "đá"
+            },
+            {
+              "part": "马",
+              "meaningVi": "ngựa (gợi âm)"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "秘密",
+          "meaningVi": "bí mật"
+        },
+        {
+          "word": "号码",
+          "meaningVi": "số"
+        },
+        {
+          "word": "密切",
+          "meaningVi": "mật thiết"
+        },
+        {
+          "word": "代码",
+          "meaningVi": "mã code"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "输入密码",
+          "vi": "nhập mật khẩu"
+        },
+        {
+          "text": "忘记密码",
+          "vi": "quên mật khẩu"
+        },
+        {
+          "text": "修改密码",
+          "vi": "đổi mật khẩu"
+        }
+      ],
+      "synonyms": [],
+      "examples": [
+        {
+          "text": "你知道密码吗？",
+          "vi": "Bạn có biết mật khẩu không?",
+          "en": "Do you know the password?",
+          "source": "tatoeba",
+          "tatoebaId": 9410042,
+          "viSource": "ai"
+        },
+        {
+          "text": "他忘记了密码",
+          "vi": "Anh ấy quên mất mật khẩu rồi.",
+          "en": "He doesn't remember the password.",
+          "source": "tatoeba",
+          "tatoebaId": 12842072,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-培养",
+      "meaningVi": "bồi dưỡng; nuôi dưỡng; rèn luyện (thói quen, năng lực)",
+      "usageNote": "Dùng cho con người, thói quen, hứng thú: 培养习惯, 培养兴趣. Cũng dùng cho nuôi cấy (vi khuẩn).",
+      "emoji": "🌱",
+      "isAbstract": true,
+      "topic": "education",
+      "hanViet": "bồi dưỡng",
+      "radicals": [
+        {
+          "char": "培",
+          "hanViet": "bồi",
+          "meaningVi": "vun đắp",
+          "parts": [
+            {
+              "part": "土",
+              "meaningVi": "đất"
+            },
+            {
+              "part": "咅",
+              "meaningVi": "phần gợi âm"
+            }
+          ]
+        },
+        {
+          "char": "养",
+          "hanViet": "dưỡng",
+          "meaningVi": "nuôi",
+          "parts": [
+            {
+              "part": "羊",
+              "meaningVi": "con dê"
+            },
+            {
+              "part": "食",
+              "meaningVi": "ăn"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "培训",
+          "meaningVi": "đào tạo"
+        },
+        {
+          "word": "养成",
+          "meaningVi": "hình thành (thói quen)"
+        },
+        {
+          "word": "营养",
+          "meaningVi": "dinh dưỡng"
+        },
+        {
+          "word": "教养",
+          "meaningVi": "sự giáo dục"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "培养兴趣",
+          "vi": "bồi dưỡng sở thích"
+        },
+        {
+          "text": "培养习惯",
+          "vi": "rèn thói quen"
+        },
+        {
+          "text": "培养人才",
+          "vi": "đào tạo nhân tài"
+        }
+      ],
+      "synonyms": [
+        "培育",
+        "栽培"
+      ],
+      "examples": [
+        {
+          "text": "我想培养孩子的阅读兴趣。",
+          "vi": "Mình muốn bồi dưỡng sở thích đọc sách cho con.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "如果训练得当的话，音乐才能是可以培养出来的。",
+          "vi": "Nếu luyện tập đúng cách thì tài năng âm nhạc có thể được bồi dưỡng.",
+          "en": "Musical talent can be developed if it's properly trained.",
+          "source": "tatoeba",
+          "tatoebaId": 1722334,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-平静",
+      "meaningVi": "bình tĩnh; yên ả, tĩnh lặng",
+      "usageNote": "Dùng cho tâm trạng, giọng nói, mặt nước, cuộc sống. Không dùng cho nơi chốn ít ồn như 安静.",
+      "emoji": "😌",
+      "isAbstract": true,
+      "topic": "emotions",
+      "hanViet": "bình tĩnh",
+      "radicals": [
+        {
+          "char": "平",
+          "hanViet": "bình",
+          "meaningVi": "bằng phẳng",
+          "parts": [
+            {
+              "part": "平",
+              "meaningVi": "phẳng, cân bằng"
+            }
+          ]
+        },
+        {
+          "char": "静",
+          "hanViet": "tĩnh",
+          "meaningVi": "yên lặng",
+          "parts": [
+            {
+              "part": "青",
+              "meaningVi": "xanh (gợi âm)"
+            },
+            {
+              "part": "争",
+              "meaningVi": "tranh"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "安静",
+          "meaningVi": "yên tĩnh"
+        },
+        {
+          "word": "冷静",
+          "meaningVi": "điềm tĩnh"
+        },
+        {
+          "word": "平时",
+          "meaningVi": "bình thường"
+        },
+        {
+          "word": "和平",
+          "meaningVi": "hòa bình"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "心情平静",
+          "vi": "tâm trạng bình lặng"
+        },
+        {
+          "text": "平静的生活",
+          "vi": "cuộc sống yên ả"
+        },
+        {
+          "text": "恢复平静",
+          "vi": "trở lại yên bình"
+        }
+      ],
+      "synonyms": [
+        "冷静",
+        "宁静"
+      ],
+      "examples": [
+        {
+          "text": "我很平静，直到我看到了注射器。",
+          "vi": "Mình vẫn bình tĩnh cho đến khi thấy cái ống tiêm.",
+          "en": "I was calm until I saw the syringe.",
+          "source": "tatoeba",
+          "tatoebaId": 499606,
+          "viSource": "ai"
+        },
+        {
+          "text": "暴风雨后，大海恢复了平静。",
+          "vi": "Sau cơn bão, biển lại trở nên yên ả.",
+          "en": "After the storm, the sea was quiet again.",
+          "source": "tatoeba",
+          "tatoebaId": 375389,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-维护",
+      "meaningVi": "bảo vệ, gìn giữ; bảo trì",
+      "usageNote": "Dùng cho quyền lợi, hòa bình, trật tự hoặc bảo trì thiết bị: 维护权益, 维护设备. Hơi trang trọng.",
+      "emoji": "🛡️",
+      "isAbstract": true,
+      "topic": "society",
+      "hanViet": "duy hộ",
+      "radicals": [
+        {
+          "char": "维",
+          "hanViet": "duy",
+          "meaningVi": "giữ, duy trì",
+          "parts": [
+            {
+              "part": "纟",
+              "meaningVi": "sợi tơ"
+            },
+            {
+              "part": "隹",
+              "meaningVi": "chim (gợi âm)"
+            }
+          ]
+        },
+        {
+          "char": "护",
+          "hanViet": "hộ",
+          "meaningVi": "bảo vệ",
+          "parts": [
+            {
+              "part": "扌",
+              "meaningVi": "tay"
+            },
+            {
+              "part": "户",
+              "meaningVi": "cửa (gợi âm)"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "保护",
+          "meaningVi": "bảo vệ"
+        },
+        {
+          "word": "护士",
+          "meaningVi": "y tá"
+        },
+        {
+          "word": "维修",
+          "meaningVi": "sửa chữa"
+        },
+        {
+          "word": "爱护",
+          "meaningVi": "yêu quý, giữ gìn"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "维护权益",
+          "vi": "bảo vệ quyền lợi"
+        },
+        {
+          "text": "维护和平",
+          "vi": "gìn giữ hòa bình"
+        },
+        {
+          "text": "系统维护",
+          "vi": "bảo trì hệ thống"
+        }
+      ],
+      "synonyms": [
+        "保护",
+        "保卫"
+      ],
+      "examples": [
+        {
+          "text": "我们要维护自己的权利。",
+          "vi": "Chúng ta phải bảo vệ quyền lợi của mình.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "网站今晚要维护。",
+          "vi": "Tối nay trang web sẽ bảo trì.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-无数",
+      "meaningVi": "vô số; không đếm xuể",
+      "usageNote": "Nhấn mạnh số lượng rất nhiều, hay đứng trước danh từ: 无数次, 无数人. Cũng có thể dùng 无数的 + danh từ.",
+      "emoji": "♾️",
+      "isAbstract": true,
+      "topic": "abstract",
+      "hanViet": "vô số",
+      "radicals": [
+        {
+          "char": "无",
+          "hanViet": "vô",
+          "meaningVi": "không",
+          "parts": [
+            {
+              "part": "无",
+              "meaningVi": "không có"
+            }
+          ]
+        },
+        {
+          "char": "数",
+          "hanViet": "số",
+          "meaningVi": "số, đếm",
+          "parts": [
+            {
+              "part": "娄",
+              "meaningVi": "phần gợi âm"
+            },
+            {
+              "part": "攵",
+              "meaningVi": "tay cầm gậy"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "无法",
+          "meaningVi": "không thể"
+        },
+        {
+          "word": "无聊",
+          "meaningVi": "chán"
+        },
+        {
+          "word": "数字",
+          "meaningVi": "con số"
+        },
+        {
+          "word": "数量",
+          "meaningVi": "số lượng"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "无数次",
+          "vi": "vô số lần"
+        },
+        {
+          "text": "无数星星",
+          "vi": "vô vàn ngôi sao"
+        },
+        {
+          "text": "无数的人",
+          "vi": "vô số người"
+        }
+      ],
+      "synonyms": [
+        "很多",
+        "大量"
+      ],
+      "examples": [
+        {
+          "text": "无数星星在天上闪烁。",
+          "vi": "Vô số ngôi sao lấp lánh trên trời.",
+          "en": "Countless stars were twinkling in the sky.",
+          "source": "tatoeba",
+          "tatoebaId": 5767608,
+          "viSource": "ai"
+        },
+        {
+          "text": "我已经试过无数次了。",
+          "vi": "Mình đã thử không biết bao nhiêu lần rồi.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-对付",
+      "meaningVi": "đối phó; xử lý; tạm xoay xở",
+      "usageNote": "Nghĩa 1: đối phó với người/việc khó (对付他). Nghĩa 2: tạm bợ, cho qua (先对付一下). Chữ 付 đọc nhẹ fu.",
+      "emoji": "🥊",
+      "isAbstract": true,
+      "topic": "society",
+      "hanViet": "đối phó",
+      "radicals": [
+        {
+          "char": "对",
+          "hanViet": "đối",
+          "meaningVi": "đối diện, đúng",
+          "parts": [
+            {
+              "part": "又",
+              "meaningVi": "tay"
+            },
+            {
+              "part": "寸",
+              "meaningVi": "tấc, tay"
+            }
+          ]
+        },
+        {
+          "char": "付",
+          "hanViet": "phó",
+          "meaningVi": "trao, trả",
+          "parts": [
+            {
+              "part": "亻",
+              "meaningVi": "người"
+            },
+            {
+              "part": "寸",
+              "meaningVi": "tay"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "对话",
+          "meaningVi": "đối thoại"
+        },
+        {
+          "word": "对面",
+          "meaningVi": "đối diện"
+        },
+        {
+          "word": "付钱",
+          "meaningVi": "trả tiền"
+        },
+        {
+          "word": "支付",
+          "meaningVi": "thanh toán"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "对付困难",
+          "vi": "đối phó với khó khăn"
+        },
+        {
+          "text": "不好对付",
+          "vi": "khó đối phó"
+        },
+        {
+          "text": "对付一下",
+          "vi": "tạm xoay xở một chút"
+        }
+      ],
+      "synonyms": [
+        "应付",
+        "处理"
+      ],
+      "examples": [
+        {
+          "text": "这个问题不好对付。",
+          "vi": "Vấn đề này không dễ xử lý đâu.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "没时间做饭，我先对付一口吧。",
+          "vi": "Không có thời gian nấu, mình ăn tạm cái gì đã.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-关闭",
+      "meaningVi": "đóng; tắt; đóng cửa (cửa hàng)",
+      "usageNote": "Trang trọng hơn 关. Hay dùng với thiết bị, chức năng, cửa hàng: 关闭手机, 关闭窗口. Đời thường nói 关 nhiều hơn.",
+      "emoji": "🚪",
+      "isAbstract": false,
+      "topic": "technology",
+      "hanViet": "quan bế",
+      "radicals": [
+        {
+          "char": "关",
+          "hanViet": "quan",
+          "meaningVi": "đóng, cửa ải",
+          "parts": [
+            {
+              "part": "关",
+              "meaningVi": "then cài cửa"
+            }
+          ]
+        },
+        {
+          "char": "闭",
+          "hanViet": "bế",
+          "meaningVi": "đóng, khép",
+          "parts": [
+            {
+              "part": "门",
+              "meaningVi": "cửa"
+            },
+            {
+              "part": "才",
+              "meaningVi": "vừa, then cài"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "关系",
+          "meaningVi": "quan hệ"
+        },
+        {
+          "word": "关心",
+          "meaningVi": "quan tâm"
+        },
+        {
+          "word": "关门",
+          "meaningVi": "đóng cửa"
+        },
+        {
+          "word": "封闭",
+          "meaningVi": "phong bế"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "关闭手机",
+          "vi": "tắt điện thoại"
+        },
+        {
+          "text": "关闭窗口",
+          "vi": "đóng cửa sổ"
+        },
+        {
+          "text": "暂时关闭",
+          "vi": "tạm đóng cửa"
+        }
+      ],
+      "synonyms": [
+        "关",
+        "关上"
+      ],
+      "examples": [
+        {
+          "text": "请关闭你的手机。",
+          "vi": "Xin hãy tắt điện thoại của bạn.",
+          "en": "Please turn off your cellphone.",
+          "source": "tatoeba",
+          "tatoebaId": 8932593,
+          "viSource": "ai"
+        },
+        {
+          "text": "请关闭电视机。",
+          "vi": "Làm ơn tắt tivi đi.",
+          "en": "Please turn off the TV.",
+          "source": "tatoeba",
+          "tatoebaId": 866210,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-运动员",
+      "meaningVi": "vận động viên",
+      "usageNote": "Chỉ người thi đấu thể thao. Có thể thêm môn: 篮球运动员, 游泳运动员.",
+      "emoji": "🏃",
+      "isAbstract": false,
+      "topic": "sports-hobbies",
+      "hanViet": "vận động viên",
+      "radicals": [
+        {
+          "char": "运",
+          "hanViet": "vận",
+          "meaningVi": "vận chuyển, chuyển động",
+          "parts": [
+            {
+              "part": "辶",
+              "meaningVi": "đi, bước"
+            },
+            {
+              "part": "军",
+              "meaningVi": "quân đội"
+            }
+          ]
+        },
+        {
+          "char": "动",
+          "hanViet": "động",
+          "meaningVi": "động, cử động",
+          "parts": [
+            {
+              "part": "云",
+              "meaningVi": "mây (gợi âm)"
+            },
+            {
+              "part": "力",
+              "meaningVi": "sức"
+            }
+          ]
+        },
+        {
+          "char": "员",
+          "hanViet": "viên",
+          "meaningVi": "người, thành viên",
+          "parts": [
+            {
+              "part": "口",
+              "meaningVi": "miệng, vật tròn"
+            },
+            {
+              "part": "贝",
+              "meaningVi": "tiền, vỏ sò"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "运动",
+          "meaningVi": "thể thao; vận động"
+        },
+        {
+          "word": "运气",
+          "meaningVi": "vận may"
+        },
+        {
+          "word": "演员",
+          "meaningVi": "diễn viên"
+        },
+        {
+          "word": "服务员",
+          "meaningVi": "nhân viên phục vụ"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "职业运动员",
+          "vi": "vận động viên chuyên nghiệp"
+        },
+        {
+          "text": "奥运会运动员",
+          "vi": "vận động viên Olympic"
+        },
+        {
+          "text": "篮球运动员",
+          "vi": "vận động viên bóng rổ"
+        }
+      ],
+      "synonyms": [],
+      "examples": [
+        {
+          "text": "汤姆天生就是个运动员。",
+          "vi": "Tom sinh ra đã là một vận động viên.",
+          "en": "Tom is a natural athlete.",
+          "source": "tatoeba",
+          "tatoebaId": 2394464,
+          "viSource": "ai"
+        },
+        {
+          "text": "我一直想成为一名职业篮球运动员。",
+          "vi": "Mình luôn muốn trở thành cầu thủ bóng rổ chuyên nghiệp.",
+          "en": "I've always wanted to be a professional basketball player.",
+          "source": "tatoeba",
+          "tatoebaId": 8463537,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-姐妹",
+      "meaningVi": "chị em (gái); chị em thân thiết",
+      "usageNote": "Chỉ chị em gái ruột. Phụ nữ cũng gọi bạn thân là 姐妹 (chị em tốt). Anh chị em nói chung là 兄弟姐妹.",
+      "emoji": "👭",
+      "isAbstract": false,
+      "topic": "family",
+      "hanViet": "tỷ muội",
+      "radicals": [
+        {
+          "char": "姐",
+          "hanViet": "tỷ",
+          "meaningVi": "chị",
+          "parts": [
+            {
+              "part": "女",
+              "meaningVi": "phụ nữ"
+            },
+            {
+              "part": "且",
+              "meaningVi": "phần gợi âm"
+            }
+          ]
+        },
+        {
+          "char": "妹",
+          "hanViet": "muội",
+          "meaningVi": "em gái",
+          "parts": [
+            {
+              "part": "女",
+              "meaningVi": "phụ nữ"
+            },
+            {
+              "part": "未",
+              "meaningVi": "chưa (gợi âm)"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "姐姐",
+          "meaningVi": "chị gái"
+        },
+        {
+          "word": "妹妹",
+          "meaningVi": "em gái"
+        },
+        {
+          "word": "兄弟姐妹",
+          "meaningVi": "anh chị em"
+        },
+        {
+          "word": "表姐妹",
+          "meaningVi": "chị em họ"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "亲姐妹",
+          "vi": "chị em ruột"
+        },
+        {
+          "text": "好姐妹",
+          "vi": "chị em tốt"
+        },
+        {
+          "text": "兄弟姐妹",
+          "vi": "anh chị em"
+        }
+      ],
+      "synonyms": [],
+      "examples": [
+        {
+          "text": "玛丽和爱丽丝是姐妹。",
+          "vi": "Mary và Alice là chị em.",
+          "en": "Mary and Alice are sisters.",
+          "source": "tatoeba",
+          "tatoebaId": 2607313,
+          "viSource": "ai"
+        },
+        {
+          "text": "你们有兄弟姐妹吗？",
+          "vi": "Các bạn có anh chị em không?",
+          "en": "Do you have brothers and sisters?",
+          "source": "tatoeba",
+          "tatoebaId": 1959955,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-航空",
+      "meaningVi": "hàng không",
+      "usageNote": "Thường đứng trước danh từ: 航空公司, 航空信. Không dùng riêng như 'máy bay' (飞机).",
+      "emoji": "✈️",
+      "isAbstract": false,
+      "topic": "travel-transport",
+      "hanViet": "hàng không",
+      "radicals": [
+        {
+          "char": "航",
+          "hanViet": "hàng",
+          "meaningVi": "đi thuyền, bay",
+          "parts": [
+            {
+              "part": "舟",
+              "meaningVi": "thuyền"
+            },
+            {
+              "part": "亢",
+              "meaningVi": "phần gợi âm"
+            }
+          ]
+        },
+        {
+          "char": "空",
+          "hanViet": "không",
+          "meaningVi": "trời, trống",
+          "parts": [
+            {
+              "part": "穴",
+              "meaningVi": "hang"
+            },
+            {
+              "part": "工",
+              "meaningVi": "công (gợi âm)"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "航班",
+          "meaningVi": "chuyến bay"
+        },
+        {
+          "word": "空气",
+          "meaningVi": "không khí"
+        },
+        {
+          "word": "空调",
+          "meaningVi": "máy lạnh"
+        },
+        {
+          "word": "空间",
+          "meaningVi": "không gian"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "航空公司",
+          "vi": "hãng hàng không"
+        },
+        {
+          "text": "航空邮件",
+          "vi": "thư gửi đường hàng không"
+        },
+        {
+          "text": "航空工业",
+          "vi": "ngành hàng không"
+        }
+      ],
+      "synonyms": [],
+      "examples": [
+        {
+          "text": "我在一家航空公司工作。",
+          "vi": "Mình làm ở một hãng hàng không.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "您寄航空还是海运？",
+          "vi": "Anh gửi đường hàng không hay đường biển?",
+          "en": "Do you like to send it by air mail or by surface mail?",
+          "source": "tatoeba",
+          "tatoebaId": 6215776,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-外套",
+      "meaningVi": "áo khoác",
+      "usageNote": "Lượng từ là 件: 一件外套. Mặc vào là 穿, khoác lên là 披.",
+      "emoji": "🧥",
+      "isAbstract": false,
+      "topic": "shopping-money",
+      "hanViet": "ngoại sáo",
+      "radicals": [
+        {
+          "char": "外",
+          "hanViet": "ngoại",
+          "meaningVi": "bên ngoài",
+          "parts": [
+            {
+              "part": "夕",
+              "meaningVi": "buổi tối"
+            },
+            {
+              "part": "卜",
+              "meaningVi": "bói"
+            }
+          ]
+        },
+        {
+          "char": "套",
+          "hanViet": "sáo",
+          "meaningVi": "bộ, lớp phủ",
+          "parts": [
+            {
+              "part": "大",
+              "meaningVi": "lớn"
+            },
+            {
+              "part": "镸",
+              "meaningVi": "dài"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "外面",
+          "meaningVi": "bên ngoài"
+        },
+        {
+          "word": "外国",
+          "meaningVi": "nước ngoài"
+        },
+        {
+          "word": "手套",
+          "meaningVi": "găng tay"
+        },
+        {
+          "word": "套餐",
+          "meaningVi": "suất ăn combo"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "穿外套",
+          "vi": "mặc áo khoác"
+        },
+        {
+          "text": "一件外套",
+          "vi": "một chiếc áo khoác"
+        },
+        {
+          "text": "脱外套",
+          "vi": "cởi áo khoác"
+        }
+      ],
+      "synonyms": [],
+      "examples": [
+        {
+          "text": "带上你的外套以防下雨。",
+          "vi": "Mang theo áo khoác phòng khi trời mưa nhé.",
+          "en": "Take your coat in case it rains.",
+          "source": "tatoeba",
+          "tatoebaId": 1516459,
+          "viSource": "ai"
+        },
+        {
+          "text": "玛丽站起来穿上了外套。",
+          "vi": "Mary đứng dậy mặc áo khoác vào.",
+          "en": "Mary stood and put on her coat.",
+          "source": "tatoeba",
+          "tatoebaId": 8748579,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-聚会",
+      "meaningVi": "buổi họp mặt, tiệc tụ tập; tụ họp",
+      "usageNote": "Dùng cho buổi gặp mặt bạn bè, đồng nghiệp: 参加聚会, 朋友聚会. Vừa là danh từ vừa là động từ.",
+      "emoji": "🎉",
+      "isAbstract": false,
+      "topic": "society",
+      "hanViet": "tụ hội",
+      "radicals": [
+        {
+          "char": "聚",
+          "hanViet": "tụ",
+          "meaningVi": "tụ lại",
+          "parts": [
+            {
+              "part": "取",
+              "meaningVi": "lấy (gợi âm)"
+            },
+            {
+              "part": "乑",
+              "meaningVi": "nhiều người"
+            }
+          ]
+        },
+        {
+          "char": "会",
+          "hanViet": "hội",
+          "meaningVi": "họp, gặp",
+          "parts": [
+            {
+              "part": "人",
+              "meaningVi": "người"
+            },
+            {
+              "part": "云",
+              "meaningVi": "nói, mây"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "聚",
+          "meaningVi": "tụ họp"
+        },
+        {
+          "word": "开会",
+          "meaningVi": "họp"
+        },
+        {
+          "word": "会议",
+          "meaningVi": "cuộc họp"
+        },
+        {
+          "word": "晚会",
+          "meaningVi": "buổi tiệc tối"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "参加聚会",
+          "vi": "tham gia buổi họp mặt"
+        },
+        {
+          "text": "朋友聚会",
+          "vi": "họp mặt bạn bè"
+        },
+        {
+          "text": "举办聚会",
+          "vi": "tổ chức tiệc"
+        }
+      ],
+      "synonyms": [
+        "聚餐",
+        "派对"
+      ],
+      "examples": [
+        {
+          "text": "这次聚会只来了六个人。",
+          "vi": "Buổi họp mặt lần này chỉ có sáu người đến.",
+          "en": "Only six people came to the party.",
+          "source": "tatoeba",
+          "tatoebaId": 1894718,
+          "viSource": "ai"
+        },
+        {
+          "text": "我不想去汤姆的聚会。",
+          "vi": "Mình không muốn đi dự tiệc của Tom.",
+          "en": "I don't want to go to Tom's birthday party.",
+          "source": "tatoeba",
+          "tatoebaId": 5663587,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-交换",
+      "meaningVi": "trao đổi; đổi cho nhau",
+      "usageNote": "Hai bên đổi qua lại: 交换礼物, 交换意见, 交换位置. Khác 换 (đổi, thay) ở chỗ có tính hai chiều.",
+      "emoji": "🔄",
+      "isAbstract": false,
+      "topic": "communication",
+      "hanViet": "giao hoán",
+      "radicals": [
+        {
+          "char": "交",
+          "hanViet": "giao",
+          "meaningVi": "giao, chéo nhau",
+          "parts": [
+            {
+              "part": "亠",
+              "meaningVi": "nắp"
+            },
+            {
+              "part": "父",
+              "meaningVi": "bắt chéo chân"
+            }
+          ]
+        },
+        {
+          "char": "换",
+          "hanViet": "hoán",
+          "meaningVi": "đổi",
+          "parts": [
+            {
+              "part": "扌",
+              "meaningVi": "tay"
+            },
+            {
+              "part": "奂",
+              "meaningVi": "phần gợi âm"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "交流",
+          "meaningVi": "giao lưu"
+        },
+        {
+          "word": "交通",
+          "meaningVi": "giao thông"
+        },
+        {
+          "word": "换钱",
+          "meaningVi": "đổi tiền"
+        },
+        {
+          "word": "交朋友",
+          "meaningVi": "kết bạn"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "交换礼物",
+          "vi": "trao đổi quà"
+        },
+        {
+          "text": "交换意见",
+          "vi": "trao đổi ý kiến"
+        },
+        {
+          "text": "交换位置",
+          "vi": "đổi chỗ cho nhau"
+        }
+      ],
+      "synonyms": [
+        "互换",
+        "调换"
+      ],
+      "examples": [
+        {
+          "text": "汤姆和玛丽在长凳上交换了位置。",
+          "vi": "Tom và Mary đổi chỗ cho nhau trên ghế dài.",
+          "en": "Tom and Mary switched places on the bench.",
+          "source": "tatoeba",
+          "tatoebaId": 5842612,
+          "viSource": "ai"
+        },
+        {
+          "text": "我们交换一下手机号码吧。",
+          "vi": "Mình trao đổi số điện thoại với nhau nhé.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-描述",
+      "meaningVi": "mô tả",
+      "usageNote": "Vừa là động từ vừa là danh từ. Dùng khi tả người, vật, cảnh, sự việc: 描述一下 (mô tả một chút).",
+      "emoji": "📝",
+      "isAbstract": true,
+      "topic": "communication",
+      "hanViet": "miêu thuật",
+      "radicals": [
+        {
+          "char": "描",
+          "hanViet": "miêu",
+          "meaningVi": "vẽ, tả",
+          "parts": [
+            {
+              "part": "扌",
+              "meaningVi": "tay"
+            },
+            {
+              "part": "苗",
+              "meaningVi": "mầm (gợi âm)"
+            }
+          ]
+        },
+        {
+          "char": "述",
+          "hanViet": "thuật",
+          "meaningVi": "kể, thuật lại",
+          "parts": [
+            {
+              "part": "辶",
+              "meaningVi": "đi"
+            },
+            {
+              "part": "术",
+              "meaningVi": "thuật (gợi âm)"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "叙述",
+          "meaningVi": "tường thuật"
+        },
+        {
+          "word": "描写",
+          "meaningVi": "miêu tả"
+        },
+        {
+          "word": "讲述",
+          "meaningVi": "kể lại"
+        },
+        {
+          "word": "表述",
+          "meaningVi": "diễn đạt"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "描述情况",
+          "vi": "mô tả tình hình"
+        },
+        {
+          "text": "详细描述",
+          "vi": "mô tả chi tiết"
+        },
+        {
+          "text": "难以描述",
+          "vi": "khó tả"
+        }
+      ],
+      "synonyms": [
+        "形容",
+        "描写"
+      ],
+      "examples": [
+        {
+          "text": "此人与描述相符。",
+          "vi": "Người này khớp với mô tả.",
+          "en": "The man matches the description.",
+          "source": "tatoeba",
+          "tatoebaId": 8635817,
+          "viSource": "ai"
+        },
+        {
+          "text": "你能描述一下那个人吗？",
+          "vi": "Bạn tả thử người đó được không?",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-聚",
+      "meaningVi": "tụ họp; tập trung lại",
+      "usageNote": "Hay dùng trong nói chuyện: 聚一聚 (gặp nhau một bữa), 聚在一起. Chỉ người hoặc vật dồn về một chỗ.",
+      "emoji": "👥",
+      "isAbstract": false,
+      "topic": "society",
+      "hanViet": "tụ",
+      "radicals": [
+        {
+          "char": "聚",
+          "hanViet": "tụ",
+          "meaningVi": "tụ lại",
+          "parts": [
+            {
+              "part": "取",
+              "meaningVi": "lấy (gợi âm)"
+            },
+            {
+              "part": "乑",
+              "meaningVi": "nhiều người"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "聚会",
+          "meaningVi": "buổi họp mặt"
+        },
+        {
+          "word": "聚餐",
+          "meaningVi": "ăn tụ họp"
+        },
+        {
+          "word": "团聚",
+          "meaningVi": "đoàn tụ"
+        },
+        {
+          "word": "聚集",
+          "meaningVi": "tập trung"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "聚在一起",
+          "vi": "tụ lại với nhau"
+        },
+        {
+          "text": "聚一聚",
+          "vi": "gặp nhau một bữa"
+        },
+        {
+          "text": "物以类聚",
+          "vi": "vật họp theo loài"
+        }
+      ],
+      "synonyms": [
+        "集合",
+        "聚集"
+      ],
+      "examples": [
+        {
+          "text": "我们每周在这儿聚一次。",
+          "vi": "Mỗi tuần tụi mình tụ họp ở đây một lần.",
+          "en": "We gather here once a week.",
+          "source": "tatoeba",
+          "tatoebaId": 333775,
+          "viSource": "ai"
+        },
+        {
+          "text": "一大群人聚在一起看巡游。",
+          "vi": "Một đám đông tụ lại để xem diễu hành.",
+          "en": "A crowd of people gathered to see the parade.",
+          "source": "tatoeba",
+          "tatoebaId": 10538612,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-黑暗",
+      "meaningVi": "tối tăm; bóng tối",
+      "usageNote": "Vừa chỉ nơi thiếu ánh sáng vừa nghĩa bóng (xã hội đen tối). Nói đời thường về trời tối hay dùng 黑 hoặc 暗.",
+      "emoji": "🌑",
+      "isAbstract": false,
+      "topic": "nature-weather",
+      "hanViet": "hắc ám",
+      "radicals": [
+        {
+          "char": "黑",
+          "hanViet": "hắc",
+          "meaningVi": "đen",
+          "parts": [
+            {
+              "part": "黑",
+              "meaningVi": "màu đen, khói bám"
+            }
+          ]
+        },
+        {
+          "char": "暗",
+          "hanViet": "ám",
+          "meaningVi": "tối",
+          "parts": [
+            {
+              "part": "日",
+              "meaningVi": "mặt trời"
+            },
+            {
+              "part": "音",
+              "meaningVi": "âm (gợi âm)"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "黑板",
+          "meaningVi": "bảng đen"
+        },
+        {
+          "word": "黑色",
+          "meaningVi": "màu đen"
+        },
+        {
+          "word": "暗",
+          "meaningVi": "tối"
+        },
+        {
+          "word": "黑夜",
+          "meaningVi": "đêm tối"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "在黑暗中",
+          "vi": "trong bóng tối"
+        },
+        {
+          "text": "适应黑暗",
+          "vi": "làm quen với bóng tối"
+        },
+        {
+          "text": "黑暗的房间",
+          "vi": "căn phòng tối"
+        }
+      ],
+      "synonyms": [
+        "漆黑",
+        "昏暗"
+      ],
+      "examples": [
+        {
+          "text": "我害怕一个人处在黑暗之中。",
+          "vi": "Mình sợ ở một mình trong bóng tối.",
+          "en": "I was scared to be alone in the dark.",
+          "source": "tatoeba",
+          "tatoebaId": 2394389,
+          "viSource": "ai"
+        },
+        {
+          "text": "他慢慢地适应了黑暗。",
+          "vi": "Anh ấy dần quen với bóng tối.",
+          "en": "Slowly his eyes adjusted to the darkness.",
+          "source": "tatoeba",
+          "tatoebaId": 7774772,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-运气",
+      "meaningVi": "vận may; may mắn",
+      "usageNote": "Chỉ vận may nói chung, tốt hay xấu: 运气好/不好. Chữ 气 đọc nhẹ. Không nhầm với 幸运 (may mắn, tính từ).",
+      "emoji": "🍀",
+      "isAbstract": true,
+      "topic": "abstract",
+      "hanViet": "vận khí",
+      "radicals": [
+        {
+          "char": "运",
+          "hanViet": "vận",
+          "meaningVi": "vận, chuyển động",
+          "parts": [
+            {
+              "part": "辶",
+              "meaningVi": "đi, bước"
+            },
+            {
+              "part": "军",
+              "meaningVi": "quân đội"
+            }
+          ]
+        },
+        {
+          "char": "气",
+          "hanViet": "khí",
+          "meaningVi": "hơi, khí",
+          "parts": [
+            {
+              "part": "气",
+              "meaningVi": "hơi nước bốc lên"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "幸运",
+          "meaningVi": "may mắn"
+        },
+        {
+          "word": "命运",
+          "meaningVi": "số phận"
+        },
+        {
+          "word": "生气",
+          "meaningVi": "tức giận"
+        },
+        {
+          "word": "客气",
+          "meaningVi": "khách sáo"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "运气好",
+          "vi": "may mắn"
+        },
+        {
+          "text": "运气不好",
+          "vi": "xui xẻo"
+        },
+        {
+          "text": "碰运气",
+          "vi": "thử vận may"
+        }
+      ],
+      "synonyms": [
+        "幸运",
+        "福气"
+      ],
+      "examples": [
+        {
+          "text": "我今天的运气真好。",
+          "vi": "Hôm nay mình may thật.",
+          "en": "I've been very lucky today.",
+          "source": "tatoeba",
+          "tatoebaId": 348510,
+          "viSource": "ai"
+        },
+        {
+          "text": "您运气多好啊！",
+          "vi": "Bạn may mắn quá!",
+          "en": "How lucky you are!",
+          "source": "tatoeba",
+          "tatoebaId": 471322,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-设置",
+      "meaningVi": "cài đặt; thiết lập; bố trí",
+      "usageNote": "Rất hay dùng với điện thoại, máy tính: 设置密码, 打开设置. Cũng có nghĩa bố trí, lập ra (một bộ phận).",
+      "emoji": "⚙️",
+      "isAbstract": false,
+      "topic": "technology",
+      "hanViet": "thiết trí",
+      "radicals": [
+        {
+          "char": "设",
+          "hanViet": "thiết",
+          "meaningVi": "lập, đặt",
+          "parts": [
+            {
+              "part": "讠",
+              "meaningVi": "lời nói"
+            },
+            {
+              "part": "殳",
+              "meaningVi": "cái gậy"
+            }
+          ]
+        },
+        {
+          "char": "置",
+          "hanViet": "trí",
+          "meaningVi": "đặt, để",
+          "parts": [
+            {
+              "part": "罒",
+              "meaningVi": "lưới"
+            },
+            {
+              "part": "直",
+              "meaningVi": "thẳng"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "设计",
+          "meaningVi": "thiết kế"
+        },
+        {
+          "word": "设备",
+          "meaningVi": "thiết bị"
+        },
+        {
+          "word": "位置",
+          "meaningVi": "vị trí"
+        },
+        {
+          "word": "布置",
+          "meaningVi": "bài trí"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "设置密码",
+          "vi": "đặt mật khẩu"
+        },
+        {
+          "text": "手机设置",
+          "vi": "cài đặt điện thoại"
+        },
+        {
+          "text": "设置闹钟",
+          "vi": "đặt báo thức"
+        }
+      ],
+      "synonyms": [
+        "设定",
+        "安装"
+      ],
+      "examples": [
+        {
+          "text": "你可以在设置里改字体。",
+          "vi": "Bạn có thể đổi phông chữ trong phần cài đặt.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "我已经设置好闹钟了。",
+          "vi": "Mình đã đặt báo thức xong rồi.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-含",
+      "meaningVi": "ngậm; chứa, bao hàm",
+      "usageNote": "Nghĩa 'chứa' dùng cho thành phần: 含糖, 不含酒精. Nghĩa 'ngậm': 含着糖. Thường nằm trong từ ghép.",
+      "emoji": "🍬",
+      "isAbstract": false,
+      "topic": "food-drink",
+      "hanViet": "hàm",
+      "radicals": [
+        {
+          "char": "含",
+          "hanViet": "hàm",
+          "meaningVi": "ngậm, chứa",
+          "parts": [
+            {
+              "part": "今",
+              "meaningVi": "nay (gợi âm)"
+            },
+            {
+              "part": "口",
+              "meaningVi": "miệng"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "包含",
+          "meaningVi": "bao gồm"
+        },
+        {
+          "word": "含量",
+          "meaningVi": "hàm lượng"
+        },
+        {
+          "word": "含义",
+          "meaningVi": "hàm ý"
+        },
+        {
+          "word": "含糊",
+          "meaningVi": "mơ hồ"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "含糖",
+          "vi": "có đường"
+        },
+        {
+          "text": "不含酒精",
+          "vi": "không chứa cồn"
+        },
+        {
+          "text": "含着泪",
+          "vi": "ngấn lệ"
+        }
+      ],
+      "synonyms": [
+        "包含",
+        "含有"
+      ],
+      "examples": [
+        {
+          "text": "我妈妈眼含着泪看我。",
+          "vi": "Mẹ mình nhìn mình với đôi mắt ngấn lệ.",
+          "en": "My mother looked at me with tears in her eyes.",
+          "source": "tatoeba",
+          "tatoebaId": 5739305,
+          "viSource": "ai"
+        },
+        {
+          "text": "这个垃圾袋不含任何有害化学物质。",
+          "vi": "Túi rác này không chứa hóa chất độc hại nào.",
+          "en": "This trash bag does not contain any dangerous chemicals.",
+          "source": "tatoeba",
+          "tatoebaId": 8800818,
+          "viSource": "ai"
+        }
+      ]
+    }
+  ]
+}

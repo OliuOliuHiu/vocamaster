@@ -1,0 +1,305 @@
+{
+  "model": "claude-sonnet-5-5",
+  "createdAt": "2026-11-02T15:48:07.827Z",
+  "usage": {
+    "input": 493,
+    "output": 2037,
+    "cacheRead": 3000,
+    "cacheWrite": 0
+  },
+  "items": [
+    {
+      "id": "zh-男孩儿",
+      "meaningVi": "cậu bé; bé trai",
+      "usageNote": "Dạng có âm 儿 thường dùng ở miền Bắc Trung Quốc khi nói chuyện. Ở miền Nam hoặc văn viết thường dùng 男孩.",
+      "emoji": "👦",
+      "isAbstract": false,
+      "topic": "people",
+      "hanViet": "nam hài nhi",
+      "radicals": [
+        {
+          "char": "男",
+          "hanViet": "nam",
+          "meaningVi": "đàn ông; nam",
+          "parts": [
+            {
+              "part": "田",
+              "meaningVi": "ruộng"
+            },
+            {
+              "part": "力",
+              "meaningVi": "sức lực"
+            }
+          ]
+        },
+        {
+          "char": "孩",
+          "hanViet": "hài",
+          "meaningVi": "trẻ con",
+          "parts": [
+            {
+              "part": "子",
+              "meaningVi": "con"
+            },
+            {
+              "part": "亥",
+              "meaningVi": "thành phần chỉ âm"
+            }
+          ]
+        },
+        {
+          "char": "儿",
+          "hanViet": "nhi",
+          "meaningVi": "con; trẻ nhỏ; hậu tố âm uốn lưỡi",
+          "parts": [
+            {
+              "part": "儿",
+              "meaningVi": "đứa trẻ"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "女孩儿",
+          "meaningVi": "cô bé"
+        },
+        {
+          "word": "孩子",
+          "meaningVi": "đứa trẻ"
+        },
+        {
+          "word": "男人",
+          "meaningVi": "đàn ông"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "小男孩儿",
+          "vi": "cậu bé"
+        },
+        {
+          "text": "一个男孩儿",
+          "vi": "một bé trai"
+        },
+        {
+          "text": "男孩儿和女孩儿",
+          "vi": "bé trai và bé gái"
+        }
+      ],
+      "synonyms": [
+        "男孩"
+      ],
+      "examples": [
+        {
+          "text": "那个男孩儿是我弟弟。",
+          "vi": "Cậu bé kia là em trai tôi đấy.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "她生了一个男孩儿。",
+          "vi": "Chị ấy sinh được một bé trai.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-一下儿",
+      "meaningVi": "một chút; thử xem (làm nhẹ); một lần",
+      "usageNote": "Đặt sau động từ để làm câu nhẹ nhàng, lịch sự hơn, như 等一下儿 (đợi một chút). Dạng 儿 thường dùng ở miền Bắc khi nói.",
+      "emoji": "☝️",
+      "isAbstract": true,
+      "topic": "function-words",
+      "hanViet": "nhất hạ nhi",
+      "radicals": [
+        {
+          "char": "一",
+          "hanViet": "nhất",
+          "meaningVi": "một",
+          "parts": [
+            {
+              "part": "一",
+              "meaningVi": "một nét ngang, số một"
+            }
+          ]
+        },
+        {
+          "char": "下",
+          "hanViet": "hạ",
+          "meaningVi": "xuống; dưới; lần",
+          "parts": [
+            {
+              "part": "一",
+              "meaningVi": "đường ngang"
+            },
+            {
+              "part": "卜",
+              "meaningVi": "nét chỉ hướng xuống"
+            }
+          ]
+        },
+        {
+          "char": "儿",
+          "hanViet": "nhi",
+          "meaningVi": "con; hậu tố âm uốn lưỡi",
+          "parts": [
+            {
+              "part": "儿",
+              "meaningVi": "đứa trẻ"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "一下",
+          "meaningVi": "một chút"
+        },
+        {
+          "word": "一会儿",
+          "meaningVi": "một lát"
+        },
+        {
+          "word": "下午",
+          "meaningVi": "buổi chiều"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "等一下儿",
+          "vi": "đợi một chút"
+        },
+        {
+          "text": "看一下儿",
+          "vi": "xem một chút"
+        },
+        {
+          "text": "试一下儿",
+          "vi": "thử một chút"
+        }
+      ],
+      "synonyms": [
+        "一下",
+        "一会儿"
+      ],
+      "examples": [
+        {
+          "text": "你等一下儿,我马上来。",
+          "vi": "Bạn đợi chút nhé, mình đến ngay.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "请帮我看一下儿。",
+          "vi": "Nhờ bạn xem giúp mình một chút nhé.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-有一些",
+      "meaningVi": "có một vài; có một ít; hơi (làm trạng từ)",
+      "usageNote": "Khi đứng trước tính từ, 有一些 mang nghĩa \"hơi\" và thường chỉ điều không tốt, ví dụ 有一些贵 (hơi đắt). Khi đứng trước danh từ nghĩa là \"có một ít/vài\".",
+      "emoji": "🤏",
+      "isAbstract": true,
+      "topic": "function-words",
+      "hanViet": "hữu nhất ta",
+      "radicals": [
+        {
+          "char": "有",
+          "hanViet": "hữu",
+          "meaningVi": "có",
+          "parts": [
+            {
+              "part": "月",
+              "meaningVi": "thịt"
+            },
+            {
+              "part": "𠂇",
+              "meaningVi": "bàn tay"
+            }
+          ]
+        },
+        {
+          "char": "一",
+          "hanViet": "nhất",
+          "meaningVi": "một",
+          "parts": [
+            {
+              "part": "一",
+              "meaningVi": "một nét ngang, số một"
+            }
+          ]
+        },
+        {
+          "char": "些",
+          "hanViet": "ta",
+          "meaningVi": "một ít; vài",
+          "parts": [
+            {
+              "part": "此",
+              "meaningVi": "này, thành phần chỉ âm"
+            },
+            {
+              "part": "二",
+              "meaningVi": "hai, chỉ số lượng ít"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "一些",
+          "meaningVi": "một vài"
+        },
+        {
+          "word": "有点儿",
+          "meaningVi": "hơi"
+        },
+        {
+          "word": "有时候",
+          "meaningVi": "có lúc"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "有一些朋友",
+          "vi": "có một vài người bạn"
+        },
+        {
+          "text": "有一些问题",
+          "vi": "có một vài vấn đề"
+        },
+        {
+          "text": "有一些累",
+          "vi": "hơi mệt"
+        }
+      ],
+      "synonyms": [
+        "有点儿",
+        "有些"
+      ],
+      "examples": [
+        {
+          "text": "我在这儿有一些朋友。",
+          "vi": "Mình có vài người bạn ở đây.",
+          "en": "I have a few friends here.",
+          "source": "tatoeba",
+          "tatoebaId": 8496041,
+          "viSource": "ai"
+        },
+        {
+          "text": "你有一些书。",
+          "vi": "Bạn có một ít sách.",
+          "en": "You have some books.",
+          "source": "tatoeba",
+          "tatoebaId": 510745,
+          "viSource": "ai"
+        }
+      ]
+    }
+  ]
+}

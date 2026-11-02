@@ -1,0 +1,1250 @@
+{
+  "model": "claude-sonnet-5-5",
+  "createdAt": "2026-11-02T15:48:07.933Z",
+  "usage": {
+    "input": 8259,
+    "output": 10215,
+    "cacheRead": 2265,
+    "cacheWrite": 0
+  },
+  "items": [
+    {
+      "id": "en-able-adj",
+      "meaningVi": "có thể, có khả năng (làm gì)",
+      "meaningEn": "having the ability, time or chance to do something",
+      "ipa": "/ˈeɪbəl/",
+      "usageNote": "Dùng cấu trúc be able to + động từ. Ở quá khứ, 'was able to' nhấn mạnh làm được một việc cụ thể; 'can' không có dạng tương lai nên dùng 'will be able to'.",
+      "emoji": "💪",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "be able to do",
+          "vi": "có thể làm"
+        },
+        {
+          "text": "unable to",
+          "vi": "không thể"
+        },
+        {
+          "text": "be able to afford",
+          "vi": "đủ khả năng chi trả"
+        }
+      ],
+      "wordFamily": [
+        "ability (n)",
+        "unable (adj)",
+        "enable (v)"
+      ],
+      "synonyms": [
+        "capable"
+      ],
+      "antonyms": [
+        "unable"
+      ],
+      "examples": [
+        {
+          "text": "I think you'll be able to win.",
+          "vi": "Mình nghĩ bạn sẽ thắng được đấy.",
+          "source": "tatoeba",
+          "tatoebaId": 8973836,
+          "viSource": "ai"
+        },
+        {
+          "text": "Were you able to find her?",
+          "vi": "Bạn tìm được cô ấy chưa?",
+          "source": "tatoeba",
+          "tatoebaId": 3918280,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-suppose-v",
+      "meaningVi": "cho rằng, đoán là; (be supposed to) được cho là phải, lẽ ra phải",
+      "meaningEn": "to think something is probably true; be expected to do",
+      "ipa": "/səˈpoʊz/",
+      "usageNote": "'I suppose so' nghĩa là 'chắc vậy' (hơi miễn cưỡng). 'Be supposed to' diễn tả điều được kỳ vọng hoặc quy định, thường dùng để than phiền.",
+      "emoji": "🤔",
+      "isAbstract": true,
+      "topic": "communication",
+      "collocations": [
+        {
+          "text": "I suppose so",
+          "vi": "chắc là vậy"
+        },
+        {
+          "text": "be supposed to",
+          "vi": "lẽ ra phải, được cho là phải"
+        },
+        {
+          "text": "suppose (that)",
+          "vi": "giả sử rằng"
+        }
+      ],
+      "wordFamily": [
+        "supposed (adj)",
+        "supposedly (adv)",
+        "supposition (n)"
+      ],
+      "synonyms": [
+        "guess",
+        "assume"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Aren't you supposed to be at school?",
+          "vi": "Giờ này sao em không ở trường?",
+          "source": "tatoeba",
+          "tatoebaId": 4013408,
+          "viSource": "ai"
+        },
+        {
+          "text": "You were supposed to be there.",
+          "vi": "Lẽ ra bạn phải có mặt ở đó chứ.",
+          "source": "tatoeba",
+          "tatoebaId": 2642793,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-whether-conj",
+      "meaningVi": "liệu có... hay không; xem có... không",
+      "meaningEn": "used to introduce a choice or indirect yes/no question",
+      "ipa": "/ˈwɛðər/",
+      "usageNote": "Dùng sau các động từ như ask, know, wonder, decide để nói câu hỏi gián tiếp. Đừng nhầm với 'weather' (thời tiết) vì phát âm gần giống.",
+      "emoji": "❓",
+      "isAbstract": true,
+      "topic": "function-words",
+      "collocations": [
+        {
+          "text": "whether or not",
+          "vi": "dù có hay không"
+        },
+        {
+          "text": "wonder whether",
+          "vi": "tự hỏi liệu"
+        },
+        {
+          "text": "decide whether",
+          "vi": "quyết định xem có nên"
+        }
+      ],
+      "wordFamily": [],
+      "synonyms": [
+        "if"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I don't know whether he comes or not.",
+          "vi": "Mình không biết anh ấy có đến hay không nữa.",
+          "source": "tatoeba",
+          "tatoebaId": 284285,
+          "viSource": "ai"
+        },
+        {
+          "text": "Ask him whether they still live in Tokyo.",
+          "vi": "Hỏi anh ấy xem họ còn sống ở Tokyo không nhé.",
+          "source": "tatoeba",
+          "tatoebaId": 304954,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-sometime-adv",
+      "meaningVi": "vào lúc nào đó, một lúc nào đó",
+      "meaningEn": "at a time that is not known or decided",
+      "ipa": "/ˈsʌmtaɪm/",
+      "usageNote": "'Sometime' (một lúc nào đó) khác 'sometimes' (thỉnh thoảng). Hay dùng khi hẹn: 'Let's meet sometime.'",
+      "emoji": "🗓️",
+      "isAbstract": true,
+      "topic": "time",
+      "collocations": [
+        {
+          "text": "sometime soon",
+          "vi": "một lúc nào đó sắp tới"
+        },
+        {
+          "text": "sometime next week",
+          "vi": "một lúc nào đó tuần sau"
+        },
+        {
+          "text": "call me sometime",
+          "vi": "có dịp gọi mình nhé"
+        }
+      ],
+      "wordFamily": [
+        "sometimes (adv)"
+      ],
+      "synonyms": [
+        "someday"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Let's have coffee sometime.",
+          "vi": "Hôm nào mình đi cà phê nhé.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "I'll call you sometime next week.",
+          "vi": "Tuần sau lúc nào đó mình sẽ gọi cho bạn.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-scare-v",
+      "meaningVi": "làm sợ, dọa",
+      "meaningEn": "to make someone feel afraid",
+      "ipa": "/skɛr/",
+      "usageNote": "Thường dùng 'scare someone'; dạng bị động 'be scared of' nghĩa là sợ. 'Scare' thân mật hơn 'frighten'.",
+      "emoji": "😱",
+      "isAbstract": false,
+      "topic": "emotions",
+      "collocations": [
+        {
+          "text": "scare someone",
+          "vi": "dọa ai"
+        },
+        {
+          "text": "scare away",
+          "vi": "dọa chạy"
+        },
+        {
+          "text": "scare the life out of someone",
+          "vi": "làm ai sợ chết khiếp"
+        }
+      ],
+      "wordFamily": [
+        "scared (adj)",
+        "scary (adj)",
+        "scare (n)"
+      ],
+      "synonyms": [
+        "frighten"
+      ],
+      "antonyms": [
+        "calm"
+      ],
+      "examples": [
+        {
+          "text": "Sorry, I didn't mean to scare you.",
+          "vi": "Xin lỗi, mình không cố ý dọa bạn đâu.",
+          "source": "tatoeba",
+          "tatoebaId": 2396319,
+          "viSource": "ai"
+        },
+        {
+          "text": "The loud noise scared the dog.",
+          "vi": "Tiếng ồn lớn làm con chó sợ.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-sometimes-adv",
+      "meaningVi": "thỉnh thoảng, đôi khi",
+      "meaningEn": "on some occasions but not always",
+      "ipa": "/ˈsʌmtaɪmz/",
+      "usageNote": "Thường đứng trước động từ thường hoặc đầu câu. Đừng nhầm với 'sometime' (một lúc nào đó).",
+      "emoji": "🔄",
+      "isAbstract": true,
+      "topic": "time",
+      "collocations": [
+        {
+          "text": "sometimes I think",
+          "vi": "đôi khi mình nghĩ"
+        },
+        {
+          "text": "only sometimes",
+          "vi": "chỉ thỉnh thoảng"
+        },
+        {
+          "text": "sometimes... sometimes...",
+          "vi": "lúc thì... lúc thì..."
+        }
+      ],
+      "wordFamily": [
+        "sometime (adv)"
+      ],
+      "synonyms": [
+        "occasionally"
+      ],
+      "antonyms": [
+        "always",
+        "never"
+      ],
+      "examples": [
+        {
+          "text": "Sometimes I go, sometimes I don't.",
+          "vi": "Lúc thì mình đi, lúc thì không.",
+          "source": "tatoeba",
+          "tatoebaId": 398941,
+          "viSource": "ai"
+        },
+        {
+          "text": "Do you sometimes study in the library?",
+          "vi": "Bạn có hay ra thư viện học không?",
+          "source": "tatoeba",
+          "tatoebaId": 1525189,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-rest-v",
+      "meaningVi": "nghỉ ngơi",
+      "meaningEn": "to stop working and relax or sleep",
+      "ipa": "/rɛst/",
+      "usageNote": "Động từ 'rest' là nghỉ ngơi cho lại sức. Có thể nói 'rest your eyes/legs'. Khác 'relax' ở chỗ nhấn mạnh việc dừng hoạt động.",
+      "emoji": "😌",
+      "isAbstract": false,
+      "topic": "body-health",
+      "collocations": [
+        {
+          "text": "rest for a while",
+          "vi": "nghỉ một lát"
+        },
+        {
+          "text": "need to rest",
+          "vi": "cần nghỉ ngơi"
+        },
+        {
+          "text": "rest your eyes",
+          "vi": "cho mắt nghỉ"
+        }
+      ],
+      "wordFamily": [
+        "rest (n)",
+        "restful (adj)",
+        "restless (adj)"
+      ],
+      "synonyms": [
+        "relax"
+      ],
+      "antonyms": [
+        "work"
+      ],
+      "examples": [
+        {
+          "text": "I will rest for a few days.",
+          "vi": "Mình sẽ nghỉ vài ngày.",
+          "source": "tatoeba",
+          "tatoebaId": 3946295,
+          "viSource": "ai"
+        },
+        {
+          "text": "I still need more time to rest.",
+          "vi": "Mình vẫn cần thêm thời gian để nghỉ ngơi.",
+          "source": "tatoeba",
+          "tatoebaId": 8928652,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-scared-adj",
+      "meaningVi": "sợ, hoảng sợ",
+      "meaningEn": "feeling afraid",
+      "ipa": "/skɛrd/",
+      "usageNote": "Dùng 'be scared of + danh từ' hoặc 'scared to + động từ'. Thân mật hơn 'afraid'; chỉ cảm xúc của người, còn vật gây sợ là 'scary'.",
+      "emoji": "😨",
+      "isAbstract": false,
+      "topic": "emotions",
+      "collocations": [
+        {
+          "text": "scared of",
+          "vi": "sợ (cái gì)"
+        },
+        {
+          "text": "scared to death",
+          "vi": "sợ chết khiếp"
+        },
+        {
+          "text": "feel scared",
+          "vi": "cảm thấy sợ"
+        }
+      ],
+      "wordFamily": [
+        "scare (v)",
+        "scary (adj)"
+      ],
+      "synonyms": [
+        "afraid",
+        "frightened"
+      ],
+      "antonyms": [
+        "brave"
+      ],
+      "examples": [
+        {
+          "text": "Are you scared to be alone?",
+          "vi": "Bạn có sợ ở một mình không?",
+          "source": "tatoeba",
+          "tatoebaId": 12296383,
+          "viSource": "ai"
+        },
+        {
+          "text": "Why is everybody scared of me?",
+          "vi": "Sao ai cũng sợ mình vậy?",
+          "source": "tatoeba",
+          "tatoebaId": 8962616,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-convince-v",
+      "meaningVi": "thuyết phục; làm cho tin",
+      "meaningEn": "to make someone believe something or agree to do it",
+      "ipa": "/kənˈvɪns/",
+      "usageNote": "Dùng 'convince someone to do' (thuyết phục làm gì) hoặc 'convince someone of/that' (làm ai tin). 'Be convinced that' nghĩa là tin chắc.",
+      "emoji": "🗣️",
+      "isAbstract": true,
+      "topic": "communication",
+      "collocations": [
+        {
+          "text": "convince someone to",
+          "vi": "thuyết phục ai làm gì"
+        },
+        {
+          "text": "be convinced that",
+          "vi": "tin chắc rằng"
+        },
+        {
+          "text": "hard to convince",
+          "vi": "khó thuyết phục"
+        }
+      ],
+      "wordFamily": [
+        "convinced (adj)",
+        "convincing (adj)",
+        "conviction (n)"
+      ],
+      "synonyms": [
+        "persuade"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I tried to convince her, but I didn't succeed.",
+          "vi": "Mình đã cố thuyết phục cô ấy nhưng không được.",
+          "source": "tatoeba",
+          "tatoebaId": 6205917,
+          "viSource": "ai"
+        },
+        {
+          "text": "I am convinced that he is innocent.",
+          "vi": "Mình tin chắc là anh ấy vô tội.",
+          "source": "tatoeba",
+          "tatoebaId": 283570,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-hang-v",
+      "meaningVi": "treo, móc; (hang out) đi chơi",
+      "meaningEn": "to attach something from above; to spend time relaxing",
+      "ipa": "/hæŋ/",
+      "usageNote": "Quá khứ là 'hung' (treo đồ). 'Hang out' là đi chơi, 'hang on' là chờ chút. Treo cổ thì dùng 'hanged'.",
+      "emoji": "🖼️",
+      "isAbstract": false,
+      "topic": "home",
+      "collocations": [
+        {
+          "text": "hang a picture",
+          "vi": "treo tranh"
+        },
+        {
+          "text": "hang out with",
+          "vi": "đi chơi với"
+        },
+        {
+          "text": "hang on",
+          "vi": "chờ một chút"
+        }
+      ],
+      "wordFamily": [
+        "hanger (n)",
+        "hanging (adj)"
+      ],
+      "synonyms": [
+        "suspend"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Where should I hang the calendar?",
+          "vi": "Mình nên treo cuốn lịch ở đâu nhỉ?",
+          "source": "tatoeba",
+          "tatoebaId": 7794377,
+          "viSource": "ai"
+        },
+        {
+          "text": "Hang on a minute. I'll call Jimmy.",
+          "vi": "Chờ chút nhé. Mình gọi Jimmy.",
+          "source": "tatoeba",
+          "tatoebaId": 39976,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-rest-n",
+      "meaningVi": "sự nghỉ ngơi; phần còn lại",
+      "meaningEn": "a period of relaxing; the remaining part",
+      "ipa": "/rɛst/",
+      "usageNote": "'Have/take a rest' là nghỉ ngơi một chút. 'The rest of' là phần còn lại, đi với danh từ xác định.",
+      "emoji": "🛋️",
+      "isAbstract": false,
+      "topic": "body-health",
+      "collocations": [
+        {
+          "text": "take a rest",
+          "vi": "nghỉ một chút"
+        },
+        {
+          "text": "the rest of the day",
+          "vi": "phần còn lại của ngày"
+        },
+        {
+          "text": "get some rest",
+          "vi": "nghỉ ngơi đi"
+        }
+      ],
+      "wordFamily": [
+        "rest (v)",
+        "restful (adj)"
+      ],
+      "synonyms": [
+        "break"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Shall we take a short rest?",
+          "vi": "Mình nghỉ một chút nhé?",
+          "source": "tatoeba",
+          "tatoebaId": 53403,
+          "viSource": "ai"
+        },
+        {
+          "text": "Who ate the rest of the leftovers?",
+          "vi": "Ai ăn hết chỗ thức ăn thừa rồi?",
+          "source": "tatoeba",
+          "tatoebaId": 3166735,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-foot-n",
+      "meaningVi": "bàn chân; (đơn vị) foot, bộ",
+      "meaningEn": "the part of the leg you stand on",
+      "ipa": "/fʊt/",
+      "usageNote": "Số nhiều bất quy tắc là 'feet'. 'On foot' là đi bộ. Foot còn là đơn vị đo (khoảng 30 cm).",
+      "emoji": "🦶",
+      "isAbstract": false,
+      "topic": "body-health",
+      "collocations": [
+        {
+          "text": "on foot",
+          "vi": "đi bộ"
+        },
+        {
+          "text": "foot of the bed",
+          "vi": "chân giường"
+        },
+        {
+          "text": "barefoot",
+          "vi": "chân trần"
+        }
+      ],
+      "wordFamily": [
+        "feet (n)",
+        "footstep (n)",
+        "barefoot (adj)"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I go to school on foot.",
+          "vi": "Mình đi bộ đến trường.",
+          "source": "tatoeba",
+          "tatoebaId": 261668,
+          "viSource": "ai"
+        },
+        {
+          "text": "Take your feet off the table.",
+          "vi": "Bỏ chân xuống khỏi bàn đi.",
+          "source": "tatoeba",
+          "tatoebaId": 13844924,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-completely-adv",
+      "meaningVi": "hoàn toàn, trọn vẹn",
+      "meaningEn": "in every way; totally",
+      "ipa": "/kəmˈpliːtli/",
+      "usageNote": "Dùng nhấn mạnh trước tính từ hoặc động từ: completely different, completely forgot. Mạnh hơn 'very'.",
+      "emoji": "💯",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "completely different",
+          "vi": "hoàn toàn khác"
+        },
+        {
+          "text": "completely forget",
+          "vi": "quên sạch"
+        },
+        {
+          "text": "completely right",
+          "vi": "hoàn toàn đúng"
+        }
+      ],
+      "wordFamily": [
+        "complete (adj)",
+        "complete (v)",
+        "completion (n)"
+      ],
+      "synonyms": [
+        "totally",
+        "entirely"
+      ],
+      "antonyms": [
+        "partly"
+      ],
+      "examples": [
+        {
+          "text": "I think you're completely right.",
+          "vi": "Mình nghĩ bạn hoàn toàn đúng.",
+          "source": "tatoeba",
+          "tatoebaId": 5450793,
+          "viSource": "ai"
+        },
+        {
+          "text": "This area has changed completely.",
+          "vi": "Khu này thay đổi hoàn toàn rồi.",
+          "source": "tatoeba",
+          "tatoebaId": 61359,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-stupid-adj",
+      "meaningVi": "ngu ngốc, ngớ ngẩn",
+      "meaningEn": "not intelligent or showing bad judgment",
+      "ipa": "/ˈstuːpɪd/",
+      "usageNote": "Khá nặng nếu nói thẳng về người khác, dễ gây xúc phạm. Nói về hành động hay ý tưởng ('a stupid idea') thì nhẹ hơn.",
+      "emoji": "🤪",
+      "isAbstract": false,
+      "topic": "emotions",
+      "collocations": [
+        {
+          "text": "stupid mistake",
+          "vi": "lỗi ngớ ngẩn"
+        },
+        {
+          "text": "stupid question",
+          "vi": "câu hỏi ngớ ngẩn"
+        },
+        {
+          "text": "do something stupid",
+          "vi": "làm chuyện dại dột"
+        }
+      ],
+      "wordFamily": [
+        "stupidity (n)",
+        "stupidly (adv)"
+      ],
+      "synonyms": [
+        "silly",
+        "foolish"
+      ],
+      "antonyms": [
+        "smart",
+        "clever"
+      ],
+      "examples": [
+        {
+          "text": "I told you not to do anything stupid.",
+          "vi": "Mình đã bảo bạn đừng làm chuyện dại dột rồi mà.",
+          "source": "tatoeba",
+          "tatoebaId": 5386108,
+          "viSource": "ai"
+        },
+        {
+          "text": "I think that what you're doing is stupid.",
+          "vi": "Mình nghĩ việc bạn đang làm thật ngớ ngẩn.",
+          "source": "tatoeba",
+          "tatoebaId": 5907711,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-refuse-v",
+      "meaningVi": "từ chối, khước từ",
+      "meaningEn": "to say you will not do or accept something",
+      "ipa": "/rɪˈfjuːz/",
+      "usageNote": "Dùng 'refuse to + động từ' hoặc 'refuse + danh từ'. Mạnh và dứt khoát hơn 'decline' hay 'say no'.",
+      "emoji": "🙅",
+      "isAbstract": true,
+      "topic": "communication",
+      "collocations": [
+        {
+          "text": "refuse to do",
+          "vi": "từ chối làm"
+        },
+        {
+          "text": "refuse an offer",
+          "vi": "từ chối lời đề nghị"
+        },
+        {
+          "text": "flatly refuse",
+          "vi": "thẳng thừng từ chối"
+        }
+      ],
+      "wordFamily": [
+        "refusal (n)"
+      ],
+      "synonyms": [
+        "decline",
+        "reject"
+      ],
+      "antonyms": [
+        "accept",
+        "agree"
+      ],
+      "examples": [
+        {
+          "text": "He refused to lend me money.",
+          "vi": "Anh ấy từ chối cho mình mượn tiền.",
+          "source": "tatoeba",
+          "tatoebaId": 11291176,
+          "viSource": "ai"
+        },
+        {
+          "text": "I refuse to answer the question.",
+          "vi": "Tôi từ chối trả lời câu hỏi đó.",
+          "source": "tatoeba",
+          "tatoebaId": 254450,
+          "viSource": "tatoeba"
+        }
+      ]
+    },
+    {
+      "id": "en-decision-n",
+      "meaningVi": "quyết định",
+      "meaningEn": "a choice you make after thinking",
+      "ipa": "/dɪˈsɪʒən/",
+      "usageNote": "Dùng 'make a decision' (không dùng 'do a decision'). Động từ tương ứng là 'decide'.",
+      "emoji": "⚖️",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "make a decision",
+          "vi": "đưa ra quyết định"
+        },
+        {
+          "text": "final decision",
+          "vi": "quyết định cuối cùng"
+        },
+        {
+          "text": "difficult decision",
+          "vi": "quyết định khó khăn"
+        }
+      ],
+      "wordFamily": [
+        "decide (v)",
+        "decisive (adj)"
+      ],
+      "synonyms": [
+        "choice"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Have you already made a decision?",
+          "vi": "Bạn quyết định chưa?",
+          "source": "tatoeba",
+          "tatoebaId": 7131642,
+          "viSource": "ai"
+        },
+        {
+          "text": "You must make your own decisions.",
+          "vi": "Bạn phải tự đưa ra quyết định của mình.",
+          "source": "tatoeba",
+          "tatoebaId": 1989802,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-suspect-n",
+      "meaningVi": "nghi phạm, người bị tình nghi",
+      "meaningEn": "a person thought to have committed a crime",
+      "ipa": "/ˈsʌspɛkt/",
+      "usageNote": "Danh từ nhấn âm đầu /ˈsʌspekt/, còn động từ 'suspect' (nghi ngờ) nhấn âm sau /səˈspekt/.",
+      "emoji": "🕵️",
+      "isAbstract": false,
+      "topic": "society",
+      "collocations": [
+        {
+          "text": "prime suspect",
+          "vi": "nghi phạm chính"
+        },
+        {
+          "text": "police suspect",
+          "vi": "cảnh sát nghi ngờ"
+        },
+        {
+          "text": "murder suspect",
+          "vi": "nghi phạm giết người"
+        }
+      ],
+      "wordFamily": [
+        "suspect (v)",
+        "suspicion (n)",
+        "suspicious (adj)"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "The suspect remains at large.",
+          "vi": "Nghi phạm vẫn đang bỏ trốn.",
+          "source": "tatoeba",
+          "tatoebaId": 3677125,
+          "viSource": "ai"
+        },
+        {
+          "text": "She questioned a suspect.",
+          "vi": "Cô ấy đã thẩm vấn một nghi phạm.",
+          "source": "tatoeba",
+          "tatoebaId": 2879048,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-immediately-adv",
+      "meaningVi": "ngay lập tức, tức thì",
+      "meaningEn": "right away; without any delay",
+      "ipa": "/ɪˈmiːdiətli/",
+      "usageNote": "Trang trọng hơn 'right away' hay 'now'. Thường đứng cuối câu hoặc trước động từ.",
+      "emoji": "⚡",
+      "isAbstract": true,
+      "topic": "time",
+      "collocations": [
+        {
+          "text": "immediately after",
+          "vi": "ngay sau khi"
+        },
+        {
+          "text": "respond immediately",
+          "vi": "phản hồi ngay"
+        },
+        {
+          "text": "leave immediately",
+          "vi": "rời đi ngay"
+        }
+      ],
+      "wordFamily": [
+        "immediate (adj)"
+      ],
+      "synonyms": [
+        "at once",
+        "right away"
+      ],
+      "antonyms": [
+        "later"
+      ],
+      "examples": [
+        {
+          "text": "Let me know immediately if you have a problem.",
+          "vi": "Có vấn đề gì thì báo mình ngay nhé.",
+          "source": "tatoeba",
+          "tatoebaId": 1860621,
+          "viSource": "ai"
+        },
+        {
+          "text": "The sentence was corrected immediately.",
+          "vi": "Câu đó được sửa ngay.",
+          "source": "tatoeba",
+          "tatoebaId": 13478001,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-unite-v",
+      "meaningVi": "đoàn kết; hợp nhất, kết hợp",
+      "meaningEn": "to join together for a common purpose",
+      "ipa": "/juˈnaɪt/",
+      "usageNote": "Hay gặp ở dạng bị động hoặc trong cụm 'united'. Thường dùng trong ngữ cảnh tập thể, quốc gia, trang trọng hơn 'join'.",
+      "emoji": "🤝",
+      "isAbstract": true,
+      "topic": "society",
+      "collocations": [
+        {
+          "text": "unite against",
+          "vi": "đoàn kết chống lại"
+        },
+        {
+          "text": "unite the country",
+          "vi": "thống nhất đất nước"
+        },
+        {
+          "text": "united front",
+          "vi": "mặt trận thống nhất"
+        }
+      ],
+      "wordFamily": [
+        "united (adj)",
+        "unity (n)",
+        "union (n)"
+      ],
+      "synonyms": [
+        "join",
+        "combine"
+      ],
+      "antonyms": [
+        "divide",
+        "separate"
+      ],
+      "examples": [
+        {
+          "text": "Proletarians of the world, unite!",
+          "vi": "Vô sản thế giới, đoàn kết lại!",
+          "source": "tatoeba",
+          "tatoebaId": 13593743,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "The whole town united to help the family.",
+          "vi": "Cả thị trấn cùng chung tay giúp gia đình đó.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-serious-adj",
+      "meaningVi": "nghiêm trọng; nghiêm túc",
+      "meaningEn": "important and worrying; not joking",
+      "ipa": "/ˈsɪriəs/",
+      "usageNote": "'Are you serious?' nghĩa là 'Bạn nói thật đấy à?'. Có thể nói về vấn đề nghiêm trọng hoặc người nghiêm túc.",
+      "emoji": "😐",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "serious problem",
+          "vi": "vấn đề nghiêm trọng"
+        },
+        {
+          "text": "serious illness",
+          "vi": "bệnh nặng"
+        },
+        {
+          "text": "are you serious?",
+          "vi": "bạn nói thật à?"
+        }
+      ],
+      "wordFamily": [
+        "seriously (adv)",
+        "seriousness (n)"
+      ],
+      "synonyms": [
+        "severe",
+        "grave"
+      ],
+      "antonyms": [
+        "funny",
+        "minor"
+      ],
+      "examples": [
+        {
+          "text": "I heard that his illness is serious.",
+          "vi": "Mình nghe nói bệnh của anh ấy nặng lắm.",
+          "source": "tatoeba",
+          "tatoebaId": 13920561,
+          "viSource": "ai"
+        },
+        {
+          "text": "Tom is facing a few serious problems.",
+          "vi": "Tom đang gặp vài vấn đề nghiêm trọng.",
+          "source": "tatoeba",
+          "tatoebaId": 1025044,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-pain-n",
+      "meaningVi": "cơn đau, sự đau đớn",
+      "meaningEn": "the unpleasant feeling when your body is hurt",
+      "ipa": "/peɪn/",
+      "usageNote": "Nói 'have a pain in my...' hoặc 'be in pain'. Với bộ phận cụ thể thường dùng 'ache' (headache, stomachache).",
+      "emoji": "🤕",
+      "isAbstract": false,
+      "topic": "body-health",
+      "collocations": [
+        {
+          "text": "in pain",
+          "vi": "đang đau"
+        },
+        {
+          "text": "chest pain",
+          "vi": "đau ngực"
+        },
+        {
+          "text": "pain reliever",
+          "vi": "thuốc giảm đau"
+        }
+      ],
+      "wordFamily": [
+        "painful (adj)",
+        "painless (adj)",
+        "painkiller (n)"
+      ],
+      "synonyms": [
+        "ache",
+        "hurt"
+      ],
+      "antonyms": [
+        "pleasure"
+      ],
+      "examples": [
+        {
+          "text": "I have a pain in my stomach.",
+          "vi": "Mình bị đau bụng.",
+          "source": "tatoeba",
+          "tatoebaId": 12196973,
+          "viSource": "ai"
+        },
+        {
+          "text": "Are you in a lot of pain?",
+          "vi": "Bạn đau lắm không?",
+          "source": "tatoeba",
+          "tatoebaId": 3738244,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-arrest-v",
+      "meaningVi": "bắt giữ, bắt",
+      "meaningEn": "to take someone by the police for a crime",
+      "ipa": "/əˈrɛst/",
+      "usageNote": "Hay dùng dạng bị động: 'be arrested for + tội'. Ý là cảnh sát bắt giữ người.",
+      "emoji": "👮",
+      "isAbstract": false,
+      "topic": "society",
+      "collocations": [
+        {
+          "text": "arrest someone for",
+          "vi": "bắt ai vì tội"
+        },
+        {
+          "text": "be arrested",
+          "vi": "bị bắt"
+        },
+        {
+          "text": "under arrest",
+          "vi": "đang bị bắt giữ"
+        }
+      ],
+      "wordFamily": [
+        "arrest (n)"
+      ],
+      "synonyms": [
+        "catch"
+      ],
+      "antonyms": [
+        "release"
+      ],
+      "examples": [
+        {
+          "text": "Tom was arrested for drunken driving.",
+          "vi": "Tom bị bắt vì lái xe khi say rượu.",
+          "source": "tatoeba",
+          "tatoebaId": 952871,
+          "viSource": "ai"
+        },
+        {
+          "text": "I'm sure Tom won't be arrested.",
+          "vi": "Mình chắc là Tom sẽ không bị bắt đâu.",
+          "source": "tatoeba",
+          "tatoebaId": 6249847,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-stick-v",
+      "meaningVi": "dán, dính; cắm, đâm; (stick with) bám theo",
+      "meaningEn": "to attach with glue, or to push something into something",
+      "ipa": "/stɪk/",
+      "usageNote": "Quá khứ là 'stuck'. 'Stick to' là bám theo, giữ vững; 'be stuck' là bị kẹt.",
+      "emoji": "📌",
+      "isAbstract": false,
+      "topic": "home",
+      "collocations": [
+        {
+          "text": "stick a label on",
+          "vi": "dán nhãn lên"
+        },
+        {
+          "text": "stick to the plan",
+          "vi": "bám sát kế hoạch"
+        },
+        {
+          "text": "stuck in traffic",
+          "vi": "kẹt xe"
+        }
+      ],
+      "wordFamily": [
+        "stuck (adj)",
+        "sticky (adj)",
+        "sticker (n)"
+      ],
+      "synonyms": [
+        "glue",
+        "attach"
+      ],
+      "antonyms": [
+        "peel"
+      ],
+      "examples": [
+        {
+          "text": "Please stick this label to your baggage.",
+          "vi": "Vui lòng dán nhãn này lên hành lý của bạn.",
+          "source": "tatoeba",
+          "tatoebaId": 537494,
+          "viSource": "ai"
+        },
+        {
+          "text": "Don't give up. Stick with the job.",
+          "vi": "Đừng bỏ cuộc. Cứ bám lấy công việc đó.",
+          "source": "tatoeba",
+          "tatoebaId": 71886,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-president-n",
+      "meaningVi": "tổng thống; chủ tịch",
+      "meaningEn": "the leader of a country or an organization",
+      "ipa": "/ˈprɛzɪdənt/",
+      "usageNote": "Viết hoa khi đứng trước tên riêng (President Lincoln). Cũng dùng cho chủ tịch công ty, trường đại học.",
+      "emoji": "🏛️",
+      "isAbstract": false,
+      "topic": "society",
+      "collocations": [
+        {
+          "text": "vice president",
+          "vi": "phó tổng thống, phó chủ tịch"
+        },
+        {
+          "text": "elect a president",
+          "vi": "bầu tổng thống"
+        },
+        {
+          "text": "company president",
+          "vi": "chủ tịch công ty"
+        }
+      ],
+      "wordFamily": [
+        "presidential (adj)",
+        "presidency (n)"
+      ],
+      "synonyms": [
+        "leader"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "The president proposed a new plan.",
+          "vi": "Tổng thống đã đề xuất một kế hoạch mới.",
+          "source": "tatoeba",
+          "tatoebaId": 424856,
+          "viSource": "ai"
+        },
+        {
+          "text": "President Roosevelt won the election of 1940.",
+          "vi": "Tổng thống Roosevelt thắng cử năm 1940.",
+          "source": "tatoeba",
+          "tatoebaId": 807535,
+          "viSource": "tatoeba"
+        }
+      ]
+    },
+    {
+      "id": "en-translate-v",
+      "meaningVi": "dịch, biên dịch",
+      "meaningEn": "to change words from one language into another",
+      "ipa": "/trænsˈleɪt/",
+      "usageNote": "Dùng 'translate X into/to Y' hoặc 'translate from X to Y'. Dịch nói là 'interpret', dịch viết là 'translate'.",
+      "emoji": "🌐",
+      "isAbstract": false,
+      "topic": "communication",
+      "collocations": [
+        {
+          "text": "translate into English",
+          "vi": "dịch sang tiếng Anh"
+        },
+        {
+          "text": "translate a text",
+          "vi": "dịch văn bản"
+        },
+        {
+          "text": "translate word for word",
+          "vi": "dịch từng chữ"
+        }
+      ],
+      "wordFamily": [
+        "translation (n)",
+        "translator (n)"
+      ],
+      "synonyms": [
+        "interpret"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Can you translate this for me, please?",
+          "vi": "Bạn dịch giúp mình cái này được không?",
+          "source": "tatoeba",
+          "tatoebaId": 13791129,
+          "viSource": "ai"
+        },
+        {
+          "text": "Can you translate this song for me?",
+          "vi": "Bạn dịch bài hát này cho mình được không?",
+          "source": "tatoeba",
+          "tatoebaId": 1779236,
+          "viSource": "ai"
+        }
+      ]
+    }
+  ]
+}

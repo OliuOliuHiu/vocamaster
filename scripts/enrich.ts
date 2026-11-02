@@ -39,6 +39,9 @@ const AiExample = z.object({
   vi: z.string(),
 })
 
+/** Chủ đề ngoài danh sách cho phép → 'abstract' thay vì làm hỏng cả lô. */
+const LooseTopic = z.string().transform((t) => (TOPICS as readonly string[]).includes(t) ? (t as z.infer<typeof TopicSchema>) : 'abstract')
+
 const EnItem = z.object({
   id: z.string(),
   meaningVi: z.string(),
@@ -47,7 +50,7 @@ const EnItem = z.object({
   usageNote: z.string(),
   emoji: z.string(),
   isAbstract: z.boolean(),
-  topic: TopicSchema,
+  topic: LooseTopic,
   collocations: z.array(CollocationSchema),
   wordFamily: z.array(z.string()),
   synonyms: z.array(z.string()),
@@ -61,7 +64,7 @@ const ZhItem = z.object({
   usageNote: z.string(),
   emoji: z.string(),
   isAbstract: z.boolean(),
-  topic: TopicSchema,
+  topic: LooseTopic,
   hanViet: z.string(),
   radicals: z.array(RadicalBreakdownSchema),
   relatedWords: z.array(z.object({ word: z.string(), meaningVi: z.string() })),

@@ -1,0 +1,1276 @@
+{
+  "model": "claude-sonnet-5-5",
+  "createdAt": "2026-11-02T15:48:08.104Z",
+  "usage": {
+    "input": 7148,
+    "output": 10732,
+    "cacheRead": 2265,
+    "cacheWrite": 0
+  },
+  "items": [
+    {
+      "id": "en-amazing-adj",
+      "meaningVi": "tuyệt vời; đáng kinh ngạc",
+      "meaningEn": "extremely good or surprising in a way that impresses you",
+      "ipa": "/əˈmeɪzɪŋ/",
+      "usageNote": "Dùng rất thường xuyên trong giao tiếp để khen ngợi, thân mật hơn 'wonderful'. Đừng nhầm với 'amazed' (cảm thấy ngạc nhiên).",
+      "emoji": "🤩",
+      "isAbstract": true,
+      "topic": "emotions",
+      "collocations": [
+        {
+          "text": "an amazing view",
+          "vi": "khung cảnh tuyệt đẹp"
+        },
+        {
+          "text": "absolutely amazing",
+          "vi": "quá tuyệt vời"
+        },
+        {
+          "text": "amazing news",
+          "vi": "tin cực kỳ bất ngờ"
+        }
+      ],
+      "wordFamily": [
+        "amaze (v)",
+        "amazed (adj)",
+        "amazement (n)",
+        "amazingly (adv)"
+      ],
+      "synonyms": [
+        "wonderful",
+        "incredible",
+        "fantastic"
+      ],
+      "antonyms": [
+        "terrible",
+        "ordinary"
+      ],
+      "examples": [
+        {
+          "text": "She suggested an amazing book to him.",
+          "vi": "Cô ấy đã gợi ý cho anh ấy một cuốn sách rất hay.",
+          "source": "tatoeba",
+          "tatoebaId": 11377495,
+          "viSource": "ai"
+        },
+        {
+          "text": "Nature is amazing.",
+          "vi": "Thiên nhiên thật kì diệu.",
+          "source": "tatoeba",
+          "tatoebaId": 8147305,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-limit-v",
+      "meaningVi": "giới hạn; hạn chế",
+      "meaningEn": "to keep something from going above a certain amount",
+      "ipa": "/ˈlɪmɪt/",
+      "usageNote": "Cấu trúc thường gặp: limit A to B (giới hạn A ở mức B). Dạng bị động 'be limited to' cũng rất phổ biến.",
+      "emoji": "🚧",
+      "isAbstract": false,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "limit spending",
+          "vi": "hạn chế chi tiêu"
+        },
+        {
+          "text": "limit access to",
+          "vi": "hạn chế quyền truy cập vào"
+        },
+        {
+          "text": "be limited to",
+          "vi": "chỉ giới hạn ở"
+        }
+      ],
+      "wordFamily": [
+        "limit (n)",
+        "limited (adj)",
+        "limitation (n)",
+        "unlimited (adj)"
+      ],
+      "synonyms": [
+        "restrict",
+        "cap"
+      ],
+      "antonyms": [
+        "extend",
+        "expand"
+      ],
+      "examples": [
+        {
+          "text": "The manager limits spending to $50,000.",
+          "vi": "Quản lý giới hạn chi tiêu ở mức 50.000 đô la.",
+          "source": "tatoeba",
+          "tatoebaId": 11295372,
+          "viSource": "ai"
+        },
+        {
+          "text": "I try to limit my coffee to two cups a day.",
+          "vi": "Mình cố giới hạn cà phê ở hai cốc mỗi ngày.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-artist-n",
+      "meaningVi": "nghệ sĩ; họa sĩ",
+      "meaningEn": "a person who creates art, especially paintings or drawings",
+      "ipa": "/ˈɑːrtɪst/",
+      "usageNote": "Nghĩa rộng là nghệ sĩ nói chung (ca sĩ, nhạc sĩ...), nghĩa hẹp thường là họa sĩ. Nhấn âm đầu: AR-tist.",
+      "emoji": "🎨",
+      "isAbstract": false,
+      "topic": "arts-media",
+      "collocations": [
+        {
+          "text": "a talented artist",
+          "vi": "nghệ sĩ tài năng"
+        },
+        {
+          "text": "a street artist",
+          "vi": "nghệ sĩ đường phố"
+        },
+        {
+          "text": "a make-up artist",
+          "vi": "thợ trang điểm"
+        }
+      ],
+      "wordFamily": [
+        "art (n)",
+        "artistic (adj)",
+        "artistically (adv)"
+      ],
+      "synonyms": [
+        "painter"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Picasso was a great artist.",
+          "vi": "Picasso là một họa sĩ vĩ đại.",
+          "source": "tatoeba",
+          "tatoebaId": 11275829,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "I can't draw, but my sister is a great artist.",
+          "vi": "Mình không biết vẽ, nhưng chị mình là một họa sĩ tài ba.",
+          "source": "tatoeba",
+          "tatoebaId": 256600,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-mess-n",
+      "meaningVi": "sự bừa bộn; mớ hỗn độn; tình huống rắc rối",
+      "meaningEn": "a dirty or untidy state; a confusing or difficult situation",
+      "ipa": "/mes/",
+      "usageNote": "Hay dùng 'in a mess' (bừa bộn/lộn xộn) và 'make a mess' (làm bừa ra). Cũng dùng cho tình huống rối ren: 'My life is a mess'.",
+      "emoji": "🗑️",
+      "isAbstract": false,
+      "topic": "home",
+      "collocations": [
+        {
+          "text": "make a mess",
+          "vi": "làm bừa bộn"
+        },
+        {
+          "text": "clean up a mess",
+          "vi": "dọn dẹp đống bừa bộn"
+        },
+        {
+          "text": "in a mess",
+          "vi": "trong tình trạng lộn xộn"
+        }
+      ],
+      "wordFamily": [
+        "messy (adj)",
+        "mess up (phr v)"
+      ],
+      "synonyms": [
+        "clutter",
+        "disorder"
+      ],
+      "antonyms": [
+        "order"
+      ],
+      "examples": [
+        {
+          "text": "I have to clean my room. I can't live in such a mess anymore.",
+          "vi": "Mình phải dọn phòng thôi. Mình không thể sống bừa bộn thế này nữa.",
+          "source": "tatoeba",
+          "tatoebaId": 11318015,
+          "viSource": "ai"
+        },
+        {
+          "text": "Sorry about the mess in the kitchen.",
+          "vi": "Xin lỗi vì bếp hơi bừa bộn nhé.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-unlikely-adj",
+      "meaningVi": "không chắc xảy ra; khó có khả năng",
+      "meaningEn": "not likely to happen or be true",
+      "ipa": "/ʌnˈlaɪkli/",
+      "usageNote": "Hay dùng cấu trúc 'be unlikely to + V' hoặc 'It's unlikely that...'. Trái nghĩa là 'likely'.",
+      "emoji": "🤷",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "highly unlikely",
+          "vi": "rất khó xảy ra"
+        },
+        {
+          "text": "unlikely to happen",
+          "vi": "khó có thể xảy ra"
+        },
+        {
+          "text": "an unlikely story",
+          "vi": "câu chuyện khó tin"
+        }
+      ],
+      "wordFamily": [
+        "likely (adj)",
+        "likelihood (n)",
+        "unlikelihood (n)"
+      ],
+      "synonyms": [
+        "improbable",
+        "doubtful"
+      ],
+      "antonyms": [
+        "likely",
+        "probable"
+      ],
+      "examples": [
+        {
+          "text": "He is unlikely to come today.",
+          "vi": "Hôm nay chắc anh ấy không đến đâu.",
+          "source": "tatoeba",
+          "tatoebaId": 7798607,
+          "viSource": "ai"
+        },
+        {
+          "text": "It's unlikely Tom will be here on time.",
+          "vi": "Chắc Tom sẽ không đến đúng giờ đâu.",
+          "source": "tatoeba",
+          "tatoebaId": 4012536,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-duty-n",
+      "meaningVi": "bổn phận; nghĩa vụ; ca trực",
+      "meaningEn": "something you must do because it is right or your job",
+      "ipa": "/ˈduːti/",
+      "usageNote": "'On duty' là đang trong ca làm việc, 'off duty' là hết ca. 'Duty' cũng có thể chỉ trách nhiệm đạo đức.",
+      "emoji": "🫡",
+      "isAbstract": true,
+      "topic": "work",
+      "collocations": [
+        {
+          "text": "on duty",
+          "vi": "đang trực"
+        },
+        {
+          "text": "off duty",
+          "vi": "hết ca, không trực"
+        },
+        {
+          "text": "do your duty",
+          "vi": "làm tròn bổn phận"
+        },
+        {
+          "text": "a sense of duty",
+          "vi": "ý thức trách nhiệm"
+        }
+      ],
+      "wordFamily": [
+        "dutiful (adj)",
+        "duty-free (adj)"
+      ],
+      "synonyms": [
+        "responsibility",
+        "obligation"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Which doctor is on duty this morning?",
+          "vi": "Sáng nay bác sĩ nào trực vậy?",
+          "source": "tatoeba",
+          "tatoebaId": 11444627,
+          "viSource": "ai"
+        },
+        {
+          "text": "It is your duty to study.",
+          "vi": "Học tập là bổn phận của con.",
+          "source": "tatoeba",
+          "tatoebaId": 320402,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-neighborhood-n",
+      "meaningVi": "khu phố; vùng lân cận; hàng xóm",
+      "meaningEn": "a part of a town where people live",
+      "ipa": "/ˈneɪbərhʊd/",
+      "usageNote": "Chỉ khu dân cư quanh nhà bạn. Người Anh viết 'neighbourhood'. 'In the neighborhood' nghĩa là ở gần đây.",
+      "emoji": "🏘️",
+      "isAbstract": false,
+      "topic": "places",
+      "collocations": [
+        {
+          "text": "a quiet neighborhood",
+          "vi": "khu phố yên tĩnh"
+        },
+        {
+          "text": "in the neighborhood",
+          "vi": "quanh khu này"
+        },
+        {
+          "text": "a safe neighborhood",
+          "vi": "khu phố an toàn"
+        }
+      ],
+      "wordFamily": [
+        "neighbor (n)",
+        "neighboring (adj)"
+      ],
+      "synonyms": [
+        "area",
+        "district"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Have you met the new family in our neighborhood?",
+          "vi": "Bạn đã gặp gia đình mới trong khu phố mình chưa?",
+          "source": "tatoeba",
+          "tatoebaId": 5551121,
+          "viSource": "ai"
+        },
+        {
+          "text": "Last night there was a fire in the neighborhood.",
+          "vi": "Tối qua khu mình có cháy.",
+          "source": "tatoeba",
+          "tatoebaId": 2933692,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-comment-n",
+      "meaningVi": "bình luận; nhận xét",
+      "meaningEn": "something you say or write that gives your opinion",
+      "ipa": "/ˈkɑːment/",
+      "usageNote": "Dùng 'make a comment' hoặc 'leave a comment'. Danh từ nhấn âm đầu, còn động từ 'comment' cũng đọc tương tự.",
+      "emoji": "💬",
+      "isAbstract": true,
+      "topic": "communication",
+      "collocations": [
+        {
+          "text": "leave a comment",
+          "vi": "để lại bình luận"
+        },
+        {
+          "text": "make a comment",
+          "vi": "đưa ra nhận xét"
+        },
+        {
+          "text": "no comment",
+          "vi": "không bình luận gì"
+        }
+      ],
+      "wordFamily": [
+        "comment (v)",
+        "commentary (n)",
+        "commentator (n)"
+      ],
+      "synonyms": [
+        "remark",
+        "opinion"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Please leave a comment below.",
+          "vi": "Hãy để lại bình luận bên dưới nhé.",
+          "source": "tatoeba",
+          "tatoebaId": 13137720,
+          "viSource": "ai"
+        },
+        {
+          "text": "I disagree with that comment.",
+          "vi": "Mình không đồng ý với nhận xét đó.",
+          "source": "tatoeba",
+          "tatoebaId": 4529770,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-treat-n",
+      "meaningVi": "món quà, món ngon (để thưởng); niềm vui bất ngờ",
+      "meaningEn": "something special that gives you pleasure, like food or a gift",
+      "ipa": "/triːt/",
+      "usageNote": "Danh từ 'treat' là món đặc biệt tự thưởng hoặc chiêu đãi ai. 'My treat' nghĩa là 'để mình mời'.",
+      "emoji": "🍰",
+      "isAbstract": false,
+      "topic": "food-drink",
+      "collocations": [
+        {
+          "text": "a special treat",
+          "vi": "món thưởng đặc biệt"
+        },
+        {
+          "text": "my treat",
+          "vi": "để mình đãi"
+        },
+        {
+          "text": "a treat for the kids",
+          "vi": "món ngon cho bọn trẻ"
+        }
+      ],
+      "wordFamily": [
+        "treat (v)",
+        "treatment (n)"
+      ],
+      "synonyms": [
+        "delight",
+        "gift"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Let's go out for dinner. My treat!",
+          "vi": "Đi ăn tối nhé. Để mình đãi!",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "Ice cream is a special treat for the kids.",
+          "vi": "Kem là món thưởng đặc biệt của bọn trẻ.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-embarrass-v",
+      "meaningVi": "làm xấu hổ; làm ngượng",
+      "meaningEn": "to make someone feel shy, awkward or ashamed",
+      "ipa": "/ɪmˈbærəs/",
+      "usageNote": "Dạng bị động 'be embarrassed' (cảm thấy ngượng) rất hay dùng. 'Embarrassing' là điều gây ngượng. Chú ý viết đúng: hai r, hai s.",
+      "emoji": "😳",
+      "isAbstract": true,
+      "topic": "emotions",
+      "collocations": [
+        {
+          "text": "embarrass yourself",
+          "vi": "tự làm mình xấu hổ"
+        },
+        {
+          "text": "feel embarrassed",
+          "vi": "cảm thấy xấu hổ"
+        },
+        {
+          "text": "an embarrassing mistake",
+          "vi": "lỗi gây ngượng"
+        }
+      ],
+      "wordFamily": [
+        "embarrassed (adj)",
+        "embarrassing (adj)",
+        "embarrassment (n)"
+      ],
+      "synonyms": [
+        "shame",
+        "humiliate"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Tom told me that he wasn't embarrassed.",
+          "vi": "Tom nói với mình là anh ấy không thấy xấu hổ.",
+          "source": "tatoeba",
+          "tatoebaId": 7214444,
+          "viSource": "ai"
+        },
+        {
+          "text": "We are embarrassed.",
+          "vi": "Tụi mình thấy ngượng quá.",
+          "source": "tatoeba",
+          "tatoebaId": 13723900,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-giraffe-n",
+      "meaningVi": "hươu cao cổ",
+      "meaningEn": "a tall African animal with a very long neck",
+      "ipa": "/dʒəˈræf/",
+      "usageNote": "Phát âm /dʒəˈræf/, nhấn âm thứ hai; chữ 'ff' dễ viết sai. Số nhiều là 'giraffes'.",
+      "emoji": "🦒",
+      "isAbstract": false,
+      "topic": "nature-weather",
+      "collocations": [
+        {
+          "text": "a tall giraffe",
+          "vi": "con hươu cao cổ cao lớn"
+        },
+        {
+          "text": "giraffe's neck",
+          "vi": "cổ hươu cao cổ"
+        },
+        {
+          "text": "feed a giraffe",
+          "vi": "cho hươu cao cổ ăn"
+        }
+      ],
+      "wordFamily": [],
+      "synonyms": [],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Giraffes have very long necks.",
+          "vi": "Hươu cao cổ có cái cổ rất dài.",
+          "source": "tatoeba",
+          "tatoebaId": 395208,
+          "viSource": "ai"
+        },
+        {
+          "text": "How long is a giraffe's tongue?",
+          "vi": "Lưỡi của hươu cao cổ dài bao nhiêu?",
+          "source": "tatoeba",
+          "tatoebaId": 10287829,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-reality-n",
+      "meaningVi": "thực tế; thực tại; sự thật",
+      "meaningEn": "the way things really are, not how you imagine them",
+      "ipa": "/riˈæləti/",
+      "usageNote": "Hay gặp 'in reality' (thực ra) và 'face reality' (đối mặt thực tế). Đừng nhầm với 'realization' (sự nhận ra).",
+      "emoji": "🌍",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "in reality",
+          "vi": "trên thực tế"
+        },
+        {
+          "text": "face reality",
+          "vi": "đối mặt với thực tế"
+        },
+        {
+          "text": "virtual reality",
+          "vi": "thực tế ảo"
+        },
+        {
+          "text": "reality show",
+          "vi": "chương trình thực tế"
+        }
+      ],
+      "wordFamily": [
+        "real (adj)",
+        "realistic (adj)",
+        "realize (v)",
+        "really (adv)"
+      ],
+      "synonyms": [
+        "truth",
+        "fact"
+      ],
+      "antonyms": [
+        "fantasy",
+        "illusion"
+      ],
+      "examples": [
+        {
+          "text": "You ought to face the stark reality.",
+          "vi": "Bạn nên đối mặt với thực tế phũ phàng đi.",
+          "source": "tatoeba",
+          "tatoebaId": 69161,
+          "viSource": "ai"
+        },
+        {
+          "text": "Reality is beautiful.",
+          "vi": "Thực tại thật đẹp.",
+          "source": "tatoeba",
+          "tatoebaId": 8777249,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-amount-n",
+      "meaningVi": "số lượng; lượng; khoản tiền",
+      "meaningEn": "how much of something there is",
+      "ipa": "/əˈmaʊnt/",
+      "usageNote": "Dùng cho danh từ không đếm được (amount of water/money); với danh từ đếm được dùng 'number of'. Hay gặp 'a large amount of'.",
+      "emoji": "📊",
+      "isAbstract": true,
+      "topic": "shopping-money",
+      "collocations": [
+        {
+          "text": "a large amount of",
+          "vi": "một lượng lớn"
+        },
+        {
+          "text": "the total amount",
+          "vi": "tổng số tiền"
+        },
+        {
+          "text": "a small amount of",
+          "vi": "một lượng nhỏ"
+        }
+      ],
+      "wordFamily": [
+        "amount to (phr v)"
+      ],
+      "synonyms": [
+        "quantity",
+        "sum"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "He got a great amount of money from the lottery.",
+          "vi": "Anh ấy trúng xổ số được một khoản tiền lớn.",
+          "source": "tatoeba",
+          "tatoebaId": 11362809,
+          "viSource": "ai"
+        },
+        {
+          "text": "The amount of carbon dioxide has increased by 10 percent.",
+          "vi": "Lượng khí CO2 đã tăng 10 phần trăm.",
+          "source": "tatoeba",
+          "tatoebaId": 280858,
+          "viSource": "tatoeba"
+        }
+      ]
+    },
+    {
+      "id": "en-weapon-n",
+      "meaningVi": "vũ khí",
+      "meaningEn": "an object used to hurt or kill people in a fight",
+      "ipa": "/ˈwepən/",
+      "usageNote": "Chữ 'ea' đọc là /e/ chứ không phải /i:/. Có thể dùng nghĩa bóng: 'a secret weapon' (vũ khí bí mật, lợi thế).",
+      "emoji": "🗡️",
+      "isAbstract": false,
+      "topic": "society",
+      "collocations": [
+        {
+          "text": "carry a weapon",
+          "vi": "mang theo vũ khí"
+        },
+        {
+          "text": "nuclear weapons",
+          "vi": "vũ khí hạt nhân"
+        },
+        {
+          "text": "a secret weapon",
+          "vi": "vũ khí bí mật"
+        }
+      ],
+      "wordFamily": [
+        "weaponry (n)",
+        "armed (adj)"
+      ],
+      "synonyms": [
+        "arm"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Put down your weapons.",
+          "vi": "Hạ vũ khí xuống.",
+          "source": "tatoeba",
+          "tatoebaId": 3636142,
+          "viSource": "ai"
+        },
+        {
+          "text": "Do they have weapons?",
+          "vi": "Họ có vũ khí không?",
+          "source": "tatoeba",
+          "tatoebaId": 2647204,
+          "viSource": "tatoeba"
+        }
+      ]
+    },
+    {
+      "id": "en-dare-v",
+      "meaningVi": "dám; thách",
+      "meaningEn": "to be brave enough to do something; to challenge someone",
+      "ipa": "/der/",
+      "usageNote": "'Dare to + V' hoặc 'dare + V' (thường trong câu phủ định/nghi vấn). 'How dare you...!' diễn tả sự phẫn nộ. 'I dare you' là thách ai làm gì.",
+      "emoji": "😤",
+      "isAbstract": true,
+      "topic": "emotions",
+      "collocations": [
+        {
+          "text": "dare to ask",
+          "vi": "dám hỏi"
+        },
+        {
+          "text": "How dare you",
+          "vi": "sao bạn dám"
+        },
+        {
+          "text": "I dare you",
+          "vi": "mình thách bạn đấy"
+        }
+      ],
+      "wordFamily": [
+        "daring (adj)",
+        "dare (n)"
+      ],
+      "synonyms": [
+        "venture",
+        "challenge"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "She doesn't dare ask for anything.",
+          "vi": "Cô ấy không dám xin gì cả.",
+          "source": "tatoeba",
+          "tatoebaId": 13886550,
+          "viSource": "ai"
+        },
+        {
+          "text": "How dare you say such things about Tom!",
+          "vi": "Sao bạn dám nói những điều như vậy về Tom!",
+          "source": "tatoeba",
+          "tatoebaId": 5800825,
+          "viSource": "tatoeba"
+        }
+      ]
+    },
+    {
+      "id": "en-season-n",
+      "meaningVi": "mùa; mùa (phim, thể thao)",
+      "meaningEn": "one of the four parts of the year; a period for an activity",
+      "ipa": "/ˈsiːzən/",
+      "usageNote": "Dùng cho bốn mùa và cả 'mùa' của phim truyền hình hay thể thao. Đừng nhầm với 'seasoning' (gia vị).",
+      "emoji": "🍂",
+      "isAbstract": false,
+      "topic": "nature-weather",
+      "collocations": [
+        {
+          "text": "the rainy season",
+          "vi": "mùa mưa"
+        },
+        {
+          "text": "tourist season",
+          "vi": "mùa du lịch"
+        },
+        {
+          "text": "season two",
+          "vi": "phần hai (phim)"
+        },
+        {
+          "text": "in season",
+          "vi": "đúng mùa"
+        }
+      ],
+      "wordFamily": [
+        "seasonal (adj)",
+        "seasoning (n)",
+        "season (v)"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Winter is the season I like best.",
+          "vi": "Mùa đông là mùa mình thích nhất.",
+          "source": "tatoeba",
+          "tatoebaId": 1185770,
+          "viSource": "ai"
+        },
+        {
+          "text": "Each season has about twelve episodes.",
+          "vi": "Mỗi mùa có khoảng mười hai tập.",
+          "source": "tatoeba",
+          "tatoebaId": 13924362,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-security-n",
+      "meaningVi": "an ninh; bảo vệ; sự an toàn",
+      "meaningEn": "protection from danger, or people who provide it",
+      "ipa": "/sɪˈkjʊrəti/",
+      "usageNote": "Không đếm được. Dùng cho an ninh ('airport security'), nhân viên bảo vệ ('call security') và cảm giác an toàn.",
+      "emoji": "🔒",
+      "isAbstract": true,
+      "topic": "society",
+      "collocations": [
+        {
+          "text": "airport security",
+          "vi": "an ninh sân bay"
+        },
+        {
+          "text": "security camera",
+          "vi": "camera an ninh"
+        },
+        {
+          "text": "call security",
+          "vi": "gọi bảo vệ"
+        },
+        {
+          "text": "job security",
+          "vi": "sự ổn định công việc"
+        }
+      ],
+      "wordFamily": [
+        "secure (adj)",
+        "securely (adv)",
+        "insecure (adj)"
+      ],
+      "synonyms": [
+        "safety",
+        "protection"
+      ],
+      "antonyms": [
+        "danger"
+      ],
+      "examples": [
+        {
+          "text": "Let's check their security cameras.",
+          "vi": "Mình kiểm tra camera an ninh của họ đi.",
+          "source": "tatoeba",
+          "tatoebaId": 11277745,
+          "viSource": "ai"
+        },
+        {
+          "text": "Please get me hotel security.",
+          "vi": "Làm ơn gọi bảo vệ khách sạn giúp tôi.",
+          "source": "tatoeba",
+          "tatoebaId": 33362,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-persuade-v",
+      "meaningVi": "thuyết phục",
+      "meaningEn": "to make someone agree to do or believe something",
+      "ipa": "/pərˈsweɪd/",
+      "usageNote": "Cấu trúc: persuade someone to + V. Khác 'convince' (làm ai tin điều gì) ở chỗ 'persuade' hướng đến hành động.",
+      "emoji": "🗣️",
+      "isAbstract": true,
+      "topic": "communication",
+      "collocations": [
+        {
+          "text": "persuade someone to do",
+          "vi": "thuyết phục ai làm gì"
+        },
+        {
+          "text": "try to persuade",
+          "vi": "cố thuyết phục"
+        },
+        {
+          "text": "easily persuaded",
+          "vi": "dễ bị thuyết phục"
+        }
+      ],
+      "wordFamily": [
+        "persuasion (n)",
+        "persuasive (adj)",
+        "persuasively (adv)"
+      ],
+      "synonyms": [
+        "convince",
+        "talk into"
+      ],
+      "antonyms": [
+        "dissuade"
+      ],
+      "examples": [
+        {
+          "text": "I don't think that you'll be able to persuade Tom to do that.",
+          "vi": "Mình không nghĩ bạn thuyết phục được Tom làm chuyện đó đâu.",
+          "source": "tatoeba",
+          "tatoebaId": 7227652,
+          "viSource": "ai"
+        },
+        {
+          "text": "I persuaded my mom to let me go.",
+          "vi": "Mình đã thuyết phục mẹ cho mình đi.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-adopt-v",
+      "meaningVi": "nhận nuôi; áp dụng; làm theo",
+      "meaningEn": "to legally take a child as your own; to start using an idea",
+      "ipa": "/əˈdɑːpt/",
+      "usageNote": "Đừng nhầm với 'adapt' (thích nghi). 'Adopt' vừa là nhận con nuôi, vừa là áp dụng ý tưởng hay phương pháp.",
+      "emoji": "👶",
+      "isAbstract": false,
+      "topic": "family",
+      "collocations": [
+        {
+          "text": "adopt a child",
+          "vi": "nhận nuôi một đứa trẻ"
+        },
+        {
+          "text": "adopt a dog",
+          "vi": "nhận nuôi một chú chó"
+        },
+        {
+          "text": "adopt a plan",
+          "vi": "áp dụng một kế hoạch"
+        }
+      ],
+      "wordFamily": [
+        "adoption (n)",
+        "adopted (adj)",
+        "adoptive (adj)"
+      ],
+      "synonyms": [
+        "take on"
+      ],
+      "antonyms": [
+        "reject"
+      ],
+      "examples": [
+        {
+          "text": "The couple decided to adopt an orphan.",
+          "vi": "Cặp vợ chồng quyết định nhận nuôi một đứa trẻ mồ côi.",
+          "source": "tatoeba",
+          "tatoebaId": 318737,
+          "viSource": "ai"
+        },
+        {
+          "text": "He adopted her idea.",
+          "vi": "Anh ấy đã làm theo ý kiến của cô ấy.",
+          "source": "tatoeba",
+          "tatoebaId": 302761,
+          "viSource": "tatoeba"
+        }
+      ]
+    },
+    {
+      "id": "en-innocent-adj",
+      "meaningVi": "vô tội; ngây thơ",
+      "meaningEn": "not guilty of a crime; simple and without bad intentions",
+      "ipa": "/ˈɪnəsənt/",
+      "usageNote": "Hay đi với 'of': innocent of a crime. Cũng dùng để nói ai đó ngây thơ, trong sáng. Trái nghĩa: guilty.",
+      "emoji": "😇",
+      "isAbstract": true,
+      "topic": "society",
+      "collocations": [
+        {
+          "text": "innocent of",
+          "vi": "vô tội về"
+        },
+        {
+          "text": "an innocent child",
+          "vi": "đứa trẻ ngây thơ"
+        },
+        {
+          "text": "an innocent mistake",
+          "vi": "lỗi vô ý"
+        }
+      ],
+      "wordFamily": [
+        "innocence (n)",
+        "innocently (adv)"
+      ],
+      "synonyms": [
+        "not guilty",
+        "naive"
+      ],
+      "antonyms": [
+        "guilty"
+      ],
+      "examples": [
+        {
+          "text": "I insist that I'm innocent.",
+          "vi": "Tôi khẳng định là tôi vô tội.",
+          "source": "tatoeba",
+          "tatoebaId": 2731652,
+          "viSource": "ai"
+        },
+        {
+          "text": "Everyone knows I'm innocent.",
+          "vi": "Ai cũng biết mình vô tội mà.",
+          "source": "tatoeba",
+          "tatoebaId": 13647515,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-silent-adj",
+      "meaningVi": "im lặng; yên tĩnh; thầm lặng",
+      "meaningEn": "making no sound; not speaking",
+      "ipa": "/ˈsaɪlənt/",
+      "usageNote": "'Keep silent' là giữ im lặng. Đừng nhầm 'silent' (tính từ) với 'silence' (danh từ).",
+      "emoji": "🤫",
+      "isAbstract": false,
+      "topic": "communication",
+      "collocations": [
+        {
+          "text": "keep silent",
+          "vi": "giữ im lặng"
+        },
+        {
+          "text": "fall silent",
+          "vi": "trở nên im lặng"
+        },
+        {
+          "text": "a silent night",
+          "vi": "đêm tĩnh lặng"
+        }
+      ],
+      "wordFamily": [
+        "silence (n)",
+        "silently (adv)"
+      ],
+      "synonyms": [
+        "quiet",
+        "still"
+      ],
+      "antonyms": [
+        "noisy",
+        "loud"
+      ],
+      "examples": [
+        {
+          "text": "When he spoke, everyone became silent.",
+          "vi": "Khi anh ấy nói, mọi người đều im lặng.",
+          "source": "tatoeba",
+          "tatoebaId": 1312933,
+          "viSource": "ai"
+        },
+        {
+          "text": "All of us were silent.",
+          "vi": "Tất cả tụi mình đều im lặng.",
+          "source": "tatoeba",
+          "tatoebaId": 248351,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-totally-adv",
+      "meaningVi": "hoàn toàn; hết sức",
+      "meaningEn": "completely; in every way",
+      "ipa": "/ˈtoʊtəli/",
+      "usageNote": "Trong văn nói thân mật, 'totally' hay dùng để nhấn mạnh: 'I totally agree'. Câu phủ định 'not totally' nghĩa là không hoàn toàn.",
+      "emoji": "💯",
+      "isAbstract": true,
+      "topic": "function-words",
+      "collocations": [
+        {
+          "text": "totally agree",
+          "vi": "hoàn toàn đồng ý"
+        },
+        {
+          "text": "totally different",
+          "vi": "hoàn toàn khác"
+        },
+        {
+          "text": "totally wrong",
+          "vi": "sai hoàn toàn"
+        }
+      ],
+      "wordFamily": [
+        "total (adj)",
+        "total (n)"
+      ],
+      "synonyms": [
+        "completely",
+        "absolutely"
+      ],
+      "antonyms": [
+        "partly"
+      ],
+      "examples": [
+        {
+          "text": "I totally agree.",
+          "vi": "Mình hoàn toàn đồng ý.",
+          "source": "tatoeba",
+          "tatoebaId": 2247422,
+          "viSource": "ai"
+        },
+        {
+          "text": "That's totally wrong.",
+          "vi": "Cái đó sai hoàn toàn.",
+          "source": "tatoeba",
+          "tatoebaId": 5058084,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-accuse-v",
+      "meaningVi": "buộc tội; cáo buộc; tố cáo",
+      "meaningEn": "to say that someone did something wrong or illegal",
+      "ipa": "/əˈkjuːz/",
+      "usageNote": "Cấu trúc: accuse someone of + danh từ/V-ing. Không nói 'accuse someone to'.",
+      "emoji": "👉",
+      "isAbstract": true,
+      "topic": "society",
+      "collocations": [
+        {
+          "text": "accuse someone of",
+          "vi": "buộc tội ai về"
+        },
+        {
+          "text": "falsely accused",
+          "vi": "bị buộc tội oan"
+        },
+        {
+          "text": "accused of theft",
+          "vi": "bị buộc tội trộm cắp"
+        }
+      ],
+      "wordFamily": [
+        "accusation (n)",
+        "accused (n)",
+        "accuser (n)"
+      ],
+      "synonyms": [
+        "blame",
+        "charge"
+      ],
+      "antonyms": [
+        "defend"
+      ],
+      "examples": [
+        {
+          "text": "The police accused him of theft.",
+          "vi": "Cảnh sát buộc tội anh ta trộm cắp.",
+          "source": "tatoeba",
+          "tatoebaId": 238360,
+          "viSource": "ai"
+        },
+        {
+          "text": "I've been accused of doing that.",
+          "vi": "Mình bị buộc tội là đã làm chuyện đó.",
+          "source": "tatoeba",
+          "tatoebaId": 6772164,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-bet-v",
+      "meaningVi": "cá cược; cá là; chắc chắn là",
+      "meaningEn": "to risk money on a result; to be fairly sure of something",
+      "ipa": "/bet/",
+      "usageNote": "'I bet...' trong hội thoại nghĩa là 'mình cá là', dùng khi đoán chắc điều gì. Quá khứ vẫn là 'bet'.",
+      "emoji": "🎲",
+      "isAbstract": false,
+      "topic": "sports-hobbies",
+      "collocations": [
+        {
+          "text": "I bet",
+          "vi": "mình cá là"
+        },
+        {
+          "text": "bet on a horse",
+          "vi": "cược vào một con ngựa"
+        },
+        {
+          "text": "bet money",
+          "vi": "đặt cược tiền"
+        }
+      ],
+      "wordFamily": [
+        "bet (n)",
+        "bettor (n)"
+      ],
+      "synonyms": [
+        "gamble",
+        "wager"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I bet Tom and Mary know the answer.",
+          "vi": "Mình cá là Tom và Mary biết câu trả lời.",
+          "source": "tatoeba",
+          "tatoebaId": 6519052,
+          "viSource": "ai"
+        },
+        {
+          "text": "I bet you're wondering why Tom left so early.",
+          "vi": "Mình cá là bạn đang thắc mắc sao Tom đi sớm thế.",
+          "source": "tatoeba",
+          "tatoebaId": 3042337,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-climate-n",
+      "meaningVi": "khí hậu",
+      "meaningEn": "the usual weather conditions of a place over a long time",
+      "ipa": "/ˈklaɪmət/",
+      "usageNote": "'Climate' là khí hậu lâu dài của một vùng, còn 'weather' là thời tiết hằng ngày. Đừng nhầm hai từ này.",
+      "emoji": "🌦️",
+      "isAbstract": false,
+      "topic": "nature-weather",
+      "collocations": [
+        {
+          "text": "climate change",
+          "vi": "biến đổi khí hậu"
+        },
+        {
+          "text": "a mild climate",
+          "vi": "khí hậu ôn hòa"
+        },
+        {
+          "text": "a tropical climate",
+          "vi": "khí hậu nhiệt đới"
+        }
+      ],
+      "wordFamily": [
+        "climatic (adj)"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Climate change is real.",
+          "vi": "Biến đổi khí hậu là có thật.",
+          "source": "tatoeba",
+          "tatoebaId": 2654611,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "Surrounded by the sea, Japan has a mild climate.",
+          "vi": "Được biển bao quanh, Nhật Bản có khí hậu ôn hòa.",
+          "source": "tatoeba",
+          "tatoebaId": 22252,
+          "viSource": "ai"
+        }
+      ]
+    }
+  ]
+}
