@@ -1,0 +1,1277 @@
+{
+  "model": "claude-sonnet-5-5",
+  "createdAt": "2026-11-02T15:48:07.883Z",
+  "usage": {
+    "input": 5619,
+    "output": 10616,
+    "cacheRead": 2265,
+    "cacheWrite": 0
+  },
+  "items": [
+    {
+      "id": "en-above-adj",
+      "meaningVi": "nêu ở trên; đã đề cập ở trên",
+      "meaningEn": "mentioned or written earlier in a text",
+      "ipa": "/əˈbʌv/",
+      "usageNote": "Dùng như tính từ đứng trước danh từ trong văn bản, thư từ: 'the above address'. Khá trang trọng.",
+      "emoji": "⬆️",
+      "isAbstract": true,
+      "topic": "function-words",
+      "collocations": [
+        {
+          "text": "the above address",
+          "vi": "địa chỉ nêu trên"
+        },
+        {
+          "text": "the above information",
+          "vi": "thông tin nêu trên"
+        },
+        {
+          "text": "the above number",
+          "vi": "số nêu trên"
+        }
+      ],
+      "wordFamily": [
+        "above (prep)",
+        "above (adv)"
+      ],
+      "synonyms": [
+        "preceding"
+      ],
+      "antonyms": [
+        "below"
+      ],
+      "examples": [
+        {
+          "text": "Contact me at the above address.",
+          "vi": "Hãy liên lạc với tôi theo địa chỉ ở trên nhé.",
+          "source": "tatoeba",
+          "tatoebaId": 11439082,
+          "viSource": "ai"
+        },
+        {
+          "text": "When replying, quote the reference number above.",
+          "vi": "Khi trả lời, hãy ghi lại số tham chiếu bên trên.",
+          "source": "tatoeba",
+          "tatoebaId": 11439129,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-reach-n",
+      "meaningVi": "tầm với; phạm vi tiếp cận",
+      "meaningEn": "the distance or range someone or something can reach",
+      "ipa": "/riːtʃ/",
+      "usageNote": "Hay dùng trong cụm 'within reach' (trong tầm tay) và 'out of reach' (ngoài tầm với). Là danh từ không đếm được trong nghĩa này.",
+      "emoji": "🤲",
+      "isAbstract": false,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "within reach",
+          "vi": "trong tầm tay"
+        },
+        {
+          "text": "out of reach",
+          "vi": "ngoài tầm với"
+        },
+        {
+          "text": "beyond your reach",
+          "vi": "vượt quá tầm với của bạn"
+        },
+        {
+          "text": "within easy reach of",
+          "vi": "gần, dễ đến được"
+        }
+      ],
+      "wordFamily": [
+        "reach (v)",
+        "reachable (adj)"
+      ],
+      "synonyms": [
+        "range",
+        "grasp"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Keep the medicine out of the kids' reach.",
+          "vi": "Hãy để thuốc ngoài tầm với của bọn trẻ nhé.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "The hotel is within easy reach of the beach.",
+          "vi": "Khách sạn nằm gần biển, đi bộ rất tiện.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-strike-v",
+      "meaningVi": "đánh, đập vào; đình công; (đồng hồ) điểm giờ",
+      "meaningEn": "to hit someone or something; to stop work as a protest",
+      "ipa": "/straɪk/",
+      "usageNote": "Động từ bất quy tắc: strike – struck – struck. 'Go on strike' là đình công; 'strike' nghĩa 'đánh' khá trang trọng hơn 'hit'.",
+      "emoji": "✊",
+      "isAbstract": false,
+      "topic": "work",
+      "collocations": [
+        {
+          "text": "strike a match",
+          "vi": "quẹt diêm"
+        },
+        {
+          "text": "go on strike",
+          "vi": "đình công"
+        },
+        {
+          "text": "strike a deal",
+          "vi": "chốt thỏa thuận"
+        },
+        {
+          "text": "lightning strikes",
+          "vi": "sét đánh"
+        }
+      ],
+      "wordFamily": [
+        "strike (n)",
+        "striker (n)",
+        "striking (adj)"
+      ],
+      "synonyms": [
+        "hit"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "The workers are considering going on strike.",
+          "vi": "Các công nhân đang cân nhắc việc đình công.",
+          "source": "tatoeba",
+          "tatoebaId": 9049837,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "The ball struck the window and broke it.",
+          "vi": "Quả bóng đập vào cửa sổ làm vỡ kính.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-wave-v",
+      "meaningVi": "vẫy tay; vẫy; lượn sóng",
+      "meaningEn": "to move your hand from side to side to greet or signal",
+      "ipa": "/weɪv/",
+      "usageNote": "Hay đi với 'at' hoặc 'to' + người: 'wave at her'. Thường dùng khi chào hoặc tạm biệt.",
+      "emoji": "👋",
+      "isAbstract": false,
+      "topic": "communication",
+      "collocations": [
+        {
+          "text": "wave goodbye",
+          "vi": "vẫy tay chào tạm biệt"
+        },
+        {
+          "text": "wave at someone",
+          "vi": "vẫy tay với ai"
+        },
+        {
+          "text": "wave a flag",
+          "vi": "phất cờ"
+        }
+      ],
+      "wordFamily": [
+        "wave (n)",
+        "waving (n)",
+        "wavy (adj)"
+      ],
+      "synonyms": [
+        "signal"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I waved.",
+          "vi": "Mình đã vẫy tay.",
+          "source": "tatoeba",
+          "tatoebaId": 5828621,
+          "viSource": "ai"
+        },
+        {
+          "text": "She waved at me from across the street.",
+          "vi": "Cô ấy vẫy tay chào mình từ bên kia đường.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-claim-n",
+      "meaningVi": "lời tuyên bố; sự khẳng định; yêu cầu bồi thường",
+      "meaningEn": "a statement that something is true; a request for money",
+      "ipa": "/kleɪm/",
+      "usageNote": "'Claim' khi là lời khẳng định thường chưa được chứng minh. 'Insurance claim' là yêu cầu bồi thường bảo hiểm.",
+      "emoji": "🗣️",
+      "isAbstract": true,
+      "topic": "communication",
+      "collocations": [
+        {
+          "text": "make a claim",
+          "vi": "đưa ra tuyên bố; yêu cầu bồi thường"
+        },
+        {
+          "text": "insurance claim",
+          "vi": "yêu cầu bồi thường bảo hiểm"
+        },
+        {
+          "text": "false claim",
+          "vi": "tuyên bố sai sự thật"
+        },
+        {
+          "text": "baggage claim",
+          "vi": "nơi nhận hành lý"
+        }
+      ],
+      "wordFamily": [
+        "claim (v)",
+        "claimant (n)"
+      ],
+      "synonyms": [
+        "statement",
+        "assertion"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "His claim isn't true at all.",
+          "vi": "Lời anh ta nói chẳng đúng chút nào.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "I made an insurance claim after the accident.",
+          "vi": "Sau vụ tai nạn, mình đã yêu cầu bồi thường bảo hiểm.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-knock-v",
+      "meaningVi": "gõ (cửa); đập, va vào",
+      "meaningEn": "to hit a surface, especially a door, to get attention",
+      "ipa": "/nɑːk/",
+      "usageNote": "Chữ 'k' đầu không đọc. Nói 'knock on/at the door'; 'knock over' là làm đổ.",
+      "emoji": "🚪",
+      "isAbstract": false,
+      "topic": "home",
+      "collocations": [
+        {
+          "text": "knock on the door",
+          "vi": "gõ cửa"
+        },
+        {
+          "text": "knock over",
+          "vi": "làm đổ"
+        },
+        {
+          "text": "knock down",
+          "vi": "đánh sập; đập bỏ"
+        },
+        {
+          "text": "knock out",
+          "vi": "đánh bất tỉnh"
+        }
+      ],
+      "wordFamily": [
+        "knock (n)",
+        "knocker (n)"
+      ],
+      "synonyms": [
+        "tap",
+        "bang"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Hold on, someone is knocking at my door.",
+          "vi": "Chờ chút, có ai đang gõ cửa nhà mình.",
+          "source": "tatoeba",
+          "tatoebaId": 2087,
+          "viSource": "ai"
+        },
+        {
+          "text": "His house doesn't have a bell, so I knocked on the door.",
+          "vi": "Nhà anh ấy không có chuông nên tôi đã gõ cửa.",
+          "source": "tatoeba",
+          "tatoebaId": 11314552,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-mention-v",
+      "meaningVi": "nhắc đến; đề cập",
+      "meaningEn": "to talk about something briefly",
+      "ipa": "/ˈmentʃən/",
+      "usageNote": "Sau 'mention' không dùng 'about': nói 'mention it', không nói 'mention about it'. 'Don't mention it' = không có gì đâu.",
+      "emoji": "💬",
+      "isAbstract": true,
+      "topic": "communication",
+      "collocations": [
+        {
+          "text": "mention a name",
+          "vi": "nhắc đến một cái tên"
+        },
+        {
+          "text": "as I mentioned",
+          "vi": "như tôi đã đề cập"
+        },
+        {
+          "text": "not to mention",
+          "vi": "chưa kể đến"
+        },
+        {
+          "text": "don't mention it",
+          "vi": "đừng bận tâm, không có gì"
+        }
+      ],
+      "wordFamily": [
+        "mention (n)",
+        "mentioned (adj)"
+      ],
+      "synonyms": [
+        "refer to",
+        "bring up"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Did he mention the accident?",
+          "vi": "Anh ấy có nhắc đến vụ tai nạn không?",
+          "source": "tatoeba",
+          "tatoebaId": 290917,
+          "viSource": "ai"
+        },
+        {
+          "text": "Don't mention my father.",
+          "vi": "Đừng nhắc đến bố tôi nhé.",
+          "source": "tatoeba",
+          "tatoebaId": 11820693,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-slow-v",
+      "meaningVi": "chậm lại; làm chậm đi",
+      "meaningEn": "to become slower or make something slower",
+      "ipa": "/sloʊ/",
+      "usageNote": "Thường dùng với 'down': 'slow down'. Có thể là nội động từ (xe chậm lại) hoặc ngoại động từ (làm chậm cái gì).",
+      "emoji": "🐢",
+      "isAbstract": false,
+      "topic": "travel-transport",
+      "collocations": [
+        {
+          "text": "slow down",
+          "vi": "chậm lại"
+        },
+        {
+          "text": "slow down traffic",
+          "vi": "làm giao thông chậm lại"
+        },
+        {
+          "text": "slow the growth",
+          "vi": "làm chậm sự tăng trưởng"
+        }
+      ],
+      "wordFamily": [
+        "slow (adj)",
+        "slowly (adv)",
+        "slowness (n)"
+      ],
+      "synonyms": [
+        "decelerate"
+      ],
+      "antonyms": [
+        "speed up",
+        "accelerate"
+      ],
+      "examples": [
+        {
+          "text": "Slow down!",
+          "vi": "Chậm lại đi!",
+          "source": "tatoeba",
+          "tatoebaId": 3022436,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "The rain slowed us down on the way home.",
+          "vi": "Cơn mưa làm tụi mình đi chậm hơn trên đường về.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-count-n",
+      "meaningVi": "sự đếm; tổng số đếm được",
+      "meaningEn": "the act of counting; the total number counted",
+      "ipa": "/kaʊnt/",
+      "usageNote": "Hay gặp trong 'lose count' (đếm mất) và 'keep count' (đếm theo dõi). Đừng nhầm với 'count' là bá tước.",
+      "emoji": "🔢",
+      "isAbstract": false,
+      "topic": "science",
+      "collocations": [
+        {
+          "text": "lose count",
+          "vi": "đếm mất, quên đã đếm tới đâu"
+        },
+        {
+          "text": "keep count",
+          "vi": "theo dõi số đếm"
+        },
+        {
+          "text": "head count",
+          "vi": "số người có mặt"
+        },
+        {
+          "text": "word count",
+          "vi": "số từ"
+        }
+      ],
+      "wordFamily": [
+        "count (v)",
+        "countable (adj)",
+        "countless (adj)"
+      ],
+      "synonyms": [
+        "total",
+        "tally"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I lost count of how many times he called.",
+          "vi": "Mình đếm không xuể anh ấy đã gọi bao nhiêu lần.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "What's the word count for this essay?",
+          "vi": "Bài luận này giới hạn bao nhiêu từ vậy?",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-welcome-adj",
+      "meaningVi": "được chào đón; được hoan nghênh",
+      "meaningEn": "gladly accepted or received",
+      "ipa": "/ˈwelkəm/",
+      "usageNote": "'You're welcome' là đáp lại lời cảm ơn. 'Make someone feel welcome' là làm ai thấy được chào đón.",
+      "emoji": "🤗",
+      "isAbstract": true,
+      "topic": "greetings",
+      "collocations": [
+        {
+          "text": "feel welcome",
+          "vi": "cảm thấy được chào đón"
+        },
+        {
+          "text": "you're welcome",
+          "vi": "không có gì"
+        },
+        {
+          "text": "a welcome change",
+          "vi": "một sự thay đổi đáng mừng"
+        },
+        {
+          "text": "make someone welcome",
+          "vi": "khiến ai thấy được chào đón"
+        }
+      ],
+      "wordFamily": [
+        "welcome (v)",
+        "welcome (n)",
+        "welcoming (adj)"
+      ],
+      "synonyms": [
+        "appreciated",
+        "pleasant"
+      ],
+      "antonyms": [
+        "unwelcome"
+      ],
+      "examples": [
+        {
+          "text": "You're always welcome here.",
+          "vi": "Bạn lúc nào cũng được chào đón ở đây.",
+          "source": "tatoeba",
+          "tatoebaId": 2543873,
+          "viSource": "ai"
+        },
+        {
+          "text": "His smile made me feel welcome.",
+          "vi": "Nụ cười của anh ấy làm mình thấy được chào đón.",
+          "source": "tatoeba",
+          "tatoebaId": 13480563,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-express-v",
+      "meaningVi": "bày tỏ; diễn đạt",
+      "meaningEn": "to show or say what you think or feel",
+      "ipa": "/ɪkˈspres/",
+      "usageNote": "Hay dùng 'express yourself' (bộc lộ bản thân) và 'express an opinion'. Hơi trang trọng hơn 'say'.",
+      "emoji": "🗣️",
+      "isAbstract": true,
+      "topic": "communication",
+      "collocations": [
+        {
+          "text": "express an opinion",
+          "vi": "bày tỏ ý kiến"
+        },
+        {
+          "text": "express yourself",
+          "vi": "thể hiện bản thân"
+        },
+        {
+          "text": "express thanks",
+          "vi": "bày tỏ lời cảm ơn"
+        },
+        {
+          "text": "express concern",
+          "vi": "bày tỏ sự lo ngại"
+        }
+      ],
+      "wordFamily": [
+        "expression (n)",
+        "expressive (adj)",
+        "expressly (adv)"
+      ],
+      "synonyms": [
+        "show",
+        "state"
+      ],
+      "antonyms": [
+        "hide"
+      ],
+      "examples": [
+        {
+          "text": "I'd like to express my opinion on this matter.",
+          "vi": "Mình muốn bày tỏ quan điểm của mình về vấn đề này.",
+          "source": "tatoeba",
+          "tatoebaId": 13892456,
+          "viSource": "ai"
+        },
+        {
+          "text": "Tom sometimes has a difficult time expressing himself.",
+          "vi": "Đôi khi Tom khó diễn đạt được suy nghĩ của mình.",
+          "source": "tatoeba",
+          "tatoebaId": 13581136,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-rush-v",
+      "meaningVi": "vội vàng; lao đi; thúc giục",
+      "meaningEn": "to move or do something very quickly",
+      "ipa": "/rʌʃ/",
+      "usageNote": "'Don't rush me' là đừng hối tôi. 'Rush into' là vội vàng làm gì mà chưa suy nghĩ kỹ.",
+      "emoji": "🏃",
+      "isAbstract": false,
+      "topic": "time",
+      "collocations": [
+        {
+          "text": "rush into",
+          "vi": "vội vàng làm gì"
+        },
+        {
+          "text": "rush to",
+          "vi": "vội vã đến"
+        },
+        {
+          "text": "rush around",
+          "vi": "chạy ngược chạy xuôi"
+        },
+        {
+          "text": "don't rush me",
+          "vi": "đừng hối tôi"
+        }
+      ],
+      "wordFamily": [
+        "rush (n)",
+        "rushed (adj)"
+      ],
+      "synonyms": [
+        "hurry",
+        "hasten"
+      ],
+      "antonyms": [
+        "dawdle"
+      ],
+      "examples": [
+        {
+          "text": "Don't rush into marriage.",
+          "vi": "Đừng vội cưới nhé.",
+          "source": "tatoeba",
+          "tatoebaId": 735152,
+          "viSource": "ai"
+        },
+        {
+          "text": "I rushed to the station but missed the train.",
+          "vi": "Mình chạy vội đến ga nhưng vẫn lỡ chuyến tàu.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-board-v",
+      "meaningVi": "lên (tàu, xe, máy bay)",
+      "meaningEn": "to get on a plane, ship, train or bus",
+      "ipa": "/bɔːrd/",
+      "usageNote": "'Board' là ngoại động từ, không cần 'on': 'board the plane'. Thường dùng ở sân bay, nhà ga.",
+      "emoji": "✈️",
+      "isAbstract": false,
+      "topic": "travel-transport",
+      "collocations": [
+        {
+          "text": "board a plane",
+          "vi": "lên máy bay"
+        },
+        {
+          "text": "board a train",
+          "vi": "lên tàu"
+        },
+        {
+          "text": "now boarding",
+          "vi": "đang cho khách lên"
+        },
+        {
+          "text": "boarding gate",
+          "vi": "cổng lên máy bay"
+        }
+      ],
+      "wordFamily": [
+        "board (n)",
+        "boarding (n)",
+        "boarder (n)"
+      ],
+      "synonyms": [
+        "get on"
+      ],
+      "antonyms": [
+        "get off"
+      ],
+      "examples": [
+        {
+          "text": "We boarded the plane at ten o'clock.",
+          "vi": "Tụi mình lên máy bay lúc mười giờ.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "Passengers are now boarding at gate five.",
+          "vi": "Hành khách đang lên máy bay tại cổng số năm.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-heat-v",
+      "meaningVi": "làm nóng; hâm nóng",
+      "meaningEn": "to make something warm or hot",
+      "ipa": "/hiːt/",
+      "usageNote": "Hay dùng 'heat up' khi hâm lại đồ ăn. 'Heat' còn dùng được khi vật tự nóng lên: 'it's heating up'.",
+      "emoji": "🔥",
+      "isAbstract": false,
+      "topic": "food-drink",
+      "collocations": [
+        {
+          "text": "heat up",
+          "vi": "hâm nóng; nóng lên"
+        },
+        {
+          "text": "heat the oven",
+          "vi": "làm nóng lò"
+        },
+        {
+          "text": "heat the soup",
+          "vi": "hâm nóng món súp"
+        }
+      ],
+      "wordFamily": [
+        "heat (n)",
+        "heater (n)",
+        "heated (adj)"
+      ],
+      "synonyms": [
+        "warm up"
+      ],
+      "antonyms": [
+        "cool",
+        "chill"
+      ],
+      "examples": [
+        {
+          "text": "Tom heated up some leftovers for dinner.",
+          "vi": "Tom hâm nóng ít đồ ăn thừa cho bữa tối.",
+          "source": "tatoeba",
+          "tatoebaId": 1093541,
+          "viSource": "ai"
+        },
+        {
+          "text": "My computer started heating up.",
+          "vi": "Máy tính của mình bắt đầu nóng lên.",
+          "source": "tatoeba",
+          "tatoebaId": 13480470,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-round-n",
+      "meaningVi": "vòng; lượt; hiệp",
+      "meaningEn": "one part of a game or series of events",
+      "ipa": "/raʊnd/",
+      "usageNote": "Dùng cho lượt chơi, vòng đấu, hoặc 'a round of drinks' (một lượt đồ uống mời mọi người).",
+      "emoji": "🔄",
+      "isAbstract": false,
+      "topic": "sports-hobbies",
+      "collocations": [
+        {
+          "text": "a round of drinks",
+          "vi": "một lượt đồ uống"
+        },
+        {
+          "text": "first round",
+          "vi": "vòng đầu"
+        },
+        {
+          "text": "a round of applause",
+          "vi": "một tràng pháo tay"
+        },
+        {
+          "text": "a round of golf",
+          "vi": "một ván golf"
+        }
+      ],
+      "wordFamily": [
+        "round (adj)",
+        "round (prep)",
+        "round (adv)"
+      ],
+      "synonyms": [
+        "lap",
+        "stage"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I'll get the next round of drinks.",
+          "vi": "Lượt đồ uống tiếp theo để mình mời nhé.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "She won the first round easily.",
+          "vi": "Cô ấy thắng vòng đầu dễ dàng.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-patient-adj",
+      "meaningVi": "kiên nhẫn; nhẫn nại",
+      "meaningEn": "able to wait calmly without getting angry",
+      "ipa": "/ˈpeɪʃənt/",
+      "usageNote": "Đi với 'with' + người: 'patient with kids'. Đừng nhầm với danh từ 'patient' là bệnh nhân.",
+      "emoji": "⏳",
+      "isAbstract": true,
+      "topic": "emotions",
+      "collocations": [
+        {
+          "text": "be patient with",
+          "vi": "kiên nhẫn với"
+        },
+        {
+          "text": "patient teacher",
+          "vi": "giáo viên kiên nhẫn"
+        },
+        {
+          "text": "please be patient",
+          "vi": "xin hãy kiên nhẫn"
+        }
+      ],
+      "wordFamily": [
+        "patience (n)",
+        "patiently (adv)",
+        "impatient (adj)"
+      ],
+      "synonyms": [
+        "tolerant"
+      ],
+      "antonyms": [
+        "impatient"
+      ],
+      "examples": [
+        {
+          "text": "Be patient please. It takes time.",
+          "vi": "Bạn kiên nhẫn chút nhé, việc này cần thời gian.",
+          "source": "tatoeba",
+          "tatoebaId": 1896,
+          "viSource": "ai"
+        },
+        {
+          "text": "He's a patient man.",
+          "vi": "Anh ấy là người rất kiên nhẫn.",
+          "source": "tatoeba",
+          "tatoebaId": 1994398,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-barman-n",
+      "meaningVi": "nhân viên pha chế rượu (nam)",
+      "meaningEn": "a man who serves drinks in a bar",
+      "ipa": "/ˈbɑːrmən/",
+      "usageNote": "Chủ yếu dùng trong tiếng Anh Anh; tiếng Anh Mỹ hay nói 'bartender'. Nữ là 'barmaid'.",
+      "emoji": "🍸",
+      "isAbstract": false,
+      "topic": "work",
+      "collocations": [
+        {
+          "text": "ask the barman",
+          "vi": "hỏi nhân viên pha chế"
+        },
+        {
+          "text": "a friendly barman",
+          "vi": "anh pha chế thân thiện"
+        },
+        {
+          "text": "the barman poured",
+          "vi": "anh pha chế rót"
+        }
+      ],
+      "wordFamily": [
+        "bar (n)",
+        "barmaid (n)",
+        "bartender (n)"
+      ],
+      "synonyms": [
+        "bartender"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "The barman gave me a glass of water.",
+          "vi": "Anh pha chế đưa mình một ly nước.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "Let's ask the barman for a recommendation.",
+          "vi": "Mình hỏi anh pha chế xem nên uống gì nhé.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-eco-n",
+      "meaningVi": "sinh thái; thân thiện môi trường (dùng như tiền tố)",
+      "meaningEn": "short for ecological; relating to the environment",
+      "ipa": "/ˈiːkoʊ/",
+      "usageNote": "Thường dùng như tiền tố hoặc từ rút gọn: eco-friendly, eco-tourism. Ít đứng một mình như danh từ.",
+      "emoji": "🌱",
+      "isAbstract": true,
+      "topic": "nature-weather",
+      "collocations": [
+        {
+          "text": "eco-friendly",
+          "vi": "thân thiện với môi trường"
+        },
+        {
+          "text": "eco tourism",
+          "vi": "du lịch sinh thái"
+        },
+        {
+          "text": "eco bag",
+          "vi": "túi thân thiện môi trường"
+        }
+      ],
+      "wordFamily": [
+        "ecology (n)",
+        "ecological (adj)",
+        "ecosystem (n)"
+      ],
+      "synonyms": [
+        "green"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I bring an eco bag when I go shopping.",
+          "vi": "Mình mang túi thân thiện môi trường khi đi mua sắm.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "They run an eco tour in the mountains.",
+          "vi": "Họ tổ chức tour sinh thái trên núi.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-filling-n",
+      "meaningVi": "nhân (bánh); miếng trám răng",
+      "meaningEn": "food inside a sandwich or pie; material in a tooth",
+      "ipa": "/ˈfɪlɪŋ/",
+      "usageNote": "Hai nghĩa phổ biến: nhân bánh và miếng trám răng. 'Get a filling' là đi trám răng.",
+      "emoji": "🥧",
+      "isAbstract": false,
+      "topic": "food-drink",
+      "collocations": [
+        {
+          "text": "pie filling",
+          "vi": "nhân bánh nướng"
+        },
+        {
+          "text": "sandwich filling",
+          "vi": "nhân bánh mì kẹp"
+        },
+        {
+          "text": "get a filling",
+          "vi": "trám răng"
+        }
+      ],
+      "wordFamily": [
+        "fill (v)",
+        "filled (adj)"
+      ],
+      "synonyms": [
+        "stuffing"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "The filling in this pie is delicious.",
+          "vi": "Nhân của cái bánh này ngon quá.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "I need to get a filling at the dentist.",
+          "vi": "Mình phải đi nha sĩ để trám răng.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-hand-held-adj",
+      "meaningVi": "cầm tay",
+      "meaningEn": "small enough to be held and used in your hand",
+      "ipa": "/ˌhændˈheld/",
+      "usageNote": "Dùng cho thiết bị nhỏ như máy quay, máy quét, quạt. Cũng viết 'handheld'.",
+      "emoji": "📱",
+      "isAbstract": false,
+      "topic": "technology",
+      "collocations": [
+        {
+          "text": "hand-held device",
+          "vi": "thiết bị cầm tay"
+        },
+        {
+          "text": "hand-held camera",
+          "vi": "máy quay cầm tay"
+        },
+        {
+          "text": "hand-held fan",
+          "vi": "quạt cầm tay"
+        }
+      ],
+      "wordFamily": [
+        "handheld (n)",
+        "hand (n)",
+        "hold (v)"
+      ],
+      "synonyms": [
+        "portable"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I bought a hand-held fan for the summer.",
+          "vi": "Mình mua một cái quạt cầm tay cho mùa hè.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "He filmed the party with a hand-held camera.",
+          "vi": "Anh ấy quay bữa tiệc bằng máy quay cầm tay.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-latecomer-n",
+      "meaningVi": "người đến muộn",
+      "meaningEn": "a person who arrives late",
+      "ipa": "/ˈleɪtˌkʌmər/",
+      "usageNote": "Dùng cho người đến trễ buổi họp, lớp học, sự kiện. Cũng có thể chỉ người tham gia muộn vào việc gì.",
+      "emoji": "⏰",
+      "isAbstract": false,
+      "topic": "people",
+      "collocations": [
+        {
+          "text": "a latecomer to the meeting",
+          "vi": "người đến họp muộn"
+        },
+        {
+          "text": "latecomers",
+          "vi": "những người đến muộn"
+        },
+        {
+          "text": "seat latecomers",
+          "vi": "xếp chỗ cho người đến muộn"
+        }
+      ],
+      "wordFamily": [
+        "late (adj)",
+        "come (v)",
+        "newcomer (n)"
+      ],
+      "synonyms": [
+        "straggler"
+      ],
+      "antonyms": [
+        "early bird"
+      ],
+      "examples": [
+        {
+          "text": "Latecomers must wait outside until the break.",
+          "vi": "Người đến muộn phải đợi bên ngoài đến giờ nghỉ.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "I was the latecomer at the party.",
+          "vi": "Mình là người đến muộn nhất ở bữa tiệc.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-noticeboard-n",
+      "meaningVi": "bảng thông báo",
+      "meaningEn": "a board on a wall where notices are put up",
+      "ipa": "/ˈnoʊtɪsˌbɔːrd/",
+      "usageNote": "Tiếng Anh Anh hay dùng; tiếng Anh Mỹ thường nói 'bulletin board'. Dùng ở trường, văn phòng, khu chung cư.",
+      "emoji": "📌",
+      "isAbstract": false,
+      "topic": "education",
+      "collocations": [
+        {
+          "text": "on the noticeboard",
+          "vi": "trên bảng thông báo"
+        },
+        {
+          "text": "post on the noticeboard",
+          "vi": "đăng lên bảng thông báo"
+        },
+        {
+          "text": "check the noticeboard",
+          "vi": "xem bảng thông báo"
+        }
+      ],
+      "wordFamily": [
+        "notice (n)",
+        "board (n)"
+      ],
+      "synonyms": [
+        "bulletin board"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "The information is posted on the noticeboard.",
+          "vi": "Thông tin được đăng trên bảng thông báo.",
+          "source": "tatoeba",
+          "tatoebaId": 11299718,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "Check the noticeboard for your exam room.",
+          "vi": "Bạn xem bảng thông báo để biết phòng thi nhé.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-onstage-adj",
+      "meaningVi": "trên sân khấu",
+      "meaningEn": "happening on the stage in front of an audience",
+      "ipa": "/ˌɑːnˈsteɪdʒ/",
+      "usageNote": "Chỉ những gì diễn ra trên sân khấu, đối lập với 'offstage' (hậu trường). Cũng dùng làm trạng từ.",
+      "emoji": "🎭",
+      "isAbstract": false,
+      "topic": "arts-media",
+      "collocations": [
+        {
+          "text": "onstage performance",
+          "vi": "màn trình diễn trên sân khấu"
+        },
+        {
+          "text": "onstage chemistry",
+          "vi": "sự ăn ý trên sân khấu"
+        },
+        {
+          "text": "onstage and offstage",
+          "vi": "trên và sau sân khấu"
+        }
+      ],
+      "wordFamily": [
+        "stage (n)",
+        "offstage (adj)"
+      ],
+      "synonyms": [],
+      "antonyms": [
+        "offstage",
+        "backstage"
+      ],
+      "examples": [
+        {
+          "text": "Her onstage energy is amazing.",
+          "vi": "Năng lượng của cô ấy trên sân khấu thật tuyệt.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "The two singers have great onstage chemistry.",
+          "vi": "Hai ca sĩ rất ăn ý khi diễn cùng nhau.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-retell-v",
+      "meaningVi": "kể lại",
+      "meaningEn": "to tell a story again, often in your own words",
+      "ipa": "/ˌriːˈtel/",
+      "usageNote": "Bất quy tắc: retell – retold – retold. Hay dùng trong lớp học: 'retell the story in your own words'.",
+      "emoji": "📖",
+      "isAbstract": false,
+      "topic": "communication",
+      "collocations": [
+        {
+          "text": "retell a story",
+          "vi": "kể lại một câu chuyện"
+        },
+        {
+          "text": "retell in your own words",
+          "vi": "kể lại bằng lời của bạn"
+        },
+        {
+          "text": "retell the events",
+          "vi": "kể lại các sự việc"
+        }
+      ],
+      "wordFamily": [
+        "tell (v)",
+        "retelling (n)"
+      ],
+      "synonyms": [
+        "recount"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Can you retell the story in your own words?",
+          "vi": "Bạn kể lại câu chuyện bằng lời của mình được không?",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "My grandpa loves to retell old stories.",
+          "vi": "Ông mình rất thích kể lại những chuyện xưa.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-round-adj",
+      "meaningVi": "tròn; hình tròn",
+      "meaningEn": "shaped like a circle or a ball",
+      "ipa": "/raʊnd/",
+      "usageNote": "Dùng cho vật hình tròn hoặc cầu. 'Round trip' là vé khứ hồi (tiếng Anh Mỹ).",
+      "emoji": "⚪",
+      "isAbstract": false,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "round table",
+          "vi": "bàn tròn"
+        },
+        {
+          "text": "round face",
+          "vi": "khuôn mặt tròn"
+        },
+        {
+          "text": "round trip",
+          "vi": "chuyến khứ hồi"
+        },
+        {
+          "text": "round number",
+          "vi": "số tròn"
+        }
+      ],
+      "wordFamily": [
+        "round (n)",
+        "round (prep)",
+        "roundly (adv)"
+      ],
+      "synonyms": [
+        "circular"
+      ],
+      "antonyms": [
+        "square"
+      ],
+      "examples": [
+        {
+          "text": "Round trip? Only one-way.",
+          "vi": "Khứ hồi hả? Mình chỉ lấy một chiều thôi.",
+          "source": "tatoeba",
+          "tatoebaId": 1569,
+          "viSource": "ai"
+        },
+        {
+          "text": "We sat at a big round table.",
+          "vi": "Tụi mình ngồi quanh một cái bàn tròn lớn.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    }
+  ]
+}

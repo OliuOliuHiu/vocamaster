@@ -1,0 +1,1246 @@
+{
+  "model": "claude-sonnet-5-5",
+  "createdAt": "2026-11-02T15:48:08.088Z",
+  "usage": {
+    "input": 7928,
+    "output": 9888,
+    "cacheRead": 2265,
+    "cacheWrite": 0
+  },
+  "items": [
+    {
+      "id": "en-nor-conj",
+      "meaningVi": "cũng không (dùng sau phủ định); neither...nor: không...cũng không",
+      "meaningEn": "used to add another negative idea after a negative",
+      "ipa": "/nɔːr/",
+      "usageNote": "Sau 'nor' phải đảo trợ động từ lên trước chủ ngữ (nor do I). Hay đi cặp với 'neither'.",
+      "emoji": "🚫",
+      "isAbstract": true,
+      "topic": "function-words",
+      "collocations": [
+        {
+          "text": "neither ... nor ...",
+          "vi": "không ... cũng không ..."
+        },
+        {
+          "text": "nor do I",
+          "vi": "tôi cũng không"
+        }
+      ],
+      "wordFamily": [],
+      "synonyms": [],
+      "antonyms": [
+        "or"
+      ],
+      "examples": [
+        {
+          "text": "My father neither smokes nor drinks.",
+          "vi": "Bố tôi không hút thuốc, cũng không uống rượu.",
+          "source": "tatoeba",
+          "tatoebaId": 251642,
+          "viSource": "ai"
+        },
+        {
+          "text": "I'm not rich, nor do I want to be.",
+          "vi": "Tôi không giàu, mà cũng không muốn giàu.",
+          "source": "tatoeba",
+          "tatoebaId": 13579519,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-beat-v",
+      "meaningVi": "đánh bại; đánh, đập; (tim) đập",
+      "meaningEn": "to defeat someone or hit something again and again",
+      "ipa": "/biːt/",
+      "usageNote": "Quá khứ là 'beat', phân từ là 'beaten'. 'Beat' dùng với đối thủ (beat him), 'win' dùng với trận đấu (win the game).",
+      "emoji": "🥊",
+      "isAbstract": false,
+      "topic": "sports-hobbies",
+      "collocations": [
+        {
+          "text": "beat the traffic",
+          "vi": "tránh kẹt xe"
+        },
+        {
+          "text": "beat a team",
+          "vi": "đánh bại một đội"
+        },
+        {
+          "text": "heart beats",
+          "vi": "tim đập"
+        }
+      ],
+      "wordFamily": [
+        "beating (n)",
+        "beaten (adj)"
+      ],
+      "synonyms": [
+        "defeat",
+        "hit"
+      ],
+      "antonyms": [
+        "lose to"
+      ],
+      "examples": [
+        {
+          "text": "We beat them 3-1 last night.",
+          "vi": "Tối qua tụi mình thắng tụi nó 3-1.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "Let's leave early to beat the traffic.",
+          "vi": "Mình đi sớm để tránh kẹt xe nhé.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-taste-v",
+      "meaningVi": "có vị; nếm thử",
+      "meaningEn": "to have a particular flavor, or to try food",
+      "ipa": "/teɪst/",
+      "usageNote": "Hay dùng 'taste + tính từ' (tastes good) hoặc 'taste like + danh từ'. Không dùng dạng tiếp diễn khi nói về vị.",
+      "emoji": "👅",
+      "isAbstract": false,
+      "topic": "food-drink",
+      "collocations": [
+        {
+          "text": "taste good",
+          "vi": "ngon"
+        },
+        {
+          "text": "taste like",
+          "vi": "có vị như"
+        },
+        {
+          "text": "taste the soup",
+          "vi": "nếm thử món súp"
+        }
+      ],
+      "wordFamily": [
+        "taste (n)",
+        "tasty (adj)",
+        "tasteless (adj)"
+      ],
+      "synonyms": [
+        "try",
+        "sample"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "When you're hungry, anything tastes good.",
+          "vi": "Khi đói thì ăn gì cũng thấy ngon.",
+          "source": "tatoeba",
+          "tatoebaId": 402333,
+          "viSource": "ai"
+        },
+        {
+          "text": "It tastes like apple juice.",
+          "vi": "Nó có vị như nước ép táo.",
+          "source": "tatoeba",
+          "tatoebaId": 13515844,
+          "viSource": "tatoeba"
+        }
+      ]
+    },
+    {
+      "id": "en-respect-v",
+      "meaningVi": "tôn trọng; kính trọng",
+      "meaningEn": "to admire someone or treat them with consideration",
+      "ipa": "/rɪˈspekt/",
+      "usageNote": "Nói 'respect someone' (không có giới từ). Dùng cho cả người và quy tắc, quyền riêng tư.",
+      "emoji": "🙏",
+      "isAbstract": true,
+      "topic": "emotions",
+      "collocations": [
+        {
+          "text": "respect someone's opinion",
+          "vi": "tôn trọng ý kiến của ai"
+        },
+        {
+          "text": "respect the rules",
+          "vi": "tôn trọng quy định"
+        },
+        {
+          "text": "respect privacy",
+          "vi": "tôn trọng quyền riêng tư"
+        }
+      ],
+      "wordFamily": [
+        "respect (n)",
+        "respectful (adj)",
+        "respectable (adj)"
+      ],
+      "synonyms": [
+        "admire",
+        "look up to"
+      ],
+      "antonyms": [
+        "disrespect"
+      ],
+      "examples": [
+        {
+          "text": "I used to respect him.",
+          "vi": "Trước đây mình từng kính trọng ông ấy.",
+          "source": "tatoeba",
+          "tatoebaId": 11380299,
+          "viSource": "ai"
+        },
+        {
+          "text": "I respect your personal space.",
+          "vi": "Mình tôn trọng không gian riêng của bạn.",
+          "source": "tatoeba",
+          "tatoebaId": 11496934,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-suffer-v",
+      "meaningVi": "chịu đựng; bị (đau, bệnh)",
+      "meaningEn": "to feel pain or have a bad experience or illness",
+      "ipa": "/ˈsʌfər/",
+      "usageNote": "Hay dùng 'suffer from + bệnh/vấn đề'. Đừng nói 'suffer a disease' trong ngữ cảnh thông thường.",
+      "emoji": "😣",
+      "isAbstract": false,
+      "topic": "body-health",
+      "collocations": [
+        {
+          "text": "suffer from",
+          "vi": "bị (bệnh), chịu đựng"
+        },
+        {
+          "text": "suffer a loss",
+          "vi": "chịu tổn thất"
+        },
+        {
+          "text": "suffer in silence",
+          "vi": "âm thầm chịu đựng"
+        }
+      ],
+      "wordFamily": [
+        "suffering (n)",
+        "sufferer (n)"
+      ],
+      "synonyms": [
+        "endure"
+      ],
+      "antonyms": [
+        "enjoy"
+      ],
+      "examples": [
+        {
+          "text": "How long have they suffered from this disease?",
+          "vi": "Họ bị căn bệnh này bao lâu rồi?",
+          "source": "tatoeba",
+          "tatoebaId": 13855425,
+          "viSource": "ai"
+        },
+        {
+          "text": "We are suffering from a severe water shortage this summer.",
+          "vi": "Mùa hè này bên mình bị thiếu nước trầm trọng.",
+          "source": "tatoeba",
+          "tatoebaId": 22975,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-waste-v",
+      "meaningVi": "lãng phí; phí (thời gian, tiền)",
+      "meaningEn": "to use more of something than necessary, or use it badly",
+      "ipa": "/weɪst/",
+      "usageNote": "Cấu trúc hay gặp: waste time/money on something. Đừng nhầm với 'lose'.",
+      "emoji": "🗑️",
+      "isAbstract": false,
+      "topic": "shopping-money",
+      "collocations": [
+        {
+          "text": "waste time",
+          "vi": "phí thời gian"
+        },
+        {
+          "text": "waste money",
+          "vi": "phí tiền"
+        },
+        {
+          "text": "waste food",
+          "vi": "lãng phí thức ăn"
+        }
+      ],
+      "wordFamily": [
+        "waste (n)",
+        "wasteful (adj)"
+      ],
+      "synonyms": [
+        "squander"
+      ],
+      "antonyms": [
+        "save"
+      ],
+      "examples": [
+        {
+          "text": "I hope you're not wasting my time.",
+          "vi": "Mình hy vọng bạn không phí thời gian của mình.",
+          "source": "tatoeba",
+          "tatoebaId": 2361014,
+          "viSource": "ai"
+        },
+        {
+          "text": "Don't waste food. Finish your rice.",
+          "vi": "Đừng bỏ phí đồ ăn. Ăn hết cơm đi con.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-intend-v",
+      "meaningVi": "có ý định; dự định",
+      "meaningEn": "to plan or mean to do something",
+      "ipa": "/ɪnˈtend/",
+      "usageNote": "Cấu trúc: intend to + động từ. Trang trọng hơn 'plan to'; 'I didn't intend to' hay dùng khi xin lỗi.",
+      "emoji": "🎯",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "intend to do",
+          "vi": "định làm"
+        },
+        {
+          "text": "fully intend",
+          "vi": "hoàn toàn có ý định"
+        },
+        {
+          "text": "didn't intend to",
+          "vi": "không cố ý"
+        }
+      ],
+      "wordFamily": [
+        "intention (n)",
+        "intentional (adj)",
+        "intended (adj)"
+      ],
+      "synonyms": [
+        "plan",
+        "mean"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I don't intend to be selfish.",
+          "vi": "Mình không có ý ích kỷ đâu.",
+          "source": "tatoeba",
+          "tatoebaId": 1352,
+          "viSource": "ai"
+        },
+        {
+          "text": "I had intended to go abroad.",
+          "vi": "Mình từng định đi nước ngoài.",
+          "source": "tatoeba",
+          "tatoebaId": 1456141,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-protect-v",
+      "meaningVi": "bảo vệ",
+      "meaningEn": "to keep someone or something safe from harm",
+      "ipa": "/prəˈtekt/",
+      "usageNote": "Cấu trúc: protect A from/against B. Dùng cho người, môi trường, dữ liệu.",
+      "emoji": "🛡️",
+      "isAbstract": false,
+      "topic": "society",
+      "collocations": [
+        {
+          "text": "protect the environment",
+          "vi": "bảo vệ môi trường"
+        },
+        {
+          "text": "protect from",
+          "vi": "bảo vệ khỏi"
+        },
+        {
+          "text": "protect your privacy",
+          "vi": "bảo vệ quyền riêng tư"
+        }
+      ],
+      "wordFamily": [
+        "protection (n)",
+        "protective (adj)",
+        "protector (n)"
+      ],
+      "synonyms": [
+        "defend",
+        "guard"
+      ],
+      "antonyms": [
+        "harm",
+        "attack"
+      ],
+      "examples": [
+        {
+          "text": "It's our responsibility to protect the environment.",
+          "vi": "Bảo vệ môi trường là trách nhiệm của chúng ta.",
+          "source": "tatoeba",
+          "tatoebaId": 13911702,
+          "viSource": "ai"
+        },
+        {
+          "text": "I would do anything to protect you.",
+          "vi": "Anh sẽ làm mọi thứ để bảo vệ em.",
+          "source": "tatoeba",
+          "tatoebaId": 3630042,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-relationship-n",
+      "meaningVi": "mối quan hệ; quan hệ (tình cảm)",
+      "meaningEn": "the way people or groups are connected and behave to each other",
+      "ipa": "/rɪˈleɪʃənʃɪp/",
+      "usageNote": "Nói 'a relationship with someone' (dùng with). 'In a relationship' nghĩa là đang hẹn hò.",
+      "emoji": "🤝",
+      "isAbstract": true,
+      "topic": "people",
+      "collocations": [
+        {
+          "text": "a good relationship",
+          "vi": "mối quan hệ tốt"
+        },
+        {
+          "text": "in a relationship",
+          "vi": "đang hẹn hò"
+        },
+        {
+          "text": "relationship with",
+          "vi": "quan hệ với"
+        }
+      ],
+      "wordFamily": [
+        "relate (v)",
+        "related (adj)",
+        "relative (n)"
+      ],
+      "synonyms": [
+        "connection",
+        "bond"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "We have a good relationship with Tom.",
+          "vi": "Tụi mình có quan hệ tốt với Tom.",
+          "source": "tatoeba",
+          "tatoebaId": 9573165,
+          "viSource": "ai"
+        },
+        {
+          "text": "My relationship with my neighbors has improved.",
+          "vi": "Quan hệ của mình với hàng xóm đã tốt hơn rồi.",
+          "source": "tatoeba",
+          "tatoebaId": 13582022,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-require-v",
+      "meaningVi": "yêu cầu; đòi hỏi; cần",
+      "meaningEn": "to need something, or to make something necessary by rule",
+      "ipa": "/rɪˈkwaɪər/",
+      "usageNote": "Trang trọng hơn 'need'. Hay dùng bị động: be required to + động từ.",
+      "emoji": "📋",
+      "isAbstract": true,
+      "topic": "work",
+      "collocations": [
+        {
+          "text": "be required to",
+          "vi": "bị yêu cầu phải"
+        },
+        {
+          "text": "require attention",
+          "vi": "cần sự chú ý"
+        },
+        {
+          "text": "require a degree",
+          "vi": "yêu cầu bằng cấp"
+        }
+      ],
+      "wordFamily": [
+        "requirement (n)",
+        "required (adj)"
+      ],
+      "synonyms": [
+        "need",
+        "demand"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "This position doesn't require a degree.",
+          "vi": "Vị trí này không yêu cầu bằng cấp.",
+          "source": "tatoeba",
+          "tatoebaId": 13928927,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "Finding the right opportunity requires patience.",
+          "vi": "Muốn tìm được cơ hội phù hợp thì cần có sự kiên nhẫn.",
+          "source": "tatoeba",
+          "tatoebaId": 13667451,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-proud-adj",
+      "meaningVi": "tự hào; hãnh diện",
+      "meaningEn": "feeling pleased about what you or others have done",
+      "ipa": "/praʊd/",
+      "usageNote": "Dùng 'proud of + người/việc'. Đừng nói 'proud about'.",
+      "emoji": "😌",
+      "isAbstract": true,
+      "topic": "emotions",
+      "collocations": [
+        {
+          "text": "proud of",
+          "vi": "tự hào về"
+        },
+        {
+          "text": "feel proud",
+          "vi": "cảm thấy tự hào"
+        },
+        {
+          "text": "proud parents",
+          "vi": "bố mẹ tự hào"
+        }
+      ],
+      "wordFamily": [
+        "pride (n)",
+        "proudly (adv)"
+      ],
+      "synonyms": [
+        "pleased"
+      ],
+      "antonyms": [
+        "ashamed"
+      ],
+      "examples": [
+        {
+          "text": "I'm so proud of my team.",
+          "vi": "Mình rất tự hào về đội của mình.",
+          "source": "tatoeba",
+          "tatoebaId": 5187259,
+          "viSource": "ai"
+        },
+        {
+          "text": "I wanted my parents to be proud of me.",
+          "vi": "Mình muốn bố mẹ hãnh diện về mình.",
+          "source": "tatoeba",
+          "tatoebaId": 13920093,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-suddenly-adv",
+      "meaningVi": "đột nhiên; bỗng nhiên",
+      "meaningEn": "quickly and unexpectedly",
+      "ipa": "/ˈsʌdənli/",
+      "usageNote": "Thường đứng đầu câu hoặc trước động từ. Nhớ viết 'suddenly' có hai chữ d.",
+      "emoji": "⚡",
+      "isAbstract": true,
+      "topic": "time",
+      "collocations": [
+        {
+          "text": "suddenly realize",
+          "vi": "chợt nhận ra"
+        },
+        {
+          "text": "suddenly stop",
+          "vi": "đột ngột dừng lại"
+        },
+        {
+          "text": "suddenly start",
+          "vi": "đột nhiên bắt đầu"
+        }
+      ],
+      "wordFamily": [
+        "sudden (adj)"
+      ],
+      "synonyms": [
+        "all of a sudden",
+        "abruptly"
+      ],
+      "antonyms": [
+        "gradually"
+      ],
+      "examples": [
+        {
+          "text": "It suddenly started to rain.",
+          "vi": "Tự nhiên trời bắt đầu mưa.",
+          "source": "tatoeba",
+          "tatoebaId": 11188328,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "The weather suddenly got warmer.",
+          "vi": "Thời tiết bỗng ấm lên.",
+          "source": "tatoeba",
+          "tatoebaId": 437975,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-prison-n",
+      "meaningVi": "nhà tù; tù",
+      "meaningEn": "a place where criminals are kept as punishment",
+      "ipa": "/ˈprɪzən/",
+      "usageNote": "Nói 'in prison' / 'go to prison' (không có mạo từ) khi nói về việc bị giam.",
+      "emoji": "⛓️",
+      "isAbstract": false,
+      "topic": "society",
+      "collocations": [
+        {
+          "text": "go to prison",
+          "vi": "đi tù"
+        },
+        {
+          "text": "in prison",
+          "vi": "trong tù"
+        },
+        {
+          "text": "prison sentence",
+          "vi": "án tù"
+        }
+      ],
+      "wordFamily": [
+        "prisoner (n)",
+        "imprison (v)"
+      ],
+      "synonyms": [
+        "jail"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "He was thrown in prison for robbery.",
+          "vi": "Anh ta bị bỏ tù vì tội trộm cắp.",
+          "source": "tatoeba",
+          "tatoebaId": 1948402,
+          "viSource": "ai"
+        },
+        {
+          "text": "How long were you in prison?",
+          "vi": "Anh ở tù bao lâu vậy?",
+          "source": "tatoeba",
+          "tatoebaId": 4013660,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-charge-v",
+      "meaningVi": "tính phí; buộc tội; sạc (pin)",
+      "meaningEn": "to ask money for something, accuse someone, or fill a battery",
+      "ipa": "/tʃɑːrdʒ/",
+      "usageNote": "'Charge someone + tiền + for' khi tính phí. Bị buộc tội: be charged with. Sạc pin cũng dùng 'charge'.",
+      "emoji": "💳",
+      "isAbstract": false,
+      "topic": "shopping-money",
+      "collocations": [
+        {
+          "text": "charge a fee",
+          "vi": "tính phí"
+        },
+        {
+          "text": "charge a phone",
+          "vi": "sạc điện thoại"
+        },
+        {
+          "text": "be charged with",
+          "vi": "bị buộc tội"
+        }
+      ],
+      "wordFamily": [
+        "charge (n)",
+        "recharge (v)",
+        "charger (n)"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "They charged me ten dollars for parking.",
+          "vi": "Họ tính mình mười đô tiền gửi xe.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "I need to charge my phone.",
+          "vi": "Mình phải sạc điện thoại đã.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-worth-adj",
+      "meaningVi": "đáng (giá); có giá trị",
+      "meaningEn": "having a certain value, or good enough to deserve something",
+      "ipa": "/wɜːrθ/",
+      "usageNote": "Dùng 'worth + V-ing' (worth waiting) hoặc 'worth + tiền'. Không dùng 'worth to do'.",
+      "emoji": "💎",
+      "isAbstract": true,
+      "topic": "shopping-money",
+      "collocations": [
+        {
+          "text": "worth it",
+          "vi": "đáng"
+        },
+        {
+          "text": "worth the money",
+          "vi": "đáng đồng tiền"
+        },
+        {
+          "text": "worth trying",
+          "vi": "đáng thử"
+        }
+      ],
+      "wordFamily": [
+        "worth (n)",
+        "worthy (adj)",
+        "worthless (adj)"
+      ],
+      "synonyms": [
+        "valuable"
+      ],
+      "antonyms": [
+        "worthless"
+      ],
+      "examples": [
+        {
+          "text": "It wasn't worth the wait.",
+          "vi": "Không đáng để chờ đâu.",
+          "source": "tatoeba",
+          "tatoebaId": 3818773,
+          "viSource": "ai"
+        },
+        {
+          "text": "This car isn't worth repairing.",
+          "vi": "Xe này không đáng để sửa.",
+          "source": "tatoeba",
+          "tatoebaId": 58706,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-attend-v",
+      "meaningVi": "tham dự; có mặt; đi học",
+      "meaningEn": "to be present at an event or go regularly to a place",
+      "ipa": "/əˈtend/",
+      "usageNote": "'Attend' đi thẳng với danh từ, không có 'to' (attend a meeting). Đừng nhầm với 'wait'.",
+      "emoji": "🎟️",
+      "isAbstract": false,
+      "topic": "education",
+      "collocations": [
+        {
+          "text": "attend a meeting",
+          "vi": "tham dự cuộc họp"
+        },
+        {
+          "text": "attend school",
+          "vi": "đi học"
+        },
+        {
+          "text": "attend a wedding",
+          "vi": "dự đám cưới"
+        }
+      ],
+      "wordFamily": [
+        "attendance (n)",
+        "attendee (n)"
+      ],
+      "synonyms": [
+        "go to",
+        "join"
+      ],
+      "antonyms": [
+        "miss"
+      ],
+      "examples": [
+        {
+          "text": "All the students attended the party.",
+          "vi": "Tất cả học sinh đều đến dự buổi tiệc.",
+          "source": "tatoeba",
+          "tatoebaId": 21387,
+          "viSource": "ai"
+        },
+        {
+          "text": "Do you plan on attending this afternoon's meeting?",
+          "vi": "Cậu có định dự cuộc họp chiều nay không?",
+          "source": "tatoeba",
+          "tatoebaId": 5401515,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-huge-adj",
+      "meaningVi": "to lớn; khổng lồ; rất lớn",
+      "meaningEn": "extremely large in size or amount",
+      "ipa": "/hjuːdʒ/",
+      "usageNote": "Đã mang nghĩa 'rất lớn' nên không nói 'very huge'. Dùng được cho cả vật và mức độ (a huge help).",
+      "emoji": "🐘",
+      "isAbstract": false,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "a huge success",
+          "vi": "thành công lớn"
+        },
+        {
+          "text": "a huge amount",
+          "vi": "một lượng rất lớn"
+        },
+        {
+          "text": "huge fan",
+          "vi": "fan cứng"
+        }
+      ],
+      "wordFamily": [
+        "hugely (adv)"
+      ],
+      "synonyms": [
+        "enormous",
+        "giant"
+      ],
+      "antonyms": [
+        "tiny"
+      ],
+      "examples": [
+        {
+          "text": "Uranus is huge.",
+          "vi": "Sao Thiên Vương rất to.",
+          "source": "tatoeba",
+          "tatoebaId": 11839758,
+          "viSource": "ai"
+        },
+        {
+          "text": "That bird can fly very fast thanks to its huge wings.",
+          "vi": "Con chim đó bay rất nhanh nhờ đôi cánh lớn.",
+          "source": "tatoeba",
+          "tatoebaId": 13591470,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-respect-n",
+      "meaningVi": "sự tôn trọng; sự kính trọng; khía cạnh",
+      "meaningEn": "admiration for someone, or a particular detail or aspect",
+      "ipa": "/rɪˈspekt/",
+      "usageNote": "Hay dùng 'respect for someone' và 'show respect'. 'In this respect' nghĩa là 'về mặt này'.",
+      "emoji": "🙏",
+      "isAbstract": true,
+      "topic": "emotions",
+      "collocations": [
+        {
+          "text": "respect for",
+          "vi": "sự tôn trọng đối với"
+        },
+        {
+          "text": "show respect",
+          "vi": "thể hiện sự tôn trọng"
+        },
+        {
+          "text": "in that respect",
+          "vi": "về mặt đó"
+        }
+      ],
+      "wordFamily": [
+        "respect (v)",
+        "respectful (adj)",
+        "respectable (adj)"
+      ],
+      "synonyms": [
+        "admiration"
+      ],
+      "antonyms": [
+        "disrespect"
+      ],
+      "examples": [
+        {
+          "text": "He has no respect for anyone.",
+          "vi": "Anh ta chẳng tôn trọng ai cả.",
+          "source": "tatoeba",
+          "tatoebaId": 4255367,
+          "viSource": "ai"
+        },
+        {
+          "text": "I want your respect.",
+          "vi": "Mình muốn được bạn tôn trọng.",
+          "source": "tatoeba",
+          "tatoebaId": 2011506,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-taste-n",
+      "meaningVi": "vị; khẩu vị; gu",
+      "meaningEn": "the flavor of food, or a person's style preferences",
+      "ipa": "/teɪst/",
+      "usageNote": "'Have good/bad taste' nói về gu thẩm mỹ. 'Taste of/like' nói về vị của món ăn.",
+      "emoji": "👅",
+      "isAbstract": false,
+      "topic": "food-drink",
+      "collocations": [
+        {
+          "text": "bad taste",
+          "vi": "gu tệ; vị dở"
+        },
+        {
+          "text": "sense of taste",
+          "vi": "vị giác"
+        },
+        {
+          "text": "taste in music",
+          "vi": "gu âm nhạc"
+        }
+      ],
+      "wordFamily": [
+        "taste (v)",
+        "tasty (adj)",
+        "tasteless (adj)"
+      ],
+      "synonyms": [
+        "flavor"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Tom has a bad taste in music.",
+          "vi": "Tom có gu âm nhạc khá tệ.",
+          "source": "tatoeba",
+          "tatoebaId": 13564371,
+          "viSource": "ai"
+        },
+        {
+          "text": "Each has his own taste.",
+          "vi": "Mỗi người có khẩu vị riêng.",
+          "source": "tatoeba",
+          "tatoebaId": 31854,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-recognize-v",
+      "meaningVi": "nhận ra; công nhận",
+      "meaningEn": "to know someone or something because you have seen it before",
+      "ipa": "/ˈrekəɡnaɪz/",
+      "usageNote": "Dùng khi nhận ra người/vật đã biết. Anh-Anh viết 'recognise'.",
+      "emoji": "🧐",
+      "isAbstract": false,
+      "topic": "communication",
+      "collocations": [
+        {
+          "text": "recognize a face",
+          "vi": "nhận ra khuôn mặt"
+        },
+        {
+          "text": "hardly recognize",
+          "vi": "gần như không nhận ra"
+        },
+        {
+          "text": "recognize a problem",
+          "vi": "nhận thấy vấn đề"
+        }
+      ],
+      "wordFamily": [
+        "recognition (n)",
+        "recognizable (adj)"
+      ],
+      "synonyms": [
+        "identify",
+        "know"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Would you recognize him?",
+          "vi": "Bạn có nhận ra anh ấy không?",
+          "source": "tatoeba",
+          "tatoebaId": 3910879,
+          "viSource": "ai"
+        },
+        {
+          "text": "Mary didn't recognize the person sitting next to her.",
+          "vi": "Mary không nhận ra người ngồi cạnh mình.",
+          "source": "tatoeba",
+          "tatoebaId": 6411159,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-forgive-v",
+      "meaningVi": "tha thứ; bỏ qua",
+      "meaningEn": "to stop being angry at someone for a mistake",
+      "ipa": "/fərˈɡɪv/",
+      "usageNote": "Cấu trúc: forgive someone (for something). Quá khứ 'forgave', phân từ 'forgiven'. Khác với 'excuse me' (xin phép/xin lỗi nhẹ).",
+      "emoji": "🤗",
+      "isAbstract": true,
+      "topic": "emotions",
+      "collocations": [
+        {
+          "text": "forgive me",
+          "vi": "tha lỗi cho tôi"
+        },
+        {
+          "text": "forgive and forget",
+          "vi": "bỏ qua hết"
+        },
+        {
+          "text": "forgive someone for",
+          "vi": "tha thứ cho ai vì"
+        }
+      ],
+      "wordFamily": [
+        "forgiveness (n)",
+        "forgiving (adj)",
+        "unforgivable (adj)"
+      ],
+      "synonyms": [
+        "pardon"
+      ],
+      "antonyms": [
+        "blame"
+      ],
+      "examples": [
+        {
+          "text": "I'll forgive you this once.",
+          "vi": "Lần này mình tha cho bạn đấy.",
+          "source": "tatoeba",
+          "tatoebaId": 12256721,
+          "viSource": "ai"
+        },
+        {
+          "text": "Would you please forgive me?",
+          "vi": "Bạn có thể tha lỗi cho mình không?",
+          "source": "tatoeba",
+          "tatoebaId": 13891091,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-stare-v",
+      "meaningVi": "nhìn chằm chằm",
+      "meaningEn": "to look at someone or something for a long time",
+      "ipa": "/ster/",
+      "usageNote": "Dùng 'stare at'. Nhìn chằm chằm vào người khác bị xem là bất lịch sự.",
+      "emoji": "👀",
+      "isAbstract": false,
+      "topic": "body-health",
+      "collocations": [
+        {
+          "text": "stare at",
+          "vi": "nhìn chằm chằm vào"
+        },
+        {
+          "text": "stare into space",
+          "vi": "nhìn đăm đăm vào hư không"
+        },
+        {
+          "text": "stare in surprise",
+          "vi": "trố mắt nhìn"
+        }
+      ],
+      "wordFamily": [
+        "stare (n)"
+      ],
+      "synonyms": [
+        "gaze",
+        "glare"
+      ],
+      "antonyms": [
+        "glance"
+      ],
+      "examples": [
+        {
+          "text": "It is rude to stare at someone.",
+          "vi": "Nhìn chằm chằm vào người khác là bất lịch sự.",
+          "source": "tatoeba",
+          "tatoebaId": 276283,
+          "viSource": "ai"
+        },
+        {
+          "text": "The entire class stared at Tom.",
+          "vi": "Cả lớp trố mắt nhìn Tom.",
+          "source": "tatoeba",
+          "tatoebaId": 8690883,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-warn-v",
+      "meaningVi": "cảnh báo; nhắc nhở",
+      "meaningEn": "to tell someone about a possible danger or problem",
+      "ipa": "/wɔːrn/",
+      "usageNote": "Cấu trúc: warn someone about/of something; warn someone (not) to do something.",
+      "emoji": "⚠️",
+      "isAbstract": false,
+      "topic": "communication",
+      "collocations": [
+        {
+          "text": "warn someone about",
+          "vi": "cảnh báo ai về"
+        },
+        {
+          "text": "warn someone not to",
+          "vi": "dặn ai đừng"
+        },
+        {
+          "text": "warn of danger",
+          "vi": "cảnh báo nguy hiểm"
+        }
+      ],
+      "wordFamily": [
+        "warning (n)"
+      ],
+      "synonyms": [
+        "alert"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I warned him of the danger.",
+          "vi": "Mình đã cảnh báo anh ấy về mối nguy hiểm.",
+          "source": "tatoeba",
+          "tatoebaId": 260301,
+          "viSource": "ai"
+        },
+        {
+          "text": "He warned us not to enter the room.",
+          "vi": "Anh ấy dặn tụi mình đừng vào phòng.",
+          "source": "tatoeba",
+          "tatoebaId": 294542,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-hire-v",
+      "meaningVi": "thuê (nhân viên); thuê (đồ, xe)",
+      "meaningEn": "to give someone a job, or to rent something for a short time",
+      "ipa": "/haɪər/",
+      "usageNote": "Anh-Mỹ dùng 'hire' chủ yếu để tuyển người; thuê đồ/xe thường dùng 'rent'.",
+      "emoji": "🧑‍💼",
+      "isAbstract": false,
+      "topic": "work",
+      "collocations": [
+        {
+          "text": "hire a lawyer",
+          "vi": "thuê luật sư"
+        },
+        {
+          "text": "hire staff",
+          "vi": "tuyển nhân viên"
+        },
+        {
+          "text": "get hired",
+          "vi": "được nhận vào làm"
+        }
+      ],
+      "wordFamily": [
+        "hire (n)",
+        "hiring (n)"
+      ],
+      "synonyms": [
+        "employ",
+        "recruit"
+      ],
+      "antonyms": [
+        "fire"
+      ],
+      "examples": [
+        {
+          "text": "The company wants to hire 20 people.",
+          "vi": "Công ty muốn tuyển 20 người.",
+          "source": "tatoeba",
+          "tatoebaId": 1451707,
+          "viSource": "ai"
+        },
+        {
+          "text": "Who hired you?",
+          "vi": "Ai nhận bạn vào làm vậy?",
+          "source": "tatoeba",
+          "tatoebaId": 1663022,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-economy-n",
+      "meaningVi": "nền kinh tế; sự tiết kiệm; hạng phổ thông",
+      "meaningEn": "the system of money, trade and jobs in a country",
+      "ipa": "/ɪˈkɑːnəmi/",
+      "usageNote": "Danh từ đếm được, thường dùng với 'the'. 'Economy class' là hạng phổ thông trên máy bay.",
+      "emoji": "📈",
+      "isAbstract": true,
+      "topic": "society",
+      "collocations": [
+        {
+          "text": "the global economy",
+          "vi": "nền kinh tế toàn cầu"
+        },
+        {
+          "text": "economy class",
+          "vi": "hạng phổ thông"
+        },
+        {
+          "text": "strong economy",
+          "vi": "nền kinh tế mạnh"
+        }
+      ],
+      "wordFamily": [
+        "economic (adj)",
+        "economical (adj)",
+        "economics (n)",
+        "economist (n)"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I hope that the economy picks up soon.",
+          "vi": "Mình hy vọng kinh tế sẽ sớm phục hồi.",
+          "source": "tatoeba",
+          "tatoebaId": 8336190,
+          "viSource": "ai"
+        },
+        {
+          "text": "We stayed at an economy hotel.",
+          "vi": "Tụi mình ở một khách sạn bình dân.",
+          "source": "tatoeba",
+          "tatoebaId": 680777,
+          "viSource": "ai"
+        }
+      ]
+    }
+  ]
+}

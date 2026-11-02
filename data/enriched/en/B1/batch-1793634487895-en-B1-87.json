@@ -1,0 +1,1235 @@
+{
+  "model": "claude-sonnet-5-5",
+  "createdAt": "2026-11-02T15:48:07.895Z",
+  "usage": {
+    "input": 3318,
+    "output": 10579,
+    "cacheRead": 2265,
+    "cacheWrite": 0
+  },
+  "items": [
+    {
+      "id": "en-minimum-n",
+      "meaningVi": "mức tối thiểu; lượng ít nhất",
+      "meaningEn": "the smallest amount or level possible or allowed",
+      "ipa": "/ˈmɪnɪməm/",
+      "usageNote": "Hay dùng 'at a minimum' hoặc 'the bare minimum' (mức tối thiểu thôi). Số nhiều là 'minima' hoặc 'minimums'.",
+      "emoji": "📉",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "the bare minimum",
+          "vi": "mức tối thiểu"
+        },
+        {
+          "text": "keep costs to a minimum",
+          "vi": "giữ chi phí ở mức thấp nhất"
+        },
+        {
+          "text": "at a minimum",
+          "vi": "ít nhất là"
+        }
+      ],
+      "wordFamily": [
+        "minimize (v)",
+        "minimal (adj)",
+        "minimum (adj)"
+      ],
+      "synonyms": [
+        "lowest amount",
+        "least"
+      ],
+      "antonyms": [
+        "maximum"
+      ],
+      "examples": [
+        {
+          "text": "She did the bare minimum.",
+          "vi": "Cô ấy chỉ làm đúng mức tối thiểu thôi.",
+          "source": "tatoeba",
+          "tatoebaId": 2304398,
+          "viSource": "ai"
+        },
+        {
+          "text": "Please keep the noise to a minimum.",
+          "vi": "Bạn làm ơn giữ tiếng ồn ở mức thấp nhất nhé.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-proceed-v",
+      "meaningVi": "tiếp tục (làm); tiến hành",
+      "meaningEn": "to continue or go ahead with an action",
+      "ipa": "/prəˈsiːd/",
+      "usageNote": "Khá trang trọng; đời thường hay nói 'go ahead'. Cấu trúc: proceed with + n, proceed to + V.",
+      "emoji": "➡️",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "proceed with the plan",
+          "vi": "tiến hành kế hoạch"
+        },
+        {
+          "text": "proceed to the gate",
+          "vi": "đi tới cổng"
+        },
+        {
+          "text": "proceed with caution",
+          "vi": "tiếp tục một cách thận trọng"
+        }
+      ],
+      "wordFamily": [
+        "proceeding (n)",
+        "procedure (n)",
+        "process (n)"
+      ],
+      "synonyms": [
+        "continue",
+        "go ahead"
+      ],
+      "antonyms": [
+        "stop"
+      ],
+      "examples": [
+        {
+          "text": "Tom isn't sure how to proceed.",
+          "vi": "Tom không biết chắc nên tiếp tục thế nào.",
+          "source": "tatoeba",
+          "tatoebaId": 3446917,
+          "viSource": "ai"
+        },
+        {
+          "text": "If one has organisational skills, then work should proceed smoothly.",
+          "vi": "Nếu có kỹ năng tổ chức thì công việc sẽ tiến triển trơn tru.",
+          "source": "tatoeba",
+          "tatoebaId": 13494588,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-deadly-adj",
+      "meaningVi": "chết người; nguy hiểm đến tính mạng",
+      "meaningEn": "likely to cause death",
+      "ipa": "/ˈdedli/",
+      "usageNote": "'Deadly' nhấn mạnh khả năng gây chết người. Đừng nhầm với 'dead' (đã chết). Dù có đuôi -ly nhưng đây là tính từ.",
+      "emoji": "☠️",
+      "isAbstract": false,
+      "topic": "body-health",
+      "collocations": [
+        {
+          "text": "a deadly disease",
+          "vi": "căn bệnh chết người"
+        },
+        {
+          "text": "deadly poison",
+          "vi": "chất độc chết người"
+        },
+        {
+          "text": "a deadly weapon",
+          "vi": "vũ khí nguy hiểm chết người"
+        }
+      ],
+      "wordFamily": [
+        "death (n)",
+        "dead (adj)",
+        "deadliness (n)"
+      ],
+      "synonyms": [
+        "fatal",
+        "lethal"
+      ],
+      "antonyms": [
+        "harmless",
+        "safe"
+      ],
+      "examples": [
+        {
+          "text": "Some mushrooms are deadly, so don't eat them.",
+          "vi": "Có một số loại nấm độc chết người đó, đừng ăn nhé.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "Texting while driving can be deadly.",
+          "vi": "Nhắn tin khi lái xe có thể gây chết người đấy.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-minimum-adj",
+      "meaningVi": "tối thiểu; ít nhất",
+      "meaningEn": "the smallest amount allowed or needed",
+      "ipa": "/ˈmɪnɪməm/",
+      "usageNote": "Đứng trước danh từ: 'minimum age', 'minimum wage'. Trái nghĩa là 'maximum'.",
+      "emoji": "🔽",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "minimum wage",
+          "vi": "lương tối thiểu"
+        },
+        {
+          "text": "minimum age",
+          "vi": "độ tuổi tối thiểu"
+        },
+        {
+          "text": "minimum order",
+          "vi": "đơn hàng tối thiểu"
+        }
+      ],
+      "wordFamily": [
+        "minimize (v)",
+        "minimal (adj)",
+        "minimum (n)"
+      ],
+      "synonyms": [
+        "lowest",
+        "least"
+      ],
+      "antonyms": [
+        "maximum"
+      ],
+      "examples": [
+        {
+          "text": "What's the minimum age to get a driver's license here?",
+          "vi": "Ở đây tuổi tối thiểu để lấy bằng lái là bao nhiêu vậy?",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "There's a minimum order of twenty dollars for delivery.",
+          "vi": "Giao hàng thì đơn tối thiểu là hai mươi đô nhé.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-punishment-n",
+      "meaningVi": "hình phạt; sự trừng phạt",
+      "meaningEn": "a penalty given for doing something wrong",
+      "ipa": "/ˈpʌnɪʃmənt/",
+      "usageNote": "Danh từ đếm được khi chỉ một hình phạt cụ thể (a punishment), không đếm được khi nói chung. Động từ là 'punish'.",
+      "emoji": "⚖️",
+      "isAbstract": true,
+      "topic": "society",
+      "collocations": [
+        {
+          "text": "a severe punishment",
+          "vi": "hình phạt nặng"
+        },
+        {
+          "text": "capital punishment",
+          "vi": "án tử hình"
+        },
+        {
+          "text": "as a punishment",
+          "vi": "như một hình phạt"
+        }
+      ],
+      "wordFamily": [
+        "punish (v)",
+        "punishable (adj)",
+        "punitive (adj)"
+      ],
+      "synonyms": [
+        "penalty",
+        "discipline"
+      ],
+      "antonyms": [
+        "reward"
+      ],
+      "examples": [
+        {
+          "text": "What will be Tom's punishment?",
+          "vi": "Tom sẽ bị phạt thế nào nhỉ?",
+          "source": "tatoeba",
+          "tatoebaId": 13919593,
+          "viSource": "ai"
+        },
+        {
+          "text": "He will not escape punishment.",
+          "vi": "Anh ấy sẽ không thoát khỏi sự trừng phạt đâu.",
+          "source": "tatoeba",
+          "tatoebaId": 5414177,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-visa-n",
+      "meaningVi": "thị thực; visa",
+      "meaningEn": "an official document allowing you to enter or stay in a country",
+      "ipa": "/ˈviːzə/",
+      "usageNote": "Nói 'apply for a visa' (xin visa), 'get a visa'. Viết hoa VISA khi nói về thẻ thanh toán.",
+      "emoji": "🛂",
+      "isAbstract": false,
+      "topic": "travel-transport",
+      "collocations": [
+        {
+          "text": "apply for a visa",
+          "vi": "xin visa"
+        },
+        {
+          "text": "tourist visa",
+          "vi": "visa du lịch"
+        },
+        {
+          "text": "visa application",
+          "vi": "hồ sơ xin visa"
+        }
+      ],
+      "wordFamily": [],
+      "synonyms": [],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Am I required to get a visa?",
+          "vi": "Mình có bắt buộc phải xin visa không?",
+          "source": "tatoeba",
+          "tatoebaId": 3403371,
+          "viSource": "ai"
+        },
+        {
+          "text": "I would like a tourist visa.",
+          "vi": "Tôi muốn xin visa du lịch.",
+          "source": "tatoeba",
+          "tatoebaId": 1939395,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-fortunate-adj",
+      "meaningVi": "may mắn; có phúc",
+      "meaningEn": "having good luck",
+      "ipa": "/ˈfɔːrtʃənət/",
+      "usageNote": "Trang trọng hơn 'lucky'. Hay dùng: 'I was fortunate to...' hoặc 'It's fortunate that...'.",
+      "emoji": "🍀",
+      "isAbstract": true,
+      "topic": "emotions",
+      "collocations": [
+        {
+          "text": "be fortunate enough to",
+          "vi": "đủ may mắn để"
+        },
+        {
+          "text": "a fortunate escape",
+          "vi": "một lần thoát nạn may mắn"
+        },
+        {
+          "text": "fortunate to have",
+          "vi": "may mắn có được"
+        }
+      ],
+      "wordFamily": [
+        "fortune (n)",
+        "fortunately (adv)",
+        "unfortunate (adj)"
+      ],
+      "synonyms": [
+        "lucky"
+      ],
+      "antonyms": [
+        "unfortunate",
+        "unlucky"
+      ],
+      "examples": [
+        {
+          "text": "We were fortunate to find a seat on the train.",
+          "vi": "Tụi mình may mắn tìm được chỗ ngồi trên tàu.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "You're fortunate to have such good friends.",
+          "vi": "Bạn may mắn có những người bạn tốt như vậy đó.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-pattern-n",
+      "meaningVi": "họa tiết; mẫu; quy luật",
+      "meaningEn": "a repeated design, or a regular way something happens",
+      "ipa": "/ˈpætərn/",
+      "usageNote": "Có thể chỉ họa tiết trên vải hoặc quy luật/thói quen lặp lại, ví dụ 'sleep pattern' (nhịp giấc ngủ).",
+      "emoji": "🔷",
+      "isAbstract": false,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "a pattern of behavior",
+          "vi": "khuôn mẫu hành vi"
+        },
+        {
+          "text": "sleep pattern",
+          "vi": "nhịp giấc ngủ"
+        },
+        {
+          "text": "a floral pattern",
+          "vi": "họa tiết hoa"
+        }
+      ],
+      "wordFamily": [
+        "patterned (adj)"
+      ],
+      "synonyms": [
+        "design",
+        "trend"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I love the pattern on your dress.",
+          "vi": "Mình thích họa tiết trên váy của bạn quá.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "My sleep pattern is a mess these days.",
+          "vi": "Dạo này giờ giấc ngủ của mình lung tung hết.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-dozen-det",
+      "meaningVi": "một tá; mười hai cái",
+      "meaningEn": "a group of twelve",
+      "ipa": "/ˈdʌzən/",
+      "usageNote": "Sau số đếm thì không thêm -s: 'two dozen eggs'. Dùng 'dozens of' khi nói rất nhiều (không chính xác).",
+      "emoji": "🥚",
+      "isAbstract": false,
+      "topic": "shopping-money",
+      "collocations": [
+        {
+          "text": "a dozen eggs",
+          "vi": "một tá trứng"
+        },
+        {
+          "text": "two dozen",
+          "vi": "hai tá"
+        },
+        {
+          "text": "dozens of",
+          "vi": "hàng chục, rất nhiều"
+        }
+      ],
+      "wordFamily": [],
+      "synonyms": [],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "She bought two dozen eggs.",
+          "vi": "Cô ấy đã mua hai tá trứng.",
+          "source": "tatoeba",
+          "tatoebaId": 310133,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "I've told you dozens of times already!",
+          "vi": "Mình nói với bạn cả chục lần rồi đó!",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-numerous-adj",
+      "meaningVi": "nhiều; rất nhiều",
+      "meaningEn": "many; a large number of",
+      "ipa": "/ˈnuːmərəs/",
+      "usageNote": "Khá trang trọng, dùng với danh từ đếm được số nhiều. Trong nói chuyện hằng ngày hay dùng 'a lot of' hoặc 'many'.",
+      "emoji": "🔢",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "numerous times",
+          "vi": "nhiều lần"
+        },
+        {
+          "text": "numerous reasons",
+          "vi": "nhiều lý do"
+        },
+        {
+          "text": "numerous occasions",
+          "vi": "nhiều dịp"
+        }
+      ],
+      "wordFamily": [
+        "number (n)",
+        "numeral (n)"
+      ],
+      "synonyms": [
+        "many",
+        "countless"
+      ],
+      "antonyms": [
+        "few"
+      ],
+      "examples": [
+        {
+          "text": "I've called him numerous times, but he won't answer.",
+          "vi": "Mình gọi anh ấy nhiều lần rồi mà anh ấy không nghe máy.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "In the Amazon rainforest live numerous exotic animals.",
+          "vi": "Trong rừng mưa Amazon có rất nhiều loài động vật kỳ lạ.",
+          "source": "tatoeba",
+          "tatoebaId": 13870712,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-pole-n",
+      "meaningVi": "cây sào; cột; cực (của Trái Đất)",
+      "meaningEn": "a long thin piece of wood or metal; the earth's end points",
+      "ipa": "/poʊl/",
+      "usageNote": "Chỉ cây sào, cột dài như 'flagpole', 'fishing pole'. 'The North Pole' là Bắc Cực. Đừng nhầm với 'Pole' (người Ba Lan).",
+      "emoji": "🎣",
+      "isAbstract": false,
+      "topic": "home",
+      "collocations": [
+        {
+          "text": "fishing pole",
+          "vi": "cần câu"
+        },
+        {
+          "text": "the North Pole",
+          "vi": "Bắc Cực"
+        },
+        {
+          "text": "a flagpole",
+          "vi": "cột cờ"
+        }
+      ],
+      "wordFamily": [
+        "polar (adj)"
+      ],
+      "synonyms": [
+        "post",
+        "rod"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "He tied the flag to a long pole.",
+          "vi": "Anh ấy buộc lá cờ vào một cây sào dài.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "My dad bought me a new fishing pole.",
+          "vi": "Bố mua cho mình một cái cần câu mới.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-vegetarian-adj",
+      "meaningVi": "ăn chay; chay",
+      "meaningEn": "not containing or eating meat",
+      "ipa": "/ˌvedʒəˈteriən/",
+      "usageNote": "Dùng cho người hoặc món ăn: 'a vegetarian dish' (món chay). Người ăn chay trường nghiêm ngặt hơn gọi là 'vegan'.",
+      "emoji": "🥗",
+      "isAbstract": false,
+      "topic": "food-drink",
+      "collocations": [
+        {
+          "text": "vegetarian food",
+          "vi": "đồ ăn chay"
+        },
+        {
+          "text": "a vegetarian dish",
+          "vi": "một món chay"
+        },
+        {
+          "text": "vegetarian diet",
+          "vi": "chế độ ăn chay"
+        }
+      ],
+      "wordFamily": [
+        "vegetarian (n)",
+        "vegetarianism (n)",
+        "vegetable (n)"
+      ],
+      "synonyms": [
+        "meatless"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Do you have any vegetarian options?",
+          "vi": "Quán có món chay nào không ạ?",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "My sister is vegetarian, so we cook without meat.",
+          "vi": "Chị mình ăn chay nên nhà mình nấu không có thịt.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-chief-adj",
+      "meaningVi": "chính; chủ yếu; quan trọng nhất",
+      "meaningEn": "most important; main",
+      "ipa": "/tʃiːf/",
+      "usageNote": "Đứng trước danh từ: 'chief reason' (lý do chính). Khá trang trọng; hằng ngày hay nói 'main'.",
+      "emoji": "⭐",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "chief reason",
+          "vi": "lý do chính"
+        },
+        {
+          "text": "chief concern",
+          "vi": "mối quan tâm hàng đầu"
+        },
+        {
+          "text": "chief executive",
+          "vi": "giám đốc điều hành"
+        }
+      ],
+      "wordFamily": [
+        "chief (n)",
+        "chiefly (adv)"
+      ],
+      "synonyms": [
+        "main",
+        "principal"
+      ],
+      "antonyms": [
+        "minor"
+      ],
+      "examples": [
+        {
+          "text": "Cost is our chief concern right now.",
+          "vi": "Chi phí là mối lo chính của tụi mình lúc này.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "The chief reason I moved here is my job.",
+          "vi": "Lý do chính mình chuyển đến đây là vì công việc.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-clinic-n",
+      "meaningVi": "phòng khám",
+      "meaningEn": "a place where people get medical care or advice",
+      "ipa": "/ˈklɪnɪk/",
+      "usageNote": "Phòng khám nhỏ, thường không nằm viện, khác với 'hospital' (bệnh viện). Nói 'go to the clinic'.",
+      "emoji": "🏥",
+      "isAbstract": false,
+      "topic": "body-health",
+      "collocations": [
+        {
+          "text": "a health clinic",
+          "vi": "phòng khám sức khỏe"
+        },
+        {
+          "text": "a dental clinic",
+          "vi": "phòng khám nha khoa"
+        },
+        {
+          "text": "visit a clinic",
+          "vi": "đến phòng khám"
+        }
+      ],
+      "wordFamily": [
+        "clinical (adj)",
+        "clinician (n)"
+      ],
+      "synonyms": [
+        "medical center"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I have an appointment at the clinic at ten.",
+          "vi": "Mình có hẹn ở phòng khám lúc mười giờ.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "There's a small clinic near my house.",
+          "vi": "Gần nhà mình có một phòng khám nhỏ.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-delivery-n",
+      "meaningVi": "việc giao hàng; hàng được giao",
+      "meaningEn": "the act of bringing goods or letters to someone",
+      "ipa": "/dɪˈlɪvəri/",
+      "usageNote": "Hay nói 'free delivery' (miễn phí giao hàng), 'home delivery'. Động từ là 'deliver'.",
+      "emoji": "🚚",
+      "isAbstract": false,
+      "topic": "shopping-money",
+      "collocations": [
+        {
+          "text": "free delivery",
+          "vi": "giao hàng miễn phí"
+        },
+        {
+          "text": "home delivery",
+          "vi": "giao hàng tận nhà"
+        },
+        {
+          "text": "delivery time",
+          "vi": "thời gian giao hàng"
+        }
+      ],
+      "wordFamily": [
+        "deliver (v)",
+        "deliverer (n)"
+      ],
+      "synonyms": [
+        "shipping"
+      ],
+      "antonyms": [
+        "pickup"
+      ],
+      "examples": [
+        {
+          "text": "Is there a delivery fee?",
+          "vi": "Có tính phí giao hàng không bạn?",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "My delivery should arrive tomorrow morning.",
+          "vi": "Đơn hàng của mình sẽ đến vào sáng mai.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-memorize-v",
+      "meaningVi": "học thuộc; ghi nhớ",
+      "meaningEn": "to learn something so you can remember it exactly",
+      "ipa": "/ˈmeməraɪz/",
+      "usageNote": "Chỉ việc học thuộc lòng. Có thể viết 'memorise' (Anh-Anh). Khác 'remember' là nhớ nói chung.",
+      "emoji": "🧠",
+      "isAbstract": false,
+      "topic": "education",
+      "collocations": [
+        {
+          "text": "memorize a poem",
+          "vi": "học thuộc một bài thơ"
+        },
+        {
+          "text": "memorize vocabulary",
+          "vi": "học thuộc từ vựng"
+        },
+        {
+          "text": "memorize a number",
+          "vi": "nhớ một con số"
+        }
+      ],
+      "wordFamily": [
+        "memory (n)",
+        "memorization (n)",
+        "memorable (adj)"
+      ],
+      "synonyms": [
+        "learn by heart"
+      ],
+      "antonyms": [
+        "forget"
+      ],
+      "examples": [
+        {
+          "text": "It took me two hours to memorize this sentence.",
+          "vi": "Mình mất hai tiếng để học thuộc câu này đấy.",
+          "source": "tatoeba",
+          "tatoebaId": 57216,
+          "viSource": "ai"
+        },
+        {
+          "text": "Memorize this poem.",
+          "vi": "Học thuộc bài thơ này đi.",
+          "source": "tatoeba",
+          "tatoebaId": 9517583,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-visible-adj",
+      "meaningVi": "nhìn thấy được; rõ ràng",
+      "meaningEn": "able to be seen",
+      "ipa": "/ˈvɪzəbəl/",
+      "usageNote": "Dùng cho vật nhìn thấy được; cũng dùng nghĩa bóng: 'visible improvement' (sự cải thiện rõ rệt). Trái nghĩa là 'invisible'.",
+      "emoji": "👁️",
+      "isAbstract": false,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "clearly visible",
+          "vi": "nhìn thấy rất rõ"
+        },
+        {
+          "text": "visible from",
+          "vi": "có thể thấy từ"
+        },
+        {
+          "text": "barely visible",
+          "vi": "hầu như không thấy"
+        }
+      ],
+      "wordFamily": [
+        "visibility (n)",
+        "visibly (adv)",
+        "invisible (adj)"
+      ],
+      "synonyms": [
+        "noticeable",
+        "clear"
+      ],
+      "antonyms": [
+        "invisible",
+        "hidden"
+      ],
+      "examples": [
+        {
+          "text": "What planets are visible tonight?",
+          "vi": "Tối nay nhìn thấy được những hành tinh nào vậy?",
+          "source": "tatoeba",
+          "tatoebaId": 11304555,
+          "viSource": "ai"
+        },
+        {
+          "text": "Road signs ought to be visible from a distance.",
+          "vi": "Biển báo giao thông phải nhìn thấy được từ xa.",
+          "source": "tatoeba",
+          "tatoebaId": 8286800,
+          "viSource": "tatoeba"
+        }
+      ]
+    },
+    {
+      "id": "en-ambitious-adj",
+      "meaningVi": "tham vọng; nhiều hoài bão",
+      "meaningEn": "having a strong wish to succeed or achieve a lot",
+      "ipa": "/æmˈbɪʃəs/",
+      "usageNote": "Thường mang nghĩa tích cực (có chí tiến thủ). Cũng dùng cho kế hoạch: 'an ambitious plan' (kế hoạch đầy tham vọng).",
+      "emoji": "🚀",
+      "isAbstract": true,
+      "topic": "emotions",
+      "collocations": [
+        {
+          "text": "an ambitious young man",
+          "vi": "một chàng trai nhiều hoài bão"
+        },
+        {
+          "text": "ambitious plan",
+          "vi": "kế hoạch đầy tham vọng"
+        },
+        {
+          "text": "highly ambitious",
+          "vi": "rất tham vọng"
+        }
+      ],
+      "wordFamily": [
+        "ambition (n)",
+        "ambitiously (adv)"
+      ],
+      "synonyms": [
+        "driven",
+        "determined"
+      ],
+      "antonyms": [
+        "lazy"
+      ],
+      "examples": [
+        {
+          "text": "She's very ambitious and wants to be a manager.",
+          "vi": "Cô ấy rất có tham vọng và muốn làm quản lý.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "That's an ambitious plan for one month.",
+          "vi": "Đó là một kế hoạch khá tham vọng cho một tháng đó.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-extraordinary-adj",
+      "meaningVi": "phi thường; đặc biệt; lạ thường",
+      "meaningEn": "very unusual or much greater than normal",
+      "ipa": "/ɪkˈstrɔːrdəneri/",
+      "usageNote": "Phát âm nhấn âm 2: ik-STRAWR-dn-eri. Mạnh hơn 'unusual', thường mang nghĩa rất ấn tượng.",
+      "emoji": "🌟",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "an extraordinary talent",
+          "vi": "tài năng phi thường"
+        },
+        {
+          "text": "extraordinary event",
+          "vi": "sự kiện đặc biệt"
+        },
+        {
+          "text": "quite extraordinary",
+          "vi": "khá là phi thường"
+        }
+      ],
+      "wordFamily": [
+        "extraordinarily (adv)",
+        "ordinary (adj)"
+      ],
+      "synonyms": [
+        "amazing",
+        "remarkable"
+      ],
+      "antonyms": [
+        "ordinary",
+        "normal"
+      ],
+      "examples": [
+        {
+          "text": "She has an extraordinary voice.",
+          "vi": "Cô ấy có giọng hát phi thường luôn.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "It was an extraordinary day for all of us.",
+          "vi": "Đó là một ngày thật đặc biệt với tất cả tụi mình.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-promotion-n",
+      "meaningVi": "sự thăng chức; chương trình khuyến mãi",
+      "meaningEn": "a move to a higher job; a special offer to sell products",
+      "ipa": "/prəˈmoʊʃən/",
+      "usageNote": "Hai nghĩa phổ biến: thăng chức ('get a promotion') và khuyến mãi ('a sales promotion'). Động từ là 'promote'.",
+      "emoji": "📈",
+      "isAbstract": true,
+      "topic": "work",
+      "collocations": [
+        {
+          "text": "get a promotion",
+          "vi": "được thăng chức"
+        },
+        {
+          "text": "job promotion",
+          "vi": "thăng tiến trong công việc"
+        },
+        {
+          "text": "a special promotion",
+          "vi": "chương trình khuyến mãi đặc biệt"
+        }
+      ],
+      "wordFamily": [
+        "promote (v)",
+        "promotional (adj)"
+      ],
+      "synonyms": [
+        "advancement"
+      ],
+      "antonyms": [
+        "demotion"
+      ],
+      "examples": [
+        {
+          "text": "She congratulated him on his promotion.",
+          "vi": "Cô ấy chúc mừng anh ấy được thăng chức.",
+          "source": "tatoeba",
+          "tatoebaId": 8532531,
+          "viSource": "ai"
+        },
+        {
+          "text": "I got a promotion at work today!",
+          "vi": "Hôm nay mình được thăng chức ở chỗ làm đó!",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-solid-adj",
+      "meaningVi": "rắn; cứng chắc; vững chắc",
+      "meaningEn": "hard and firm, not liquid or gas; strong and reliable",
+      "ipa": "/ˈsɑːləd/",
+      "usageNote": "Nghĩa đen: thể rắn. Nghĩa bóng: đáng tin ('a solid plan', 'solid advice'). Cũng có thể nghĩa là đặc, nguyên khối.",
+      "emoji": "🧱",
+      "isAbstract": false,
+      "topic": "science",
+      "collocations": [
+        {
+          "text": "solid ground",
+          "vi": "mặt đất vững chắc"
+        },
+        {
+          "text": "solid food",
+          "vi": "thức ăn đặc"
+        },
+        {
+          "text": "a solid plan",
+          "vi": "kế hoạch vững chắc"
+        }
+      ],
+      "wordFamily": [
+        "solid (n)",
+        "solidify (v)",
+        "solidly (adv)"
+      ],
+      "synonyms": [
+        "firm",
+        "hard"
+      ],
+      "antonyms": [
+        "liquid",
+        "soft"
+      ],
+      "examples": [
+        {
+          "text": "Ice is water in solid form.",
+          "vi": "Đá là nước ở dạng rắn.",
+          "source": "tatoeba",
+          "tatoebaId": 3696764,
+          "viSource": "ai"
+        },
+        {
+          "text": "That's some solid advice, thanks.",
+          "vi": "Lời khuyên đó rất chắc chắn, cảm ơn bạn nhé.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-sleeve-n",
+      "meaningVi": "tay áo",
+      "meaningEn": "the part of a piece of clothing that covers your arm",
+      "ipa": "/sliːv/",
+      "usageNote": "Hay gặp: 'long sleeves' (tay dài), 'short sleeves' (tay ngắn), 'roll up your sleeves' (xắn tay áo, nghĩa bóng là bắt tay vào làm).",
+      "emoji": "👕",
+      "isAbstract": false,
+      "topic": "shopping-money",
+      "collocations": [
+        {
+          "text": "long sleeves",
+          "vi": "tay dài"
+        },
+        {
+          "text": "roll up your sleeves",
+          "vi": "xắn tay áo lên"
+        },
+        {
+          "text": "short-sleeved shirt",
+          "vi": "áo tay ngắn"
+        }
+      ],
+      "wordFamily": [
+        "sleeveless (adj)"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "You have to roll up your sleeves.",
+          "vi": "Bạn phải xắn tay áo lên nhé.",
+          "source": "tatoeba",
+          "tatoebaId": 13954291,
+          "viSource": "ai"
+        },
+        {
+          "text": "There's a stain on your sleeve.",
+          "vi": "Tay áo của bạn có vết bẩn kìa.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-vary-v",
+      "meaningVi": "khác nhau; thay đổi",
+      "meaningEn": "to be different or to change from one case to another",
+      "ipa": "/ˈveri/",
+      "usageNote": "Hay dùng 'vary from... to...' hoặc 'vary depending on'. Tương đương 'tùy từng trường hợp'.",
+      "emoji": "🔀",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "vary from person to person",
+          "vi": "khác nhau tùy từng người"
+        },
+        {
+          "text": "prices vary",
+          "vi": "giá cả khác nhau"
+        },
+        {
+          "text": "vary widely",
+          "vi": "khác nhau nhiều"
+        }
+      ],
+      "wordFamily": [
+        "variety (n)",
+        "various (adj)",
+        "variation (n)"
+      ],
+      "synonyms": [
+        "differ",
+        "change"
+      ],
+      "antonyms": [
+        "stay the same"
+      ],
+      "examples": [
+        {
+          "text": "The price of gold varies from day to day.",
+          "vi": "Giá vàng thay đổi từng ngày.",
+          "source": "tatoeba",
+          "tatoebaId": 18604,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "Social customs vary from country to country.",
+          "vi": "Phong tục xã hội mỗi nước mỗi khác.",
+          "source": "tatoeba",
+          "tatoebaId": 265341,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-academic-adj",
+      "meaningVi": "thuộc học thuật; thuộc nhà trường",
+      "meaningEn": "related to education, school or university study",
+      "ipa": "/ˌækəˈdemɪk/",
+      "usageNote": "Dùng trước danh từ: 'academic year' (năm học), 'academic results' (kết quả học tập). Nhấn âm thứ ba.",
+      "emoji": "🎓",
+      "isAbstract": false,
+      "topic": "education",
+      "collocations": [
+        {
+          "text": "academic year",
+          "vi": "năm học"
+        },
+        {
+          "text": "academic performance",
+          "vi": "kết quả học tập"
+        },
+        {
+          "text": "academic subject",
+          "vi": "môn học"
+        }
+      ],
+      "wordFamily": [
+        "academic (n)",
+        "academy (n)",
+        "academically (adv)"
+      ],
+      "synonyms": [
+        "scholarly"
+      ],
+      "antonyms": [
+        "practical"
+      ],
+      "examples": [
+        {
+          "text": "The academic year starts in September.",
+          "vi": "Năm học bắt đầu vào tháng Chín.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "Her academic results are really good.",
+          "vi": "Kết quả học tập của em ấy rất tốt.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-intense-adj",
+      "meaningVi": "dữ dội; gay gắt; mãnh liệt",
+      "meaningEn": "very strong or extreme",
+      "ipa": "/ɪnˈtens/",
+      "usageNote": "Dùng cho nhiệt, ánh sáng, cảm xúc, cuộc cạnh tranh: 'intense heat', 'intense pain'. Đừng nhầm với 'intensive' (chuyên sâu, cấp tốc).",
+      "emoji": "🔥",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "intense heat",
+          "vi": "cái nóng gay gắt"
+        },
+        {
+          "text": "intense pain",
+          "vi": "cơn đau dữ dội"
+        },
+        {
+          "text": "intense competition",
+          "vi": "sự cạnh tranh khốc liệt"
+        }
+      ],
+      "wordFamily": [
+        "intensity (n)",
+        "intensify (v)",
+        "intensely (adv)"
+      ],
+      "synonyms": [
+        "extreme",
+        "strong"
+      ],
+      "antonyms": [
+        "mild"
+      ],
+      "examples": [
+        {
+          "text": "We couldn't play outdoors because of the intense heat.",
+          "vi": "Tụi mình không thể chơi ngoài trời vì nắng nóng gay gắt.",
+          "source": "tatoeba",
+          "tatoebaId": 262981,
+          "viSource": "ai"
+        },
+        {
+          "text": "The game was really intense until the end.",
+          "vi": "Trận đấu căng thẳng đến tận phút cuối luôn.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    }
+  ]
+}

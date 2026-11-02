@@ -1,0 +1,1212 @@
+{
+  "model": "claude-sonnet-5-5",
+  "createdAt": "2026-11-02T15:48:08.213Z",
+  "usage": {
+    "input": 1862,
+    "output": 10780,
+    "cacheRead": 2265,
+    "cacheWrite": 0
+  },
+  "items": [
+    {
+      "id": "en-unforeseen-adj",
+      "meaningVi": "không lường trước được; bất ngờ",
+      "meaningEn": "not expected or predicted beforehand",
+      "ipa": "/ˌʌnfɔːrˈsiːn/",
+      "usageNote": "Hay đi với 'circumstances', 'problems', 'events'. Trang trọng, thường dùng khi báo lý do hoãn hoặc hủy việc.",
+      "emoji": "⚡",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "unforeseen circumstances",
+          "vi": "hoàn cảnh không lường trước"
+        },
+        {
+          "text": "unforeseen problem",
+          "vi": "vấn đề bất ngờ"
+        },
+        {
+          "text": "unforeseen consequences",
+          "vi": "hậu quả không lường trước"
+        }
+      ],
+      "wordFamily": [
+        "foresee (v)",
+        "foreseeable (adj)"
+      ],
+      "synonyms": [
+        "unexpected",
+        "unanticipated"
+      ],
+      "antonyms": [
+        "expected",
+        "predictable"
+      ],
+      "examples": [
+        {
+          "text": "The trip was delayed because of unforeseen problems.",
+          "vi": "Chuyến đi bị hoãn vì có những vấn đề không lường trước được.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "Sorry I'm late, there were some unforeseen delays.",
+          "vi": "Xin lỗi mình đến trễ, có vài sự cố phát sinh bất ngờ.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-unjustly-adv",
+      "meaningVi": "một cách bất công; oan",
+      "meaningEn": "in a way that is not fair or deserved",
+      "ipa": "/ʌnˈdʒʌstli/",
+      "usageNote": "Thường đứng trước động từ bị động: unjustly accused, unjustly treated. Mang sắc thái khá trang trọng.",
+      "emoji": "⚖️",
+      "isAbstract": true,
+      "topic": "society",
+      "collocations": [
+        {
+          "text": "unjustly accused",
+          "vi": "bị buộc tội oan"
+        },
+        {
+          "text": "unjustly treated",
+          "vi": "bị đối xử bất công"
+        },
+        {
+          "text": "unjustly blamed",
+          "vi": "bị đổ lỗi oan"
+        }
+      ],
+      "wordFamily": [
+        "unjust (adj)",
+        "justice (n)",
+        "injustice (n)"
+      ],
+      "synonyms": [
+        "unfairly",
+        "wrongly"
+      ],
+      "antonyms": [
+        "fairly",
+        "justly"
+      ],
+      "examples": [
+        {
+          "text": "I think he was unjustly blamed for the mistake.",
+          "vi": "Mình nghĩ anh ấy bị đổ lỗi oan cho cái sai đó.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "She felt she had been treated unjustly at work.",
+          "vi": "Chị ấy cảm thấy mình bị đối xử bất công ở chỗ làm.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-worldview-n",
+      "meaningVi": "thế giới quan; cách nhìn nhận cuộc sống",
+      "meaningEn": "the way a person understands and sees the world",
+      "ipa": "/ˈwɜːrldvjuː/",
+      "usageNote": "Danh từ đếm được, hay dùng khi nói về quan điểm sống, văn hóa. Không dùng để chỉ ý kiến nhỏ lẻ.",
+      "emoji": "🌍",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "a narrow worldview",
+          "vi": "thế giới quan hạn hẹp"
+        },
+        {
+          "text": "shape your worldview",
+          "vi": "định hình thế giới quan"
+        },
+        {
+          "text": "change someone's worldview",
+          "vi": "thay đổi cách nhìn đời của ai"
+        }
+      ],
+      "wordFamily": [
+        "world (n)",
+        "view (n)"
+      ],
+      "synonyms": [
+        "outlook",
+        "perspective"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Traveling changed my worldview a lot.",
+          "vi": "Đi du lịch đã thay đổi cách nhìn đời của mình rất nhiều.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "We have very different worldviews, but we still get along.",
+          "vi": "Tụi mình có thế giới quan rất khác nhau, nhưng vẫn hợp nhau.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-picture-v",
+      "meaningVi": "hình dung; tưởng tượng",
+      "meaningEn": "to imagine something in your mind",
+      "ipa": "/ˈpɪktʃər/",
+      "usageNote": "Nghĩa động từ là 'hình dung', hay đi với 'yourself' hoặc V-ing: picture yourself living there. Đừng nhầm với danh từ 'bức ảnh'.",
+      "emoji": "💭",
+      "isAbstract": false,
+      "topic": "communication",
+      "collocations": [
+        {
+          "text": "picture yourself",
+          "vi": "hình dung bản thân"
+        },
+        {
+          "text": "can't picture it",
+          "vi": "không thể hình dung ra"
+        },
+        {
+          "text": "picture someone doing something",
+          "vi": "hình dung ai đang làm gì"
+        }
+      ],
+      "wordFamily": [
+        "picture (n)",
+        "pictured (adj)",
+        "picturesque (adj)"
+      ],
+      "synonyms": [
+        "imagine",
+        "visualize"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I can't picture her as a teacher.",
+          "vi": "Mình không thể hình dung cô ấy làm giáo viên.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "Picture yourself on a beach right now.",
+          "vi": "Hãy tưởng tượng bạn đang ở trên bãi biển ngay lúc này.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-real-estate-n",
+      "meaningVi": "bất động sản; nhà đất",
+      "meaningEn": "land and buildings, or the business of selling them",
+      "ipa": "/ˈriːəl ɪˌsteɪt/",
+      "usageNote": "Là danh từ không đếm được. Hay dùng: real estate agent (môi giới nhà đất), real estate market.",
+      "emoji": "🏘️",
+      "isAbstract": false,
+      "topic": "shopping-money",
+      "collocations": [
+        {
+          "text": "real estate agent",
+          "vi": "nhân viên môi giới nhà đất"
+        },
+        {
+          "text": "real estate market",
+          "vi": "thị trường bất động sản"
+        },
+        {
+          "text": "invest in real estate",
+          "vi": "đầu tư bất động sản"
+        }
+      ],
+      "wordFamily": [],
+      "synonyms": [
+        "property"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I agree with the opinion that real estate is overpriced.",
+          "vi": "Tôi đồng ý với ý kiến rằng bất động sản bị định giá quá cao.",
+          "source": "tatoeba",
+          "tatoebaId": 318661,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "My uncle works in real estate.",
+          "vi": "Chú mình làm trong ngành bất động sản.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-far-adj",
+      "meaningVi": "xa; ở xa",
+      "meaningEn": "at a great distance away",
+      "ipa": "/fɑːr/",
+      "usageNote": "Là tính từ, 'far' thường dùng trong câu hỏi và phủ định: Is it far? Câu khẳng định hay dùng 'a long way' hoặc 'far away'.",
+      "emoji": "🛣️",
+      "isAbstract": false,
+      "topic": "travel-transport",
+      "collocations": [
+        {
+          "text": "far away",
+          "vi": "ở rất xa"
+        },
+        {
+          "text": "the far side",
+          "vi": "phía bên kia"
+        },
+        {
+          "text": "a far cry from",
+          "vi": "khác xa với"
+        }
+      ],
+      "wordFamily": [
+        "farther (adj)",
+        "further (adj)"
+      ],
+      "synonyms": [
+        "distant",
+        "remote"
+      ],
+      "antonyms": [
+        "near",
+        "close"
+      ],
+      "examples": [
+        {
+          "text": "How far is it to the airport?",
+          "vi": "Đến sân bay xa bao nhiêu?",
+          "source": "tatoeba",
+          "tatoebaId": 18189,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "Is your school far from here?",
+          "vi": "Trường của bạn có xa đây không?",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-admittedly-adv",
+      "meaningVi": "phải thừa nhận là; đúng là",
+      "meaningEn": "used to say something is true, though it weakens your point",
+      "ipa": "/ədˈmɪtɪdli/",
+      "usageNote": "Thường đứng đầu câu, dùng để thừa nhận điểm yếu của ý mình: 'Admittedly, it's expensive, but...'. Hơi trang trọng.",
+      "emoji": "🤷",
+      "isAbstract": true,
+      "topic": "communication",
+      "collocations": [
+        {
+          "text": "Admittedly, it is...",
+          "vi": "Phải thừa nhận là nó..."
+        },
+        {
+          "text": "admittedly small",
+          "vi": "đúng là nhỏ"
+        }
+      ],
+      "wordFamily": [
+        "admit (v)",
+        "admission (n)"
+      ],
+      "synonyms": [
+        "granted",
+        "to be fair"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Admittedly, the phone is expensive, but it's really good.",
+          "vi": "Phải thừa nhận là cái điện thoại này đắt, nhưng nó rất tốt.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "I was, admittedly, a bit late.",
+          "vi": "Đúng là mình có đến hơi trễ.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-ammonia-n",
+      "meaningVi": "amoniac (khí có mùi hăng)",
+      "meaningEn": "a strong-smelling gas used in cleaning products",
+      "ipa": "/əˈmoʊnjə/",
+      "usageNote": "Danh từ không đếm được. Hay gặp trên nhãn sản phẩm tẩy rửa; không trộn với thuốc tẩy vì nguy hiểm.",
+      "emoji": "🧪",
+      "isAbstract": false,
+      "topic": "science",
+      "collocations": [
+        {
+          "text": "smell of ammonia",
+          "vi": "mùi amoniac"
+        },
+        {
+          "text": "household ammonia",
+          "vi": "amoniac gia dụng"
+        },
+        {
+          "text": "ammonia solution",
+          "vi": "dung dịch amoniac"
+        }
+      ],
+      "wordFamily": [
+        "ammoniac (adj)"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "This cleaner has a strong smell of ammonia.",
+          "vi": "Chất tẩy này có mùi amoniac rất nồng.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "Don't mix ammonia with bleach.",
+          "vi": "Đừng trộn amoniac với thuốc tẩy nhé.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-amplify-v",
+      "meaningVi": "khuếch đại; làm to lên; tăng cường",
+      "meaningEn": "to make a sound or effect louder or stronger",
+      "ipa": "/ˈæmplɪfaɪ/",
+      "usageNote": "Dùng cho âm thanh (amplify the sound) hoặc nghĩa bóng (làm trầm trọng hơn, làm lan rộng). Nhiều khi mang nghĩa tiêu cực.",
+      "emoji": "📢",
+      "isAbstract": false,
+      "topic": "technology",
+      "collocations": [
+        {
+          "text": "amplify the sound",
+          "vi": "khuếch đại âm thanh"
+        },
+        {
+          "text": "amplify a message",
+          "vi": "lan truyền thông điệp"
+        },
+        {
+          "text": "amplify the effect",
+          "vi": "làm tăng hiệu ứng"
+        }
+      ],
+      "wordFamily": [
+        "amplifier (n)",
+        "amplification (n)"
+      ],
+      "synonyms": [
+        "boost",
+        "magnify"
+      ],
+      "antonyms": [
+        "reduce"
+      ],
+      "examples": [
+        {
+          "text": "You need a speaker to amplify your voice.",
+          "vi": "Bạn cần một cái loa để khuếch đại giọng nói.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "Social media can amplify rumors very fast.",
+          "vi": "Mạng xã hội có thể làm tin đồn lan đi rất nhanh.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-anguish-n",
+      "meaningVi": "nỗi đau đớn; sự thống khổ",
+      "meaningEn": "severe mental or physical pain or suffering",
+      "ipa": "/ˈæŋɡwɪʃ/",
+      "usageNote": "Danh từ không đếm được, mạnh hơn 'sadness'. Hay dùng: in anguish, cry out in anguish. Khá văn viết.",
+      "emoji": "😢",
+      "isAbstract": true,
+      "topic": "emotions",
+      "collocations": [
+        {
+          "text": "in anguish",
+          "vi": "trong đau khổ"
+        },
+        {
+          "text": "mental anguish",
+          "vi": "đau khổ tinh thần"
+        },
+        {
+          "text": "cry out in anguish",
+          "vi": "kêu lên đau đớn"
+        }
+      ],
+      "wordFamily": [
+        "anguished (adj)"
+      ],
+      "synonyms": [
+        "agony",
+        "distress"
+      ],
+      "antonyms": [
+        "joy"
+      ],
+      "examples": [
+        {
+          "text": "She takes a new lover while he is in anguish.",
+          "vi": "Trong khi anh ta đang đau khổ thì cô ta có người yêu mới.",
+          "source": "tatoeba",
+          "tatoebaId": 1280967,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "I could see the anguish on her face.",
+          "vi": "Mình thấy rõ nỗi đau trên gương mặt cô ấy.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-bestseller-n",
+      "meaningVi": "sách bán chạy; sản phẩm bán chạy",
+      "meaningEn": "a book or product that sells very many copies",
+      "ipa": "/ˌbestˈselər/",
+      "usageNote": "Hay dùng cho sách: a bestseller, a bestselling author. Cũng dùng cho sản phẩm bán chạy nhất.",
+      "emoji": "📚",
+      "isAbstract": false,
+      "topic": "arts-media",
+      "collocations": [
+        {
+          "text": "international bestseller",
+          "vi": "sách bán chạy toàn cầu"
+        },
+        {
+          "text": "a bestseller list",
+          "vi": "danh sách bán chạy"
+        },
+        {
+          "text": "become a bestseller",
+          "vi": "trở thành sách bán chạy"
+        }
+      ],
+      "wordFamily": [
+        "bestselling (adj)",
+        "sell (v)",
+        "seller (n)"
+      ],
+      "synonyms": [
+        "hit"
+      ],
+      "antonyms": [
+        "flop"
+      ],
+      "examples": [
+        {
+          "text": "Her first novel became a bestseller.",
+          "vi": "Cuốn tiểu thuyết đầu tay của cô ấy trở thành sách bán chạy.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "This bag is our bestseller this year.",
+          "vi": "Chiếc túi này là sản phẩm bán chạy nhất của bên mình năm nay.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-botany-n",
+      "meaningVi": "thực vật học",
+      "meaningEn": "the scientific study of plants",
+      "ipa": "/ˈbɑːtəni/",
+      "usageNote": "Danh từ không đếm được, chỉ môn học/ngành khoa học. Người nghiên cứu là 'botanist'.",
+      "emoji": "🌿",
+      "isAbstract": false,
+      "topic": "science",
+      "collocations": [
+        {
+          "text": "study botany",
+          "vi": "học thực vật học"
+        },
+        {
+          "text": "a botany class",
+          "vi": "lớp thực vật học"
+        },
+        {
+          "text": "botany professor",
+          "vi": "giáo sư thực vật học"
+        }
+      ],
+      "wordFamily": [
+        "botanist (n)",
+        "botanical (adj)"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "My sister is studying botany at university.",
+          "vi": "Chị mình đang học thực vật học ở đại học.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "He loves botany and grows many rare plants.",
+          "vi": "Anh ấy mê thực vật học và trồng nhiều loại cây hiếm.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-dreamy-adj",
+      "meaningVi": "mơ màng; đẹp như mơ",
+      "meaningEn": "lost in thought, or soft and beautiful like a dream",
+      "ipa": "/ˈdriːmi/",
+      "usageNote": "Có thể chỉ người đang mơ màng hoặc cảnh đẹp như mơ. Trong văn nói, 'dreamy' còn dùng để khen ai đó cuốn hút.",
+      "emoji": "😴",
+      "isAbstract": true,
+      "topic": "emotions",
+      "collocations": [
+        {
+          "text": "dreamy eyes",
+          "vi": "ánh mắt mơ màng"
+        },
+        {
+          "text": "a dreamy voice",
+          "vi": "giọng nói mơ màng"
+        },
+        {
+          "text": "a dreamy place",
+          "vi": "nơi đẹp như mơ"
+        }
+      ],
+      "wordFamily": [
+        "dream (n, v)",
+        "dreamer (n)",
+        "dreamily (adv)"
+      ],
+      "synonyms": [
+        "wistful",
+        "romantic"
+      ],
+      "antonyms": [
+        "practical"
+      ],
+      "examples": [
+        {
+          "text": "She had a dreamy look on her face.",
+          "vi": "Cô ấy có vẻ mặt mơ màng.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "The little town looked so dreamy at sunset.",
+          "vi": "Thị trấn nhỏ trông đẹp như mơ lúc hoàng hôn.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-everlasting-adj",
+      "meaningVi": "vĩnh cửu; bất diệt; mãi mãi",
+      "meaningEn": "lasting forever or for a very long time",
+      "ipa": "/ˌevərˈlæstɪŋ/",
+      "usageNote": "Mang sắc thái trang trọng, thi vị: everlasting love, everlasting peace. Đời thường hay nói 'forever' hoặc 'lasting'.",
+      "emoji": "♾️",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "everlasting love",
+          "vi": "tình yêu vĩnh cửu"
+        },
+        {
+          "text": "everlasting peace",
+          "vi": "hòa bình vĩnh cửu"
+        },
+        {
+          "text": "everlasting memory",
+          "vi": "kỷ niệm không bao giờ phai"
+        }
+      ],
+      "wordFamily": [
+        "last (v)",
+        "lasting (adj)"
+      ],
+      "synonyms": [
+        "eternal",
+        "endless"
+      ],
+      "antonyms": [
+        "temporary"
+      ],
+      "examples": [
+        {
+          "text": "They promised each other everlasting love.",
+          "vi": "Họ hứa với nhau về một tình yêu vĩnh cửu.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "That trip left me with everlasting memories.",
+          "vi": "Chuyến đi đó để lại cho mình những kỷ niệm không bao giờ phai.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-fascination-n",
+      "meaningVi": "sự say mê; sức hấp dẫn",
+      "meaningEn": "a strong interest in or attraction to something",
+      "ipa": "/ˌfæsɪˈneɪʃn/",
+      "usageNote": "Hay đi với giới từ 'with' hoặc 'for': a fascination with space. Mạnh hơn 'interest'.",
+      "emoji": "🤩",
+      "isAbstract": true,
+      "topic": "emotions",
+      "collocations": [
+        {
+          "text": "fascination with",
+          "vi": "sự say mê với"
+        },
+        {
+          "text": "a deep fascination",
+          "vi": "niềm say mê sâu sắc"
+        },
+        {
+          "text": "hold a fascination for",
+          "vi": "có sức hấp dẫn với"
+        }
+      ],
+      "wordFamily": [
+        "fascinate (v)",
+        "fascinating (adj)",
+        "fascinated (adj)"
+      ],
+      "synonyms": [
+        "interest",
+        "obsession"
+      ],
+      "antonyms": [
+        "boredom"
+      ],
+      "examples": [
+        {
+          "text": "He has a real fascination with old cars.",
+          "vi": "Anh ấy thật sự say mê những chiếc xe cổ.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "The kids watched the fish with fascination.",
+          "vi": "Bọn trẻ chăm chú ngắm đàn cá đầy thích thú.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-fondly-adv",
+      "meaningVi": "một cách trìu mến; với nhiều thương nhớ",
+      "meaningEn": "in a loving way, or with warm memories",
+      "ipa": "/ˈfɑːndli/",
+      "usageNote": "Hay đi với remember, think of, speak: 'I remember her fondly'. Diễn tả cảm xúc ấm áp, hoài niệm.",
+      "emoji": "🥰",
+      "isAbstract": true,
+      "topic": "emotions",
+      "collocations": [
+        {
+          "text": "remember fondly",
+          "vi": "nhớ về với nhiều thương mến"
+        },
+        {
+          "text": "speak fondly of",
+          "vi": "nói về ai một cách trìu mến"
+        },
+        {
+          "text": "smile fondly",
+          "vi": "mỉm cười trìu mến"
+        }
+      ],
+      "wordFamily": [
+        "fond (adj)",
+        "fondness (n)"
+      ],
+      "synonyms": [
+        "lovingly",
+        "affectionately"
+      ],
+      "antonyms": [
+        "coldly"
+      ],
+      "examples": [
+        {
+          "text": "I fondly remember our summers at my grandma's house.",
+          "vi": "Mình nhớ mãi những mùa hè ở nhà bà ngoại.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "She always talks fondly about her old school.",
+          "vi": "Cô ấy luôn nhắc về ngôi trường cũ với nhiều thương mến.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-gateway-n",
+      "meaningVi": "cửa ngõ; lối vào; cổng",
+      "meaningEn": "an entrance, or a way to reach something",
+      "ipa": "/ˈɡeɪtweɪ/",
+      "usageNote": "Nghĩa đen là cổng, nghĩa bóng là 'cửa ngõ' dẫn đến điều gì: a gateway to success. Thường đi với 'to'.",
+      "emoji": "🚪",
+      "isAbstract": false,
+      "topic": "places",
+      "collocations": [
+        {
+          "text": "gateway to",
+          "vi": "cửa ngõ dẫn tới"
+        },
+        {
+          "text": "a gateway city",
+          "vi": "thành phố cửa ngõ"
+        },
+        {
+          "text": "gateway to success",
+          "vi": "con đường dẫn tới thành công"
+        }
+      ],
+      "wordFamily": [
+        "gate (n)"
+      ],
+      "synonyms": [
+        "entrance",
+        "doorway"
+      ],
+      "antonyms": [
+        "exit"
+      ],
+      "examples": [
+        {
+          "text": "Singapore is a gateway to Southeast Asia.",
+          "vi": "Singapore là cửa ngõ vào Đông Nam Á.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "Education is a gateway to a better life.",
+          "vi": "Giáo dục là con đường dẫn đến cuộc sống tốt đẹp hơn.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-generalize-v",
+      "meaningVi": "khái quát hóa; nói chung chung",
+      "meaningEn": "to say something is true for all, based on a few cases",
+      "ipa": "/ˈdʒenrəlaɪz/",
+      "usageNote": "Hay dùng khi nhắc nhở đừng kết luận vội: 'Don't generalize'. Cũng có nghĩa khái quát một quy luật từ ví dụ.",
+      "emoji": "🔍",
+      "isAbstract": true,
+      "topic": "communication",
+      "collocations": [
+        {
+          "text": "generalize about",
+          "vi": "nói chung chung về"
+        },
+        {
+          "text": "hard to generalize",
+          "vi": "khó mà khái quát"
+        },
+        {
+          "text": "tend to generalize",
+          "vi": "có xu hướng khái quát"
+        }
+      ],
+      "wordFamily": [
+        "general (adj)",
+        "generalization (n)",
+        "generally (adv)"
+      ],
+      "synonyms": [
+        "simplify"
+      ],
+      "antonyms": [
+        "specify"
+      ],
+      "examples": [
+        {
+          "text": "Don't generalize. Not all teenagers are like that.",
+          "vi": "Đừng nói chung chung vậy. Không phải thiếu niên nào cũng thế.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "It's hard to generalize from just one example.",
+          "vi": "Khó mà khái quát chỉ từ một ví dụ.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-heartbreaking-adj",
+      "meaningVi": "đau lòng; xé lòng",
+      "meaningEn": "causing great sadness or sorrow",
+      "ipa": "/ˈhɑːrtbreɪkɪŋ/",
+      "usageNote": "Dùng cho tin tức, câu chuyện, cảnh tượng gây buồn sâu sắc. Mạnh hơn 'sad'.",
+      "emoji": "💔",
+      "isAbstract": true,
+      "topic": "emotions",
+      "collocations": [
+        {
+          "text": "heartbreaking news",
+          "vi": "tin đau lòng"
+        },
+        {
+          "text": "a heartbreaking story",
+          "vi": "câu chuyện xé lòng"
+        },
+        {
+          "text": "heartbreaking to watch",
+          "vi": "xem mà đau lòng"
+        }
+      ],
+      "wordFamily": [
+        "heartbreak (n)",
+        "heartbroken (adj)"
+      ],
+      "synonyms": [
+        "devastating",
+        "sad"
+      ],
+      "antonyms": [
+        "heartwarming"
+      ],
+      "examples": [
+        {
+          "text": "The ending of the movie was heartbreaking.",
+          "vi": "Kết thúc của bộ phim thật đau lòng.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "It's heartbreaking to see her cry like that.",
+          "vi": "Thấy cô ấy khóc như vậy mà đau lòng quá.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-interactive-adj",
+      "meaningVi": "tương tác; có tính tương tác",
+      "meaningEn": "involving two-way communication or action between people or things",
+      "ipa": "/ˌɪntərˈæktɪv/",
+      "usageNote": "Hay dùng cho bài học, trò chơi, màn hình, website: an interactive lesson. Nhấn mạnh người dùng tham gia chủ động.",
+      "emoji": "🖱️",
+      "isAbstract": false,
+      "topic": "technology",
+      "collocations": [
+        {
+          "text": "interactive game",
+          "vi": "trò chơi tương tác"
+        },
+        {
+          "text": "interactive lesson",
+          "vi": "bài học tương tác"
+        },
+        {
+          "text": "interactive map",
+          "vi": "bản đồ tương tác"
+        }
+      ],
+      "wordFamily": [
+        "interact (v)",
+        "interaction (n)",
+        "interactively (adv)"
+      ],
+      "synonyms": [
+        "participatory"
+      ],
+      "antonyms": [
+        "passive"
+      ],
+      "examples": [
+        {
+          "text": "Kids love this interactive game.",
+          "vi": "Trẻ con rất thích trò chơi tương tác này.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "Our teacher makes the class really interactive.",
+          "vi": "Cô giáo của tụi mình làm lớp học rất sôi nổi, có nhiều tương tác.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-oval-adj",
+      "meaningVi": "hình bầu dục; hình trái xoan",
+      "meaningEn": "shaped like an egg or a stretched circle",
+      "ipa": "/ˈoʊvl/",
+      "usageNote": "Mô tả hình dạng: oval table, oval face. Khác 'round' là tròn đều.",
+      "emoji": "🥚",
+      "isAbstract": false,
+      "topic": "home",
+      "collocations": [
+        {
+          "text": "oval face",
+          "vi": "khuôn mặt trái xoan"
+        },
+        {
+          "text": "oval table",
+          "vi": "bàn bầu dục"
+        },
+        {
+          "text": "oval mirror",
+          "vi": "gương bầu dục"
+        }
+      ],
+      "wordFamily": [
+        "oval (n)"
+      ],
+      "synonyms": [
+        "elliptical"
+      ],
+      "antonyms": [
+        "round",
+        "square"
+      ],
+      "examples": [
+        {
+          "text": "We bought an oval table for the kitchen.",
+          "vi": "Tụi mình mua một cái bàn bầu dục cho nhà bếp.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "She has a lovely oval face.",
+          "vi": "Cô ấy có khuôn mặt trái xoan rất xinh.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-preliminary-adj",
+      "meaningVi": "sơ bộ; ban đầu; vòng loại",
+      "meaningEn": "coming before the main part; done as a first step",
+      "ipa": "/prɪˈlɪmɪneri/",
+      "usageNote": "Hay đi với results, report, round, talks. Trang trọng, dùng cho bước đầu trước khi có kết quả chính thức.",
+      "emoji": "📝",
+      "isAbstract": true,
+      "topic": "work",
+      "collocations": [
+        {
+          "text": "preliminary results",
+          "vi": "kết quả sơ bộ"
+        },
+        {
+          "text": "preliminary round",
+          "vi": "vòng loại"
+        },
+        {
+          "text": "preliminary report",
+          "vi": "báo cáo sơ bộ"
+        }
+      ],
+      "wordFamily": [
+        "preliminaries (n)",
+        "preliminarily (adv)"
+      ],
+      "synonyms": [
+        "initial",
+        "first"
+      ],
+      "antonyms": [
+        "final"
+      ],
+      "examples": [
+        {
+          "text": "The preliminary results look good so far.",
+          "vi": "Kết quả sơ bộ cho đến giờ trông khá tốt.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "We had a preliminary meeting yesterday.",
+          "vi": "Hôm qua tụi mình đã có một buổi họp sơ bộ.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-repression-n",
+      "meaningVi": "sự đàn áp; sự kìm nén",
+      "meaningEn": "the act of controlling people by force, or holding feelings back",
+      "ipa": "/rɪˈpreʃn/",
+      "usageNote": "Hai nghĩa chính: đàn áp chính trị (political repression) và kìm nén cảm xúc (emotional repression). Danh từ không đếm được.",
+      "emoji": "🔒",
+      "isAbstract": true,
+      "topic": "society",
+      "collocations": [
+        {
+          "text": "political repression",
+          "vi": "sự đàn áp chính trị"
+        },
+        {
+          "text": "emotional repression",
+          "vi": "sự kìm nén cảm xúc"
+        },
+        {
+          "text": "freedom from repression",
+          "vi": "thoát khỏi sự áp bức"
+        }
+      ],
+      "wordFamily": [
+        "repress (v)",
+        "repressed (adj)",
+        "repressive (adj)"
+      ],
+      "synonyms": [
+        "suppression",
+        "oppression"
+      ],
+      "antonyms": [
+        "freedom"
+      ],
+      "examples": [
+        {
+          "text": "Many people lived in fear under repression.",
+          "vi": "Nhiều người sống trong sợ hãi dưới sự đàn áp.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "Emotional repression isn't good for your health.",
+          "vi": "Kìm nén cảm xúc không tốt cho sức khỏe đâu.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-rim-n",
+      "meaningVi": "vành; mép; gọng",
+      "meaningEn": "the outer edge of something round, like a cup or glasses",
+      "ipa": "/rɪm/",
+      "usageNote": "Chỉ phần mép của vật tròn: rim of a cup, rim of glasses (gọng kính), rim of a wheel (vành bánh xe).",
+      "emoji": "☕",
+      "isAbstract": false,
+      "topic": "home",
+      "collocations": [
+        {
+          "text": "the rim of a cup",
+          "vi": "miệng ly"
+        },
+        {
+          "text": "glasses with thin rims",
+          "vi": "kính gọng mỏng"
+        },
+        {
+          "text": "wheel rim",
+          "vi": "vành bánh xe"
+        }
+      ],
+      "wordFamily": [],
+      "synonyms": [
+        "edge",
+        "brim"
+      ],
+      "antonyms": [
+        "center"
+      ],
+      "examples": [
+        {
+          "text": "Be careful, the rim of this cup is chipped.",
+          "vi": "Cẩn thận nhé, miệng cái ly này bị sứt rồi.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "She ran her finger around the rim of the glass.",
+          "vi": "Cô ấy lướt ngón tay quanh miệng ly.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-scarlet-n",
+      "meaningVi": "màu đỏ tươi; đỏ thẫm",
+      "meaningEn": "a bright red color",
+      "ipa": "/ˈskɑːrlət/",
+      "usageNote": "Là màu đỏ tươi hơi ngả cam, đậm hơn 'red' thường. Cũng dùng như tính từ: a scarlet dress.",
+      "emoji": "🟥",
+      "isAbstract": false,
+      "topic": "arts-media",
+      "collocations": [
+        {
+          "text": "dressed in scarlet",
+          "vi": "mặc đồ đỏ tươi"
+        },
+        {
+          "text": "deep scarlet",
+          "vi": "đỏ thẫm"
+        },
+        {
+          "text": "scarlet red",
+          "vi": "đỏ tươi"
+        }
+      ],
+      "wordFamily": [
+        "scarlet (adj)"
+      ],
+      "synonyms": [
+        "crimson",
+        "red"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "The sky turned scarlet at sunset.",
+          "vi": "Bầu trời chuyển sang màu đỏ tươi lúc hoàng hôn.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "She wore a dress in bright scarlet.",
+          "vi": "Cô ấy mặc chiếc váy màu đỏ tươi rực rỡ.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    }
+  ]
+}

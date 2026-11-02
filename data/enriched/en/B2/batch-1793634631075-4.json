@@ -1,0 +1,1216 @@
+{
+  "model": "claude-sonnet-5-5",
+  "createdAt": "2026-11-02T15:50:31.075Z",
+  "usage": {
+    "input": 1324,
+    "output": 11240,
+    "cacheRead": 2265,
+    "cacheWrite": 0
+  },
+  "items": [
+    {
+      "id": "en-dehumanize-v",
+      "meaningVi": "tước bỏ nhân tính; đối xử như không phải con người",
+      "meaningEn": "to treat people as if they are not human",
+      "ipa": "/diːˈhjuːmənaɪz/",
+      "usageNote": "Thường dùng khi nói về cách đối xử tàn nhẫn hoặc coi thường người khác. Cũng viết là dehumanise (Anh-Anh).",
+      "emoji": "🚫",
+      "isAbstract": true,
+      "topic": "society",
+      "collocations": [
+        {
+          "text": "dehumanize people",
+          "vi": "đối xử với người ta như không phải con người"
+        },
+        {
+          "text": "dehumanizing treatment",
+          "vi": "cách đối xử hạ nhục nhân phẩm"
+        },
+        {
+          "text": "feel dehumanized",
+          "vi": "cảm thấy bị mất nhân phẩm"
+        }
+      ],
+      "wordFamily": [
+        "dehumanization (n)",
+        "dehumanizing (adj)",
+        "human (adj)",
+        "humanize (v)"
+      ],
+      "synonyms": [
+        "degrade"
+      ],
+      "antonyms": [
+        "humanize"
+      ],
+      "examples": [
+        {
+          "text": "Don't dehumanize people just because you disagree with them.",
+          "vi": "Đừng coi người khác không ra gì chỉ vì mình không đồng ý với họ.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "Long hours and no breaks can dehumanize workers.",
+          "vi": "Làm việc nhiều giờ mà không được nghỉ có thể khiến công nhân bị đối xử như cái máy.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-evaluation-n",
+      "meaningVi": "sự đánh giá; bài đánh giá",
+      "meaningEn": "a judgment about how good or useful something is",
+      "ipa": "/ɪˌvæljuˈeɪʃən/",
+      "usageNote": "Hay dùng trong công việc và học tập, ví dụ performance evaluation (đánh giá hiệu suất). Động từ là evaluate.",
+      "emoji": "📝",
+      "isAbstract": true,
+      "topic": "work",
+      "collocations": [
+        {
+          "text": "performance evaluation",
+          "vi": "đánh giá hiệu suất"
+        },
+        {
+          "text": "carry out an evaluation",
+          "vi": "tiến hành đánh giá"
+        },
+        {
+          "text": "self-evaluation",
+          "vi": "tự đánh giá"
+        }
+      ],
+      "wordFamily": [
+        "evaluate (v)",
+        "evaluator (n)",
+        "evaluative (adj)"
+      ],
+      "synonyms": [
+        "assessment",
+        "review"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "This engine has passed all performance evaluations.",
+          "vi": "Động cơ này đã vượt qua mọi bài đánh giá hiệu năng.",
+          "source": "tatoeba",
+          "tatoebaId": 13674703,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "I have my yearly evaluation with my boss tomorrow.",
+          "vi": "Mai mình có buổi đánh giá hằng năm với sếp.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-frontier-n",
+      "meaningVi": "biên giới; ranh giới (của tri thức, lĩnh vực mới)",
+      "meaningEn": "a border between countries, or the edge of what is known",
+      "ipa": "/frʌnˈtɪr/",
+      "usageNote": "Nghĩa 'biên giới' hơi trang trọng, đời thường hay dùng border. Cụm 'the frontiers of science' nói về lĩnh vực mới.",
+      "emoji": "🛂",
+      "isAbstract": false,
+      "topic": "places",
+      "collocations": [
+        {
+          "text": "cross the frontier",
+          "vi": "vượt qua biên giới"
+        },
+        {
+          "text": "the final frontier",
+          "vi": "biên giới cuối cùng"
+        },
+        {
+          "text": "frontiers of science",
+          "vi": "ranh giới của khoa học"
+        }
+      ],
+      "wordFamily": [
+        "frontiersman (n)"
+      ],
+      "synonyms": [
+        "border",
+        "boundary"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "We crossed the frontier early in the morning.",
+          "vi": "Bọn mình qua biên giới từ sáng sớm.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "Space is often called the final frontier.",
+          "vi": "Không gian vũ trụ hay được gọi là biên giới cuối cùng.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-getaway-n",
+      "meaningVi": "chuyến đi nghỉ ngắn để thư giãn; sự tẩu thoát",
+      "meaningEn": "a short trip to relax away from home; an escape",
+      "ipa": "/ˈɡetəweɪ/",
+      "usageNote": "Trong đời thường, 'a weekend getaway' là chuyến đi chơi ngắn ngày. Nghĩa 'tẩu thoát' hay gặp trong 'getaway car'.",
+      "emoji": "🏖️",
+      "isAbstract": false,
+      "topic": "travel-transport",
+      "collocations": [
+        {
+          "text": "a weekend getaway",
+          "vi": "chuyến đi chơi cuối tuần"
+        },
+        {
+          "text": "a romantic getaway",
+          "vi": "chuyến đi lãng mạn"
+        },
+        {
+          "text": "a quick getaway",
+          "vi": "chuyến đi nhanh để xả hơi"
+        }
+      ],
+      "wordFamily": [
+        "get away (phrasal verb)"
+      ],
+      "synonyms": [
+        "break",
+        "escape"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "We're planning a weekend getaway to Da Lat.",
+          "vi": "Tụi mình đang định đi Đà Lạt chơi cuối tuần.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "I need a little getaway from work.",
+          "vi": "Mình cần đi đâu đó xả hơi một chút, khỏi công việc.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-indescribable-adj",
+      "meaningVi": "không thể diễn tả được; khó tả",
+      "meaningEn": "too strong or unusual to be put into words",
+      "ipa": "/ˌɪndɪˈskraɪbəbəl/",
+      "usageNote": "Dùng cho cảm xúc, vẻ đẹp, mùi vị rất đặc biệt. Gần nghĩa với 'beyond words'.",
+      "emoji": "😶",
+      "isAbstract": true,
+      "topic": "communication",
+      "collocations": [
+        {
+          "text": "indescribable beauty",
+          "vi": "vẻ đẹp không thể tả"
+        },
+        {
+          "text": "an indescribable feeling",
+          "vi": "cảm giác khó tả"
+        },
+        {
+          "text": "indescribable joy",
+          "vi": "niềm vui khôn tả"
+        }
+      ],
+      "wordFamily": [
+        "describe (v)",
+        "description (n)",
+        "indescribably (adv)"
+      ],
+      "synonyms": [
+        "unspeakable",
+        "beyond words"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "She is not at all a beauty, but she has an indescribable charm.",
+          "vi": "Cô ấy hoàn toàn không phải là một người phụ nữ xinh đẹp, nhưng cô ấy lại có một cái duyên không thể tả.",
+          "source": "tatoeba",
+          "tatoebaId": 310788,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "Holding my baby for the first time was an indescribable feeling.",
+          "vi": "Lần đầu bế con, mình có một cảm giác không biết tả sao cho hết.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-innate-adj",
+      "meaningVi": "bẩm sinh; thiên bẩm",
+      "meaningEn": "natural and present from birth, not learned",
+      "ipa": "/ɪˈneɪt/",
+      "usageNote": "Chỉ khả năng, bản năng có từ khi sinh ra. Đối lập với learned hoặc acquired.",
+      "emoji": "🧬",
+      "isAbstract": true,
+      "topic": "science",
+      "collocations": [
+        {
+          "text": "innate ability",
+          "vi": "khả năng bẩm sinh"
+        },
+        {
+          "text": "innate talent",
+          "vi": "tài năng thiên bẩm"
+        },
+        {
+          "text": "innate sense",
+          "vi": "giác quan bẩm sinh"
+        }
+      ],
+      "wordFamily": [
+        "innately (adv)"
+      ],
+      "synonyms": [
+        "natural",
+        "inborn"
+      ],
+      "antonyms": [
+        "learned",
+        "acquired"
+      ],
+      "examples": [
+        {
+          "text": "She has an innate talent for music.",
+          "vi": "Cô ấy có năng khiếu âm nhạc bẩm sinh.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "Babies have an innate ability to learn language.",
+          "vi": "Em bé có khả năng học ngôn ngữ từ khi mới sinh.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-invoke-v",
+      "meaningVi": "viện dẫn (luật, quyền); khơi gợi (cảm xúc, hình ảnh)",
+      "meaningEn": "to use a rule or right as a reason; to bring to mind",
+      "ipa": "/ɪnˈvoʊk/",
+      "usageNote": "Khá trang trọng. Thường đi với luật, quyền, tên tuổi: invoke the law, invoke a right.",
+      "emoji": "📜",
+      "isAbstract": true,
+      "topic": "society",
+      "collocations": [
+        {
+          "text": "invoke a law",
+          "vi": "viện dẫn một điều luật"
+        },
+        {
+          "text": "invoke the right to",
+          "vi": "viện dẫn quyền được"
+        },
+        {
+          "text": "invoke memories",
+          "vi": "gợi lại kỷ niệm"
+        }
+      ],
+      "wordFamily": [
+        "invocation (n)"
+      ],
+      "synonyms": [
+        "cite",
+        "evoke"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "He invoked his right to stay silent.",
+          "vi": "Anh ấy viện dẫn quyền được giữ im lặng.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "That smell always invokes memories of my grandmother's kitchen.",
+          "vi": "Mùi đó lúc nào cũng gợi mình nhớ đến gian bếp của bà.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-motorist-n",
+      "meaningVi": "người lái ô tô",
+      "meaningEn": "a person who drives a car",
+      "ipa": "/ˈmoʊtərɪst/",
+      "usageNote": "Hay gặp trong tin tức, biển báo giao thông. Nói chuyện thường ngày thì dùng driver.",
+      "emoji": "🚗",
+      "isAbstract": false,
+      "topic": "travel-transport",
+      "collocations": [
+        {
+          "text": "careless motorists",
+          "vi": "những người lái xe bất cẩn"
+        },
+        {
+          "text": "stranded motorist",
+          "vi": "người lái xe bị mắc kẹt giữa đường"
+        },
+        {
+          "text": "motorists and cyclists",
+          "vi": "người đi ô tô và người đi xe đạp"
+        }
+      ],
+      "wordFamily": [
+        "motor (n)",
+        "motoring (n)"
+      ],
+      "synonyms": [
+        "driver"
+      ],
+      "antonyms": [
+        "pedestrian"
+      ],
+      "examples": [
+        {
+          "text": "Motorists are asked to avoid the city center today.",
+          "vi": "Các tài xế được khuyến cáo tránh khu trung tâm hôm nay.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "A kind motorist stopped to help us.",
+          "vi": "Một bác tài tốt bụng đã dừng lại giúp tụi mình.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-narrator-n",
+      "meaningVi": "người kể chuyện; người dẫn chuyện",
+      "meaningEn": "the person who tells a story or explains events",
+      "ipa": "/ˈnæreɪtər/",
+      "usageNote": "Dùng cho sách, phim, phim tài liệu. Người dẫn chuyện có thể là nhân vật hoặc giọng nói ngoài hình.",
+      "emoji": "🎙️",
+      "isAbstract": false,
+      "topic": "arts-media",
+      "collocations": [
+        {
+          "text": "the narrator of the story",
+          "vi": "người kể chuyện"
+        },
+        {
+          "text": "an unreliable narrator",
+          "vi": "người kể chuyện không đáng tin"
+        },
+        {
+          "text": "documentary narrator",
+          "vi": "người dẫn phim tài liệu"
+        }
+      ],
+      "wordFamily": [
+        "narrate (v)",
+        "narration (n)",
+        "narrative (n)"
+      ],
+      "synonyms": [
+        "storyteller"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "The narrator of this film has a really calm voice.",
+          "vi": "Người dẫn của bộ phim này có giọng rất nhẹ nhàng.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "In the book, the narrator is a young boy.",
+          "vi": "Trong cuốn sách, người kể chuyện là một cậu bé.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-paradox-n",
+      "meaningVi": "nghịch lý",
+      "meaningEn": "a situation that seems impossible because it has opposite parts",
+      "ipa": "/ˈpærədɑːks/",
+      "usageNote": "Chỉ điều nghe có vẻ mâu thuẫn nhưng vẫn có thể đúng. Hay đi với 'It's a paradox that...'.",
+      "emoji": "🔄",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "a paradox of modern life",
+          "vi": "nghịch lý của cuộc sống hiện đại"
+        },
+        {
+          "text": "an apparent paradox",
+          "vi": "nghịch lý bề ngoài"
+        },
+        {
+          "text": "it's a paradox that",
+          "vi": "thật nghịch lý là"
+        }
+      ],
+      "wordFamily": [
+        "paradoxical (adj)",
+        "paradoxically (adv)"
+      ],
+      "synonyms": [
+        "contradiction"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "It's a paradox that we feel lonely online with so many friends.",
+          "vi": "Thật nghịch lý là có bao nhiêu bạn trên mạng mà mình vẫn thấy cô đơn.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "The more choices I have, the harder it is to choose. What a paradox!",
+          "vi": "Càng nhiều lựa chọn lại càng khó chọn. Đúng là nghịch lý!",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-patron-n",
+      "meaningVi": "khách quen; người bảo trợ",
+      "meaningEn": "a regular customer; a person who supports artists or causes",
+      "ipa": "/ˈpeɪtrən/",
+      "usageNote": "Ở nhà hàng, cửa hàng, patron là cách gọi trang trọng của khách hàng. Nghĩa 'nhà bảo trợ' dùng cho nghệ thuật, từ thiện.",
+      "emoji": "🧑‍💼",
+      "isAbstract": false,
+      "topic": "shopping-money",
+      "collocations": [
+        {
+          "text": "regular patron",
+          "vi": "khách quen"
+        },
+        {
+          "text": "loyal patrons",
+          "vi": "khách hàng trung thành"
+        },
+        {
+          "text": "a patron of the arts",
+          "vi": "người bảo trợ nghệ thuật"
+        }
+      ],
+      "wordFamily": [
+        "patronage (n)",
+        "patronize (v)"
+      ],
+      "synonyms": [
+        "customer",
+        "sponsor"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "He's been a patron of this café for ten years.",
+          "vi": "Anh ấy là khách quen của quán cà phê này mười năm rồi.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "The museum thanked its patrons for their support.",
+          "vi": "Bảo tàng cảm ơn các nhà bảo trợ vì sự ủng hộ.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-shaky-adj",
+      "meaningVi": "run rẩy; lung lay; không vững",
+      "meaningEn": "not steady; weak or not firmly supported",
+      "ipa": "/ˈʃeɪki/",
+      "usageNote": "Dùng cho giọng nói, tay chân, cái bàn, hoặc tình huống không chắc chắn (shaky start).",
+      "emoji": "🫨",
+      "isAbstract": false,
+      "topic": "body-health",
+      "collocations": [
+        {
+          "text": "a shaky voice",
+          "vi": "giọng run run"
+        },
+        {
+          "text": "shaky hands",
+          "vi": "đôi tay run"
+        },
+        {
+          "text": "a shaky start",
+          "vi": "khởi đầu không suôn sẻ"
+        }
+      ],
+      "wordFamily": [
+        "shake (v)",
+        "shakily (adv)"
+      ],
+      "synonyms": [
+        "unsteady",
+        "wobbly"
+      ],
+      "antonyms": [
+        "steady",
+        "stable"
+      ],
+      "examples": [
+        {
+          "text": "My legs felt shaky after the long run.",
+          "vi": "Chạy xong một quãng dài, chân mình cứ run run.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "This table is a bit shaky, so be careful.",
+          "vi": "Cái bàn này hơi lung lay, cẩn thận nhé.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-skillfully-adv",
+      "meaningVi": "một cách khéo léo; điêu luyện",
+      "meaningEn": "in a way that shows great skill",
+      "ipa": "/ˈskɪlfəli/",
+      "usageNote": "Đứng trước hoặc sau động từ: skillfully handled. Anh-Anh viết là skilfully.",
+      "emoji": "🎯",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "skillfully done",
+          "vi": "làm rất khéo"
+        },
+        {
+          "text": "skillfully handle",
+          "vi": "xử lý khéo léo"
+        },
+        {
+          "text": "skillfully crafted",
+          "vi": "được chế tác tinh xảo"
+        }
+      ],
+      "wordFamily": [
+        "skill (n)",
+        "skilled (adj)",
+        "skillful (adj)"
+      ],
+      "synonyms": [
+        "expertly",
+        "cleverly"
+      ],
+      "antonyms": [
+        "clumsily"
+      ],
+      "examples": [
+        {
+          "text": "She skillfully avoided answering the question.",
+          "vi": "Cô ấy khéo léo né không trả lời câu hỏi.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "The chef skillfully cut the fish in seconds.",
+          "vi": "Anh đầu bếp thái cá điêu luyện chỉ trong vài giây.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-spur-n",
+      "meaningVi": "sự thúc đẩy; động lực; đinh thúc ngựa",
+      "meaningEn": "something that encourages you to do more; a metal point on a rider's boot",
+      "ipa": "/spɝː/",
+      "usageNote": "Nghĩa bóng hay gặp: 'a spur to action'. Cụm 'on the spur of the moment' là làm theo cảm hứng nhất thời.",
+      "emoji": "⚡",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "a spur to growth",
+          "vi": "động lực thúc đẩy tăng trưởng"
+        },
+        {
+          "text": "on the spur of the moment",
+          "vi": "theo hứng nhất thời"
+        },
+        {
+          "text": "act as a spur",
+          "vi": "đóng vai trò thúc đẩy"
+        }
+      ],
+      "wordFamily": [
+        "spur on (phrasal verb)"
+      ],
+      "synonyms": [
+        "incentive",
+        "motivation"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "His failure was a spur to work harder.",
+          "vi": "Thất bại của anh ấy là động lực để cố gắng hơn.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "We booked the trip on the spur of the moment.",
+          "vi": "Tụi mình đặt chuyến đi này theo hứng nhất thời.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-thrilling-adj",
+      "meaningVi": "hồi hộp; ly kỳ; gây phấn khích",
+      "meaningEn": "very exciting and enjoyable",
+      "ipa": "/ˈθrɪlɪŋ/",
+      "usageNote": "Chỉ vật hay sự việc gây phấn khích (a thrilling ride). Người cảm thấy phấn khích thì dùng thrilled.",
+      "emoji": "🎢",
+      "isAbstract": false,
+      "topic": "emotions",
+      "collocations": [
+        {
+          "text": "a thrilling ride",
+          "vi": "chuyến đi cảm giác mạnh"
+        },
+        {
+          "text": "a thrilling game",
+          "vi": "trận đấu nghẹt thở"
+        },
+        {
+          "text": "thrilling news",
+          "vi": "tin gây phấn khích"
+        }
+      ],
+      "wordFamily": [
+        "thrill (n, v)",
+        "thrilled (adj)",
+        "thriller (n)"
+      ],
+      "synonyms": [
+        "exciting",
+        "exhilarating"
+      ],
+      "antonyms": [
+        "boring",
+        "dull"
+      ],
+      "examples": [
+        {
+          "text": "The final match was absolutely thrilling.",
+          "vi": "Trận chung kết thật sự nghẹt thở.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "That roller coaster was so thrilling!",
+          "vi": "Tàu lượn siêu tốc đó đã quá trời!",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-workbench-n",
+      "meaningVi": "bàn làm việc (của thợ); bàn thợ",
+      "meaningEn": "a strong table used for working on things with tools",
+      "ipa": "/ˈwɝːkbentʃ/",
+      "usageNote": "Là bàn chắc chắn trong xưởng hoặc nhà kho để sửa chữa, làm đồ thủ công. Không dùng cho bàn văn phòng (desk).",
+      "emoji": "🔨",
+      "isAbstract": false,
+      "topic": "work",
+      "collocations": [
+        {
+          "text": "a wooden workbench",
+          "vi": "bàn thợ bằng gỗ"
+        },
+        {
+          "text": "at the workbench",
+          "vi": "ở bàn thợ"
+        },
+        {
+          "text": "garage workbench",
+          "vi": "bàn thợ trong gara"
+        }
+      ],
+      "wordFamily": [
+        "work (n, v)",
+        "bench (n)"
+      ],
+      "synonyms": [
+        "worktable"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "My dad keeps all his tools on the workbench.",
+          "vi": "Bố mình để hết dụng cụ trên bàn thợ.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "I'm fixing the radio at the workbench in the garage.",
+          "vi": "Mình đang sửa cái radio ở bàn thợ trong gara.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-bustling-adj",
+      "meaningVi": "nhộn nhịp; tấp nập",
+      "meaningEn": "full of busy activity and people",
+      "ipa": "/ˈbʌslɪŋ/",
+      "usageNote": "Dùng cho nơi chốn đông đúc, sôi động như chợ, phố, thành phố. Mang sắc thái tích cực.",
+      "emoji": "🏙️",
+      "isAbstract": false,
+      "topic": "places",
+      "collocations": [
+        {
+          "text": "a bustling city",
+          "vi": "thành phố nhộn nhịp"
+        },
+        {
+          "text": "a bustling market",
+          "vi": "khu chợ tấp nập"
+        },
+        {
+          "text": "bustling streets",
+          "vi": "những con phố đông vui"
+        }
+      ],
+      "wordFamily": [
+        "bustle (n, v)"
+      ],
+      "synonyms": [
+        "busy",
+        "lively"
+      ],
+      "antonyms": [
+        "quiet",
+        "deserted"
+      ],
+      "examples": [
+        {
+          "text": "I love the bustling streets of Ho Chi Minh City.",
+          "vi": "Mình thích những con phố nhộn nhịp ở Sài Gòn.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "The market was bustling on Sunday morning.",
+          "vi": "Sáng Chủ nhật chợ đông đúc tấp nập.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-coarse-adj",
+      "meaningVi": "thô; xù xì; thô lỗ",
+      "meaningEn": "rough in texture; rude or vulgar",
+      "ipa": "/kɔːrs/",
+      "usageNote": "Nói về chất liệu (cát, vải, muối) hoặc lời nói, cách cư xử thô tục. Đừng nhầm với course.",
+      "emoji": "🧂",
+      "isAbstract": false,
+      "topic": "home",
+      "collocations": [
+        {
+          "text": "coarse salt",
+          "vi": "muối hạt to"
+        },
+        {
+          "text": "coarse hair",
+          "vi": "tóc thô cứng"
+        },
+        {
+          "text": "coarse language",
+          "vi": "lời lẽ thô tục"
+        }
+      ],
+      "wordFamily": [
+        "coarsely (adv)",
+        "coarseness (n)",
+        "coarsen (v)"
+      ],
+      "synonyms": [
+        "rough",
+        "rude"
+      ],
+      "antonyms": [
+        "fine",
+        "smooth"
+      ],
+      "examples": [
+        {
+          "text": "This towel feels coarse on my skin.",
+          "vi": "Cái khăn này sờ vào da thấy thô ráp.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "Sprinkle some coarse salt on the fish.",
+          "vi": "Rắc một ít muối hạt to lên cá nhé.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-consolation-n",
+      "meaningVi": "sự an ủi; niềm an ủi",
+      "meaningEn": "comfort given to someone who is sad or disappointed",
+      "ipa": "/ˌkɑːnsəˈleɪʃən/",
+      "usageNote": "Hay dùng trong 'a consolation prize' (giải khuyến khích) hoặc 'It's some consolation that...' (cũng đỡ buồn phần nào).",
+      "emoji": "🤗",
+      "isAbstract": true,
+      "topic": "emotions",
+      "collocations": [
+        {
+          "text": "words of consolation",
+          "vi": "lời an ủi"
+        },
+        {
+          "text": "a consolation prize",
+          "vi": "giải khuyến khích"
+        },
+        {
+          "text": "find consolation in",
+          "vi": "tìm thấy niềm an ủi trong"
+        }
+      ],
+      "wordFamily": [
+        "console (v)",
+        "consolable (adj)"
+      ],
+      "synonyms": [
+        "comfort",
+        "solace"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "We lost, but it's some consolation that we played well.",
+          "vi": "Tụi mình thua, nhưng được cái chơi hay nên cũng đỡ buồn.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "She found consolation in her friends' kind words.",
+          "vi": "Cô ấy thấy được an ủi nhờ những lời tử tế của bạn bè.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-desperation-n",
+      "meaningVi": "sự tuyệt vọng; nỗi liều lĩnh vì bế tắc",
+      "meaningEn": "a feeling of having no hope, making you willing to take risks",
+      "ipa": "/ˌdespəˈreɪʃən/",
+      "usageNote": "Thường đi với 'in desperation' (trong cơn tuyệt vọng, đành làm liều). Mạnh hơn sadness hay worry.",
+      "emoji": "😩",
+      "isAbstract": true,
+      "topic": "emotions",
+      "collocations": [
+        {
+          "text": "in desperation",
+          "vi": "trong cơn tuyệt vọng"
+        },
+        {
+          "text": "out of desperation",
+          "vi": "vì quá tuyệt vọng"
+        },
+        {
+          "text": "a act of desperation",
+          "vi": "hành động liều lĩnh vì bế tắc"
+        }
+      ],
+      "wordFamily": [
+        "desperate (adj)",
+        "desperately (adv)",
+        "despair (n, v)"
+      ],
+      "synonyms": [
+        "despair"
+      ],
+      "antonyms": [
+        "hope"
+      ],
+      "examples": [
+        {
+          "text": "In desperation, I called my old boss for a job.",
+          "vi": "Bí quá, mình đành gọi cho sếp cũ xin việc.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "You could hear the desperation in his voice.",
+          "vi": "Nghe giọng anh ấy là biết anh ấy tuyệt vọng đến mức nào.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-doom-n",
+      "meaningVi": "số phận bi thảm; sự diệt vong; tai họa",
+      "meaningEn": "a terrible fate or future that cannot be avoided",
+      "ipa": "/duːm/",
+      "usageNote": "Mang sắc thái nặng nề, kịch tính. Hay gặp trong 'doom and gloom' (bi quan u ám) hoặc 'sense of doom' (linh cảm chẳng lành).",
+      "emoji": "🌑",
+      "isAbstract": true,
+      "topic": "emotions",
+      "collocations": [
+        {
+          "text": "a sense of doom",
+          "vi": "linh cảm chẳng lành"
+        },
+        {
+          "text": "doom and gloom",
+          "vi": "toàn chuyện bi quan u ám"
+        },
+        {
+          "text": "meet your doom",
+          "vi": "đón nhận kết cục bi thảm"
+        }
+      ],
+      "wordFamily": [
+        "doomed (adj)",
+        "doomsday (n)"
+      ],
+      "synonyms": [
+        "ruin",
+        "destruction"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I had a strange sense of doom before the exam.",
+          "vi": "Trước kỳ thi, mình có linh cảm chẳng lành.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "Stop all the doom and gloom. Things will get better.",
+          "vi": "Đừng bi quan nữa. Mọi chuyện sẽ ổn hơn thôi.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-ecstatic-adj",
+      "meaningVi": "vui sướng tột độ; ngây ngất",
+      "meaningEn": "extremely happy and excited",
+      "ipa": "/ɪkˈstætɪk/",
+      "usageNote": "Mạnh hơn happy rất nhiều, dùng khi vui như phát điên. Thường đi với 'about' hoặc 'at'.",
+      "emoji": "🤩",
+      "isAbstract": true,
+      "topic": "emotions",
+      "collocations": [
+        {
+          "text": "ecstatic about",
+          "vi": "vui sướng tột độ về"
+        },
+        {
+          "text": "ecstatic crowd",
+          "vi": "đám đông phấn khích"
+        },
+        {
+          "text": "absolutely ecstatic",
+          "vi": "vui không tả nổi"
+        }
+      ],
+      "wordFamily": [
+        "ecstasy (n)",
+        "ecstatically (adv)"
+      ],
+      "synonyms": [
+        "thrilled",
+        "overjoyed"
+      ],
+      "antonyms": [
+        "miserable"
+      ],
+      "examples": [
+        {
+          "text": "I'm ecstatic about the new job!",
+          "vi": "Mình vui phát điên vì công việc mới!",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "She was ecstatic when she heard the news.",
+          "vi": "Nghe tin xong cô ấy vui sướng tột độ.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-flutter-n",
+      "meaningVi": "sự đập nhẹ, vẫy cánh; cảm giác rộn ràng, bồn chồn",
+      "meaningEn": "a quick light movement; a feeling of nervous excitement",
+      "ipa": "/ˈflʌtər/",
+      "usageNote": "Hay dùng cho cánh bướm, mi mắt, hoặc 'a flutter in my stomach' (bồn chồn, rộn ràng trong bụng).",
+      "emoji": "🦋",
+      "isAbstract": false,
+      "topic": "nature-weather",
+      "collocations": [
+        {
+          "text": "a flutter of wings",
+          "vi": "tiếng vỗ cánh khẽ"
+        },
+        {
+          "text": "a flutter of excitement",
+          "vi": "cảm giác rộn ràng"
+        },
+        {
+          "text": "a flutter in my stomach",
+          "vi": "cảm giác bồn chồn trong bụng"
+        }
+      ],
+      "wordFamily": [
+        "flutter (v)"
+      ],
+      "synonyms": [
+        "flap",
+        "tremble"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I felt a flutter in my stomach before the interview.",
+          "vi": "Trước buổi phỏng vấn, mình thấy bồn chồn trong bụng.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "We heard the flutter of wings above us.",
+          "vi": "Tụi mình nghe tiếng vỗ cánh khe khẽ trên đầu.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-foolishly-adv",
+      "meaningVi": "một cách dại dột; ngốc nghếch",
+      "meaningEn": "in a way that shows poor judgment",
+      "ipa": "/ˈfuːlɪʃli/",
+      "usageNote": "Thường đứng đầu câu để nhận xét hành động: 'Foolishly, I trusted him.' Nghe hơi trang trọng; đời thường hay nói 'stupidly'.",
+      "emoji": "🤦",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "act foolishly",
+          "vi": "hành động dại dột"
+        },
+        {
+          "text": "foolishly believe",
+          "vi": "ngây thơ tin"
+        },
+        {
+          "text": "foolishly spend",
+          "vi": "tiêu xài dại dột"
+        }
+      ],
+      "wordFamily": [
+        "fool (n, v)",
+        "foolish (adj)",
+        "foolishness (n)"
+      ],
+      "synonyms": [
+        "stupidly",
+        "unwisely"
+      ],
+      "antonyms": [
+        "wisely",
+        "sensibly"
+      ],
+      "examples": [
+        {
+          "text": "She behaved quite foolishly.",
+          "vi": "Cô ấy hành xử khá dại dột.",
+          "source": "tatoeba",
+          "tatoebaId": 310946,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "Foolishly, I left my phone in the taxi.",
+          "vi": "Dại thật, mình để quên điện thoại trên taxi.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-helper-n",
+      "meaningVi": "người giúp việc; người trợ giúp",
+      "meaningEn": "a person who helps someone do something",
+      "ipa": "/ˈhelpər/",
+      "usageNote": "Chỉ người phụ giúp trong một việc cụ thể, như 'little helper' (trợ thủ nhỏ). Không có nghĩa là người giúp việc nhà chuyên nghiệp (housekeeper).",
+      "emoji": "🙋",
+      "isAbstract": false,
+      "topic": "people",
+      "collocations": [
+        {
+          "text": "a little helper",
+          "vi": "trợ thủ nhỏ"
+        },
+        {
+          "text": "a willing helper",
+          "vi": "người sẵn lòng giúp"
+        },
+        {
+          "text": "helper at the event",
+          "vi": "người phụ giúp ở sự kiện"
+        }
+      ],
+      "wordFamily": [
+        "help (n, v)",
+        "helpful (adj)",
+        "helpless (adj)"
+      ],
+      "synonyms": [
+        "assistant",
+        "aide"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "My son is my little helper in the kitchen.",
+          "vi": "Con trai mình là trợ thủ nhỏ của mình trong bếp.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "We need two more helpers for the party.",
+          "vi": "Tụi mình cần thêm hai người phụ cho buổi tiệc.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    }
+  ]
+}

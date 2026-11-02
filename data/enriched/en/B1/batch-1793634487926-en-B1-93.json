@@ -1,0 +1,1201 @@
+{
+  "model": "claude-sonnet-5-5",
+  "createdAt": "2026-11-02T15:48:07.926Z",
+  "usage": {
+    "input": 3474,
+    "output": 10265,
+    "cacheRead": 2265,
+    "cacheWrite": 0
+  },
+  "items": [
+    {
+      "id": "en-monitor-v",
+      "meaningVi": "theo dõi; giám sát",
+      "meaningEn": "to watch and check something regularly over time",
+      "ipa": "/ˈmɑːnɪtər/",
+      "usageNote": "Dùng cho việc theo dõi đều đặn một quá trình hay tình trạng, không phải 'xem' thông thường. Thường đi với progress, health, situation.",
+      "emoji": "🖥️",
+      "isAbstract": false,
+      "topic": "work",
+      "collocations": [
+        {
+          "text": "monitor progress",
+          "vi": "theo dõi tiến độ"
+        },
+        {
+          "text": "monitor the situation",
+          "vi": "theo dõi tình hình"
+        },
+        {
+          "text": "closely monitor",
+          "vi": "giám sát chặt chẽ"
+        }
+      ],
+      "wordFamily": [
+        "monitor (n)",
+        "monitoring (n)"
+      ],
+      "synonyms": [
+        "watch",
+        "track",
+        "supervise"
+      ],
+      "antonyms": [
+        "ignore"
+      ],
+      "examples": [
+        {
+          "text": "Progress is monitored daily and stored in a database.",
+          "vi": "Tiến trình được giám sát hằng ngày và được lưu vào cơ sở dữ liệu.",
+          "source": "tatoeba",
+          "tatoebaId": 269850,
+          "viSource": "ai"
+        },
+        {
+          "text": "The nurse monitors his blood pressure every hour.",
+          "vi": "Y tá theo dõi huyết áp của ông ấy mỗi giờ.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-stressed-adj",
+      "meaningVi": "căng thẳng; bị áp lực",
+      "meaningEn": "feeling worried and tense because of pressure",
+      "ipa": "/strest/",
+      "usageNote": "Dùng để nói về cảm giác của người: 'I'm stressed'. Đừng nhầm với 'stressful' (gây căng thẳng).",
+      "emoji": "😫",
+      "isAbstract": false,
+      "topic": "emotions",
+      "collocations": [
+        {
+          "text": "feel stressed",
+          "vi": "cảm thấy căng thẳng"
+        },
+        {
+          "text": "stressed out",
+          "vi": "căng thẳng quá mức"
+        },
+        {
+          "text": "get stressed about work",
+          "vi": "căng thẳng vì công việc"
+        }
+      ],
+      "wordFamily": [
+        "stress (n)",
+        "stress (v)",
+        "stressful (adj)"
+      ],
+      "synonyms": [
+        "tense",
+        "anxious"
+      ],
+      "antonyms": [
+        "relaxed",
+        "calm"
+      ],
+      "examples": [
+        {
+          "text": "Tom is so stressed at the moment, he can't think straight.",
+          "vi": "Bây giờ Tom đang rất căng thẳng, anh ấy không thể nghĩ thông suốt được.",
+          "source": "tatoeba",
+          "tatoebaId": 3153594,
+          "viSource": "ai"
+        },
+        {
+          "text": "I'm really stressed about the exam tomorrow.",
+          "vi": "Mình đang stress lắm vì bài thi ngày mai.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-blessing-n",
+      "meaningVi": "phước lành; điều may mắn",
+      "meaningEn": "something good that you are grateful for",
+      "ipa": "/ˈblesɪŋ/",
+      "usageNote": "Hay dùng trong 'a blessing in disguise' (trong cái rủi có cái may). Còn có nghĩa là sự chấp thuận: 'with her blessing'.",
+      "emoji": "🙏",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "a blessing in disguise",
+          "vi": "trong cái rủi có cái may"
+        },
+        {
+          "text": "count your blessings",
+          "vi": "biết trân trọng những gì mình có"
+        },
+        {
+          "text": "give your blessing",
+          "vi": "đồng ý, chúc phúc"
+        }
+      ],
+      "wordFamily": [
+        "bless (v)",
+        "blessed (adj)"
+      ],
+      "synonyms": [
+        "gift",
+        "benefit"
+      ],
+      "antonyms": [
+        "curse"
+      ],
+      "examples": [
+        {
+          "text": "Health and intellect are the two blessings of life.",
+          "vi": "Sức khoẻ và trí tuệ là hai phước lành của cuộc sống.",
+          "source": "tatoeba",
+          "tatoebaId": 870634,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "Losing that job was a blessing in disguise.",
+          "vi": "Mất công việc đó hóa ra lại là trong cái rủi có cái may.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-part-time-adj",
+      "meaningVi": "bán thời gian",
+      "meaningEn": "working or lasting for only part of the normal hours",
+      "ipa": "/ˌpɑːrt ˈtaɪm/",
+      "usageNote": "Đứng trước danh từ: a part-time job. Trái nghĩa là full-time.",
+      "emoji": "🕒",
+      "isAbstract": false,
+      "topic": "work",
+      "collocations": [
+        {
+          "text": "part-time job",
+          "vi": "việc làm bán thời gian"
+        },
+        {
+          "text": "part-time worker",
+          "vi": "nhân viên bán thời gian"
+        },
+        {
+          "text": "part-time student",
+          "vi": "sinh viên học bán thời gian"
+        }
+      ],
+      "wordFamily": [
+        "full-time (adj)"
+      ],
+      "synonyms": [],
+      "antonyms": [
+        "full-time"
+      ],
+      "examples": [
+        {
+          "text": "Tom found a part-time job near his home.",
+          "vi": "Tom tìm được một công việc bán thời gian gần nhà.",
+          "source": "tatoeba",
+          "tatoebaId": 1094049,
+          "viSource": "ai"
+        },
+        {
+          "text": "She has a part-time job at a café.",
+          "vi": "Cô ấy làm bán thời gian ở một quán cà phê.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-part-time-adv",
+      "meaningVi": "(làm) bán thời gian",
+      "meaningEn": "for only part of the normal working hours",
+      "ipa": "/ˌpɑːrt ˈtaɪm/",
+      "usageNote": "Đứng sau động từ: work part-time, study part-time. Không cần giới từ đi kèm.",
+      "emoji": "🕒",
+      "isAbstract": true,
+      "topic": "work",
+      "collocations": [
+        {
+          "text": "work part-time",
+          "vi": "làm bán thời gian"
+        },
+        {
+          "text": "study part-time",
+          "vi": "học bán thời gian"
+        },
+        {
+          "text": "go part-time",
+          "vi": "chuyển sang làm bán thời gian"
+        }
+      ],
+      "wordFamily": [
+        "part-time (adj)",
+        "full-time (adv)"
+      ],
+      "synonyms": [],
+      "antonyms": [
+        "full-time"
+      ],
+      "examples": [
+        {
+          "text": "Would you like to work full-time or part-time?",
+          "vi": "Bạn muốn làm toàn thời gian hay bán thời gian?",
+          "source": "tatoeba",
+          "tatoebaId": 13928920,
+          "viSource": "ai"
+        },
+        {
+          "text": "I'm studying part-time while I work.",
+          "vi": "Mình vừa đi làm vừa học bán thời gian.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-presentation-n",
+      "meaningVi": "bài thuyết trình; sự trình bày",
+      "meaningEn": "a talk that shows or explains something to a group",
+      "ipa": "/ˌprezənˈteɪʃən/",
+      "usageNote": "Nói 'give a presentation' (không dùng 'do'). Cũng có nghĩa là cách trình bày món ăn.",
+      "emoji": "📊",
+      "isAbstract": false,
+      "topic": "work",
+      "collocations": [
+        {
+          "text": "give a presentation",
+          "vi": "thuyết trình"
+        },
+        {
+          "text": "prepare a presentation",
+          "vi": "chuẩn bị bài thuyết trình"
+        },
+        {
+          "text": "slide presentation",
+          "vi": "bài trình chiếu"
+        }
+      ],
+      "wordFamily": [
+        "present (v)",
+        "presenter (n)",
+        "present (n)"
+      ],
+      "synonyms": [
+        "talk",
+        "speech"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I stayed behind to prepare my presentation tomorrow.",
+          "vi": "Mình ở lại để chuẩn bị bài thuyết trình ngày mai.",
+          "source": "tatoeba",
+          "tatoebaId": 11406826,
+          "viSource": "ai"
+        },
+        {
+          "text": "I had been up all night trying to finish the presentation.",
+          "vi": "Mình đã thức trắng đêm cố làm xong bài thuyết trình.",
+          "source": "tatoeba",
+          "tatoebaId": 1581162,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-recovery-n",
+      "meaningVi": "sự hồi phục; sự phục hồi",
+      "meaningEn": "the process of getting better after illness or trouble",
+      "ipa": "/rɪˈkʌvəri/",
+      "usageNote": "Hay đi với 'make a recovery' (hồi phục). Dùng cho cả sức khỏe lẫn kinh tế.",
+      "emoji": "💪",
+      "isAbstract": true,
+      "topic": "body-health",
+      "collocations": [
+        {
+          "text": "make a full recovery",
+          "vi": "hồi phục hoàn toàn"
+        },
+        {
+          "text": "a speedy recovery",
+          "vi": "mau hồi phục"
+        },
+        {
+          "text": "economic recovery",
+          "vi": "phục hồi kinh tế"
+        }
+      ],
+      "wordFamily": [
+        "recover (v)"
+      ],
+      "synonyms": [
+        "healing"
+      ],
+      "antonyms": [
+        "decline"
+      ],
+      "examples": [
+        {
+          "text": "The patient made a full recovery.",
+          "vi": "Bệnh nhân đã hồi phục hoàn toàn.",
+          "source": "tatoeba",
+          "tatoebaId": 2924668,
+          "viSource": "ai"
+        },
+        {
+          "text": "Wishing you a speedy recovery!",
+          "vi": "Chúc bạn mau khỏe nhé!",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-assignment-n",
+      "meaningVi": "bài tập; nhiệm vụ được giao",
+      "meaningEn": "a task or piece of work given to someone",
+      "ipa": "/əˈsaɪnmənt/",
+      "usageNote": "Là danh từ đếm được: an assignment, two assignments. Dùng cho bài tập ở trường và việc được giao ở chỗ làm.",
+      "emoji": "📝",
+      "isAbstract": false,
+      "topic": "education",
+      "collocations": [
+        {
+          "text": "hand in an assignment",
+          "vi": "nộp bài tập"
+        },
+        {
+          "text": "finish an assignment",
+          "vi": "hoàn thành bài tập"
+        },
+        {
+          "text": "homework assignment",
+          "vi": "bài tập về nhà"
+        }
+      ],
+      "wordFamily": [
+        "assign (v)"
+      ],
+      "synonyms": [
+        "task",
+        "homework"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I finished my math assignment.",
+          "vi": "Mình làm xong bài tập toán rồi.",
+          "source": "tatoeba",
+          "tatoebaId": 1542008,
+          "viSource": "ai"
+        },
+        {
+          "text": "I have a lot of assignments to do today.",
+          "vi": "Hôm nay mình có nhiều bài tập phải làm.",
+          "source": "tatoeba",
+          "tatoebaId": 242446,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-astronomer-n",
+      "meaningVi": "nhà thiên văn học",
+      "meaningEn": "a scientist who studies stars, planets and space",
+      "ipa": "/əˈstrɑːnəmər/",
+      "usageNote": "Đừng nhầm với 'astrologer' (thầy bói chiêm tinh). Astronomer là nhà khoa học thật sự.",
+      "emoji": "🔭",
+      "isAbstract": false,
+      "topic": "science",
+      "collocations": [
+        {
+          "text": "professional astronomer",
+          "vi": "nhà thiên văn chuyên nghiệp"
+        },
+        {
+          "text": "amateur astronomer",
+          "vi": "người yêu thiên văn nghiệp dư"
+        }
+      ],
+      "wordFamily": [
+        "astronomy (n)",
+        "astronomical (adj)"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "We're astronomers.",
+          "vi": "Chúng tôi là nhà thiên văn học.",
+          "source": "tatoeba",
+          "tatoebaId": 9898075,
+          "viSource": "ai"
+        },
+        {
+          "text": "My uncle is an astronomer, so he loves looking at the stars.",
+          "vi": "Chú mình là nhà thiên văn nên chú rất thích ngắm sao.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-champion-n",
+      "meaningVi": "nhà vô địch; quán quân",
+      "meaningEn": "a person or team that wins a competition",
+      "ipa": "/ˈtʃæmpiən/",
+      "usageNote": "Dùng cho người hoặc đội thắng giải. Cũng nghĩa là người ủng hộ nhiệt thành một vấn đề.",
+      "emoji": "🏆",
+      "isAbstract": false,
+      "topic": "sports-hobbies",
+      "collocations": [
+        {
+          "text": "world champion",
+          "vi": "nhà vô địch thế giới"
+        },
+        {
+          "text": "defending champion",
+          "vi": "nhà đương kim vô địch"
+        },
+        {
+          "text": "chess champion",
+          "vi": "nhà vô địch cờ vua"
+        }
+      ],
+      "wordFamily": [
+        "championship (n)",
+        "champion (v)"
+      ],
+      "synonyms": [
+        "winner"
+      ],
+      "antonyms": [
+        "loser"
+      ],
+      "examples": [
+        {
+          "text": "She is the national swimming champion.",
+          "vi": "Cô ấy là nhà vô địch bơi lội quốc gia.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "Our team became the champions this year!",
+          "vi": "Đội mình đã vô địch năm nay đấy!",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-combination-n",
+      "meaningVi": "sự kết hợp; tổ hợp",
+      "meaningEn": "a mix of two or more things together",
+      "ipa": "/ˌkɑːmbɪˈneɪʃən/",
+      "usageNote": "Hay dùng 'a combination of A and B' hoặc 'in combination with'. Cũng chỉ dãy số của ổ khóa.",
+      "emoji": "🔗",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "a combination of",
+          "vi": "sự kết hợp của"
+        },
+        {
+          "text": "color combination",
+          "vi": "cách phối màu"
+        },
+        {
+          "text": "in combination with",
+          "vi": "kết hợp với"
+        }
+      ],
+      "wordFamily": [
+        "combine (v)",
+        "combined (adj)"
+      ],
+      "synonyms": [
+        "mix",
+        "blend"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Here you can see beautiful colour combinations.",
+          "vi": "Ở đây bạn có thể thấy những cách phối màu rất đẹp.",
+          "source": "tatoeba",
+          "tatoebaId": 792310,
+          "viSource": "ai"
+        },
+        {
+          "text": "I forgot the combination to my lock.",
+          "vi": "Mình quên mất dãy số mở khóa rồi.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-rotten-adj",
+      "meaningVi": "thối; hỏng; ôi",
+      "meaningEn": "bad and not fit to eat because of decay",
+      "ipa": "/ˈrɑːtn/",
+      "usageNote": "Dùng cho thức ăn, trái cây, gỗ bị hư thối. Trong văn nói còn dùng như 'tệ': rotten luck.",
+      "emoji": "🤢",
+      "isAbstract": false,
+      "topic": "food-drink",
+      "collocations": [
+        {
+          "text": "rotten apple",
+          "vi": "quả táo thối"
+        },
+        {
+          "text": "rotten eggs",
+          "vi": "trứng thối"
+        },
+        {
+          "text": "rotten luck",
+          "vi": "vận xui"
+        }
+      ],
+      "wordFamily": [
+        "rot (v)",
+        "rot (n)"
+      ],
+      "synonyms": [
+        "bad",
+        "spoiled"
+      ],
+      "antonyms": [
+        "fresh"
+      ],
+      "examples": [
+        {
+          "text": "This apple is rotten.",
+          "vi": "Quả táo này bị hư rồi.",
+          "source": "tatoeba",
+          "tatoebaId": 867102,
+          "viSource": "ai"
+        },
+        {
+          "text": "What rotten luck!",
+          "vi": "Xui xẻo thật!",
+          "source": "tatoeba",
+          "tatoebaId": 3732144,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-wildlife-n",
+      "meaningVi": "động vật hoang dã; thế giới hoang dã",
+      "meaningEn": "animals and plants living naturally in the wild",
+      "ipa": "/ˈwaɪldlaɪf/",
+      "usageNote": "Là danh từ không đếm được, không thêm 's'. Dùng để nói chung về động thực vật hoang dã.",
+      "emoji": "🦌",
+      "isAbstract": false,
+      "topic": "nature-weather",
+      "collocations": [
+        {
+          "text": "protect wildlife",
+          "vi": "bảo vệ động vật hoang dã"
+        },
+        {
+          "text": "wildlife park",
+          "vi": "công viên thiên nhiên hoang dã"
+        },
+        {
+          "text": "wildlife photography",
+          "vi": "chụp ảnh thiên nhiên hoang dã"
+        }
+      ],
+      "wordFamily": [
+        "wild (adj)"
+      ],
+      "synonyms": [
+        "fauna"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "We saw a lot of wildlife on our trip.",
+          "vi": "Chuyến đi này tụi mình thấy rất nhiều động vật hoang dã.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "This park is a safe place for wildlife.",
+          "vi": "Công viên này là nơi an toàn cho động vật hoang dã.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-facility-n",
+      "meaningVi": "cơ sở vật chất; tiện nghi",
+      "meaningEn": "a place or equipment provided for a particular use",
+      "ipa": "/fəˈsɪləti/",
+      "usageNote": "Thường dùng số nhiều 'facilities' khi nói về tiện nghi (phòng gym, nhà vệ sinh). Cũng chỉ một cơ sở như research facility.",
+      "emoji": "🏢",
+      "isAbstract": false,
+      "topic": "places",
+      "collocations": [
+        {
+          "text": "sports facilities",
+          "vi": "cơ sở thể thao"
+        },
+        {
+          "text": "medical facility",
+          "vi": "cơ sở y tế"
+        },
+        {
+          "text": "facilities for disabled people",
+          "vi": "tiện nghi cho người khuyết tật"
+        }
+      ],
+      "wordFamily": [
+        "facilitate (v)"
+      ],
+      "synonyms": [
+        "amenity"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Only members of the company are entitled to use the facilities.",
+          "vi": "Chỉ nhân viên công ty mới được sử dụng các tiện nghi này.",
+          "source": "tatoeba",
+          "tatoebaId": 49130,
+          "viSource": "ai"
+        },
+        {
+          "text": "The hotel has great facilities, including a pool.",
+          "vi": "Khách sạn có tiện nghi rất tốt, trong đó có hồ bơi.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-flock-n",
+      "meaningVi": "đàn (chim, cừu...)",
+      "meaningEn": "a group of birds or sheep together",
+      "ipa": "/flɑːk/",
+      "usageNote": "Dùng cho đàn chim, cừu, dê. Đàn bò, ngựa thường dùng 'herd'.",
+      "emoji": "🐑",
+      "isAbstract": false,
+      "topic": "nature-weather",
+      "collocations": [
+        {
+          "text": "a flock of birds",
+          "vi": "một đàn chim"
+        },
+        {
+          "text": "a flock of sheep",
+          "vi": "một đàn cừu"
+        }
+      ],
+      "wordFamily": [
+        "flock (v)"
+      ],
+      "synonyms": [
+        "group"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "A flock of birds flew over the lake.",
+          "vi": "Một đàn chim bay qua hồ.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "The farmer has a large flock of sheep.",
+          "vi": "Bác nông dân có một đàn cừu lớn.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-hatred-n",
+      "meaningVi": "lòng căm ghét; sự thù ghét",
+      "meaningEn": "a very strong feeling of dislike for someone",
+      "ipa": "/ˈheɪtrɪd/",
+      "usageNote": "Mạnh hơn 'dislike'. Thường đi với giới từ 'of' hoặc 'for': hatred of war, hatred for him.",
+      "emoji": "😠",
+      "isAbstract": true,
+      "topic": "emotions",
+      "collocations": [
+        {
+          "text": "deep hatred",
+          "vi": "lòng căm ghét sâu sắc"
+        },
+        {
+          "text": "hatred of",
+          "vi": "sự căm ghét đối với"
+        },
+        {
+          "text": "full of hatred",
+          "vi": "đầy căm ghét"
+        }
+      ],
+      "wordFamily": [
+        "hate (v)",
+        "hate (n)",
+        "hateful (adj)"
+      ],
+      "synonyms": [
+        "hate"
+      ],
+      "antonyms": [
+        "love"
+      ],
+      "examples": [
+        {
+          "text": "She looked at him with hatred.",
+          "vi": "Cô ấy nhìn anh ta đầy căm ghét.",
+          "source": "tatoeba",
+          "tatoebaId": 315552,
+          "viSource": "ai"
+        },
+        {
+          "text": "Hatred only makes problems worse.",
+          "vi": "Hận thù chỉ làm mọi chuyện tệ hơn thôi.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-improvement-n",
+      "meaningVi": "sự cải thiện; sự tiến bộ",
+      "meaningEn": "a change that makes something better",
+      "ipa": "/ɪmˈpruːvmənt/",
+      "usageNote": "Thường đi với 'in' hoặc 'on': an improvement in your English. Đếm được khi nói về từng thay đổi cụ thể.",
+      "emoji": "📈",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "a big improvement",
+          "vi": "một sự cải thiện lớn"
+        },
+        {
+          "text": "room for improvement",
+          "vi": "còn chỗ để cải thiện"
+        },
+        {
+          "text": "home improvement",
+          "vi": "cải tạo nhà cửa"
+        }
+      ],
+      "wordFamily": [
+        "improve (v)",
+        "improved (adj)"
+      ],
+      "synonyms": [
+        "progress",
+        "advance"
+      ],
+      "antonyms": [
+        "decline"
+      ],
+      "examples": [
+        {
+          "text": "Technical improvements helped them succeed.",
+          "vi": "Những cải tiến kỹ thuật đã giúp họ thành công.",
+          "source": "tatoeba",
+          "tatoebaId": 13779574,
+          "viSource": "ai"
+        },
+        {
+          "text": "Your English has shown great improvement!",
+          "vi": "Tiếng Anh của bạn tiến bộ nhiều lắm đấy!",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-luxury-n",
+      "meaningVi": "sự xa xỉ; thứ xa xỉ",
+      "meaningEn": "great comfort, or something expensive you don't really need",
+      "ipa": "/ˈlʌkʃəri/",
+      "usageNote": "Dùng như tính từ trước danh từ: luxury hotel. 'A luxury' còn là thứ hiếm có: 'Free time is a luxury.'",
+      "emoji": "💎",
+      "isAbstract": false,
+      "topic": "shopping-money",
+      "collocations": [
+        {
+          "text": "luxury goods",
+          "vi": "hàng xa xỉ"
+        },
+        {
+          "text": "luxury hotel",
+          "vi": "khách sạn sang trọng"
+        },
+        {
+          "text": "live in luxury",
+          "vi": "sống xa hoa"
+        }
+      ],
+      "wordFamily": [
+        "luxurious (adj)"
+      ],
+      "synonyms": [
+        "comfort"
+      ],
+      "antonyms": [
+        "necessity"
+      ],
+      "examples": [
+        {
+          "text": "The market for luxury goods is growing fast.",
+          "vi": "Thị trường hàng xa xỉ đang phát triển rất nhanh.",
+          "source": "tatoeba",
+          "tatoebaId": 326647,
+          "viSource": "ai"
+        },
+        {
+          "text": "A long vacation is a luxury for me.",
+          "vi": "Một kỳ nghỉ dài là điều xa xỉ với mình.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-chase-n",
+      "meaningVi": "cuộc rượt đuổi; sự truy đuổi",
+      "meaningEn": "the act of running after someone or something to catch it",
+      "ipa": "/tʃeɪs/",
+      "usageNote": "Là danh từ: 'a car chase'. Thành ngữ 'cut to the chase' nghĩa là vào thẳng vấn đề.",
+      "emoji": "🏃",
+      "isAbstract": false,
+      "topic": "sports-hobbies",
+      "collocations": [
+        {
+          "text": "car chase",
+          "vi": "cuộc rượt đuổi bằng xe"
+        },
+        {
+          "text": "give chase",
+          "vi": "đuổi theo"
+        },
+        {
+          "text": "cut to the chase",
+          "vi": "đi thẳng vào vấn đề"
+        }
+      ],
+      "wordFamily": [
+        "chase (v)",
+        "chaser (n)"
+      ],
+      "synonyms": [
+        "pursuit"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "The dog gave chase when the cat ran away.",
+          "vi": "Con chó đuổi theo khi con mèo chạy đi.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "Let's cut to the chase. How much is it?",
+          "vi": "Vào thẳng vấn đề đi. Cái này bao nhiêu tiền?",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-journal-n",
+      "meaningVi": "tạp chí chuyên ngành; nhật ký",
+      "meaningEn": "a serious magazine, or a daily written record of your life",
+      "ipa": "/ˈdʒɜːrnl/",
+      "usageNote": "Journal là tạp chí học thuật/chuyên ngành, khác 'magazine' (tạp chí đại chúng). Cũng là sổ nhật ký: keep a journal.",
+      "emoji": "📓",
+      "isAbstract": false,
+      "topic": "arts-media",
+      "collocations": [
+        {
+          "text": "scientific journal",
+          "vi": "tạp chí khoa học"
+        },
+        {
+          "text": "keep a journal",
+          "vi": "viết nhật ký"
+        },
+        {
+          "text": "medical journal",
+          "vi": "tạp chí y học"
+        }
+      ],
+      "wordFamily": [
+        "journalist (n)",
+        "journalism (n)"
+      ],
+      "synonyms": [
+        "diary"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I write in my journal every night.",
+          "vi": "Tối nào mình cũng viết nhật ký.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "Her research was published in a medical journal.",
+          "vi": "Nghiên cứu của cô ấy được đăng trên một tạp chí y học.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-sour-adj",
+      "meaningVi": "chua; bị chua (thiu)",
+      "meaningEn": "having a sharp taste like lemon, or spoiled",
+      "ipa": "/ˈsaʊər/",
+      "usageNote": "Dùng cho vị chua của chanh, hoặc sữa bị thiu. Khác 'acid' là thuật ngữ hóa học.",
+      "emoji": "🍋",
+      "isAbstract": false,
+      "topic": "food-drink",
+      "collocations": [
+        {
+          "text": "sour taste",
+          "vi": "vị chua"
+        },
+        {
+          "text": "sour milk",
+          "vi": "sữa chua thiu"
+        },
+        {
+          "text": "sour cream",
+          "vi": "kem chua"
+        }
+      ],
+      "wordFamily": [
+        "sourness (n)",
+        "sour (v)"
+      ],
+      "synonyms": [
+        "tart"
+      ],
+      "antonyms": [
+        "sweet"
+      ],
+      "examples": [
+        {
+          "text": "Throw that milk away. It's already sour.",
+          "vi": "Đổ sữa đó đi. Nó bị chua rồi.",
+          "source": "tatoeba",
+          "tatoebaId": 13903720,
+          "viSource": "ai"
+        },
+        {
+          "text": "It smells sour.",
+          "vi": "Nó có mùi chua.",
+          "source": "tatoeba",
+          "tatoebaId": 13895266,
+          "viSource": "tatoeba"
+        }
+      ]
+    },
+    {
+      "id": "en-forecast-n",
+      "meaningVi": "dự báo; sự dự đoán",
+      "meaningEn": "a statement about what will probably happen",
+      "ipa": "/ˈfɔːrkæst/",
+      "usageNote": "Thường dùng nhất trong 'weather forecast'. Cũng dùng cho dự báo kinh tế, doanh thu.",
+      "emoji": "🌦️",
+      "isAbstract": false,
+      "topic": "nature-weather",
+      "collocations": [
+        {
+          "text": "weather forecast",
+          "vi": "dự báo thời tiết"
+        },
+        {
+          "text": "sales forecast",
+          "vi": "dự báo doanh số"
+        },
+        {
+          "text": "check the forecast",
+          "vi": "xem dự báo"
+        }
+      ],
+      "wordFamily": [
+        "forecast (v)",
+        "forecaster (n)"
+      ],
+      "synonyms": [
+        "prediction",
+        "outlook"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "According to the weather forecast, it'll snow tomorrow.",
+          "vi": "Theo dự báo thời tiết, ngày mai sẽ có tuyết.",
+          "source": "tatoeba",
+          "tatoebaId": 5401525,
+          "viSource": "ai"
+        },
+        {
+          "text": "Did you check the forecast before we leave?",
+          "vi": "Trước khi đi, bạn xem dự báo thời tiết chưa?",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-generate-v",
+      "meaningVi": "tạo ra; phát ra",
+      "meaningEn": "to produce or cause something to exist",
+      "ipa": "/ˈdʒenəreɪt/",
+      "usageNote": "Trang trọng hơn 'make'. Thường đi với electricity, income, ideas, interest.",
+      "emoji": "⚡",
+      "isAbstract": false,
+      "topic": "science",
+      "collocations": [
+        {
+          "text": "generate electricity",
+          "vi": "phát điện"
+        },
+        {
+          "text": "generate income",
+          "vi": "tạo thu nhập"
+        },
+        {
+          "text": "generate ideas",
+          "vi": "nghĩ ra ý tưởng"
+        }
+      ],
+      "wordFamily": [
+        "generation (n)",
+        "generator (n)"
+      ],
+      "synonyms": [
+        "produce",
+        "create"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Nuclear power is used to generate electricity.",
+          "vi": "Năng lượng hạt nhân được dùng để tạo ra điện.",
+          "source": "tatoeba",
+          "tatoebaId": 239466,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "Let's generate some new ideas for the project.",
+          "vi": "Mình cùng nghĩ vài ý tưởng mới cho dự án nhé.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-mentally-adv",
+      "meaningVi": "về mặt tinh thần; trong đầu",
+      "meaningEn": "in your mind, or relating to the mind",
+      "ipa": "/ˈmentəli/",
+      "usageNote": "Hay đi với tính từ: mentally tired, mentally ill. Cũng nghĩa là 'trong đầu': mentally calculate.",
+      "emoji": "🧠",
+      "isAbstract": true,
+      "topic": "body-health",
+      "collocations": [
+        {
+          "text": "mentally tired",
+          "vi": "mệt mỏi về tinh thần"
+        },
+        {
+          "text": "mentally prepared",
+          "vi": "chuẩn bị tinh thần"
+        },
+        {
+          "text": "mentally ill",
+          "vi": "bị bệnh tâm thần"
+        }
+      ],
+      "wordFamily": [
+        "mental (adj)",
+        "mentality (n)"
+      ],
+      "synonyms": [],
+      "antonyms": [
+        "physically"
+      ],
+      "examples": [
+        {
+          "text": "I'm physically and mentally exhausted today.",
+          "vi": "Hôm nay mình kiệt sức cả về thể chất lẫn tinh thần.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "She mentally counted the money in her bag.",
+          "vi": "Cô ấy nhẩm trong đầu số tiền trong túi.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-postcard-n",
+      "meaningVi": "bưu thiếp",
+      "meaningEn": "a card with a picture that you send without an envelope",
+      "ipa": "/ˈpoʊstkɑːrd/",
+      "usageNote": "Bưu thiếp gửi không cần phong bì, thường có hình cảnh du lịch. Hay dùng với send/write.",
+      "emoji": "💌",
+      "isAbstract": false,
+      "topic": "travel-transport",
+      "collocations": [
+        {
+          "text": "send a postcard",
+          "vi": "gửi bưu thiếp"
+        },
+        {
+          "text": "write a postcard",
+          "vi": "viết bưu thiếp"
+        },
+        {
+          "text": "postcard from",
+          "vi": "bưu thiếp từ (nơi nào đó)"
+        }
+      ],
+      "wordFamily": [
+        "post (n)",
+        "postage (n)"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "What does a stamp for a postcard to Germany cost?",
+          "vi": "Tem gửi bưu thiếp đến Đức giá bao nhiêu vậy?",
+          "source": "tatoeba",
+          "tatoebaId": 1825166,
+          "viSource": "ai"
+        },
+        {
+          "text": "I'll send you a postcard from Paris.",
+          "vi": "Mình sẽ gửi cho bạn một tấm bưu thiếp từ Paris nhé.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    }
+  ]
+}

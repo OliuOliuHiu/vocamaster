@@ -1,0 +1,1239 @@
+{
+  "model": "claude-sonnet-5-5",
+  "createdAt": "2026-11-02T15:48:08.163Z",
+  "usage": {
+    "input": 6902,
+    "output": 10302,
+    "cacheRead": 2265,
+    "cacheWrite": 0
+  },
+  "items": [
+    {
+      "id": "en-clearly-adv",
+      "meaningVi": "rõ ràng; một cách rõ ràng, dễ hiểu",
+      "meaningEn": "in a way that is easy to see, hear or understand",
+      "ipa": "/ˈklɪrli/",
+      "usageNote": "Dùng bổ nghĩa cho động từ (nghe rõ, nói rõ) hoặc cả câu (rõ ràng là...). Đừng nhầm với 'clear' là tính từ.",
+      "emoji": "🔍",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "speak clearly",
+          "vi": "nói rõ ràng"
+        },
+        {
+          "text": "see clearly",
+          "vi": "nhìn rõ"
+        },
+        {
+          "text": "clearly explained",
+          "vi": "giải thích rõ ràng"
+        }
+      ],
+      "wordFamily": [
+        "clear (adj)",
+        "clarity (n)",
+        "clear (v)"
+      ],
+      "synonyms": [
+        "obviously",
+        "plainly"
+      ],
+      "antonyms": [
+        "vaguely"
+      ],
+      "examples": [
+        {
+          "text": "I didn't hear you clearly. Would you please say it again?",
+          "vi": "Mình nghe không rõ. Bạn nói lại giúp mình được không?",
+          "source": "tatoeba",
+          "tatoebaId": 1542510,
+          "viSource": "ai"
+        },
+        {
+          "text": "This is clearly wrong.",
+          "vi": "Cái này rõ ràng là sai rồi.",
+          "source": "tatoeba",
+          "tatoebaId": 5272059,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-comfortable-adj",
+      "meaningVi": "thoải mái; dễ chịu; thoải mái (về tâm lý)",
+      "meaningEn": "giving or feeling physical ease; relaxed and not worried",
+      "ipa": "/ˈkʌmftərbəl/",
+      "usageNote": "Phát âm thường chỉ có 3 âm tiết: /ˈkʌmf-tər-bəl/. Dùng cho cả đồ vật (ghế, giường) lẫn cảm giác của người (feel comfortable).",
+      "emoji": "🛋️",
+      "isAbstract": false,
+      "topic": "home",
+      "collocations": [
+        {
+          "text": "feel comfortable",
+          "vi": "cảm thấy thoải mái"
+        },
+        {
+          "text": "comfortable chair",
+          "vi": "chiếc ghế êm ái"
+        },
+        {
+          "text": "make yourself comfortable",
+          "vi": "cứ tự nhiên như ở nhà"
+        }
+      ],
+      "wordFamily": [
+        "comfort (n)",
+        "comfort (v)",
+        "comfortably (adv)",
+        "uncomfortable (adj)"
+      ],
+      "synonyms": [
+        "cozy",
+        "relaxed"
+      ],
+      "antonyms": [
+        "uncomfortable"
+      ],
+      "examples": [
+        {
+          "text": "My bedroom is quiet and comfortable.",
+          "vi": "Phòng ngủ của mình yên tĩnh và thoải mái.",
+          "source": "tatoeba",
+          "tatoebaId": 9719677,
+          "viSource": "ai"
+        },
+        {
+          "text": "She felt pretty comfortable with him.",
+          "vi": "Cô ấy thấy khá thoải mái khi ở bên anh ấy.",
+          "source": "tatoeba",
+          "tatoebaId": 8532045,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-direction-n",
+      "meaningVi": "hướng; phương hướng; sự chỉ dẫn",
+      "meaningEn": "the way something or someone is moving or facing",
+      "ipa": "/dəˈrɛkʃən/",
+      "usageNote": "Nghĩa 'hướng đi' là danh từ đếm được: in the direction of. Khi nghĩa là 'chỉ đường' thì thường dùng số nhiều: directions.",
+      "emoji": "🧭",
+      "isAbstract": false,
+      "topic": "travel-transport",
+      "collocations": [
+        {
+          "text": "in the right direction",
+          "vi": "đúng hướng"
+        },
+        {
+          "text": "in the opposite direction",
+          "vi": "theo hướng ngược lại"
+        },
+        {
+          "text": "ask for directions",
+          "vi": "hỏi đường"
+        }
+      ],
+      "wordFamily": [
+        "direct (v)",
+        "direct (adj)",
+        "directly (adv)",
+        "director (n)"
+      ],
+      "synonyms": [
+        "way",
+        "route"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "What direction is the wind coming from?",
+          "vi": "Gió thổi từ hướng nào vậy?",
+          "source": "tatoeba",
+          "tatoebaId": 13892641,
+          "viSource": "ai"
+        },
+        {
+          "text": "I think we're going in the wrong direction.",
+          "vi": "Mình nghĩ là mình đang đi sai hướng rồi.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-spread-n",
+      "meaningVi": "sự lan rộng; sự lan truyền",
+      "meaningEn": "the process of becoming more widely known or present",
+      "ipa": "/sprɛd/",
+      "usageNote": "Danh từ này thường đi với of: the spread of a disease/news. Đừng nhầm với động từ spread (lan, phết) có dạng quá khứ vẫn là spread.",
+      "emoji": "🌐",
+      "isAbstract": true,
+      "topic": "society",
+      "collocations": [
+        {
+          "text": "the spread of disease",
+          "vi": "sự lây lan của bệnh"
+        },
+        {
+          "text": "the spread of news",
+          "vi": "sự lan truyền tin tức"
+        },
+        {
+          "text": "stop the spread",
+          "vi": "ngăn chặn sự lan rộng"
+        }
+      ],
+      "wordFamily": [
+        "spread (v)",
+        "widespread (adj)"
+      ],
+      "synonyms": [
+        "growth"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Washing your hands helps stop the spread of germs.",
+          "vi": "Rửa tay giúp ngăn vi khuẩn lây lan đấy.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "Social media speeds up the spread of news.",
+          "vi": "Mạng xã hội làm tin tức lan truyền nhanh hơn.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-guard-n",
+      "meaningVi": "người bảo vệ; lính canh; sự canh gác",
+      "meaningEn": "a person who protects a place or watches people",
+      "ipa": "/gɑːrd/",
+      "usageNote": "Security guard là 'bảo vệ' ở tòa nhà, cửa hàng. Cụm keep guard là 'canh gác', off guard là 'bất ngờ, không đề phòng'.",
+      "emoji": "💂",
+      "isAbstract": false,
+      "topic": "work",
+      "collocations": [
+        {
+          "text": "security guard",
+          "vi": "nhân viên bảo vệ"
+        },
+        {
+          "text": "keep guard",
+          "vi": "canh gác"
+        },
+        {
+          "text": "catch someone off guard",
+          "vi": "làm ai đó bất ngờ"
+        }
+      ],
+      "wordFamily": [
+        "guard (v)",
+        "guardian (n)"
+      ],
+      "synonyms": [
+        "watchman"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "He entered the bank disguised as a guard.",
+          "vi": "Anh ta cải trang thành bảo vệ để vào ngân hàng.",
+          "source": "tatoeba",
+          "tatoebaId": 1316537,
+          "viSource": "ai"
+        },
+        {
+          "text": "Two men kept guard.",
+          "vi": "Hai người đàn ông đứng canh chừng.",
+          "source": "tatoeba",
+          "tatoebaId": 2705620,
+          "viSource": "tatoeba"
+        }
+      ]
+    },
+    {
+      "id": "en-complete-adj",
+      "meaningVi": "hoàn toàn; trọn vẹn; đầy đủ",
+      "meaningEn": "whole, with nothing missing; total",
+      "ipa": "/kəmˈpliːt/",
+      "usageNote": "Nhấn mạnh 'hoàn toàn' khi đứng trước danh từ: a complete mess. Cũng có thể là 'đầy đủ': a complete set.",
+      "emoji": "✅",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "complete silence",
+          "vi": "hoàn toàn im lặng"
+        },
+        {
+          "text": "a complete stranger",
+          "vi": "một người hoàn toàn xa lạ"
+        },
+        {
+          "text": "complete set",
+          "vi": "bộ đầy đủ"
+        }
+      ],
+      "wordFamily": [
+        "complete (v)",
+        "completely (adv)",
+        "completion (n)",
+        "incomplete (adj)"
+      ],
+      "synonyms": [
+        "whole",
+        "total",
+        "full"
+      ],
+      "antonyms": [
+        "incomplete"
+      ],
+      "examples": [
+        {
+          "text": "We sat in complete silence.",
+          "vi": "Cả bọn ngồi im lặng hoàn toàn.",
+          "source": "tatoeba",
+          "tatoebaId": 3029908,
+          "viSource": "ai"
+        },
+        {
+          "text": "We want complete sentences.",
+          "vi": "Chúng tôi muốn các câu đầy đủ.",
+          "source": "tatoeba",
+          "tatoebaId": 611372,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-online-adj",
+      "meaningVi": "trực tuyến; online",
+      "meaningEn": "done or available on the internet",
+      "ipa": "/ˈɑːnlaɪn/",
+      "usageNote": "Làm tính từ thì đứng trước danh từ: an online class, online shopping. Người Việt hay nói 'online' nguyên từ này.",
+      "emoji": "💻",
+      "isAbstract": false,
+      "topic": "technology",
+      "collocations": [
+        {
+          "text": "online shopping",
+          "vi": "mua sắm trực tuyến"
+        },
+        {
+          "text": "online course",
+          "vi": "khóa học online"
+        },
+        {
+          "text": "online store",
+          "vi": "cửa hàng trực tuyến"
+        }
+      ],
+      "wordFamily": [
+        "offline (adj)"
+      ],
+      "synonyms": [
+        "web-based"
+      ],
+      "antonyms": [
+        "offline"
+      ],
+      "examples": [
+        {
+          "text": "Online casinos are illegal in Viet Nam.",
+          "vi": "Sòng bạc trực tuyến là bất hợp pháp ở Việt Nam.",
+          "source": "tatoeba",
+          "tatoebaId": 13675697,
+          "viSource": "ai"
+        },
+        {
+          "text": "I take an online English class every night.",
+          "vi": "Tối nào mình cũng học một lớp tiếng Anh online.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-online-adv",
+      "meaningVi": "trên mạng; trực tuyến",
+      "meaningEn": "on or through the internet",
+      "ipa": "/ˈɑːnlaɪn/",
+      "usageNote": "Làm trạng từ thì đứng sau động từ, không cần giới từ: shop online, không nói 'shop in online'. Có thể nói go online (lên mạng).",
+      "emoji": "🌐",
+      "isAbstract": true,
+      "topic": "technology",
+      "collocations": [
+        {
+          "text": "shop online",
+          "vi": "mua sắm trên mạng"
+        },
+        {
+          "text": "go online",
+          "vi": "lên mạng"
+        },
+        {
+          "text": "post online",
+          "vi": "đăng lên mạng"
+        }
+      ],
+      "wordFamily": [
+        "offline (adv)"
+      ],
+      "synonyms": [
+        "on the internet"
+      ],
+      "antonyms": [
+        "offline"
+      ],
+      "examples": [
+        {
+          "text": "I'm studying French online.",
+          "vi": "Mình đang học tiếng Pháp online.",
+          "source": "tatoeba",
+          "tatoebaId": 8051798,
+          "viSource": "ai"
+        },
+        {
+          "text": "The information leaked online.",
+          "vi": "Thông tin đã bị rò rỉ trên mạng.",
+          "source": "tatoeba",
+          "tatoebaId": 12874787,
+          "viSource": "tatoeba"
+        }
+      ]
+    },
+    {
+      "id": "en-bake-v",
+      "meaningVi": "nướng (bánh); làm bánh bằng lò",
+      "meaningEn": "to cook food such as bread or cake in an oven",
+      "ipa": "/beɪk/",
+      "usageNote": "Bake dùng cho bánh mì, bánh ngọt nướng bằng lò. Thịt hoặc rau nướng trên lửa thường là grill, còn nướng trong lò là roast.",
+      "emoji": "🥧",
+      "isAbstract": false,
+      "topic": "food-drink",
+      "collocations": [
+        {
+          "text": "bake a cake",
+          "vi": "nướng bánh"
+        },
+        {
+          "text": "bake bread",
+          "vi": "nướng bánh mì"
+        },
+        {
+          "text": "bake cookies",
+          "vi": "nướng bánh quy"
+        }
+      ],
+      "wordFamily": [
+        "baker (n)",
+        "bakery (n)",
+        "baking (n)"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Mom baked a cake for my birthday.",
+          "vi": "Mẹ đã nướng một chiếc bánh cho sinh nhật của con.",
+          "source": "tatoeba",
+          "tatoebaId": 1546862,
+          "viSource": "ai"
+        },
+        {
+          "text": "I'm baking bread.",
+          "vi": "Mình đang nướng bánh mì.",
+          "source": "tatoeba",
+          "tatoebaId": 5902879,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-degree-n",
+      "meaningVi": "độ (nhiệt độ); bằng cấp; mức độ",
+      "meaningEn": "a unit of temperature; a university qualification; an amount",
+      "ipa": "/dɪˈgriː/",
+      "usageNote": "Có 3 nghĩa hay gặp: độ C/F, bằng đại học (a degree in...), và mức độ (to some degree). Nói 'have a degree in' để nói về ngành đã học.",
+      "emoji": "🌡️",
+      "isAbstract": false,
+      "topic": "science",
+      "collocations": [
+        {
+          "text": "college degree",
+          "vi": "bằng đại học"
+        },
+        {
+          "text": "degrees Celsius",
+          "vi": "độ C"
+        },
+        {
+          "text": "to some degree",
+          "vi": "ở một mức độ nào đó"
+        }
+      ],
+      "wordFamily": [],
+      "synonyms": [
+        "level"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "It was 36 degrees in Boston today.",
+          "vi": "Hôm nay ở Boston là 36 độ.",
+          "source": "tatoeba",
+          "tatoebaId": 3024108,
+          "viSource": "ai"
+        },
+        {
+          "text": "This position doesn't require a degree.",
+          "vi": "Vị trí này không yêu cầu bằng cấp.",
+          "source": "tatoeba",
+          "tatoebaId": 13928927,
+          "viSource": "tatoeba"
+        }
+      ]
+    },
+    {
+      "id": "en-happiness-n",
+      "meaningVi": "hạnh phúc; niềm vui",
+      "meaningEn": "the feeling of being happy",
+      "ipa": "/ˈhæpinəs/",
+      "usageNote": "Danh từ không đếm được, không nói 'a happiness'. Từ happy (tính từ) mới dùng để nói 'mình đang vui'.",
+      "emoji": "😊",
+      "isAbstract": true,
+      "topic": "emotions",
+      "collocations": [
+        {
+          "text": "find happiness",
+          "vi": "tìm thấy hạnh phúc"
+        },
+        {
+          "text": "bring happiness",
+          "vi": "mang lại hạnh phúc"
+        },
+        {
+          "text": "pursuit of happiness",
+          "vi": "theo đuổi hạnh phúc"
+        }
+      ],
+      "wordFamily": [
+        "happy (adj)",
+        "happily (adv)",
+        "unhappy (adj)"
+      ],
+      "synonyms": [
+        "joy"
+      ],
+      "antonyms": [
+        "sadness"
+      ],
+      "examples": [
+        {
+          "text": "My heart was filled with happiness.",
+          "vi": "Lòng mình tràn ngập hạnh phúc.",
+          "source": "tatoeba",
+          "tatoebaId": 2118,
+          "viSource": "ai"
+        },
+        {
+          "text": "You can't buy happiness.",
+          "vi": "Tiền không mua được hạnh phúc đâu.",
+          "source": "tatoeba",
+          "tatoebaId": 1286932,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-mood-n",
+      "meaningVi": "tâm trạng; tính khí thất thường",
+      "meaningEn": "the way you feel at a particular time",
+      "ipa": "/muːd/",
+      "usageNote": "Hay dùng in a good/bad mood (tâm trạng tốt/xấu). Cụm in the mood for something nghĩa là 'đang muốn làm gì/ăn gì'.",
+      "emoji": "🎭",
+      "isAbstract": true,
+      "topic": "emotions",
+      "collocations": [
+        {
+          "text": "in a good mood",
+          "vi": "tâm trạng tốt"
+        },
+        {
+          "text": "in a bad mood",
+          "vi": "tâm trạng xấu"
+        },
+        {
+          "text": "in the mood for",
+          "vi": "đang muốn (làm/ăn gì)"
+        }
+      ],
+      "wordFamily": [
+        "moody (adj)"
+      ],
+      "synonyms": [
+        "feeling"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "She's in a good mood today.",
+          "vi": "Hôm nay cô ấy có vẻ vui vẻ nhỉ.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "I'm not in the mood for pizza tonight.",
+          "vi": "Tối nay mình không thèm ăn pizza.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-camping-n",
+      "meaningVi": "việc cắm trại; đi cắm trại",
+      "meaningEn": "the activity of staying outdoors in a tent",
+      "ipa": "/ˈkæmpɪŋ/",
+      "usageNote": "Hay nói go camping (đi cắm trại), không cần giới từ 'to'. Danh từ không đếm được.",
+      "emoji": "🏕️",
+      "isAbstract": false,
+      "topic": "sports-hobbies",
+      "collocations": [
+        {
+          "text": "go camping",
+          "vi": "đi cắm trại"
+        },
+        {
+          "text": "camping trip",
+          "vi": "chuyến cắm trại"
+        },
+        {
+          "text": "camping gear",
+          "vi": "đồ cắm trại"
+        }
+      ],
+      "wordFamily": [
+        "camp (n)",
+        "camp (v)",
+        "camper (n)"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Tom loves camping.",
+          "vi": "Tom rất thích cắm trại.",
+          "source": "tatoeba",
+          "tatoebaId": 8505215,
+          "viSource": "ai"
+        },
+        {
+          "text": "Tom doesn't know if Mary will go camping with us or not.",
+          "vi": "Tom không biết Mary có đi cắm trại với tụi mình không.",
+          "source": "tatoeba",
+          "tatoebaId": 1029146,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-freedom-n",
+      "meaningVi": "sự tự do; quyền tự do",
+      "meaningEn": "the right to act, speak or think without being controlled",
+      "ipa": "/ˈfriːdəm/",
+      "usageNote": "Freedom thường là quyền hoặc trạng thái tự do; freedom of speech là 'tự do ngôn luận'. Không dùng để nói 'miễn phí' (free).",
+      "emoji": "🕊️",
+      "isAbstract": true,
+      "topic": "society",
+      "collocations": [
+        {
+          "text": "freedom of speech",
+          "vi": "tự do ngôn luận"
+        },
+        {
+          "text": "personal freedom",
+          "vi": "tự do cá nhân"
+        },
+        {
+          "text": "fight for freedom",
+          "vi": "đấu tranh vì tự do"
+        }
+      ],
+      "wordFamily": [
+        "free (adj)",
+        "free (v)",
+        "freely (adv)"
+      ],
+      "synonyms": [
+        "liberty"
+      ],
+      "antonyms": [
+        "captivity"
+      ],
+      "examples": [
+        {
+          "text": "We hope freedom and peace will endure.",
+          "vi": "Chúng ta hy vọng tự do và hòa bình sẽ kéo dài mãi.",
+          "source": "tatoeba",
+          "tatoebaId": 14026112,
+          "viSource": "ai"
+        },
+        {
+          "text": "I love the freedom of working from home.",
+          "vi": "Mình thích sự tự do khi làm việc ở nhà.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-major-adj",
+      "meaningVi": "lớn; chính; quan trọng",
+      "meaningEn": "very large or important compared with others",
+      "ipa": "/ˈmeɪdʒər/",
+      "usageNote": "Chỉ đứng trước danh từ: a major problem. Trái nghĩa với minor. Mạnh hơn 'big' và hơi trang trọng hơn.",
+      "emoji": "⭐",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "major problem",
+          "vi": "vấn đề lớn"
+        },
+        {
+          "text": "major city",
+          "vi": "thành phố lớn"
+        },
+        {
+          "text": "major change",
+          "vi": "thay đổi lớn"
+        }
+      ],
+      "wordFamily": [
+        "major (n)",
+        "majority (n)"
+      ],
+      "synonyms": [
+        "main",
+        "big"
+      ],
+      "antonyms": [
+        "minor"
+      ],
+      "examples": [
+        {
+          "text": "Traffic is a major problem in this city.",
+          "vi": "Giao thông là một vấn đề lớn ở thành phố này.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "We made a major change to our plan.",
+          "vi": "Tụi mình đã thay đổi kế hoạch khá nhiều.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-ability-n",
+      "meaningVi": "khả năng; năng lực",
+      "meaningEn": "the power or skill to do something",
+      "ipa": "/əˈbɪləti/",
+      "usageNote": "Cấu trúc: the ability to + động từ (không dùng 'ability of doing'). Số nhiều abilities nói về những năng lực khác nhau.",
+      "emoji": "💪",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "the ability to do",
+          "vi": "khả năng làm gì"
+        },
+        {
+          "text": "to the best of my ability",
+          "vi": "hết khả năng của mình"
+        },
+        {
+          "text": "natural ability",
+          "vi": "năng khiếu bẩm sinh"
+        }
+      ],
+      "wordFamily": [
+        "able (adj)",
+        "enable (v)",
+        "unable (adj)",
+        "disability (n)"
+      ],
+      "synonyms": [
+        "skill",
+        "talent"
+      ],
+      "antonyms": [
+        "inability"
+      ],
+      "examples": [
+        {
+          "text": "I know your abilities.",
+          "vi": "Mình biết năng lực của bạn mà.",
+          "source": "tatoeba",
+          "tatoebaId": 7155943,
+          "viSource": "ai"
+        },
+        {
+          "text": "He overestimated his ability.",
+          "vi": "Anh ấy đã đánh giá quá cao khả năng của mình.",
+          "source": "tatoeba",
+          "tatoebaId": 6477593,
+          "viSource": "tatoeba"
+        }
+      ]
+    },
+    {
+      "id": "en-depend-v",
+      "meaningVi": "tùy thuộc; phụ thuộc; trông cậy vào",
+      "meaningEn": "to be decided by something; to rely on someone",
+      "ipa": "/dɪˈpɛnd/",
+      "usageNote": "Luôn đi với on: depend on, không nói 'depend of'. 'It depends.' là câu trả lời quen thuộc nghĩa 'còn tùy'.",
+      "emoji": "🤔",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "depend on",
+          "vi": "tùy thuộc vào"
+        },
+        {
+          "text": "it depends",
+          "vi": "còn tùy"
+        },
+        {
+          "text": "depend on someone",
+          "vi": "trông cậy vào ai"
+        }
+      ],
+      "wordFamily": [
+        "dependent (adj)",
+        "dependence (n)",
+        "independent (adj)"
+      ],
+      "synonyms": [
+        "rely"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "It depends on the context.",
+          "vi": "Cái đó còn tùy ngữ cảnh.",
+          "source": "tatoeba",
+          "tatoebaId": 1333,
+          "viSource": "ai"
+        },
+        {
+          "text": "I'm depending on you.",
+          "vi": "Mình trông cậy vào bạn đấy.",
+          "source": "tatoeba",
+          "tatoebaId": 325156,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-heat-n",
+      "meaningVi": "hơi nóng; nhiệt; thời tiết nóng",
+      "meaningEn": "high temperature; the quality of being hot",
+      "ipa": "/hiːt/",
+      "usageNote": "Danh từ không đếm được. Nói 'the heat' để chỉ cái nóng của thời tiết, hoặc hệ thống sưởi trong nhà (turn up the heat).",
+      "emoji": "🔥",
+      "isAbstract": false,
+      "topic": "nature-weather",
+      "collocations": [
+        {
+          "text": "intense heat",
+          "vi": "cái nóng gay gắt"
+        },
+        {
+          "text": "turn up the heat",
+          "vi": "tăng nhiệt"
+        },
+        {
+          "text": "in this heat",
+          "vi": "trong cái nóng thế này"
+        }
+      ],
+      "wordFamily": [
+        "heat (v)",
+        "heater (n)",
+        "heating (n)"
+      ],
+      "synonyms": [
+        "warmth"
+      ],
+      "antonyms": [
+        "cold"
+      ],
+      "examples": [
+        {
+          "text": "We couldn't play outdoors because of the intense heat.",
+          "vi": "Tụi mình không chơi ngoài trời được vì nắng nóng quá.",
+          "source": "tatoeba",
+          "tatoebaId": 262981,
+          "viSource": "ai"
+        },
+        {
+          "text": "How can you wear a wool sweater in this heat?",
+          "vi": "Sao bạn mặc được áo len giữa trời nóng thế này?",
+          "source": "tatoeba",
+          "tatoebaId": 13884120,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-behavior-n",
+      "meaningVi": "hành vi; cách cư xử",
+      "meaningEn": "the way a person or animal acts",
+      "ipa": "/bɪˈheɪvjər/",
+      "usageNote": "Danh từ không đếm được, không thêm s. Anh Anh viết là behaviour. Hay dùng: good/bad behavior.",
+      "emoji": "🧍",
+      "isAbstract": true,
+      "topic": "society",
+      "collocations": [
+        {
+          "text": "good behavior",
+          "vi": "cư xử tốt"
+        },
+        {
+          "text": "bad behavior",
+          "vi": "hành vi xấu"
+        },
+        {
+          "text": "change your behavior",
+          "vi": "thay đổi cách cư xử"
+        }
+      ],
+      "wordFamily": [
+        "behave (v)",
+        "behavioral (adj)",
+        "misbehave (v)"
+      ],
+      "synonyms": [
+        "conduct",
+        "manners"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I can barely stand his behavior.",
+          "vi": "Mình gần như không chịu nổi cách cư xử của anh ta.",
+          "source": "tatoeba",
+          "tatoebaId": 403606,
+          "viSource": "ai"
+        },
+        {
+          "text": "There is an Act which outlaws such behavior.",
+          "vi": "Có một đạo luật cấm hành vi như vậy.",
+          "source": "tatoeba",
+          "tatoebaId": 11395568,
+          "viSource": "tatoeba"
+        }
+      ]
+    },
+    {
+      "id": "en-silence-n",
+      "meaningVi": "sự im lặng; sự yên tĩnh",
+      "meaningEn": "complete quiet; no sound or speech",
+      "ipa": "/ˈsaɪləns/",
+      "usageNote": "Thường không đếm được: in silence (trong im lặng). Khác với quiet (tính từ): silence là danh từ.",
+      "emoji": "🤫",
+      "isAbstract": true,
+      "topic": "communication",
+      "collocations": [
+        {
+          "text": "in silence",
+          "vi": "trong im lặng"
+        },
+        {
+          "text": "complete silence",
+          "vi": "hoàn toàn im lặng"
+        },
+        {
+          "text": "break the silence",
+          "vi": "phá vỡ sự im lặng"
+        }
+      ],
+      "wordFamily": [
+        "silent (adj)",
+        "silently (adv)",
+        "silence (v)"
+      ],
+      "synonyms": [
+        "quiet"
+      ],
+      "antonyms": [
+        "noise"
+      ],
+      "examples": [
+        {
+          "text": "Silence is golden.",
+          "vi": "Im lặng là vàng.",
+          "source": "tatoeba",
+          "tatoebaId": 762939,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "We sat in complete silence.",
+          "vi": "Cả bọn ngồi im lặng hoàn toàn.",
+          "source": "tatoeba",
+          "tatoebaId": 3029908,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-temperature-n",
+      "meaningVi": "nhiệt độ; sốt (thân nhiệt cao)",
+      "meaningEn": "how hot or cold something is; a fever",
+      "ipa": "/ˈtɛmpərətʃər/",
+      "usageNote": "Hay có 3 âm tiết khi nói: /ˈtɛmprətʃər/. Have a temperature nghĩa là 'bị sốt'. Dùng take someone's temperature để nói 'đo nhiệt độ'.",
+      "emoji": "🌡️",
+      "isAbstract": false,
+      "topic": "nature-weather",
+      "collocations": [
+        {
+          "text": "high temperature",
+          "vi": "nhiệt độ cao"
+        },
+        {
+          "text": "body temperature",
+          "vi": "thân nhiệt"
+        },
+        {
+          "text": "take someone's temperature",
+          "vi": "đo nhiệt độ cho ai"
+        }
+      ],
+      "wordFamily": [],
+      "synonyms": [],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "The temperature has suddenly dropped.",
+          "vi": "Nhiệt độ đột ngột giảm xuống.",
+          "source": "tatoeba",
+          "tatoebaId": 20352,
+          "viSource": "ai"
+        },
+        {
+          "text": "I took her temperature.",
+          "vi": "Mình đã đo nhiệt độ cho cô ấy.",
+          "source": "tatoeba",
+          "tatoebaId": 6029337,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-wise-adj",
+      "meaningVi": "khôn ngoan; sáng suốt",
+      "meaningEn": "having good judgment from experience and knowledge",
+      "ipa": "/waɪz/",
+      "usageNote": "Wise nói về sự sáng suốt nhờ trải nghiệm, khác với smart (thông minh, học nhanh). Hay dùng với người lớn tuổi hoặc quyết định: a wise choice.",
+      "emoji": "🦉",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "wise decision",
+          "vi": "quyết định sáng suốt"
+        },
+        {
+          "text": "wise choice",
+          "vi": "lựa chọn khôn ngoan"
+        },
+        {
+          "text": "a wise man",
+          "vi": "người thông thái"
+        }
+      ],
+      "wordFamily": [
+        "wisdom (n)",
+        "wisely (adv)",
+        "unwise (adj)"
+      ],
+      "synonyms": [
+        "sensible",
+        "smart"
+      ],
+      "antonyms": [
+        "foolish"
+      ],
+      "examples": [
+        {
+          "text": "Old people aren't always wiser than young people.",
+          "vi": "Người già đâu phải lúc nào cũng khôn ngoan hơn người trẻ.",
+          "source": "tatoeba",
+          "tatoebaId": 1426422,
+          "viSource": "ai"
+        },
+        {
+          "text": "That was a wise decision.",
+          "vi": "Đó là một quyết định sáng suốt.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-challenge-n",
+      "meaningVi": "thử thách; sự thách thức",
+      "meaningEn": "something difficult that tests your ability",
+      "ipa": "/ˈtʃælɪndʒ/",
+      "usageNote": "Thường mang nghĩa tích cực: một việc khó nhưng đáng thử. Hay dùng: face a challenge, accept a challenge.",
+      "emoji": "🏔️",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "face a challenge",
+          "vi": "đối mặt với thử thách"
+        },
+        {
+          "text": "accept the challenge",
+          "vi": "nhận lời thử thách"
+        },
+        {
+          "text": "a big challenge",
+          "vi": "một thử thách lớn"
+        }
+      ],
+      "wordFamily": [
+        "challenge (v)",
+        "challenging (adj)"
+      ],
+      "synonyms": [
+        "test"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I need a challenge.",
+          "vi": "Mình cần một thử thách.",
+          "source": "tatoeba",
+          "tatoebaId": 5902934,
+          "viSource": "ai"
+        },
+        {
+          "text": "I accept the challenge.",
+          "vi": "Mình nhận lời thử thách.",
+          "source": "tatoeba",
+          "tatoebaId": 8555505,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-similar-adj",
+      "meaningVi": "giống; tương tự",
+      "meaningEn": "almost the same but not exactly",
+      "ipa": "/ˈsɪmələr/",
+      "usageNote": "Dùng similar to + danh từ (giống với), không nói 'similar with'. Giống nhau: A and B are similar.",
+      "emoji": "👯",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "similar to",
+          "vi": "giống với"
+        },
+        {
+          "text": "very similar",
+          "vi": "rất giống"
+        },
+        {
+          "text": "in a similar way",
+          "vi": "theo cách tương tự"
+        }
+      ],
+      "wordFamily": [
+        "similarity (n)",
+        "similarly (adv)",
+        "dissimilar (adj)"
+      ],
+      "synonyms": [
+        "alike",
+        "like"
+      ],
+      "antonyms": [
+        "different"
+      ],
+      "examples": [
+        {
+          "text": "Karl is very similar to you.",
+          "vi": "Karl rất giống bạn đấy.",
+          "source": "tatoeba",
+          "tatoebaId": 13579514,
+          "viSource": "ai"
+        },
+        {
+          "text": "They're both similar.",
+          "vi": "Hai cái đó giống nhau mà.",
+          "source": "tatoeba",
+          "tatoebaId": 13602971,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-till-prep",
+      "meaningVi": "cho đến; đến tận (khi)",
+      "meaningEn": "up to a certain time; until",
+      "ipa": "/tɪl/",
+      "usageNote": "Till và until nghĩa giống nhau; till thân mật hơn, hay dùng khi nói. Không dùng till ở đầu câu trong văn trang trọng.",
+      "emoji": "⏳",
+      "isAbstract": true,
+      "topic": "function-words",
+      "collocations": [
+        {
+          "text": "till midnight",
+          "vi": "đến nửa đêm"
+        },
+        {
+          "text": "till now",
+          "vi": "cho đến bây giờ"
+        },
+        {
+          "text": "wait till tomorrow",
+          "vi": "đợi đến ngày mai"
+        }
+      ],
+      "wordFamily": [],
+      "synonyms": [
+        "until"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "The bar is open till midnight.",
+          "vi": "Quán bar mở cửa đến nửa đêm.",
+          "source": "tatoeba",
+          "tatoebaId": 11295331,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "Stay at home till noon.",
+          "vi": "Cứ ở nhà đến trưa nhé.",
+          "source": "tatoeba",
+          "tatoebaId": 271627,
+          "viSource": "ai"
+        }
+      ]
+    }
+  ]
+}

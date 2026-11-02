@@ -1,0 +1,977 @@
+{
+  "model": "claude-sonnet-5-5",
+  "createdAt": "2026-11-02T15:48:08.061Z",
+  "usage": {
+    "input": 4408,
+    "output": 8362,
+    "cacheRead": 2265,
+    "cacheWrite": 0
+  },
+  "items": [
+    {
+      "id": "en-including-prep",
+      "meaningVi": "bao gồm; kể cả",
+      "meaningEn": "having something as part of a group or total",
+      "ipa": "/ɪnˈkluːdɪŋ/",
+      "usageNote": "Đứng trước danh từ để nêu ví dụ hoặc phần nằm trong tổng thể. Khác với 'such as' (chỉ nêu ví dụ), 'including' nghĩa là thuộc cả nhóm đó.",
+      "emoji": "➕",
+      "isAbstract": true,
+      "topic": "function-words",
+      "collocations": [
+        {
+          "text": "including tax",
+          "vi": "đã bao gồm thuế"
+        },
+        {
+          "text": "including me",
+          "vi": "kể cả mình"
+        },
+        {
+          "text": "everyone, including the kids",
+          "vi": "mọi người, kể cả bọn trẻ"
+        }
+      ],
+      "wordFamily": [
+        "include (v)",
+        "inclusive (adj)",
+        "inclusion (n)"
+      ],
+      "synonyms": [
+        "counting"
+      ],
+      "antonyms": [
+        "excluding",
+        "except"
+      ],
+      "examples": [
+        {
+          "text": "Mei has been to every US state, including Alaska and Hawaii.",
+          "vi": "Mei đã đi qua tất cả các bang của Mĩ, bao gồm Alaska và Hawaii.",
+          "source": "tatoeba",
+          "tatoebaId": 13249527,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "Everyone came, including my grandparents.",
+          "vi": "Ai cũng đến, kể cả ông bà mình.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-least-adv",
+      "meaningVi": "ít nhất; kém nhất",
+      "meaningEn": "to the smallest degree or amount",
+      "ipa": "/liːst/",
+      "usageNote": "'At least' nghĩa là 'ít nhất cũng', rất hay dùng khi nói. 'The least + adj' dùng để so sánh nhất theo hướng kém nhất, ví dụ 'the least expensive'.",
+      "emoji": "🔽",
+      "isAbstract": true,
+      "topic": "function-words",
+      "collocations": [
+        {
+          "text": "at least",
+          "vi": "ít nhất"
+        },
+        {
+          "text": "least of all",
+          "vi": "nhất là không"
+        },
+        {
+          "text": "the least expensive",
+          "vi": "rẻ nhất"
+        }
+      ],
+      "wordFamily": [],
+      "synonyms": [],
+      "antonyms": [
+        "most"
+      ],
+      "examples": [
+        {
+          "text": "At least tell me where you're going.",
+          "vi": "Ít nhất bạn cũng phải cho mình biết bạn định đi đâu chứ.",
+          "source": "tatoeba",
+          "tatoebaId": 3202319,
+          "viSource": "ai"
+        },
+        {
+          "text": "Can I at least hug you?",
+          "vi": "Ít nhất thì anh ôm em được không?",
+          "source": "tatoeba",
+          "tatoebaId": 3858685,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-marked-adj",
+      "meaningVi": "rõ rệt; đáng kể",
+      "meaningEn": "clearly noticeable",
+      "ipa": "/mɑːrkt/",
+      "usageNote": "Hay đi với danh từ như 'difference', 'improvement', 'change'. Mang tính trang trọng, thường gặp trong văn viết hơn là nói hằng ngày.",
+      "emoji": "📈",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "a marked difference",
+          "vi": "sự khác biệt rõ rệt"
+        },
+        {
+          "text": "a marked improvement",
+          "vi": "sự tiến bộ rõ rệt"
+        },
+        {
+          "text": "a marked change",
+          "vi": "thay đổi đáng kể"
+        }
+      ],
+      "wordFamily": [
+        "mark (v)",
+        "markedly (adv)"
+      ],
+      "synonyms": [
+        "noticeable",
+        "clear"
+      ],
+      "antonyms": [
+        "slight"
+      ],
+      "examples": [
+        {
+          "text": "There's a marked difference between the two phones.",
+          "vi": "Hai cái điện thoại này khác nhau rõ rệt đấy.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "Your English shows a marked improvement.",
+          "vi": "Tiếng Anh của bạn tiến bộ rõ rệt đấy.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-outer-adj",
+      "meaningVi": "bên ngoài; ngoài cùng",
+      "meaningEn": "on the outside; farthest from the center",
+      "ipa": "/ˈaʊtər/",
+      "usageNote": "Chỉ đứng trước danh từ, không nói 'The wall is outer'. Trái nghĩa là 'inner'.",
+      "emoji": "🔲",
+      "isAbstract": false,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "outer space",
+          "vi": "không gian vũ trụ"
+        },
+        {
+          "text": "outer layer",
+          "vi": "lớp ngoài"
+        },
+        {
+          "text": "outer wall",
+          "vi": "bức tường ngoài"
+        }
+      ],
+      "wordFamily": [
+        "outside (n)",
+        "outermost (adj)"
+      ],
+      "synonyms": [
+        "outside",
+        "external"
+      ],
+      "antonyms": [
+        "inner",
+        "inside"
+      ],
+      "examples": [
+        {
+          "text": "How do you find food in outer space?",
+          "vi": "Làm sao để tìm được thức ăn ngoài không gian vũ trụ?",
+          "source": "tatoeba",
+          "tatoebaId": 1466,
+          "viSource": "ai"
+        },
+        {
+          "text": "Peel off the outer layer of the onion.",
+          "vi": "Bóc lớp ngoài của củ hành đi.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-packing-n",
+      "meaningVi": "việc đóng gói; việc soạn đồ",
+      "meaningEn": "the act of putting things into bags or boxes",
+      "ipa": "/ˈpækɪŋ/",
+      "usageNote": "Hay dùng khi chuẩn bị đi du lịch hoặc chuyển nhà: 'do the packing' là soạn đồ. Đừng nhầm với 'package' (gói hàng).",
+      "emoji": "🧳",
+      "isAbstract": false,
+      "topic": "travel-transport",
+      "collocations": [
+        {
+          "text": "do the packing",
+          "vi": "soạn đồ, đóng đồ"
+        },
+        {
+          "text": "packing list",
+          "vi": "danh sách đồ cần mang"
+        },
+        {
+          "text": "packing tape",
+          "vi": "băng keo đóng gói"
+        }
+      ],
+      "wordFamily": [
+        "pack (v)",
+        "package (n)",
+        "packed (adj)"
+      ],
+      "synonyms": [],
+      "antonyms": [
+        "unpacking"
+      ],
+      "examples": [
+        {
+          "text": "I hate packing before a long trip.",
+          "vi": "Mình ghét soạn đồ trước mỗi chuyến đi xa.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "Packing took us the whole afternoon.",
+          "vi": "Việc đóng đồ mất cả buổi chiều của tụi mình.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-paid-adj",
+      "meaningVi": "được trả lương; có trả tiền",
+      "meaningEn": "receiving money for work, or already paid for",
+      "ipa": "/peɪd/",
+      "usageNote": "Làm tính từ, 'paid' đi với danh từ: 'paid leave' là nghỉ phép có lương. Trái nghĩa là 'unpaid'.",
+      "emoji": "💵",
+      "isAbstract": false,
+      "topic": "work",
+      "collocations": [
+        {
+          "text": "paid leave",
+          "vi": "nghỉ phép có lương"
+        },
+        {
+          "text": "well paid",
+          "vi": "lương cao"
+        },
+        {
+          "text": "paid job",
+          "vi": "công việc có lương"
+        }
+      ],
+      "wordFamily": [
+        "pay (v)",
+        "payment (n)",
+        "unpaid (adj)"
+      ],
+      "synonyms": [],
+      "antonyms": [
+        "unpaid"
+      ],
+      "examples": [
+        {
+          "text": "Is this a paid internship?",
+          "vi": "Đây là thực tập có lương không ạ?",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "She's very well paid for her job.",
+          "vi": "Cô ấy được trả lương rất cao cho công việc đó.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-parking-n",
+      "meaningVi": "việc đỗ xe; chỗ đỗ xe",
+      "meaningEn": "the act of leaving a vehicle somewhere; space for it",
+      "ipa": "/ˈpɑːrkɪŋ/",
+      "usageNote": "Là danh từ không đếm được: nói 'There is no parking here', không nói 'a parking'. Chỗ đỗ xe cụ thể là 'parking space'.",
+      "emoji": "🅿️",
+      "isAbstract": false,
+      "topic": "travel-transport",
+      "collocations": [
+        {
+          "text": "parking lot",
+          "vi": "bãi đỗ xe"
+        },
+        {
+          "text": "parking space",
+          "vi": "chỗ đỗ xe"
+        },
+        {
+          "text": "parking ticket",
+          "vi": "vé phạt đỗ xe"
+        }
+      ],
+      "wordFamily": [
+        "park (v)",
+        "park (n)"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "The parking lot is empty.",
+          "vi": "Bãi đỗ xe còn trống.",
+          "source": "tatoeba",
+          "tatoebaId": 1699321,
+          "viSource": "ai"
+        },
+        {
+          "text": "Is there any parking near here?",
+          "vi": "Gần đây có chỗ đỗ xe không ạ?",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-prepared-adj",
+      "meaningVi": "sẵn sàng; đã chuẩn bị",
+      "meaningEn": "ready for something",
+      "ipa": "/prɪˈperd/",
+      "usageNote": "Thường dùng 'be prepared for + danh từ' hoặc 'be prepared to + động từ' (sẵn sàng làm gì). 'Well prepared' là chuẩn bị kỹ.",
+      "emoji": "✅",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "well prepared",
+          "vi": "chuẩn bị kỹ"
+        },
+        {
+          "text": "be prepared for",
+          "vi": "sẵn sàng cho"
+        },
+        {
+          "text": "be prepared to",
+          "vi": "sẵn lòng làm"
+        }
+      ],
+      "wordFamily": [
+        "prepare (v)",
+        "preparation (n)",
+        "unprepared (adj)"
+      ],
+      "synonyms": [
+        "ready"
+      ],
+      "antonyms": [
+        "unprepared"
+      ],
+      "examples": [
+        {
+          "text": "Tom was well prepared for the exam.",
+          "vi": "Tom đã chuẩn bị rất kỹ cho kỳ thi.",
+          "source": "tatoeba",
+          "tatoebaId": 1023925,
+          "viSource": "ai"
+        },
+        {
+          "text": "We must always be prepared for the worst.",
+          "vi": "Lúc nào mình cũng phải sẵn sàng cho tình huống xấu nhất.",
+          "source": "tatoeba",
+          "tatoebaId": 22900,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-provided-conj",
+      "meaningVi": "với điều kiện là; miễn là",
+      "meaningEn": "only if; on the condition that",
+      "ipa": "/prəˈvaɪdɪd/",
+      "usageNote": "Thường đi với 'that': 'provided (that)'. Gần nghĩa với 'as long as', nhưng trang trọng hơn.",
+      "emoji": "🤝",
+      "isAbstract": true,
+      "topic": "function-words",
+      "collocations": [
+        {
+          "text": "provided that",
+          "vi": "với điều kiện là"
+        },
+        {
+          "text": "provided you agree",
+          "vi": "miễn là bạn đồng ý"
+        }
+      ],
+      "wordFamily": [
+        "provide (v)",
+        "provision (n)",
+        "providing (conj)"
+      ],
+      "synonyms": [
+        "as long as",
+        "providing"
+      ],
+      "antonyms": [
+        "unless"
+      ],
+      "examples": [
+        {
+          "text": "I will accept the work, provided that you help me.",
+          "vi": "Mình sẽ nhận việc này, với điều kiện là bạn giúp mình.",
+          "source": "tatoeba",
+          "tatoebaId": 71404,
+          "viSource": "ai"
+        },
+        {
+          "text": "You can go out, provided you finish your homework.",
+          "vi": "Con được đi chơi, miễn là làm xong bài tập.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-recycled-adj",
+      "meaningVi": "được tái chế",
+      "meaningEn": "made from materials that have been used before",
+      "ipa": "/riːˈsaɪkəld/",
+      "usageNote": "Đứng trước danh từ: 'recycled paper' là giấy tái chế. Đừng nhầm với 'recyclable' (có thể tái chế).",
+      "emoji": "♻️",
+      "isAbstract": false,
+      "topic": "nature-weather",
+      "collocations": [
+        {
+          "text": "recycled paper",
+          "vi": "giấy tái chế"
+        },
+        {
+          "text": "recycled plastic",
+          "vi": "nhựa tái chế"
+        },
+        {
+          "text": "made from recycled materials",
+          "vi": "làm từ vật liệu tái chế"
+        }
+      ],
+      "wordFamily": [
+        "recycle (v)",
+        "recycling (n)",
+        "recyclable (adj)"
+      ],
+      "synonyms": [],
+      "antonyms": [
+        "new"
+      ],
+      "examples": [
+        {
+          "text": "This bag is made from recycled plastic.",
+          "vi": "Cái túi này làm từ nhựa tái chế đó.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "We only buy recycled paper.",
+          "vi": "Nhà mình chỉ mua giấy tái chế thôi.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-recycling-n",
+      "meaningVi": "việc tái chế; đồ tái chế",
+      "meaningEn": "the process of reusing waste materials",
+      "ipa": "/riːˈsaɪklɪŋ/",
+      "usageNote": "Danh từ không đếm được. 'Recycling bin' là thùng rác tái chế.",
+      "emoji": "♻️",
+      "isAbstract": false,
+      "topic": "nature-weather",
+      "collocations": [
+        {
+          "text": "recycling bin",
+          "vi": "thùng rác tái chế"
+        },
+        {
+          "text": "paper recycling",
+          "vi": "tái chế giấy"
+        },
+        {
+          "text": "recycling center",
+          "vi": "trung tâm tái chế"
+        }
+      ],
+      "wordFamily": [
+        "recycle (v)",
+        "recycled (adj)",
+        "recyclable (adj)"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Don't forget to put out the recycling.",
+          "vi": "Đừng quên mang đồ tái chế ra ngoài nhé.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "Recycling helps protect the environment.",
+          "vi": "Tái chế giúp bảo vệ môi trường.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-relaxing-adj",
+      "meaningVi": "thư giãn; dễ chịu",
+      "meaningEn": "making you feel calm and rested",
+      "ipa": "/rɪˈlæksɪŋ/",
+      "usageNote": "'Relaxing' tả thứ làm bạn thư giãn, còn 'relaxed' tả cảm giác của bạn: 'a relaxing bath', 'I feel relaxed'.",
+      "emoji": "😌",
+      "isAbstract": true,
+      "topic": "emotions",
+      "collocations": [
+        {
+          "text": "relaxing weekend",
+          "vi": "cuối tuần thư giãn"
+        },
+        {
+          "text": "relaxing music",
+          "vi": "nhạc thư giãn"
+        },
+        {
+          "text": "a relaxing bath",
+          "vi": "tắm thư giãn"
+        }
+      ],
+      "wordFamily": [
+        "relax (v)",
+        "relaxed (adj)",
+        "relaxation (n)"
+      ],
+      "synonyms": [
+        "calming",
+        "restful"
+      ],
+      "antonyms": [
+        "stressful"
+      ],
+      "examples": [
+        {
+          "text": "A hot bath is so relaxing after work.",
+          "vi": "Tắm nước nóng sau giờ làm thư giãn lắm.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "We had a nice, relaxing weekend at the beach.",
+          "vi": "Tụi mình có một cuối tuần thư giãn ở biển.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-satisfied-adj",
+      "meaningVi": "hài lòng; thỏa mãn",
+      "meaningEn": "pleased because you have what you wanted",
+      "ipa": "/ˈsætɪsfaɪd/",
+      "usageNote": "Dùng 'satisfied with + danh từ' (không dùng 'satisfied about'). Nói về cảm giác của người; vật gây ra cảm giác là 'satisfying'.",
+      "emoji": "😊",
+      "isAbstract": true,
+      "topic": "emotions",
+      "collocations": [
+        {
+          "text": "satisfied with",
+          "vi": "hài lòng với"
+        },
+        {
+          "text": "a satisfied customer",
+          "vi": "khách hàng hài lòng"
+        },
+        {
+          "text": "feel satisfied",
+          "vi": "cảm thấy hài lòng"
+        }
+      ],
+      "wordFamily": [
+        "satisfy (v)",
+        "satisfaction (n)",
+        "satisfying (adj)"
+      ],
+      "synonyms": [
+        "pleased",
+        "content"
+      ],
+      "antonyms": [
+        "dissatisfied"
+      ],
+      "examples": [
+        {
+          "text": "Are you satisfied with your job?",
+          "vi": "Bạn có hài lòng với công việc của mình không?",
+          "source": "tatoeba",
+          "tatoebaId": 70314,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "We ate until we were satisfied.",
+          "vi": "Tụi mình ăn đến khi no nê mới thôi.",
+          "source": "tatoeba",
+          "tatoebaId": 954462,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-sports-adj",
+      "meaningVi": "thuộc thể thao",
+      "meaningEn": "related to sports",
+      "ipa": "/spɔːrts/",
+      "usageNote": "Dùng như tính từ đứng trước danh từ: 'sports car', 'sports shoes'. Chú ý có chữ 's' dù là tính từ.",
+      "emoji": "⚽",
+      "isAbstract": false,
+      "topic": "sports-hobbies",
+      "collocations": [
+        {
+          "text": "sports car",
+          "vi": "xe thể thao"
+        },
+        {
+          "text": "sports shoes",
+          "vi": "giày thể thao"
+        },
+        {
+          "text": "sports center",
+          "vi": "trung tâm thể thao"
+        }
+      ],
+      "wordFamily": [
+        "sport (n)",
+        "sporty (adj)"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I need new sports shoes for running.",
+          "vi": "Mình cần đôi giày thể thao mới để chạy bộ.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "He bought a red sports car.",
+          "vi": "Anh ấy mua một chiếc xe thể thao màu đỏ.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-terrified-adj",
+      "meaningVi": "rất sợ hãi; khiếp sợ",
+      "meaningEn": "extremely frightened",
+      "ipa": "/ˈterɪfaɪd/",
+      "usageNote": "Mạnh hơn 'scared' hay 'afraid'. Dùng 'terrified of + danh từ/V-ing'.",
+      "emoji": "😱",
+      "isAbstract": true,
+      "topic": "emotions",
+      "collocations": [
+        {
+          "text": "terrified of",
+          "vi": "khiếp sợ cái gì"
+        },
+        {
+          "text": "absolutely terrified",
+          "vi": "cực kỳ sợ"
+        },
+        {
+          "text": "look terrified",
+          "vi": "trông rất hoảng sợ"
+        }
+      ],
+      "wordFamily": [
+        "terrify (v)",
+        "terror (n)",
+        "terrifying (adj)"
+      ],
+      "synonyms": [
+        "scared",
+        "frightened"
+      ],
+      "antonyms": [
+        "fearless"
+      ],
+      "examples": [
+        {
+          "text": "I'm terrified of spiders.",
+          "vi": "Mình sợ nhện kinh khủng.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "She was terrified before her first flight.",
+          "vi": "Cô ấy run lắm trước chuyến bay đầu tiên.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-turning-n",
+      "meaningVi": "chỗ rẽ; ngã rẽ",
+      "meaningEn": "a place where a road goes off to the side",
+      "ipa": "/ˈtɜːrnɪŋ/",
+      "usageNote": "Khi chỉ đường hay dùng 'take the first turning on the left' (rẽ ở ngã rẽ đầu tiên bên trái). Tiếng Anh Mỹ thường dùng 'turn'.",
+      "emoji": "↪️",
+      "isAbstract": false,
+      "topic": "travel-transport",
+      "collocations": [
+        {
+          "text": "take the second turning",
+          "vi": "rẽ ở ngã rẽ thứ hai"
+        },
+        {
+          "text": "wrong turning",
+          "vi": "rẽ nhầm đường"
+        },
+        {
+          "text": "turning point",
+          "vi": "bước ngoặt"
+        }
+      ],
+      "wordFamily": [
+        "turn (v)",
+        "turn (n)"
+      ],
+      "synonyms": [
+        "turn"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Take the second turning on the left.",
+          "vi": "Bạn rẽ trái ở ngã rẽ thứ hai nhé.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "I think we took a wrong turning.",
+          "vi": "Chắc mình rẽ nhầm đường rồi.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-working-adj",
+      "meaningVi": "đang làm việc; đi làm",
+      "meaningEn": "having a job; doing work",
+      "ipa": "/ˈwɜːrkɪŋ/",
+      "usageNote": "Làm tính từ thường đứng trước danh từ: 'working mother' (mẹ đi làm), 'working day' (ngày làm việc), 'working hours' (giờ làm việc).",
+      "emoji": "👷",
+      "isAbstract": false,
+      "topic": "work",
+      "collocations": [
+        {
+          "text": "working hours",
+          "vi": "giờ làm việc"
+        },
+        {
+          "text": "working day",
+          "vi": "ngày làm việc"
+        },
+        {
+          "text": "working mother",
+          "vi": "người mẹ đi làm"
+        }
+      ],
+      "wordFamily": [
+        "work (v)",
+        "work (n)",
+        "worker (n)"
+      ],
+      "synonyms": [
+        "employed"
+      ],
+      "antonyms": [
+        "unemployed"
+      ],
+      "examples": [
+        {
+          "text": "My working hours are from nine to five.",
+          "vi": "Giờ làm việc của mình từ chín giờ đến năm giờ.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "She's a working mother of two.",
+          "vi": "Chị ấy là mẹ của hai đứa nhỏ và vẫn đi làm.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-worn-adj",
+      "meaningVi": "cũ mòn; sờn; mệt mỏi",
+      "meaningEn": "damaged by long use; very tired",
+      "ipa": "/wɔːrn/",
+      "usageNote": "Thường nói 'worn out' khi đồ vật cũ hỏng hoặc người kiệt sức. Đừng nhầm với 'worn' là quá khứ phân từ của 'wear'.",
+      "emoji": "👟",
+      "isAbstract": false,
+      "topic": "shopping-money",
+      "collocations": [
+        {
+          "text": "worn out",
+          "vi": "mòn, hỏng; kiệt sức"
+        },
+        {
+          "text": "worn shoes",
+          "vi": "giày sờn"
+        },
+        {
+          "text": "look worn",
+          "vi": "trông cũ, xuống cấp"
+        }
+      ],
+      "wordFamily": [
+        "wear (v)",
+        "wear (n)"
+      ],
+      "synonyms": [
+        "old",
+        "used"
+      ],
+      "antonyms": [
+        "new"
+      ],
+      "examples": [
+        {
+          "text": "The shoes are worn out.",
+          "vi": "Đôi giày đã sờn cũ rồi.",
+          "source": "tatoeba",
+          "tatoebaId": 18118,
+          "viSource": "ai"
+        },
+        {
+          "text": "She felt quite worn out after arguing with friends.",
+          "vi": "Cô ấy thấy mệt lử sau khi cãi nhau với bạn.",
+          "source": "tatoeba",
+          "tatoebaId": 317276,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-worst-n",
+      "meaningVi": "điều tồi tệ nhất; cái tệ nhất",
+      "meaningEn": "the most bad or unpleasant thing or part",
+      "ipa": "/wɜːrst/",
+      "usageNote": "Dùng 'the worst' như danh từ: 'prepare for the worst' (chuẩn bị tinh thần cho điều xấu nhất), 'the worst is over' (qua cơn tệ nhất rồi).",
+      "emoji": "😖",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "prepare for the worst",
+          "vi": "chuẩn bị cho điều tệ nhất"
+        },
+        {
+          "text": "fear the worst",
+          "vi": "lo điều tồi tệ nhất"
+        },
+        {
+          "text": "the worst is over",
+          "vi": "qua cơn tệ nhất rồi"
+        }
+      ],
+      "wordFamily": [
+        "bad (adj)",
+        "worse (adj)",
+        "worst (adj)"
+      ],
+      "synonyms": [],
+      "antonyms": [
+        "best"
+      ],
+      "examples": [
+        {
+          "text": "You should prepare for the worst.",
+          "vi": "Bạn nên chuẩn bị tinh thần cho tình huống xấu nhất.",
+          "source": "tatoeba",
+          "tatoebaId": 719281,
+          "viSource": "ai"
+        },
+        {
+          "text": "It is the worst when no one dares to object.",
+          "vi": "Tệ nhất là không ai dám phản đối.",
+          "source": "tatoeba",
+          "tatoebaId": 13911444,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-written-adj",
+      "meaningVi": "bằng văn bản; được viết ra",
+      "meaningEn": "put down on paper or in a document",
+      "ipa": "/ˈrɪtn/",
+      "usageNote": "Đứng trước danh từ: 'written test' (bài thi viết), 'written permission' (giấy phép bằng văn bản). Trái nghĩa là 'spoken' hoặc 'oral'.",
+      "emoji": "📝",
+      "isAbstract": false,
+      "topic": "communication",
+      "collocations": [
+        {
+          "text": "written test",
+          "vi": "bài thi viết"
+        },
+        {
+          "text": "written permission",
+          "vi": "sự cho phép bằng văn bản"
+        },
+        {
+          "text": "written in English",
+          "vi": "viết bằng tiếng Anh"
+        }
+      ],
+      "wordFamily": [
+        "write (v)",
+        "writer (n)",
+        "writing (n)"
+      ],
+      "synonyms": [],
+      "antonyms": [
+        "spoken",
+        "oral"
+      ],
+      "examples": [
+        {
+          "text": "I bought a newspaper written in English.",
+          "vi": "Mình mua một tờ báo viết bằng tiếng Anh.",
+          "source": "tatoeba",
+          "tatoebaId": 256199,
+          "viSource": "ai"
+        },
+        {
+          "text": "You need written permission to enter.",
+          "vi": "Bạn cần có giấy cho phép bằng văn bản mới được vào.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    }
+  ]
+}

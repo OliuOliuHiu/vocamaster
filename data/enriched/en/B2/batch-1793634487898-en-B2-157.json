@@ -1,0 +1,1238 @@
+{
+  "model": "claude-sonnet-5-5",
+  "createdAt": "2026-11-02T15:48:07.898Z",
+  "usage": {
+    "input": 4751,
+    "output": 10495,
+    "cacheRead": 2265,
+    "cacheWrite": 0
+  },
+  "items": [
+    {
+      "id": "en-optimistic-adj",
+      "meaningVi": "lạc quan",
+      "meaningEn": "expecting good things to happen; hopeful about the future",
+      "ipa": "/ˌɑːptəˈmɪstɪk/",
+      "usageNote": "Dùng với 'about/of' + danh từ: optimistic about the future. Trái nghĩa là pessimistic (bi quan).",
+      "emoji": "😊",
+      "isAbstract": true,
+      "topic": "emotions",
+      "collocations": [
+        {
+          "text": "optimistic about the future",
+          "vi": "lạc quan về tương lai"
+        },
+        {
+          "text": "cautiously optimistic",
+          "vi": "lạc quan một cách thận trọng"
+        },
+        {
+          "text": "an optimistic person",
+          "vi": "một người lạc quan"
+        }
+      ],
+      "wordFamily": [
+        "optimism (n)",
+        "optimist (n)",
+        "optimistically (adv)"
+      ],
+      "synonyms": [
+        "hopeful",
+        "positive"
+      ],
+      "antonyms": [
+        "pessimistic"
+      ],
+      "examples": [
+        {
+          "text": "We're cautiously optimistic about the outcome.",
+          "vi": "Bọn mình lạc quan một cách thận trọng về kết quả.",
+          "source": "tatoeba",
+          "tatoebaId": 11782422,
+          "viSource": "ai"
+        },
+        {
+          "text": "She's always optimistic, even when things go wrong.",
+          "vi": "Cô ấy lúc nào cũng lạc quan, kể cả khi mọi thứ không suôn sẻ.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-starve-v",
+      "meaningVi": "chết đói; bị bỏ đói; (nói thân mật) đói meo",
+      "meaningEn": "to suffer or die from not having enough food",
+      "ipa": "/stɑːrv/",
+      "usageNote": "Trong hội thoại, 'I'm starving' nghĩa là 'đói lắm rồi', không phải đói thật sự. Nghĩa nghiêm túc là chết đói.",
+      "emoji": "🍽️",
+      "isAbstract": false,
+      "topic": "food-drink",
+      "collocations": [
+        {
+          "text": "I'm starving",
+          "vi": "mình đói chết đi được"
+        },
+        {
+          "text": "starve to death",
+          "vi": "chết đói"
+        },
+        {
+          "text": "starve yourself",
+          "vi": "nhịn đói"
+        }
+      ],
+      "wordFamily": [
+        "starvation (n)",
+        "starving (adj)",
+        "starved (adj)"
+      ],
+      "synonyms": [
+        "be famished"
+      ],
+      "antonyms": [
+        "feed"
+      ],
+      "examples": [
+        {
+          "text": "Let's eat now. I'm starving.",
+          "vi": "Ăn thôi nào. Mình đói chết đi được.",
+          "source": "tatoeba",
+          "tatoebaId": 1051877,
+          "viSource": "ai"
+        },
+        {
+          "text": "I would rather starve than steal.",
+          "vi": "Tôi thà nhịn đói còn hơn đi ăn cắp.",
+          "source": "tatoeba",
+          "tatoebaId": 279851,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-particular-adj",
+      "meaningVi": "cụ thể, nhất định; đặc biệt; kén chọn",
+      "meaningEn": "specific, single; special; fussy about details",
+      "ipa": "/pərˈtɪkjələr/",
+      "usageNote": "'in particular' nghĩa là 'đặc biệt là'. Nói 'He's particular about food' là người kén ăn, khó tính.",
+      "emoji": "🎯",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "in particular",
+          "vi": "đặc biệt là"
+        },
+        {
+          "text": "a particular reason",
+          "vi": "một lý do cụ thể"
+        },
+        {
+          "text": "particular about",
+          "vi": "kỹ tính về"
+        }
+      ],
+      "wordFamily": [
+        "particularly (adv)",
+        "particulars (n)"
+      ],
+      "synonyms": [
+        "specific",
+        "special"
+      ],
+      "antonyms": [
+        "general"
+      ],
+      "examples": [
+        {
+          "text": "Are these books in any particular order?",
+          "vi": "Mấy quyển sách này có xếp theo thứ tự nào không?",
+          "source": "tatoeba",
+          "tatoebaId": 11395610,
+          "viSource": "ai"
+        },
+        {
+          "text": "My mom is very particular about how I clean.",
+          "vi": "Mẹ mình rất khó tính về cách mình dọn dẹp.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-stab-v",
+      "meaningVi": "đâm (bằng dao); đâm lén",
+      "meaningEn": "to push a sharp object into someone or something",
+      "ipa": "/stæb/",
+      "usageNote": "'stab someone in the back' nghĩa bóng là phản bội, đâm sau lưng. Nghĩa đen liên quan bạo lực nên dùng cẩn thận.",
+      "emoji": "🔪",
+      "isAbstract": false,
+      "topic": "society",
+      "collocations": [
+        {
+          "text": "stab someone in the back",
+          "vi": "đâm sau lưng ai"
+        },
+        {
+          "text": "stab with a fork",
+          "vi": "xiên bằng nĩa"
+        },
+        {
+          "text": "stabbing pain",
+          "vi": "cơn đau nhói"
+        }
+      ],
+      "wordFamily": [
+        "stabbing (n/adj)",
+        "stab (n)"
+      ],
+      "synonyms": [
+        "pierce"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Be careful or he'll stab you in the back.",
+          "vi": "Cẩn thận không anh ta lại đâm sau lưng bạn đấy.",
+          "source": "tatoeba",
+          "tatoebaId": 3839368,
+          "viSource": "ai"
+        },
+        {
+          "text": "I tried to stab the potato with my fork.",
+          "vi": "Mình cố xiên củ khoai tây bằng cái nĩa.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-medication-n",
+      "meaningVi": "thuốc; việc dùng thuốc",
+      "meaningEn": "medicine taken to treat or prevent an illness",
+      "ipa": "/ˌmedɪˈkeɪʃən/",
+      "usageNote": "Không đếm được, trang trọng hơn 'medicine'. Nói 'take medication' chứ không dùng 'eat'.",
+      "emoji": "💊",
+      "isAbstract": false,
+      "topic": "body-health",
+      "collocations": [
+        {
+          "text": "take medication",
+          "vi": "uống thuốc"
+        },
+        {
+          "text": "prescription medication",
+          "vi": "thuốc kê đơn"
+        },
+        {
+          "text": "be on medication",
+          "vi": "đang dùng thuốc"
+        }
+      ],
+      "wordFamily": [
+        "medicate (v)",
+        "medical (adj)",
+        "medicine (n)"
+      ],
+      "synonyms": [
+        "medicine",
+        "drug"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Did you take your medication this morning?",
+          "vi": "Sáng nay bạn uống thuốc chưa?",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "I'm on medication for my allergies.",
+          "vi": "Mình đang uống thuốc trị dị ứng.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-tattoo-n",
+      "meaningVi": "hình xăm",
+      "meaningEn": "a picture or design marked permanently on the skin",
+      "ipa": "/tæˈtuː/",
+      "usageNote": "Nói 'get a tattoo' là đi xăm. Danh từ đếm được, cũng là động từ (tattoo).",
+      "emoji": "🐉",
+      "isAbstract": false,
+      "topic": "body-health",
+      "collocations": [
+        {
+          "text": "get a tattoo",
+          "vi": "xăm hình"
+        },
+        {
+          "text": "a tattoo on my arm",
+          "vi": "hình xăm trên tay"
+        },
+        {
+          "text": "tattoo artist",
+          "vi": "thợ xăm"
+        }
+      ],
+      "wordFamily": [
+        "tattooed (adj)",
+        "tattoo (v)"
+      ],
+      "synonyms": [
+        "ink"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I want to get a small tattoo on my wrist.",
+          "vi": "Mình muốn xăm một hình nhỏ trên cổ tay.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "Does your tattoo hurt?",
+          "vi": "Hình xăm của bạn có đau không?",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-unlock-v",
+      "meaningVi": "mở khóa; mở (tính năng, nhân vật)",
+      "meaningEn": "to open a lock; to make something available",
+      "ipa": "/ʌnˈlɑːk/",
+      "usageNote": "Trái nghĩa là lock. Trong game và điện thoại, 'unlock' cũng là mở khóa tính năng hay màn hình.",
+      "emoji": "🔓",
+      "isAbstract": false,
+      "topic": "home",
+      "collocations": [
+        {
+          "text": "unlock the door",
+          "vi": "mở khóa cửa"
+        },
+        {
+          "text": "unlock your phone",
+          "vi": "mở khóa điện thoại"
+        },
+        {
+          "text": "unlock a feature",
+          "vi": "mở khóa tính năng"
+        }
+      ],
+      "wordFamily": [
+        "unlocked (adj)",
+        "lock (v/n)"
+      ],
+      "synonyms": [
+        "open"
+      ],
+      "antonyms": [
+        "lock"
+      ],
+      "examples": [
+        {
+          "text": "Unlock the doors.",
+          "vi": "Mở khóa cửa đi.",
+          "source": "tatoeba",
+          "tatoebaId": 8977776,
+          "viSource": "ai"
+        },
+        {
+          "text": "I can't unlock my phone. I forgot the code.",
+          "vi": "Mình không mở khóa được điện thoại. Mình quên mật mã rồi.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-snore-v",
+      "meaningVi": "ngáy",
+      "meaningEn": "to breathe noisily through the nose and mouth while sleeping",
+      "ipa": "/snɔːr/",
+      "usageNote": "Dùng cho tiếng ngáy khi ngủ. Danh từ cũng là snore; người hay ngáy gọi là snorer.",
+      "emoji": "😴",
+      "isAbstract": false,
+      "topic": "body-health",
+      "collocations": [
+        {
+          "text": "snore loudly",
+          "vi": "ngáy to"
+        },
+        {
+          "text": "snore all night",
+          "vi": "ngáy cả đêm"
+        },
+        {
+          "text": "Do you snore?",
+          "vi": "bạn có ngáy không?"
+        }
+      ],
+      "wordFamily": [
+        "snore (n)",
+        "snorer (n)",
+        "snoring (n)"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Do I snore?",
+          "vi": "Mình có ngáy không?",
+          "source": "tatoeba",
+          "tatoebaId": 10370364,
+          "viSource": "ai"
+        },
+        {
+          "text": "He snored loudly during his sleep.",
+          "vi": "Anh ấy ngáy to lúc ngủ.",
+          "source": "tatoeba",
+          "tatoebaId": 1555006,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-cast-v",
+      "meaningVi": "ném, quăng; chọn vai (diễn viên); đổ (lỗi, bóng)",
+      "meaningEn": "to throw; to choose actors for roles; to direct onto something",
+      "ipa": "/kæst/",
+      "usageNote": "Động từ bất quy tắc: cast – cast – cast. Hay gặp trong 'cast a vote' (bỏ phiếu), 'cast doubt' (gieo nghi ngờ).",
+      "emoji": "🎭",
+      "isAbstract": false,
+      "topic": "arts-media",
+      "collocations": [
+        {
+          "text": "cast a vote",
+          "vi": "bỏ phiếu"
+        },
+        {
+          "text": "cast doubt on",
+          "vi": "làm dấy lên nghi ngờ về"
+        },
+        {
+          "text": "cast a shadow",
+          "vi": "đổ bóng"
+        },
+        {
+          "text": "be cast as",
+          "vi": "được chọn vào vai"
+        }
+      ],
+      "wordFamily": [
+        "cast (n)",
+        "casting (n)",
+        "outcast (n)"
+      ],
+      "synonyms": [
+        "throw",
+        "toss"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "He cast a stone into the pond.",
+          "vi": "Anh ấy ném một hòn đá xuống ao.",
+          "source": "tatoeba",
+          "tatoebaId": 291164,
+          "viSource": "ai"
+        },
+        {
+          "text": "She was cast as the main character in the film.",
+          "vi": "Cô ấy được chọn đóng nhân vật chính trong phim.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-dumb-adj",
+      "meaningVi": "ngu ngốc; câm (cũ, không nên dùng)",
+      "meaningEn": "stupid; foolish",
+      "ipa": "/dʌm/",
+      "usageNote": "Nghĩa 'ngu' khá thân mật và hơi thô, tránh nói trực tiếp với người khác. Nghĩa 'câm' bị coi là xúc phạm, không nên dùng.",
+      "emoji": "🤪",
+      "isAbstract": true,
+      "topic": "communication",
+      "collocations": [
+        {
+          "text": "a dumb question",
+          "vi": "câu hỏi ngớ ngẩn"
+        },
+        {
+          "text": "a dumb idea",
+          "vi": "ý tưởng ngu ngốc"
+        },
+        {
+          "text": "dumb mistake",
+          "vi": "lỗi ngớ ngẩn"
+        }
+      ],
+      "wordFamily": [
+        "dumbly (adv)",
+        "dumbness (n)"
+      ],
+      "synonyms": [
+        "stupid",
+        "silly"
+      ],
+      "antonyms": [
+        "smart"
+      ],
+      "examples": [
+        {
+          "text": "Tom hates dumb questions.",
+          "vi": "Tom ghét mấy câu hỏi ngớ ngẩn.",
+          "source": "tatoeba",
+          "tatoebaId": 13724176,
+          "viSource": "ai"
+        },
+        {
+          "text": "That was a dumb mistake. I should've checked.",
+          "vi": "Lỗi ngớ ngẩn thật. Lẽ ra mình phải kiểm tra lại.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-throat-n",
+      "meaningVi": "cổ họng, họng",
+      "meaningEn": "the passage inside the neck leading from the mouth",
+      "ipa": "/θroʊt/",
+      "usageNote": "'sore throat' là đau họng. 'clear your throat' là hắng giọng. Đừng nhầm với 'neck' (cổ bên ngoài).",
+      "emoji": "🗣️",
+      "isAbstract": false,
+      "topic": "body-health",
+      "collocations": [
+        {
+          "text": "sore throat",
+          "vi": "đau họng"
+        },
+        {
+          "text": "clear your throat",
+          "vi": "hắng giọng"
+        },
+        {
+          "text": "throat infection",
+          "vi": "viêm họng"
+        }
+      ],
+      "wordFamily": [
+        "throaty (adj)"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I have a sore throat.",
+          "vi": "Mình bị đau họng.",
+          "source": "tatoeba",
+          "tatoebaId": 417891,
+          "viSource": "ai"
+        },
+        {
+          "text": "A fish bone has stuck in my throat.",
+          "vi": "Xương cá mắc trong họng mình rồi.",
+          "source": "tatoeba",
+          "tatoebaId": 1602365,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-user-n",
+      "meaningVi": "người dùng",
+      "meaningEn": "a person who uses a product, service or system",
+      "ipa": "/ˈjuːzər/",
+      "usageNote": "Hay gặp trong công nghệ: user name, user interface. Đừng nhầm với 'consumer' (người tiêu dùng).",
+      "emoji": "👤",
+      "isAbstract": false,
+      "topic": "technology",
+      "collocations": [
+        {
+          "text": "user interface",
+          "vi": "giao diện người dùng"
+        },
+        {
+          "text": "user-friendly",
+          "vi": "dễ sử dụng"
+        },
+        {
+          "text": "registered user",
+          "vi": "người dùng đã đăng ký"
+        }
+      ],
+      "wordFamily": [
+        "use (v/n)",
+        "useful (adj)",
+        "usage (n)"
+      ],
+      "synonyms": [
+        "customer"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "My friend is designing a user interface for the new operating system.",
+          "vi": "Bạn mình đang thiết kế giao diện người dùng cho hệ điều hành mới.",
+          "source": "tatoeba",
+          "tatoebaId": 930450,
+          "viSource": "ai"
+        },
+        {
+          "text": "This app has over a million users.",
+          "vi": "Ứng dụng này có hơn một triệu người dùng.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-trial-n",
+      "meaningVi": "phiên tòa, vụ xét xử; bản dùng thử; sự thử nghiệm",
+      "meaningEn": "a court hearing; a test period of using something",
+      "ipa": "/ˈtraɪəl/",
+      "usageNote": "'on trial' là bị xét xử; 'free trial' là dùng thử miễn phí; 'trial and error' là thử và sai.",
+      "emoji": "⚖️",
+      "isAbstract": false,
+      "topic": "society",
+      "collocations": [
+        {
+          "text": "free trial",
+          "vi": "dùng thử miễn phí"
+        },
+        {
+          "text": "on trial",
+          "vi": "bị xét xử"
+        },
+        {
+          "text": "trial and error",
+          "vi": "thử và sai"
+        },
+        {
+          "text": "clinical trial",
+          "vi": "thử nghiệm lâm sàng"
+        }
+      ],
+      "wordFamily": [
+        "try (v)",
+        "trial (adj)"
+      ],
+      "synonyms": [
+        "test"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "My 30-day trial is almost up.",
+          "vi": "Bản dùng thử 30 ngày của mình sắp hết rồi.",
+          "source": "tatoeba",
+          "tatoebaId": 13642544,
+          "viSource": "ai"
+        },
+        {
+          "text": "We learn by trial and error.",
+          "vi": "Chúng ta học qua thử và sai.",
+          "source": "tatoeba",
+          "tatoebaId": 264966,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-nerve-n",
+      "meaningVi": "dây thần kinh; sự gan dạ; sự táo tợn, trơ trẽn",
+      "meaningEn": "a fiber that carries signals in the body; boldness",
+      "ipa": "/nɜːrv/",
+      "usageNote": "'get on my nerves' là làm mình bực. 'You've got some nerve!' là chê ai trơ trẽn, dám làm điều quá đáng.",
+      "emoji": "😬",
+      "isAbstract": true,
+      "topic": "body-health",
+      "collocations": [
+        {
+          "text": "get on someone's nerves",
+          "vi": "làm ai bực mình"
+        },
+        {
+          "text": "lose your nerve",
+          "vi": "mất bình tĩnh, chùn bước"
+        },
+        {
+          "text": "have the nerve to",
+          "vi": "dám (táo tợn) làm gì"
+        }
+      ],
+      "wordFamily": [
+        "nervous (adj)",
+        "nervously (adv)"
+      ],
+      "synonyms": [
+        "courage",
+        "cheek"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Tom is starting to get on my nerves.",
+          "vi": "Tom bắt đầu làm mình bực rồi đấy.",
+          "source": "tatoeba",
+          "tatoebaId": 4664096,
+          "viSource": "ai"
+        },
+        {
+          "text": "He had the nerve to ask me for more money!",
+          "vi": "Anh ta còn dám xin mình thêm tiền nữa chứ!",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-nightmare-n",
+      "meaningVi": "cơn ác mộng; chuyện kinh khủng",
+      "meaningEn": "a frightening dream; a very unpleasant experience",
+      "ipa": "/ˈnaɪtmer/",
+      "usageNote": "Nói 'have a nightmare' là gặp ác mộng. Còn dùng nghĩa bóng: 'It was a nightmare' là tình huống tồi tệ.",
+      "emoji": "😱",
+      "isAbstract": false,
+      "topic": "emotions",
+      "collocations": [
+        {
+          "text": "have a nightmare",
+          "vi": "gặp ác mộng"
+        },
+        {
+          "text": "a living nightmare",
+          "vi": "cơn ác mộng có thật"
+        },
+        {
+          "text": "recurring nightmare",
+          "vi": "ác mộng lặp lại"
+        }
+      ],
+      "wordFamily": [
+        "nightmarish (adj)",
+        "night (n)"
+      ],
+      "synonyms": [
+        "bad dream"
+      ],
+      "antonyms": [
+        "dream"
+      ],
+      "examples": [
+        {
+          "text": "I have nightmares.",
+          "vi": "Mình hay gặp ác mộng.",
+          "source": "tatoeba",
+          "tatoebaId": 4500094,
+          "viSource": "ai"
+        },
+        {
+          "text": "Traffic in this city is a nightmare.",
+          "vi": "Giao thông ở thành phố này đúng là ác mộng.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-dawn-n",
+      "meaningVi": "bình minh, rạng đông; sự khởi đầu",
+      "meaningEn": "the time of day when light first appears",
+      "ipa": "/dɔːn/",
+      "usageNote": "'at dawn' là lúc rạng sáng. Cũng dùng nghĩa bóng: 'the dawn of a new era' là buổi đầu của một kỷ nguyên mới.",
+      "emoji": "🌅",
+      "isAbstract": false,
+      "topic": "nature-weather",
+      "collocations": [
+        {
+          "text": "at dawn",
+          "vi": "lúc rạng đông"
+        },
+        {
+          "text": "from dawn till dusk",
+          "vi": "từ sáng sớm đến tối"
+        },
+        {
+          "text": "the dawn of a new era",
+          "vi": "buổi bình minh của kỷ nguyên mới"
+        }
+      ],
+      "wordFamily": [
+        "dawn (v)"
+      ],
+      "synonyms": [
+        "sunrise",
+        "daybreak"
+      ],
+      "antonyms": [
+        "dusk",
+        "sunset"
+      ],
+      "examples": [
+        {
+          "text": "We got up at dawn to see the sunrise.",
+          "vi": "Tụi mình dậy từ tờ mờ sáng để ngắm bình minh.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "The birds start singing at dawn.",
+          "vi": "Chim bắt đầu hót từ lúc rạng đông.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-relieve-v",
+      "meaningVi": "làm dịu, giảm bớt (đau, căng thẳng); làm nhẹ nhõm",
+      "meaningEn": "to make pain or worry less severe",
+      "ipa": "/rɪˈliːv/",
+      "usageNote": "Hay dùng dạng bị động 'be relieved' (thấy nhẹ nhõm). 'relieve pain/stress' là giảm đau, giảm căng thẳng.",
+      "emoji": "😌",
+      "isAbstract": true,
+      "topic": "emotions",
+      "collocations": [
+        {
+          "text": "relieve pain",
+          "vi": "giảm đau"
+        },
+        {
+          "text": "relieve stress",
+          "vi": "giảm căng thẳng"
+        },
+        {
+          "text": "be relieved to hear",
+          "vi": "nhẹ nhõm khi nghe"
+        }
+      ],
+      "wordFamily": [
+        "relief (n)",
+        "relieved (adj)"
+      ],
+      "synonyms": [
+        "ease",
+        "soothe"
+      ],
+      "antonyms": [
+        "worsen"
+      ],
+      "examples": [
+        {
+          "text": "I was relieved to hear that he was safe.",
+          "vi": "Nghe tin anh ấy bình an, mình nhẹ cả người.",
+          "source": "tatoeba",
+          "tatoebaId": 284200,
+          "viSource": "ai"
+        },
+        {
+          "text": "This medicine will relieve your headache.",
+          "vi": "Thuốc này sẽ giúp bạn bớt đau đầu.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-laptop-n",
+      "meaningVi": "máy tính xách tay",
+      "meaningEn": "a small computer you can carry and use on your lap",
+      "ipa": "/ˈlæptɑːp/",
+      "usageNote": "Người Việt thường nói 'laptop' luôn. Danh từ đếm được, đi với 'on my laptop'.",
+      "emoji": "💻",
+      "isAbstract": false,
+      "topic": "technology",
+      "collocations": [
+        {
+          "text": "laptop computer",
+          "vi": "máy tính xách tay"
+        },
+        {
+          "text": "laptop battery",
+          "vi": "pin laptop"
+        },
+        {
+          "text": "open your laptop",
+          "vi": "mở laptop"
+        }
+      ],
+      "wordFamily": [
+        "desktop (n)",
+        "notebook (n)"
+      ],
+      "synonyms": [
+        "notebook"
+      ],
+      "antonyms": [
+        "desktop"
+      ],
+      "examples": [
+        {
+          "text": "This laptop is light.",
+          "vi": "Cái laptop này nhẹ phết nhỉ.",
+          "source": "tatoeba",
+          "tatoebaId": 463336,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "I have a laptop.",
+          "vi": "Mình có một cái laptop.",
+          "source": "tatoeba",
+          "tatoebaId": 4305641,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-assure-v",
+      "meaningVi": "đảm bảo, cam đoan với ai",
+      "meaningEn": "to tell someone confidently that something is true",
+      "ipa": "/əˈʃʊr/",
+      "usageNote": "Cấu trúc: assure someone (that)... Khác 'ensure' (bảo đảm cho điều gì xảy ra) và 'insure' (bảo hiểm).",
+      "emoji": "🤝",
+      "isAbstract": true,
+      "topic": "communication",
+      "collocations": [
+        {
+          "text": "assure someone that",
+          "vi": "cam đoan với ai rằng"
+        },
+        {
+          "text": "I can assure you",
+          "vi": "tôi xin đảm bảo với bạn"
+        },
+        {
+          "text": "rest assured",
+          "vi": "cứ yên tâm"
+        }
+      ],
+      "wordFamily": [
+        "assurance (n)",
+        "assured (adj)"
+      ],
+      "synonyms": [
+        "promise",
+        "reassure"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I assure you, everything will be fine.",
+          "vi": "Mình đảm bảo với bạn, mọi chuyện sẽ ổn thôi.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "She assured me that she would be on time.",
+          "vi": "Cô ấy cam đoan với mình là sẽ đến đúng giờ.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-constant-adj",
+      "meaningVi": "liên tục, không ngừng; không đổi",
+      "meaningEn": "happening all the time; not changing",
+      "ipa": "/ˈkɑːnstənt/",
+      "usageNote": "Thường mang sắc thái hơi phiền: constant noise (tiếng ồn liên tục). Khác 'continuous' ở chỗ hay chỉ việc lặp đi lặp lại.",
+      "emoji": "🔁",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "constant noise",
+          "vi": "tiếng ồn liên tục"
+        },
+        {
+          "text": "constant pain",
+          "vi": "cơn đau dai dẳng"
+        },
+        {
+          "text": "a constant temperature",
+          "vi": "nhiệt độ ổn định"
+        }
+      ],
+      "wordFamily": [
+        "constantly (adv)",
+        "constancy (n)"
+      ],
+      "synonyms": [
+        "continuous",
+        "steady"
+      ],
+      "antonyms": [
+        "occasional",
+        "changing"
+      ],
+      "examples": [
+        {
+          "text": "I can't sleep because of the constant noise outside.",
+          "vi": "Mình không ngủ được vì tiếng ồn liên tục bên ngoài.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "My phone keeps giving me constant alerts.",
+          "vi": "Điện thoại mình cứ báo thông báo liên tục.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-devil-n",
+      "meaningVi": "ma quỷ, quỷ dữ; kẻ tinh quái",
+      "meaningEn": "an evil spirit; a very wicked or naughty person",
+      "ipa": "/ˈdevəl/",
+      "usageNote": "'The Devil' là Satan. Trong thành ngữ: 'What the devil...?' (cái quái gì thế), 'Speak of the devil' (vừa nhắc đã tới).",
+      "emoji": "😈",
+      "isAbstract": false,
+      "topic": "society",
+      "collocations": [
+        {
+          "text": "speak of the devil",
+          "vi": "vừa nhắc Tào Tháo, Tào Tháo đến"
+        },
+        {
+          "text": "poor devil",
+          "vi": "người đáng thương"
+        },
+        {
+          "text": "lucky devil",
+          "vi": "đồ may mắn"
+        }
+      ],
+      "wordFamily": [
+        "devilish (adj)"
+      ],
+      "synonyms": [
+        "demon"
+      ],
+      "antonyms": [
+        "angel"
+      ],
+      "examples": [
+        {
+          "text": "Talk of the devil and he is sure to appear.",
+          "vi": "Vừa nhắc Tào Tháo là Tào Tháo đến liền.",
+          "source": "tatoeba",
+          "tatoebaId": 28532,
+          "viSource": "ai"
+        },
+        {
+          "text": "What the devil were you doing?",
+          "vi": "Cậu làm cái quái gì thế?",
+          "source": "tatoeba",
+          "tatoebaId": 6285755,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-laundry-n",
+      "meaningVi": "quần áo cần giặt; việc giặt giũ; tiệm giặt",
+      "meaningEn": "clothes that need washing or have been washed",
+      "ipa": "/ˈlɔːndri/",
+      "usageNote": "Không đếm được. Nói 'do the laundry' là giặt đồ, không nói 'do laundries'.",
+      "emoji": "🧺",
+      "isAbstract": false,
+      "topic": "home",
+      "collocations": [
+        {
+          "text": "do the laundry",
+          "vi": "giặt đồ"
+        },
+        {
+          "text": "laundry basket",
+          "vi": "giỏ đựng đồ giặt"
+        },
+        {
+          "text": "dirty laundry",
+          "vi": "đồ bẩn cần giặt"
+        },
+        {
+          "text": "laundry detergent",
+          "vi": "bột giặt"
+        }
+      ],
+      "wordFamily": [
+        "launder (v)",
+        "laundromat (n)"
+      ],
+      "synonyms": [
+        "washing"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I have to do laundry while it's still sunny.",
+          "vi": "Mình phải giặt đồ trong lúc trời còn nắng.",
+          "source": "tatoeba",
+          "tatoebaId": 2035,
+          "viSource": "ai"
+        },
+        {
+          "text": "Can you put your dirty clothes in the laundry basket?",
+          "vi": "Con bỏ quần áo bẩn vào giỏ đồ giặt nhé?",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-genius-n",
+      "meaningVi": "thiên tài; tài năng thiên bẩm",
+      "meaningEn": "a person with extraordinary intelligence or talent",
+      "ipa": "/ˈdʒiːnjəs/",
+      "usageNote": "Dùng cho người ('a genius') hoặc tài năng ('a stroke of genius'). Đời thường còn dùng để khen vui: 'You're a genius!'.",
+      "emoji": "🧠",
+      "isAbstract": false,
+      "topic": "people",
+      "collocations": [
+        {
+          "text": "a mathematical genius",
+          "vi": "thiên tài toán học"
+        },
+        {
+          "text": "a stroke of genius",
+          "vi": "một ý tưởng thiên tài"
+        },
+        {
+          "text": "genius idea",
+          "vi": "ý tưởng xuất sắc"
+        }
+      ],
+      "wordFamily": [
+        "genial (adj)"
+      ],
+      "synonyms": [
+        "prodigy"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Tom thinks he's a genius.",
+          "vi": "Tom nghĩ mình là thiên tài.",
+          "source": "tatoeba",
+          "tatoebaId": 3183989,
+          "viSource": "ai"
+        },
+        {
+          "text": "You fixed it in two minutes? You're a genius!",
+          "vi": "Bạn sửa xong trong hai phút á? Đúng là thiên tài!",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-decorate-v",
+      "meaningVi": "trang trí; sơn sửa, trang hoàng",
+      "meaningEn": "to make something look nicer by adding things to it",
+      "ipa": "/ˈdekəreɪt/",
+      "usageNote": "Cấu trúc: decorate something with something. Ở Anh 'decorate' còn là sơn sửa nhà.",
+      "emoji": "🎄",
+      "isAbstract": false,
+      "topic": "home",
+      "collocations": [
+        {
+          "text": "decorate a room",
+          "vi": "trang trí phòng"
+        },
+        {
+          "text": "decorate the tree",
+          "vi": "trang trí cây thông"
+        },
+        {
+          "text": "decorate with flowers",
+          "vi": "trang trí bằng hoa"
+        }
+      ],
+      "wordFamily": [
+        "decoration (n)",
+        "decorative (adj)",
+        "decorator (n)"
+      ],
+      "synonyms": [
+        "adorn"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I like to decorate my room with flowers.",
+          "vi": "Mình thích trang trí phòng bằng hoa.",
+          "source": "tatoeba",
+          "tatoebaId": 637314,
+          "viSource": "ai"
+        },
+        {
+          "text": "We decorated the house for the Tet holiday.",
+          "vi": "Tụi mình trang trí nhà để đón Tết.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-furious-adj",
+      "meaningVi": "giận dữ, tức điên",
+      "meaningEn": "extremely angry",
+      "ipa": "/ˈfjʊriəs/",
+      "usageNote": "Mạnh hơn 'angry'. Thường dùng: furious with someone / furious about something.",
+      "emoji": "😡",
+      "isAbstract": true,
+      "topic": "emotions",
+      "collocations": [
+        {
+          "text": "furious with someone",
+          "vi": "tức giận với ai"
+        },
+        {
+          "text": "absolutely furious",
+          "vi": "giận điên người"
+        },
+        {
+          "text": "a furious argument",
+          "vi": "cuộc cãi vã nảy lửa"
+        }
+      ],
+      "wordFamily": [
+        "fury (n)",
+        "furiously (adv)"
+      ],
+      "synonyms": [
+        "angry",
+        "enraged"
+      ],
+      "antonyms": [
+        "calm",
+        "pleased"
+      ],
+      "examples": [
+        {
+          "text": "Even though he apologized, I'm still furious.",
+          "vi": "Dù anh ấy đã xin lỗi, mình vẫn còn tức điên.",
+          "source": "tatoeba",
+          "tatoebaId": 1399,
+          "viSource": "ai"
+        },
+        {
+          "text": "Tom will likely be furious.",
+          "vi": "Chắc Tom sẽ tức điên lên đấy.",
+          "source": "tatoeba",
+          "tatoebaId": 6269803,
+          "viSource": "ai"
+        }
+      ]
+    }
+  ]
+}

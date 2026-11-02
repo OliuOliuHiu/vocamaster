@@ -1,0 +1,1282 @@
+{
+  "model": "claude-sonnet-5-5",
+  "createdAt": "2026-11-02T15:48:08.234Z",
+  "usage": {
+    "input": 4948,
+    "output": 8602,
+    "cacheRead": 3000,
+    "cacheWrite": 0
+  },
+  "items": [
+    {
+      "id": "zh-与",
+      "meaningVi": "và; với, cùng với",
+      "usageNote": "Từ thiên về văn viết, tương đương 和/跟 trong khẩu ngữ. Thường dùng trong cấu trúc 与…相比, 与…有关.",
+      "emoji": "🤝",
+      "isAbstract": true,
+      "topic": "function-words",
+      "hanViet": "dữ",
+      "radicals": [
+        {
+          "char": "与",
+          "hanViet": "dữ",
+          "meaningVi": "cùng, cho, và",
+          "parts": [
+            {
+              "part": "与",
+              "meaningVi": "cùng, trao cho"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "参与",
+          "meaningVi": "tham gia"
+        },
+        {
+          "word": "与其",
+          "meaningVi": "thà rằng, với việc"
+        },
+        {
+          "word": "给与",
+          "meaningVi": "trao cho"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "与此同时",
+          "vi": "đồng thời, cùng lúc đó"
+        },
+        {
+          "text": "与…有关",
+          "vi": "có liên quan đến…"
+        },
+        {
+          "text": "与…相比",
+          "vi": "so với…"
+        }
+      ],
+      "synonyms": [
+        "和",
+        "跟",
+        "同"
+      ],
+      "examples": [
+        {
+          "text": "英格兰与苏格兰相邻。",
+          "vi": "Anh và Scotland nằm cạnh nhau.",
+          "en": "England and Scotland are neighbours.",
+          "source": "tatoeba",
+          "tatoebaId": 1185805,
+          "viSource": "ai"
+        },
+        {
+          "text": "我从未后悔与你结婚。",
+          "vi": "Anh chưa bao giờ hối hận vì đã cưới em.",
+          "en": "I've never regretted marrying you.",
+          "source": "tatoeba",
+          "tatoebaId": 3857702,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-允许",
+      "meaningVi": "cho phép; chấp thuận",
+      "usageNote": "Thường dùng dạng 允许 + người + động từ. Phủ định 不允许 mang sắc thái nghiêm túc, khá trang trọng.",
+      "emoji": "✅",
+      "isAbstract": true,
+      "topic": "society",
+      "hanViet": "doãn hứa",
+      "radicals": [
+        {
+          "char": "允",
+          "hanViet": "doãn",
+          "meaningVi": "cho phép, chấp thuận",
+          "parts": [
+            {
+              "part": "厶",
+              "meaningVi": "riêng tư"
+            },
+            {
+              "part": "儿",
+              "meaningVi": "người"
+            }
+          ]
+        },
+        {
+          "char": "许",
+          "hanViet": "hứa",
+          "meaningVi": "hứa; cho phép",
+          "parts": [
+            {
+              "part": "讠",
+              "meaningVi": "lời nói"
+            },
+            {
+              "part": "午",
+              "meaningVi": "giờ ngọ (phần gợi âm)"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "允许证",
+          "meaningVi": "giấy phép"
+        },
+        {
+          "word": "许可",
+          "meaningVi": "cho phép, giấy phép"
+        },
+        {
+          "word": "也许",
+          "meaningVi": "có lẽ"
+        },
+        {
+          "word": "许多",
+          "meaningVi": "nhiều"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "不允许进入",
+          "vi": "không cho phép vào"
+        },
+        {
+          "text": "允许使用",
+          "vi": "cho phép sử dụng"
+        },
+        {
+          "text": "情况允许",
+          "vi": "nếu hoàn cảnh cho phép"
+        }
+      ],
+      "synonyms": [
+        "准许",
+        "许可",
+        "让"
+      ],
+      "examples": [
+        {
+          "text": "我不允许你用我的钢笔。",
+          "vi": "Tôi không cho phép bạn dùng bút của tôi.",
+          "en": "I will not allow you to use my pen.",
+          "source": "tatoeba",
+          "tatoebaId": 461536,
+          "viSource": "ai"
+        },
+        {
+          "text": "情况不允许我出国。",
+          "vi": "Hoàn cảnh không cho phép mình ra nước ngoài.",
+          "en": "The circumstances did not allow me to go abroad.",
+          "source": "tatoeba",
+          "tatoebaId": 8709399,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-赚",
+      "meaningVi": "kiếm (tiền); có lãi",
+      "usageNote": "Đọc zhuàn, dùng cho kiếm tiền, có lời: 赚钱. Đối lập với 赔 (lỗ). Đừng nhầm với 挣钱 (cũng là kiếm tiền).",
+      "emoji": "💰",
+      "isAbstract": false,
+      "topic": "shopping-money",
+      "hanViet": "trám",
+      "radicals": [
+        {
+          "char": "赚",
+          "hanViet": "trám",
+          "meaningVi": "kiếm lời",
+          "parts": [
+            {
+              "part": "贝",
+              "meaningVi": "tiền, của cải"
+            },
+            {
+              "part": "兼",
+              "meaningVi": "kiêm (phần gợi âm)"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "赚钱",
+          "meaningVi": "kiếm tiền"
+        },
+        {
+          "word": "挣钱",
+          "meaningVi": "kiếm tiền"
+        },
+        {
+          "word": "赔钱",
+          "meaningVi": "lỗ tiền"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "赚钱",
+          "vi": "kiếm tiền"
+        },
+        {
+          "text": "赚大钱",
+          "vi": "kiếm được nhiều tiền"
+        },
+        {
+          "text": "赚差价",
+          "vi": "ăn chênh lệch giá"
+        }
+      ],
+      "synonyms": [
+        "挣",
+        "获利"
+      ],
+      "examples": [
+        {
+          "text": "他赚的钱比我多三倍。",
+          "vi": "Anh ấy kiếm được nhiều tiền gấp ba lần mình.",
+          "en": "He makes three times more money than I do.",
+          "source": "tatoeba",
+          "tatoebaId": 2030799,
+          "viSource": "ai"
+        },
+        {
+          "text": "这个月我赚了不少钱。",
+          "vi": "Tháng này mình kiếm được kha khá tiền.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-踢",
+      "meaningVi": "đá (bằng chân); chơi (bóng đá)",
+      "usageNote": "Dùng 踢足球 cho chơi bóng đá (không dùng 打). Dùng 踢 + người/vật để chỉ hành động đá.",
+      "emoji": "⚽",
+      "isAbstract": false,
+      "topic": "sports-hobbies",
+      "hanViet": "đề",
+      "radicals": [
+        {
+          "char": "踢",
+          "hanViet": "dịch",
+          "meaningVi": "đá",
+          "parts": [
+            {
+              "part": "足",
+              "meaningVi": "chân"
+            },
+            {
+              "part": "易",
+              "meaningVi": "dễ (phần gợi âm)"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "踢足球",
+          "meaningVi": "đá bóng"
+        },
+        {
+          "word": "足球",
+          "meaningVi": "bóng đá"
+        },
+        {
+          "word": "踢球",
+          "meaningVi": "đá bóng"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "踢足球",
+          "vi": "đá bóng"
+        },
+        {
+          "text": "踢一脚",
+          "vi": "đá một cái"
+        },
+        {
+          "text": "踢球",
+          "vi": "đá bóng"
+        }
+      ],
+      "synonyms": [],
+      "examples": [
+        {
+          "text": "我们昨天踢了足球。",
+          "vi": "Hôm qua tụi mình đá bóng.",
+          "en": "We played soccer yesterday.",
+          "source": "tatoeba",
+          "tatoebaId": 464842,
+          "viSource": "ai"
+        },
+        {
+          "text": "我的背部被踢了一脚。",
+          "vi": "Lưng mình bị đá một cái.",
+          "en": "I was kicked in the back.",
+          "source": "tatoeba",
+          "tatoebaId": 3043954,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-原谅",
+      "meaningVi": "tha lỗi; tha thứ",
+      "usageNote": "Dùng khi muốn bỏ qua lỗi của ai. Câu hay gặp: 请原谅我, 我原谅你了. Nhẹ hơn thì dùng 没关系.",
+      "emoji": "🙏",
+      "isAbstract": true,
+      "topic": "emotions",
+      "hanViet": "nguyên lượng",
+      "radicals": [
+        {
+          "char": "原",
+          "hanViet": "nguyên",
+          "meaningVi": "gốc, ban đầu",
+          "parts": [
+            {
+              "part": "厂",
+              "meaningVi": "vách núi"
+            },
+            {
+              "part": "泉",
+              "meaningVi": "suối, nguồn"
+            }
+          ]
+        },
+        {
+          "char": "谅",
+          "hanViet": "lượng",
+          "meaningVi": "thông cảm, tha thứ",
+          "parts": [
+            {
+              "part": "讠",
+              "meaningVi": "lời nói"
+            },
+            {
+              "part": "京",
+              "meaningVi": "kinh (phần gợi âm)"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "原因",
+          "meaningVi": "nguyên nhân"
+        },
+        {
+          "word": "原来",
+          "meaningVi": "hóa ra"
+        },
+        {
+          "word": "体谅",
+          "meaningVi": "thông cảm"
+        },
+        {
+          "word": "谅解",
+          "meaningVi": "thông cảm, tha thứ"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "请原谅我",
+          "vi": "xin hãy tha lỗi cho tôi"
+        },
+        {
+          "text": "原谅他",
+          "vi": "tha thứ cho anh ấy"
+        },
+        {
+          "text": "得到原谅",
+          "vi": "được tha thứ"
+        }
+      ],
+      "synonyms": [
+        "宽恕",
+        "谅解"
+      ],
+      "examples": [
+        {
+          "text": "汤姆永远不会原谅你。",
+          "vi": "Tom sẽ không bao giờ tha thứ cho bạn.",
+          "en": "Tom won't ever forgive you.",
+          "source": "tatoeba",
+          "tatoebaId": 9489480,
+          "viSource": "ai"
+        },
+        {
+          "text": "他们要求我原谅他们。",
+          "vi": "Họ xin mình tha thứ cho họ.",
+          "en": "They asked me to forgive them.",
+          "source": "tatoeba",
+          "tatoebaId": 8743592,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-愉快",
+      "meaningVi": "vui vẻ; dễ chịu",
+      "usageNote": "Hay dùng trong lời chúc: 周末愉快, 旅途愉快. Hơi trang trọng hơn 开心.",
+      "emoji": "😊",
+      "isAbstract": true,
+      "topic": "emotions",
+      "hanViet": "du khoái",
+      "radicals": [
+        {
+          "char": "愉",
+          "hanViet": "du",
+          "meaningVi": "vui vẻ",
+          "parts": [
+            {
+              "part": "忄",
+              "meaningVi": "tâm, lòng"
+            },
+            {
+              "part": "俞",
+              "meaningVi": "du (phần gợi âm)"
+            }
+          ]
+        },
+        {
+          "char": "快",
+          "hanViet": "khoái",
+          "meaningVi": "nhanh; vui",
+          "parts": [
+            {
+              "part": "忄",
+              "meaningVi": "tâm, lòng"
+            },
+            {
+              "part": "夬",
+              "meaningVi": "quyết (phần gợi âm)"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "快乐",
+          "meaningVi": "vui vẻ"
+        },
+        {
+          "word": "愉悦",
+          "meaningVi": "vui sướng"
+        },
+        {
+          "word": "快速",
+          "meaningVi": "nhanh chóng"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "周末愉快",
+          "vi": "cuối tuần vui vẻ"
+        },
+        {
+          "text": "旅途愉快",
+          "vi": "thượng lộ bình an, chuyến đi vui vẻ"
+        },
+        {
+          "text": "心情愉快",
+          "vi": "tâm trạng vui vẻ"
+        }
+      ],
+      "synonyms": [
+        "开心",
+        "高兴",
+        "快乐"
+      ],
+      "examples": [
+        {
+          "text": "祝你一天过得愉快。",
+          "vi": "Chúc bạn một ngày vui vẻ.",
+          "en": "Have a nice day.",
+          "source": "tatoeba",
+          "tatoebaId": 336675,
+          "viSource": "ai"
+        },
+        {
+          "text": "跟你共事总是很愉快。",
+          "vi": "Làm việc với bạn lúc nào cũng vui.",
+          "en": "It has always been a pleasure to work with you.",
+          "source": "tatoeba",
+          "tatoebaId": 5780605,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-骄傲",
+      "meaningVi": "tự hào; kiêu ngạo",
+      "usageNote": "Có hai nghĩa: tích cực (tự hào, 为…骄傲) và tiêu cực (kiêu ngạo). Dựa vào ngữ cảnh để phân biệt.",
+      "emoji": "🦚",
+      "isAbstract": true,
+      "topic": "emotions",
+      "hanViet": "kiêu ngạo",
+      "radicals": [
+        {
+          "char": "骄",
+          "hanViet": "kiêu",
+          "meaningVi": "kiêu căng",
+          "parts": [
+            {
+              "part": "马",
+              "meaningVi": "ngựa"
+            },
+            {
+              "part": "乔",
+              "meaningVi": "kiều (phần gợi âm)"
+            }
+          ]
+        },
+        {
+          "char": "傲",
+          "hanViet": "ngạo",
+          "meaningVi": "ngạo mạn",
+          "parts": [
+            {
+              "part": "亻",
+              "meaningVi": "người"
+            },
+            {
+              "part": "敖",
+              "meaningVi": "ngao (phần gợi âm)"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "自豪",
+          "meaningVi": "tự hào"
+        },
+        {
+          "word": "傲慢",
+          "meaningVi": "ngạo mạn"
+        },
+        {
+          "word": "骄傲自满",
+          "meaningVi": "kiêu ngạo tự mãn"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "为…感到骄傲",
+          "vi": "tự hào về…"
+        },
+        {
+          "text": "骄傲自满",
+          "vi": "kiêu ngạo tự mãn"
+        },
+        {
+          "text": "太骄傲",
+          "vi": "quá kiêu ngạo"
+        }
+      ],
+      "synonyms": [
+        "自豪",
+        "傲慢"
+      ],
+      "examples": [
+        {
+          "text": "我为我儿子感到骄傲。",
+          "vi": "Tôi tự hào về con trai mình.",
+          "en": "I'm proud of my son.",
+          "source": "tatoeba",
+          "tatoebaId": 829573,
+          "viSource": "ai"
+        },
+        {
+          "text": "她一定为你感到骄傲。",
+          "vi": "Chắc chắn cô ấy rất tự hào về bạn.",
+          "en": "She must be proud of you.",
+          "source": "tatoeba",
+          "tatoebaId": 12569628,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-道歉",
+      "meaningVi": "xin lỗi; nói lời xin lỗi",
+      "usageNote": "Là động từ tách được: 道个歉. Dùng 向+người+道歉 (xin lỗi ai). Khi nói trực tiếp thì dùng 对不起.",
+      "emoji": "🙇",
+      "isAbstract": true,
+      "topic": "communication",
+      "hanViet": "đạo khiểm",
+      "radicals": [
+        {
+          "char": "道",
+          "hanViet": "đạo",
+          "meaningVi": "đường; nói",
+          "parts": [
+            {
+              "part": "辶",
+              "meaningVi": "đi"
+            },
+            {
+              "part": "首",
+              "meaningVi": "đầu"
+            }
+          ]
+        },
+        {
+          "char": "歉",
+          "hanViet": "khiểm",
+          "meaningVi": "áy náy",
+          "parts": [
+            {
+              "part": "兼",
+              "meaningVi": "kiêm (phần gợi âm)"
+            },
+            {
+              "part": "欠",
+              "meaningVi": "thiếu, nợ"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "抱歉",
+          "meaningVi": "xin lỗi"
+        },
+        {
+          "word": "道谢",
+          "meaningVi": "cảm ơn"
+        },
+        {
+          "word": "歉意",
+          "meaningVi": "lời xin lỗi, ý áy náy"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "向他道歉",
+          "vi": "xin lỗi anh ấy"
+        },
+        {
+          "text": "诚恳道歉",
+          "vi": "xin lỗi chân thành"
+        },
+        {
+          "text": "道个歉",
+          "vi": "xin lỗi một tiếng"
+        }
+      ],
+      "synonyms": [
+        "赔礼",
+        "认错"
+      ],
+      "examples": [
+        {
+          "text": "为什么我要向你道歉？",
+          "vi": "Sao mình phải xin lỗi bạn chứ?",
+          "en": "Why should I apologize to you?",
+          "source": "tatoeba",
+          "tatoebaId": 4885879,
+          "viSource": "ai"
+        },
+        {
+          "text": "我不得不向她道歉。",
+          "vi": "Mình buộc phải xin lỗi cô ấy.",
+          "en": "I must make an apology to her.",
+          "source": "tatoeba",
+          "tatoebaId": 339474,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-趟",
+      "meaningVi": "chuyến; lượt (lượng từ)",
+      "usageNote": "Lượng từ cho số lần đi lại: 去一趟, 跑一趟. Khác với 次 ở chỗ nhấn mạnh việc đi và về.",
+      "emoji": "🚶",
+      "isAbstract": false,
+      "topic": "travel-transport",
+      "hanViet": "thảng",
+      "radicals": [
+        {
+          "char": "趟",
+          "hanViet": "thảng",
+          "meaningVi": "chuyến đi",
+          "parts": [
+            {
+              "part": "走",
+              "meaningVi": "đi"
+            },
+            {
+              "part": "尚",
+              "meaningVi": "thượng (phần gợi âm)"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "一趟",
+          "meaningVi": "một chuyến"
+        },
+        {
+          "word": "白跑一趟",
+          "meaningVi": "đi uổng công"
+        },
+        {
+          "word": "走",
+          "meaningVi": "đi"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "去一趟",
+          "vi": "đi một chuyến"
+        },
+        {
+          "text": "跑一趟",
+          "vi": "chạy qua một chuyến"
+        },
+        {
+          "text": "这趟火车",
+          "vi": "chuyến tàu này"
+        }
+      ],
+      "synonyms": [
+        "次",
+        "回"
+      ],
+      "examples": [
+        {
+          "text": "请来我办公室一趟。",
+          "vi": "Bạn ghé văn phòng mình một chút nhé.",
+          "en": "Please come in to my office.",
+          "source": "tatoeba",
+          "tatoebaId": 9962407,
+          "viSource": "ai"
+        },
+        {
+          "text": "这趟火车开往伦敦。",
+          "vi": "Chuyến tàu này đi London.",
+          "en": "This train is going to London.",
+          "source": "tatoeba",
+          "tatoebaId": 1415740,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-刮",
+      "meaningVi": "cạo (râu); gió thổi; nạo",
+      "usageNote": "Dùng cho 刮胡子 (cạo râu) và 刮风 (gió thổi). Nghĩa là nạo, cạo bằng vật có cạnh.",
+      "emoji": "🪒",
+      "isAbstract": false,
+      "topic": "body-health",
+      "hanViet": "quát",
+      "radicals": [
+        {
+          "char": "刮",
+          "hanViet": "quát",
+          "meaningVi": "cạo, nạo",
+          "parts": [
+            {
+              "part": "舌",
+              "meaningVi": "lưỡi"
+            },
+            {
+              "part": "刂",
+              "meaningVi": "dao"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "刮风",
+          "meaningVi": "gió thổi"
+        },
+        {
+          "word": "刮胡子",
+          "meaningVi": "cạo râu"
+        },
+        {
+          "word": "刮目相看",
+          "meaningVi": "nhìn bằng con mắt khác"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "刮胡子",
+          "vi": "cạo râu"
+        },
+        {
+          "text": "刮风",
+          "vi": "gió thổi"
+        },
+        {
+          "text": "刮倒",
+          "vi": "thổi đổ"
+        }
+      ],
+      "synonyms": [
+        "剃"
+      ],
+      "examples": [
+        {
+          "text": "我每天早上刮胡子。",
+          "vi": "Sáng nào mình cũng cạo râu.",
+          "en": "I shave every morning.",
+          "source": "tatoeba",
+          "tatoebaId": 677049,
+          "viSource": "ai"
+        },
+        {
+          "text": "昨天的台风把树刮倒了。",
+          "vi": "Bão hôm qua làm cây đổ rồi.",
+          "en": "The tree had been blown down by the typhoon of the day before.",
+          "source": "tatoeba",
+          "tatoebaId": 2411929,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-海洋",
+      "meaningVi": "đại dương; biển",
+      "usageNote": "Dùng để chỉ biển và đại dương nói chung, hơi mang tính sách vở. Khẩu ngữ thường nói 海.",
+      "emoji": "🌊",
+      "isAbstract": false,
+      "topic": "nature-weather",
+      "hanViet": "hải dương",
+      "radicals": [
+        {
+          "char": "海",
+          "hanViet": "hải",
+          "meaningVi": "biển",
+          "parts": [
+            {
+              "part": "氵",
+              "meaningVi": "nước"
+            },
+            {
+              "part": "每",
+              "meaningVi": "mỗi (phần gợi âm)"
+            }
+          ]
+        },
+        {
+          "char": "洋",
+          "hanViet": "dương",
+          "meaningVi": "đại dương",
+          "parts": [
+            {
+              "part": "氵",
+              "meaningVi": "nước"
+            },
+            {
+              "part": "羊",
+              "meaningVi": "con dê (phần gợi âm)"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "海边",
+          "meaningVi": "bờ biển"
+        },
+        {
+          "word": "海水",
+          "meaningVi": "nước biển"
+        },
+        {
+          "word": "太平洋",
+          "meaningVi": "Thái Bình Dương"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "海洋生物",
+          "vi": "sinh vật biển"
+        },
+        {
+          "text": "污染海洋",
+          "vi": "gây ô nhiễm biển"
+        },
+        {
+          "text": "海洋世界",
+          "vi": "thế giới đại dương"
+        }
+      ],
+      "synonyms": [
+        "大海",
+        "海"
+      ],
+      "examples": [
+        {
+          "text": "废水经常污染海洋。",
+          "vi": "Nước thải thường làm ô nhiễm đại dương.",
+          "en": "Sewage often pollutes the ocean.",
+          "source": "tatoeba",
+          "tatoebaId": 844135,
+          "viSource": "ai"
+        },
+        {
+          "text": "太平洋是世界上最大的海洋。",
+          "vi": "Thái Bình Dương là đại dương lớn nhất thế giới.",
+          "en": "The Pacific is the largest ocean in the world.",
+          "source": "tatoeba",
+          "tatoebaId": 668895,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-抱歉",
+      "meaningVi": "xin lỗi; cảm thấy có lỗi",
+      "usageNote": "Lịch sự hơn 对不起 một chút, hay dùng khi làm phiền hoặc từ chối: 很抱歉, 抱歉啊.",
+      "emoji": "😔",
+      "isAbstract": true,
+      "topic": "communication",
+      "hanViet": "bão khiểm",
+      "radicals": [
+        {
+          "char": "抱",
+          "hanViet": "bão",
+          "meaningVi": "ôm",
+          "parts": [
+            {
+              "part": "扌",
+              "meaningVi": "tay"
+            },
+            {
+              "part": "包",
+              "meaningVi": "bao (phần gợi âm)"
+            }
+          ]
+        },
+        {
+          "char": "歉",
+          "hanViet": "khiểm",
+          "meaningVi": "áy náy",
+          "parts": [
+            {
+              "part": "兼",
+              "meaningVi": "kiêm (phần gợi âm)"
+            },
+            {
+              "part": "欠",
+              "meaningVi": "thiếu, nợ"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "道歉",
+          "meaningVi": "xin lỗi"
+        },
+        {
+          "word": "歉意",
+          "meaningVi": "lời xin lỗi"
+        },
+        {
+          "word": "抱怨",
+          "meaningVi": "than phiền"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "很抱歉",
+          "vi": "rất xin lỗi"
+        },
+        {
+          "text": "深感抱歉",
+          "vi": "vô cùng xin lỗi"
+        },
+        {
+          "text": "抱歉打扰",
+          "vi": "xin lỗi đã làm phiền"
+        }
+      ],
+      "synonyms": [
+        "对不起",
+        "不好意思"
+      ],
+      "examples": [
+        {
+          "text": "抱歉，你能再说一遍吗？",
+          "vi": "Xin lỗi, bạn nói lại một lần nữa được không?",
+          "en": "I'm sorry, could you say that again?",
+          "source": "tatoeba",
+          "tatoebaId": 5617208,
+          "viSource": "ai"
+        },
+        {
+          "text": "很抱歉让你久等了。",
+          "vi": "Xin lỗi đã để bạn đợi lâu.",
+          "en": "So sorry to keep you waiting so long.",
+          "source": "tatoeba",
+          "tatoebaId": 380893,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-懒",
+      "meaningVi": "lười; lười biếng",
+      "usageNote": "Hay dùng trong khẩu ngữ: 我很懒, 懒得去 (lười đi). 懒得 + động từ nghĩa là không buồn làm gì.",
+      "emoji": "😴",
+      "isAbstract": false,
+      "topic": "emotions",
+      "hanViet": "lãn",
+      "radicals": [
+        {
+          "char": "懒",
+          "hanViet": "lãn",
+          "meaningVi": "lười",
+          "parts": [
+            {
+              "part": "忄",
+              "meaningVi": "tâm, lòng"
+            },
+            {
+              "part": "赖",
+              "meaningVi": "lại (phần gợi âm)"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "懒得",
+          "meaningVi": "lười, không buồn"
+        },
+        {
+          "word": "懒惰",
+          "meaningVi": "lười biếng"
+        },
+        {
+          "word": "偷懒",
+          "meaningVi": "lười, trốn việc"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "很懒",
+          "vi": "rất lười"
+        },
+        {
+          "text": "懒得说",
+          "vi": "lười nói"
+        },
+        {
+          "text": "伸懒腰",
+          "vi": "vươn vai"
+        }
+      ],
+      "synonyms": [
+        "懒惰"
+      ],
+      "examples": [
+        {
+          "text": "这个男孩子很懒。",
+          "vi": "Cậu bé này rất lười.",
+          "en": "This boy is very lazy.",
+          "source": "tatoeba",
+          "tatoebaId": 7771883,
+          "viSource": "ai"
+        },
+        {
+          "text": "但我一直都太懒了。",
+          "vi": "Nhưng mình lúc nào cũng quá lười.",
+          "en": "But I was always too lazy.",
+          "source": "tatoeba",
+          "tatoebaId": 473003,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-招聘",
+      "meaningVi": "tuyển dụng; tuyển người",
+      "usageNote": "Dùng khi công ty tuyển người: 招聘信息, 招聘员工. Người ứng tuyển thì dùng 应聘.",
+      "emoji": "📢",
+      "isAbstract": false,
+      "topic": "work",
+      "hanViet": "chiêu sính",
+      "radicals": [
+        {
+          "char": "招",
+          "hanViet": "chiêu",
+          "meaningVi": "vẫy gọi, tuyển",
+          "parts": [
+            {
+              "part": "扌",
+              "meaningVi": "tay"
+            },
+            {
+              "part": "召",
+              "meaningVi": "triệu, gọi"
+            }
+          ]
+        },
+        {
+          "char": "聘",
+          "hanViet": "sính",
+          "meaningVi": "thuê, mời",
+          "parts": [
+            {
+              "part": "耳",
+              "meaningVi": "tai"
+            },
+            {
+              "part": "甹",
+              "meaningVi": "phần gợi âm"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "应聘",
+          "meaningVi": "ứng tuyển"
+        },
+        {
+          "word": "招手",
+          "meaningVi": "vẫy tay"
+        },
+        {
+          "word": "聘请",
+          "meaningVi": "thuê, mời"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "招聘员工",
+          "vi": "tuyển nhân viên"
+        },
+        {
+          "text": "招聘信息",
+          "vi": "thông tin tuyển dụng"
+        },
+        {
+          "text": "网上招聘",
+          "vi": "tuyển dụng trực tuyến"
+        }
+      ],
+      "synonyms": [
+        "招工",
+        "聘用"
+      ],
+      "examples": [
+        {
+          "text": "招聘服务员。",
+          "vi": "Cần tuyển phục vụ.",
+          "en": "Waiter needed.",
+          "source": "tatoeba",
+          "tatoebaId": 1737894,
+          "viSource": "ai"
+        },
+        {
+          "text": "我们公司正在招聘新员工。",
+          "vi": "Công ty tụi mình đang tuyển nhân viên mới.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-铅笔",
+      "meaningVi": "bút chì",
+      "usageNote": "Lượng từ thường dùng là 支 hoặc 根. Bút bi là 圆珠笔, bút máy là 钢笔.",
+      "emoji": "✏️",
+      "isAbstract": false,
+      "topic": "education",
+      "hanViet": "duyên bút",
+      "radicals": [
+        {
+          "char": "铅",
+          "hanViet": "duyên",
+          "meaningVi": "chì",
+          "parts": [
+            {
+              "part": "钅",
+              "meaningVi": "kim loại"
+            },
+            {
+              "part": "㕣",
+              "meaningVi": "phần gợi âm"
+            }
+          ]
+        },
+        {
+          "char": "笔",
+          "hanViet": "bút",
+          "meaningVi": "bút",
+          "parts": [
+            {
+              "part": "竹",
+              "meaningVi": "tre"
+            },
+            {
+              "part": "毛",
+              "meaningVi": "lông"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "钢笔",
+          "meaningVi": "bút máy"
+        },
+        {
+          "word": "毛笔",
+          "meaningVi": "bút lông"
+        },
+        {
+          "word": "笔记",
+          "meaningVi": "ghi chép"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "一支铅笔",
+          "vi": "một cây bút chì"
+        },
+        {
+          "text": "用铅笔写",
+          "vi": "viết bằng bút chì"
+        },
+        {
+          "text": "削铅笔",
+          "vi": "gọt bút chì"
+        }
+      ],
+      "synonyms": [],
+      "examples": [
+        {
+          "text": "你把你的铅笔弄掉了。",
+          "vi": "Bạn làm rơi bút chì rồi kìa.",
+          "en": "You dropped your pencil.",
+          "source": "tatoeba",
+          "tatoebaId": 469391,
+          "viSource": "ai"
+        },
+        {
+          "text": "请用铅笔写您的名字。",
+          "vi": "Vui lòng viết tên bạn bằng bút chì.",
+          "en": "Please write your name with a pencil.",
+          "source": "tatoeba",
+          "tatoebaId": 424502,
+          "viSource": "ai"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1211 @@
+{
+  "model": "claude-sonnet-5-5",
+  "createdAt": "2026-11-02T15:48:06.936Z",
+  "usage": {
+    "input": 5431,
+    "output": 9831,
+    "cacheRead": 2265,
+    "cacheWrite": 0
+  },
+  "items": [
+    {
+      "id": "en-own-pron",
+      "meaningVi": "của riêng (mình); tự mình",
+      "meaningEn": "belonging to you and no one else",
+      "ipa": "/oʊn/",
+      "usageNote": "Dùng sau sở hữu: my own, your own. 'on my own' nghĩa là một mình/tự làm, không cần ai giúp.",
+      "emoji": "🙋",
+      "isAbstract": true,
+      "topic": "function-words",
+      "collocations": [
+        {
+          "text": "on my own",
+          "vi": "một mình, tự mình"
+        },
+        {
+          "text": "of your own",
+          "vi": "của riêng bạn"
+        },
+        {
+          "text": "get your own",
+          "vi": "tự có cái của mình"
+        }
+      ],
+      "wordFamily": [
+        "own (adj)",
+        "own (v)",
+        "owner (n)"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I tie my shoes on my own.",
+          "vi": "Tôi tự buộc dây giày.",
+          "source": "tatoeba",
+          "tatoebaId": 2979197,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "I want a room of my own.",
+          "vi": "Mình muốn có một phòng riêng.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-wish-v",
+      "meaningVi": "ước; mong (ước)",
+      "meaningEn": "to want something that is unlikely or impossible",
+      "ipa": "/wɪʃ/",
+      "usageNote": "'I wish + quá khứ' diễn tả điều ước không có thật ở hiện tại. Đừng nhầm với 'hope' dùng cho điều có thể xảy ra.",
+      "emoji": "🌠",
+      "isAbstract": true,
+      "topic": "emotions",
+      "collocations": [
+        {
+          "text": "wish you luck",
+          "vi": "chúc bạn may mắn"
+        },
+        {
+          "text": "wish upon a star",
+          "vi": "ước dưới sao"
+        },
+        {
+          "text": "I wish I could",
+          "vi": "giá mà mình có thể"
+        }
+      ],
+      "wordFamily": [
+        "wish (n)",
+        "wishful (adj)"
+      ],
+      "synonyms": [
+        "hope",
+        "want"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I wish I could go to Japan.",
+          "vi": "Giá mà mình có thể đi Nhật Bản.",
+          "source": "tatoeba",
+          "tatoebaId": 1393,
+          "viSource": "ai"
+        },
+        {
+          "text": "I wish I'd bought a white dress!",
+          "vi": "Giá mà mình mua cái váy trắng rồi!",
+          "source": "tatoeba",
+          "tatoebaId": 2258838,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-use-n",
+      "meaningVi": "việc sử dụng; công dụng; ích lợi",
+      "meaningEn": "the act of using something; how useful it is",
+      "ipa": "/juːs/",
+      "usageNote": "Danh từ 'use' đọc /juːs/, động từ đọc /juːz/. 'It's no use + V-ing' nghĩa là vô ích.",
+      "emoji": "🛠️",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "in use",
+          "vi": "đang được dùng"
+        },
+        {
+          "text": "make use of",
+          "vi": "tận dụng"
+        },
+        {
+          "text": "no use",
+          "vi": "vô ích"
+        }
+      ],
+      "wordFamily": [
+        "use (v)",
+        "useful (adj)",
+        "useless (adj)",
+        "user (n)"
+      ],
+      "synonyms": [
+        "purpose",
+        "benefit"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "It's no use crying over spilt milk.",
+          "vi": "Khóc tiếc chuyện đã rồi thì có ích gì đâu.",
+          "source": "tatoeba",
+          "tatoebaId": 2064459,
+          "viSource": "ai"
+        },
+        {
+          "text": "This room is for staff use only.",
+          "vi": "Phòng này chỉ dành cho nhân viên dùng thôi.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-weekday-n",
+      "meaningVi": "ngày thường (trong tuần)",
+      "meaningEn": "any day except Saturday and Sunday",
+      "ipa": "/ˈwiːkdeɪ/",
+      "usageNote": "Chỉ các ngày từ thứ Hai đến thứ Sáu, trái với weekend. Thường dùng 'on weekdays'.",
+      "emoji": "📅",
+      "isAbstract": false,
+      "topic": "time",
+      "collocations": [
+        {
+          "text": "on weekdays",
+          "vi": "vào các ngày trong tuần"
+        },
+        {
+          "text": "a busy weekday",
+          "vi": "một ngày thường bận rộn"
+        },
+        {
+          "text": "weekday morning",
+          "vi": "sáng ngày thường"
+        }
+      ],
+      "wordFamily": [
+        "weekend (n)"
+      ],
+      "synonyms": [],
+      "antonyms": [
+        "weekend"
+      ],
+      "examples": [
+        {
+          "text": "I get up at six on weekdays.",
+          "vi": "Ngày thường mình dậy lúc sáu giờ.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "The shop is closed on weekdays.",
+          "vi": "Cửa hàng đóng cửa vào các ngày trong tuần.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-shop-assistant-n",
+      "meaningVi": "nhân viên bán hàng",
+      "meaningEn": "a person who serves customers in a shop",
+      "ipa": "/ʃɑːp əˈsɪstənt/",
+      "usageNote": "Thường dùng trong tiếng Anh Anh; tiếng Anh Mỹ hay nói 'sales clerk' hoặc 'salesperson'.",
+      "emoji": "🛍️",
+      "isAbstract": false,
+      "topic": "work",
+      "collocations": [
+        {
+          "text": "ask a shop assistant",
+          "vi": "hỏi nhân viên bán hàng"
+        },
+        {
+          "text": "a helpful shop assistant",
+          "vi": "nhân viên bán hàng nhiệt tình"
+        },
+        {
+          "text": "work as a shop assistant",
+          "vi": "làm nhân viên bán hàng"
+        }
+      ],
+      "wordFamily": [
+        "assist (v)",
+        "assistant (n)"
+      ],
+      "synonyms": [
+        "sales clerk",
+        "salesperson"
+      ],
+      "antonyms": [
+        "customer"
+      ],
+      "examples": [
+        {
+          "text": "Ask the shop assistant if they have it in blue.",
+          "vi": "Bạn hỏi nhân viên xem có màu xanh không nhé.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "My sister works as a shop assistant.",
+          "vi": "Chị mình làm nhân viên bán hàng.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-move-v",
+      "meaningVi": "di chuyển; chuyển (nhà); làm xúc động",
+      "meaningEn": "to change place or position; to change home",
+      "ipa": "/muːv/",
+      "usageNote": "'move house' hoặc 'move to + nơi' là chuyển nhà. 'be moved' là cảm động.",
+      "emoji": "🚶",
+      "isAbstract": false,
+      "topic": "travel-transport",
+      "collocations": [
+        {
+          "text": "move to a new city",
+          "vi": "chuyển đến thành phố mới"
+        },
+        {
+          "text": "move forward",
+          "vi": "tiến lên"
+        },
+        {
+          "text": "move over",
+          "vi": "nhích sang bên"
+        }
+      ],
+      "wordFamily": [
+        "move (n)",
+        "movement (n)",
+        "moving (adj)"
+      ],
+      "synonyms": [
+        "go",
+        "shift"
+      ],
+      "antonyms": [
+        "stay"
+      ],
+      "examples": [
+        {
+          "text": "The turtle moves slowly to the sea.",
+          "vi": "Con rùa di chuyển chậm rãi ra biển.",
+          "source": "tatoeba",
+          "tatoebaId": 11295296,
+          "viSource": "ai"
+        },
+        {
+          "text": "We're moving to a new apartment next month.",
+          "vi": "Tháng sau tụi mình chuyển sang căn hộ mới.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-skateboarding-n",
+      "meaningVi": "môn trượt ván",
+      "meaningEn": "the sport of riding a skateboard",
+      "ipa": "/ˈskeɪtbɔːrdɪŋ/",
+      "usageNote": "Hay dùng 'go skateboarding' để nói đi trượt ván.",
+      "emoji": "🛹",
+      "isAbstract": false,
+      "topic": "sports-hobbies",
+      "collocations": [
+        {
+          "text": "go skateboarding",
+          "vi": "đi trượt ván"
+        },
+        {
+          "text": "skateboarding park",
+          "vi": "công viên trượt ván"
+        },
+        {
+          "text": "love skateboarding",
+          "vi": "mê trượt ván"
+        }
+      ],
+      "wordFamily": [
+        "skateboard (n)",
+        "skateboarder (n)"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I go skateboarding at the weekend.",
+          "vi": "Cuối tuần mình đi trượt ván.",
+          "source": "tatoeba",
+          "tatoebaId": 11414386,
+          "viSource": "ai"
+        },
+        {
+          "text": "Skateboarding is harder than it looks.",
+          "vi": "Trượt ván khó hơn nhìn bề ngoài nhiều.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-alone-adj",
+      "meaningVi": "một mình; cô đơn",
+      "meaningEn": "without other people",
+      "ipa": "/əˈloʊn/",
+      "usageNote": "'alone' chỉ trạng thái một mình, không nhất thiết buồn; 'lonely' mới là cô đơn buồn. 'Leave me alone' là để tôi yên.",
+      "emoji": "🧍",
+      "isAbstract": false,
+      "topic": "emotions",
+      "collocations": [
+        {
+          "text": "live alone",
+          "vi": "sống một mình"
+        },
+        {
+          "text": "leave me alone",
+          "vi": "để tôi yên"
+        },
+        {
+          "text": "all alone",
+          "vi": "hoàn toàn một mình"
+        }
+      ],
+      "wordFamily": [
+        "alone (adv)",
+        "lonely (adj)"
+      ],
+      "synonyms": [
+        "solo"
+      ],
+      "antonyms": [
+        "together"
+      ],
+      "examples": [
+        {
+          "text": "I don't like to be alone.",
+          "vi": "Mình không thích ở một mình đâu.",
+          "source": "tatoeba",
+          "tatoebaId": 256058,
+          "viSource": "ai"
+        },
+        {
+          "text": "Maybe I just need some time alone.",
+          "vi": "Có lẽ mình chỉ cần chút thời gian ở một mình.",
+          "source": "tatoeba",
+          "tatoebaId": 2208633,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-early-adj",
+      "meaningVi": "sớm; đầu (giai đoạn)",
+      "meaningEn": "before the usual or expected time",
+      "ipa": "/ˈɜːrli/",
+      "usageNote": "'early' vừa là tính từ vừa là trạng từ (get up early). Trái nghĩa là late.",
+      "emoji": "🌅",
+      "isAbstract": false,
+      "topic": "time",
+      "collocations": [
+        {
+          "text": "early morning",
+          "vi": "sáng sớm"
+        },
+        {
+          "text": "an early start",
+          "vi": "khởi đầu sớm"
+        },
+        {
+          "text": "early on",
+          "vi": "ngay từ đầu"
+        }
+      ],
+      "wordFamily": [
+        "early (adv)",
+        "earlier (adj)"
+      ],
+      "synonyms": [
+        "premature"
+      ],
+      "antonyms": [
+        "late"
+      ],
+      "examples": [
+        {
+          "text": "Tomorrow I plan to get up early.",
+          "vi": "Mai mình định dậy sớm.",
+          "source": "tatoeba",
+          "tatoebaId": 13594616,
+          "viSource": "ai"
+        },
+        {
+          "text": "I have an early meeting tomorrow.",
+          "vi": "Mai mình có cuộc họp sớm.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-wrong-adv",
+      "meaningVi": "sai; nhầm",
+      "meaningEn": "in a way that is not correct",
+      "ipa": "/rɔːŋ/",
+      "usageNote": "Làm trạng từ thường đi sau động từ: go wrong, get it wrong, spell it wrong.",
+      "emoji": "❌",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "go wrong",
+          "vi": "hỏng, trục trặc"
+        },
+        {
+          "text": "get it wrong",
+          "vi": "hiểu sai, làm sai"
+        },
+        {
+          "text": "guess wrong",
+          "vi": "đoán sai"
+        }
+      ],
+      "wordFamily": [
+        "wrong (adj)",
+        "wrongly (adv)",
+        "wrongdoing (n)"
+      ],
+      "synonyms": [
+        "incorrectly"
+      ],
+      "antonyms": [
+        "right",
+        "correctly"
+      ],
+      "examples": [
+        {
+          "text": "Everything went wrong this morning.",
+          "vi": "Sáng nay mọi thứ đều trục trặc.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "You spelled my name wrong.",
+          "vi": "Bạn viết sai tên mình rồi.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-roundabout-n",
+      "meaningVi": "bùng binh; vòng xoay",
+      "meaningEn": "a circular junction where traffic moves around",
+      "ipa": "/ˈraʊndəbaʊt/",
+      "usageNote": "Tiếng Anh Anh; tiếng Anh Mỹ nói 'traffic circle'. Khi chỉ đường hay nói 'at the roundabout'.",
+      "emoji": "🔄",
+      "isAbstract": false,
+      "topic": "travel-transport",
+      "collocations": [
+        {
+          "text": "at the roundabout",
+          "vi": "ở vòng xoay"
+        },
+        {
+          "text": "take the second exit",
+          "vi": "đi lối ra thứ hai"
+        },
+        {
+          "text": "a busy roundabout",
+          "vi": "vòng xoay đông xe"
+        }
+      ],
+      "wordFamily": [
+        "round (adj)",
+        "about (adv)"
+      ],
+      "synonyms": [
+        "traffic circle"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Turn left at the roundabout.",
+          "vi": "Đến bùng binh thì rẽ trái nhé.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "Take the second exit at the roundabout.",
+          "vi": "Đến vòng xoay thì đi lối ra thứ hai.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-another-pron",
+      "meaningVi": "một cái khác; thêm một cái nữa",
+      "meaningEn": "one more or a different one",
+      "ipa": "/əˈnʌðər/",
+      "usageNote": "Dùng cho số ít: another = an + other. Với số nhiều dùng 'others'.",
+      "emoji": "➕",
+      "isAbstract": true,
+      "topic": "function-words",
+      "collocations": [
+        {
+          "text": "one after another",
+          "vi": "cái này đến cái khác"
+        },
+        {
+          "text": "one another",
+          "vi": "lẫn nhau"
+        },
+        {
+          "text": "another one",
+          "vi": "một cái nữa"
+        }
+      ],
+      "wordFamily": [
+        "another (adj)",
+        "other (pron)"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "She went from one shop to another.",
+          "vi": "Cô ấy đi từ cửa hàng này sang cửa hàng khác.",
+          "source": "tatoeba",
+          "tatoebaId": 310347,
+          "viSource": "ai"
+        },
+        {
+          "text": "This one is too small. Do you have another?",
+          "vi": "Cái này nhỏ quá. Bạn có cái khác không?",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-end-v",
+      "meaningVi": "kết thúc; chấm dứt",
+      "meaningEn": "to finish or stop",
+      "ipa": "/end/",
+      "usageNote": "'end up + V-ing' nghĩa là rốt cuộc lại. Nội động từ: The movie ends at 9.",
+      "emoji": "🏁",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "end up",
+          "vi": "rốt cuộc là"
+        },
+        {
+          "text": "end in a draw",
+          "vi": "kết thúc với tỷ số hòa"
+        },
+        {
+          "text": "end a relationship",
+          "vi": "chấm dứt mối quan hệ"
+        }
+      ],
+      "wordFamily": [
+        "end (n)",
+        "ending (n)",
+        "endless (adj)"
+      ],
+      "synonyms": [
+        "finish",
+        "stop"
+      ],
+      "antonyms": [
+        "begin",
+        "start"
+      ],
+      "examples": [
+        {
+          "text": "The fight ended in a draw.",
+          "vi": "Trận đấu kết thúc với tỷ số hòa.",
+          "source": "tatoeba",
+          "tatoebaId": 11357020,
+          "viSource": "ai"
+        },
+        {
+          "text": "What time does the movie end?",
+          "vi": "Mấy giờ phim kết thúc vậy?",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-pretty-adv",
+      "meaningVi": "khá; khá là",
+      "meaningEn": "fairly or quite",
+      "ipa": "/ˈprɪti/",
+      "usageNote": "Dùng thân mật, mạnh hơn 'a bit' nhưng nhẹ hơn 'very'. Ví dụ: pretty good, pretty sure.",
+      "emoji": "👌",
+      "isAbstract": true,
+      "topic": "function-words",
+      "collocations": [
+        {
+          "text": "pretty good",
+          "vi": "khá tốt"
+        },
+        {
+          "text": "pretty sure",
+          "vi": "khá chắc"
+        },
+        {
+          "text": "pretty much",
+          "vi": "gần như"
+        }
+      ],
+      "wordFamily": [
+        "pretty (adj)",
+        "prettily (adv)"
+      ],
+      "synonyms": [
+        "quite",
+        "fairly"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I heard you're pretty good at chess.",
+          "vi": "Nghe nói bạn chơi cờ vua khá giỏi.",
+          "source": "tatoeba",
+          "tatoebaId": 3736005,
+          "viSource": "ai"
+        },
+        {
+          "text": "You'll never forget it, I'm pretty sure.",
+          "vi": "Mình khá chắc là bạn sẽ không bao giờ quên đâu.",
+          "source": "tatoeba",
+          "tatoebaId": 2712684,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-snowboarding-n",
+      "meaningVi": "môn trượt ván tuyết",
+      "meaningEn": "the sport of sliding down snow on a board",
+      "ipa": "/ˈsnoʊbɔːrdɪŋ/",
+      "usageNote": "Hay dùng 'go snowboarding'. Khác với skiing là dùng một tấm ván thay vì hai thanh trượt.",
+      "emoji": "🏂",
+      "isAbstract": false,
+      "topic": "sports-hobbies",
+      "collocations": [
+        {
+          "text": "go snowboarding",
+          "vi": "đi trượt ván tuyết"
+        },
+        {
+          "text": "snowboarding lesson",
+          "vi": "buổi học trượt ván tuyết"
+        },
+        {
+          "text": "snowboarding trip",
+          "vi": "chuyến đi trượt tuyết"
+        }
+      ],
+      "wordFamily": [
+        "snowboard (n)",
+        "snowboarder (n)"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I like snowboarding.",
+          "vi": "Mình thích trượt ván tuyết.",
+          "source": "tatoeba",
+          "tatoebaId": 6782004,
+          "viSource": "ai"
+        },
+        {
+          "text": "We're going snowboarding in Japan this winter.",
+          "vi": "Mùa đông này tụi mình đi trượt ván tuyết ở Nhật.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-kind-adj",
+      "meaningVi": "tốt bụng; tử tế",
+      "meaningEn": "friendly, generous and caring toward others",
+      "ipa": "/kaɪnd/",
+      "usageNote": "Đừng nhầm với danh từ 'kind' (loại). 'That's very kind of you' là câu cảm ơn lịch sự.",
+      "emoji": "🤗",
+      "isAbstract": true,
+      "topic": "emotions",
+      "collocations": [
+        {
+          "text": "kind to someone",
+          "vi": "tốt với ai"
+        },
+        {
+          "text": "very kind of you",
+          "vi": "bạn thật tốt bụng"
+        },
+        {
+          "text": "a kind heart",
+          "vi": "tấm lòng tốt"
+        }
+      ],
+      "wordFamily": [
+        "kindness (n)",
+        "kindly (adv)",
+        "unkind (adj)"
+      ],
+      "synonyms": [
+        "nice",
+        "generous"
+      ],
+      "antonyms": [
+        "unkind",
+        "cruel"
+      ],
+      "examples": [
+        {
+          "text": "Thank you, that's very kind of you.",
+          "vi": "Cảm ơn bạn, bạn tốt bụng quá.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "Her grandmother is a kind woman.",
+          "vi": "Bà của cô ấy là một người rất tốt bụng.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-web-page-n",
+      "meaningVi": "trang web",
+      "meaningEn": "a single page of a website",
+      "ipa": "/ˈweb peɪdʒ/",
+      "usageNote": "'web page' là một trang, còn 'website' là cả trang mạng gồm nhiều trang.",
+      "emoji": "🌐",
+      "isAbstract": false,
+      "topic": "technology",
+      "collocations": [
+        {
+          "text": "open a web page",
+          "vi": "mở một trang web"
+        },
+        {
+          "text": "load a web page",
+          "vi": "tải trang web"
+        },
+        {
+          "text": "design a web page",
+          "vi": "thiết kế trang web"
+        }
+      ],
+      "wordFamily": [
+        "website (n)",
+        "web (n)"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "The web page won't load.",
+          "vi": "Trang web này không tải được.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "I saved the web page for later.",
+          "vi": "Mình đã lưu trang web đó để xem sau.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-mind-v",
+      "meaningVi": "phiền; ngại; để ý, coi chừng",
+      "meaningEn": "to be annoyed or bothered by something",
+      "ipa": "/maɪnd/",
+      "usageNote": "Thường dùng trong câu hỏi/phủ định: 'Do you mind if...?', 'I don't mind'. Trả lời 'No, go ahead' nghĩa là không phiền.",
+      "emoji": "🙂",
+      "isAbstract": true,
+      "topic": "communication",
+      "collocations": [
+        {
+          "text": "do you mind",
+          "vi": "bạn có phiền không"
+        },
+        {
+          "text": "I don't mind",
+          "vi": "mình không ngại đâu"
+        },
+        {
+          "text": "mind the gap",
+          "vi": "coi chừng khoảng trống"
+        }
+      ],
+      "wordFamily": [
+        "mind (n)",
+        "mindful (adj)"
+      ],
+      "synonyms": [
+        "object to"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Would you mind if I smoke?",
+          "vi": "Mình hút thuốc có phiền bạn không?",
+          "source": "tatoeba",
+          "tatoebaId": 40629,
+          "viSource": "ai"
+        },
+        {
+          "text": "I don't mind waiting for you.",
+          "vi": "Mình không ngại đợi bạn đâu.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-stand-v",
+      "meaningVi": "đứng; chịu đựng",
+      "meaningEn": "to be on your feet; to tolerate",
+      "ipa": "/stænd/",
+      "usageNote": "'can't stand + N/V-ing' nghĩa là không chịu nổi. 'stand up' là đứng dậy.",
+      "emoji": "🧍",
+      "isAbstract": false,
+      "topic": "body-health",
+      "collocations": [
+        {
+          "text": "stand up",
+          "vi": "đứng dậy"
+        },
+        {
+          "text": "stand in line",
+          "vi": "xếp hàng"
+        },
+        {
+          "text": "can't stand",
+          "vi": "không chịu nổi"
+        }
+      ],
+      "wordFamily": [
+        "stand (n)",
+        "standing (adj)"
+      ],
+      "synonyms": [
+        "bear",
+        "tolerate"
+      ],
+      "antonyms": [
+        "sit"
+      ],
+      "examples": [
+        {
+          "text": "We all stood up at once.",
+          "vi": "Tất cả tụi mình cùng đứng dậy.",
+          "source": "tatoeba",
+          "tatoebaId": 280316,
+          "viSource": "ai"
+        },
+        {
+          "text": "I can't stand it for long.",
+          "vi": "Mình không chịu được lâu đâu.",
+          "source": "tatoeba",
+          "tatoebaId": 3350048,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-classical-music-n",
+      "meaningVi": "nhạc cổ điển",
+      "meaningEn": "serious music in the European tradition, like Mozart's",
+      "ipa": "/ˈklæsɪkəl ˈmjuːzɪk/",
+      "usageNote": "Không đếm được, không thêm 's'. Nói 'listen to classical music'.",
+      "emoji": "🎻",
+      "isAbstract": false,
+      "topic": "arts-media",
+      "collocations": [
+        {
+          "text": "listen to classical music",
+          "vi": "nghe nhạc cổ điển"
+        },
+        {
+          "text": "classical music concert",
+          "vi": "buổi hòa nhạc cổ điển"
+        },
+        {
+          "text": "love classical music",
+          "vi": "yêu nhạc cổ điển"
+        }
+      ],
+      "wordFamily": [
+        "music (n)",
+        "musical (adj)",
+        "musician (n)"
+      ],
+      "synonyms": [],
+      "antonyms": [
+        "pop music"
+      ],
+      "examples": [
+        {
+          "text": "I listen to classical music when I study.",
+          "vi": "Mình nghe nhạc cổ điển khi học bài.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "My dad loves classical music.",
+          "vi": "Bố mình rất thích nhạc cổ điển.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-beginning-n",
+      "meaningVi": "phần đầu; sự bắt đầu",
+      "meaningEn": "the first part or start of something",
+      "ipa": "/bɪˈɡɪnɪŋ/",
+      "usageNote": "Hay dùng 'at the beginning of' (đầu...) và 'from the beginning' (từ đầu). Viết đúng: hai chữ n ở giữa.",
+      "emoji": "🚦",
+      "isAbstract": true,
+      "topic": "time",
+      "collocations": [
+        {
+          "text": "at the beginning of",
+          "vi": "vào đầu"
+        },
+        {
+          "text": "from the beginning",
+          "vi": "từ đầu"
+        },
+        {
+          "text": "a new beginning",
+          "vi": "khởi đầu mới"
+        }
+      ],
+      "wordFamily": [
+        "begin (v)",
+        "beginner (n)"
+      ],
+      "synonyms": [
+        "start"
+      ],
+      "antonyms": [
+        "end"
+      ],
+      "examples": [
+        {
+          "text": "Every ending is also a new beginning waiting ahead.",
+          "vi": "Cái kết nào cũng là khởi đầu mới đang chờ phía trước.",
+          "source": "tatoeba",
+          "tatoebaId": 13678596,
+          "viSource": "ai"
+        },
+        {
+          "text": "I was nervous at the beginning of the class.",
+          "vi": "Đầu buổi học mình khá lo lắng.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-grandchild-n",
+      "meaningVi": "cháu (của ông bà)",
+      "meaningEn": "the child of your son or daughter",
+      "ipa": "/ˈɡræntʃaɪld/",
+      "usageNote": "Số nhiều là grandchildren. Nói rõ giới tính: grandson (cháu trai), granddaughter (cháu gái).",
+      "emoji": "👶",
+      "isAbstract": false,
+      "topic": "family",
+      "collocations": [
+        {
+          "text": "have grandchildren",
+          "vi": "có cháu"
+        },
+        {
+          "text": "spoil your grandchildren",
+          "vi": "nuông chiều cháu"
+        },
+        {
+          "text": "a proud grandparent",
+          "vi": "ông bà tự hào về cháu"
+        }
+      ],
+      "wordFamily": [
+        "grandchildren (n)",
+        "grandson (n)",
+        "granddaughter (n)"
+      ],
+      "synonyms": [],
+      "antonyms": [
+        "grandparent"
+      ],
+      "examples": [
+        {
+          "text": "My grandmother has five grandchildren.",
+          "vi": "Bà mình có năm đứa cháu.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "He plays with his grandchild every weekend.",
+          "vi": "Ông ấy chơi với cháu mỗi cuối tuần.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-tour-guide-n",
+      "meaningVi": "hướng dẫn viên du lịch",
+      "meaningEn": "a person who shows tourists around a place",
+      "ipa": "/ˈtʊr ɡaɪd/",
+      "usageNote": "Cũng có thể chỉ cuốn sách hướng dẫn du lịch. Nói 'work as a tour guide'.",
+      "emoji": "🧑‍🏫",
+      "isAbstract": false,
+      "topic": "travel-transport",
+      "collocations": [
+        {
+          "text": "hire a tour guide",
+          "vi": "thuê hướng dẫn viên"
+        },
+        {
+          "text": "a local tour guide",
+          "vi": "hướng dẫn viên địa phương"
+        },
+        {
+          "text": "follow the tour guide",
+          "vi": "đi theo hướng dẫn viên"
+        }
+      ],
+      "wordFamily": [
+        "tour (n)",
+        "tourist (n)",
+        "guide (n)"
+      ],
+      "synonyms": [
+        "guide"
+      ],
+      "antonyms": [
+        "tourist"
+      ],
+      "examples": [
+        {
+          "text": "I'm working as a tour guide.",
+          "vi": "Mình đang làm hướng dẫn viên du lịch.",
+          "source": "tatoeba",
+          "tatoebaId": 12698005,
+          "viSource": "ai"
+        },
+        {
+          "text": "Our tour guide speaks three languages.",
+          "vi": "Hướng dẫn viên của tụi mình nói được ba thứ tiếng.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-pilgrim-n",
+      "meaningVi": "người hành hương",
+      "meaningEn": "a person who travels to a holy place",
+      "ipa": "/ˈpɪlɡrɪm/",
+      "usageNote": "Chỉ người đi đến nơi linh thiêng vì tôn giáo. Danh từ liên quan: pilgrimage (cuộc hành hương).",
+      "emoji": "🛕",
+      "isAbstract": false,
+      "topic": "society",
+      "collocations": [
+        {
+          "text": "a pilgrim's journey",
+          "vi": "hành trình của người hành hương"
+        },
+        {
+          "text": "thousands of pilgrims",
+          "vi": "hàng ngàn người hành hương"
+        },
+        {
+          "text": "pilgrims visit",
+          "vi": "người hành hương đến thăm"
+        }
+      ],
+      "wordFamily": [
+        "pilgrimage (n)"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Many pilgrims visit this temple every year.",
+          "vi": "Mỗi năm có nhiều người hành hương đến ngôi chùa này.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "The pilgrims walked for ten days.",
+          "vi": "Những người hành hương đã đi bộ suốt mười ngày.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-face-v",
+      "meaningVi": "đối mặt; quay mặt về phía",
+      "meaningEn": "to deal with something difficult; to look toward",
+      "ipa": "/feɪs/",
+      "usageNote": "'face a problem' là đối mặt vấn đề. 'face + hướng' là quay về hướng đó: The house faces the sea.",
+      "emoji": "😤",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "face the truth",
+          "vi": "đối mặt với sự thật"
+        },
+        {
+          "text": "face a problem",
+          "vi": "đối mặt với vấn đề"
+        },
+        {
+          "text": "face the sea",
+          "vi": "hướng ra biển"
+        }
+      ],
+      "wordFamily": [
+        "face (n)",
+        "facial (adj)"
+      ],
+      "synonyms": [
+        "confront"
+      ],
+      "antonyms": [
+        "avoid"
+      ],
+      "examples": [
+        {
+          "text": "You ought to face the stark reality.",
+          "vi": "Bạn cần nhìn thẳng vào sự thật phũ phàng.",
+          "source": "tatoeba",
+          "tatoebaId": 69161,
+          "viSource": "ai"
+        },
+        {
+          "text": "My room faces the garden.",
+          "vi": "Phòng mình nhìn ra khu vườn.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    }
+  ]
+}

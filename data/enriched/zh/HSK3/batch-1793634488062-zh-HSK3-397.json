@@ -1,0 +1,2159 @@
+{
+  "model": "claude-sonnet-5-5",
+  "createdAt": "2026-11-02T15:48:08.062Z",
+  "usage": {
+    "input": 4277,
+    "output": 14272,
+    "cacheRead": 3000,
+    "cacheWrite": 0
+  },
+  "items": [
+    {
+      "id": "zh-长处",
+      "meaningVi": "điểm mạnh; ưu điểm",
+      "usageNote": "Hay đi cặp với 短处 (điểm yếu). Dùng được cho người, công ty, sự vật.",
+      "emoji": "💪",
+      "isAbstract": true,
+      "topic": "abstract",
+      "hanViet": "trường xứ",
+      "radicals": [
+        {
+          "char": "长",
+          "hanViet": "trường",
+          "meaningVi": "dài; lớn lên",
+          "parts": [
+            {
+              "part": "长",
+              "meaningVi": "tóc dài, dài"
+            }
+          ]
+        },
+        {
+          "char": "处",
+          "hanViet": "xứ",
+          "meaningVi": "nơi; điểm",
+          "parts": [
+            {
+              "part": "夂",
+              "meaningVi": "bước đi"
+            },
+            {
+              "part": "几",
+              "meaningVi": "cái ghế, chỗ"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "短处",
+          "meaningVi": "điểm yếu"
+        },
+        {
+          "word": "长大",
+          "meaningVi": "lớn lên"
+        },
+        {
+          "word": "好处",
+          "meaningVi": "lợi ích"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "发挥长处",
+          "vi": "phát huy điểm mạnh"
+        },
+        {
+          "text": "各有长处",
+          "vi": "mỗi người một sở trường"
+        },
+        {
+          "text": "长处和短处",
+          "vi": "điểm mạnh và điểm yếu"
+        }
+      ],
+      "synonyms": [
+        "优点"
+      ],
+      "examples": [
+        {
+          "text": "每个人都有他的长处和短处。",
+          "vi": "Ai cũng có điểm mạnh và điểm yếu của mình.",
+          "en": "Everyone has strengths and weaknesses.",
+          "source": "tatoeba",
+          "tatoebaId": 335044,
+          "viSource": "ai"
+        },
+        {
+          "text": "你要多看别人的长处。",
+          "vi": "Bạn nên nhìn nhiều vào điểm mạnh của người khác.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-绿茶",
+      "meaningVi": "trà xanh",
+      "usageNote": "Trong tiếng lóng, 绿茶 còn chỉ cô gái bề ngoài ngây thơ nhưng đầy toan tính.",
+      "emoji": "🍵",
+      "isAbstract": false,
+      "topic": "food-drink",
+      "hanViet": "lục trà",
+      "radicals": [
+        {
+          "char": "绿",
+          "hanViet": "lục",
+          "meaningVi": "màu xanh lá",
+          "parts": [
+            {
+              "part": "纟",
+              "meaningVi": "tơ lụa"
+            },
+            {
+              "part": "录",
+              "meaningVi": "ghi chép (phần âm)"
+            }
+          ]
+        },
+        {
+          "char": "茶",
+          "hanViet": "trà",
+          "meaningVi": "trà",
+          "parts": [
+            {
+              "part": "艹",
+              "meaningVi": "cỏ, cây"
+            },
+            {
+              "part": "人",
+              "meaningVi": "người"
+            },
+            {
+              "part": "木",
+              "meaningVi": "cây"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "红茶",
+          "meaningVi": "trà đen"
+        },
+        {
+          "word": "奶茶",
+          "meaningVi": "trà sữa"
+        },
+        {
+          "word": "绿色",
+          "meaningVi": "màu xanh lá"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "喝绿茶",
+          "vi": "uống trà xanh"
+        },
+        {
+          "text": "一杯绿茶",
+          "vi": "một ly trà xanh"
+        },
+        {
+          "text": "冰绿茶",
+          "vi": "trà xanh đá"
+        }
+      ],
+      "synonyms": [],
+      "examples": [
+        {
+          "text": "你喝绿茶吗？",
+          "vi": "Bạn có uống trà xanh không?",
+          "en": "Do you drink green tea?",
+          "source": "tatoeba",
+          "tatoebaId": 2782917,
+          "viSource": "ai"
+        },
+        {
+          "text": "我不喜欢绿茶。",
+          "vi": "Mình không thích trà xanh.",
+          "en": "I don't care for green tea.",
+          "source": "tatoeba",
+          "tatoebaId": 812718,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-留学",
+      "meaningVi": "du học",
+      "usageNote": "Thường nói 出国留学 hoặc 去+nước+留学. Là động từ, không cần thêm 学习.",
+      "emoji": "🎓",
+      "isAbstract": false,
+      "topic": "education",
+      "hanViet": "lưu học",
+      "radicals": [
+        {
+          "char": "留",
+          "hanViet": "lưu",
+          "meaningVi": "ở lại; giữ lại",
+          "parts": [
+            {
+              "part": "卯",
+              "meaningVi": "phần âm"
+            },
+            {
+              "part": "田",
+              "meaningVi": "ruộng"
+            }
+          ]
+        },
+        {
+          "char": "学",
+          "hanViet": "học",
+          "meaningVi": "học",
+          "parts": [
+            {
+              "part": "⺍",
+              "meaningVi": "mái nhà"
+            },
+            {
+              "part": "子",
+              "meaningVi": "đứa trẻ"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "留学生",
+          "meaningVi": "du học sinh"
+        },
+        {
+          "word": "留言",
+          "meaningVi": "để lại lời nhắn"
+        },
+        {
+          "word": "学习",
+          "meaningVi": "học tập"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "出国留学",
+          "vi": "đi du học nước ngoài"
+        },
+        {
+          "text": "去美国留学",
+          "vi": "sang Mỹ du học"
+        },
+        {
+          "text": "留学生",
+          "vi": "du học sinh"
+        }
+      ],
+      "synonyms": [],
+      "examples": [
+        {
+          "text": "我明年想出国留学。",
+          "vi": "Năm sau mình muốn đi du học.",
+          "en": "I want to study abroad next year.",
+          "source": "tatoeba",
+          "tatoebaId": 336179,
+          "viSource": "ai"
+        },
+        {
+          "text": "我正存钱出国留学。",
+          "vi": "Mình đang tiết kiệm tiền để đi du học.",
+          "en": "I'm saving money in order to study abroad.",
+          "source": "tatoeba",
+          "tatoebaId": 12717086,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-教材",
+      "meaningVi": "giáo trình; tài liệu giảng dạy",
+      "usageNote": "Chỉ sách và tài liệu dùng để dạy/học, rộng hơn 课本 (sách giáo khoa).",
+      "emoji": "📚",
+      "isAbstract": false,
+      "topic": "education",
+      "hanViet": "giáo tài",
+      "radicals": [
+        {
+          "char": "教",
+          "hanViet": "giáo",
+          "meaningVi": "dạy",
+          "parts": [
+            {
+              "part": "孝",
+              "meaningVi": "hiếu, phần âm"
+            },
+            {
+              "part": "攵",
+              "meaningVi": "tay cầm roi"
+            }
+          ]
+        },
+        {
+          "char": "材",
+          "hanViet": "tài",
+          "meaningVi": "vật liệu",
+          "parts": [
+            {
+              "part": "木",
+              "meaningVi": "gỗ"
+            },
+            {
+              "part": "才",
+              "meaningVi": "tài (phần âm)"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "教室",
+          "meaningVi": "phòng học"
+        },
+        {
+          "word": "教授",
+          "meaningVi": "giáo sư"
+        },
+        {
+          "word": "材料",
+          "meaningVi": "tài liệu; vật liệu"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "买教材",
+          "vi": "mua giáo trình"
+        },
+        {
+          "text": "汉语教材",
+          "vi": "giáo trình tiếng Hán"
+        },
+        {
+          "text": "选教材",
+          "vi": "chọn giáo trình"
+        }
+      ],
+      "synonyms": [
+        "课本"
+      ],
+      "examples": [
+        {
+          "text": "这本教材很适合新手。",
+          "vi": "Giáo trình này rất hợp với người mới học.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "你的教材在哪儿买的？",
+          "vi": "Giáo trình của bạn mua ở đâu vậy?",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-书架",
+      "meaningVi": "giá sách; kệ sách",
+      "usageNote": "Lượng từ thường dùng là 个 hoặc 个书架. Dùng 在书架上 để nói 'trên giá sách'.",
+      "emoji": "📚",
+      "isAbstract": false,
+      "topic": "home",
+      "hanViet": "thư giá",
+      "radicals": [
+        {
+          "char": "书",
+          "hanViet": "thư",
+          "meaningVi": "sách",
+          "parts": [
+            {
+              "part": "书",
+              "meaningVi": "sách, viết"
+            }
+          ]
+        },
+        {
+          "char": "架",
+          "hanViet": "giá",
+          "meaningVi": "giá; kệ",
+          "parts": [
+            {
+              "part": "加",
+              "meaningVi": "thêm (phần âm)"
+            },
+            {
+              "part": "木",
+              "meaningVi": "gỗ"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "书包",
+          "meaningVi": "cặp sách"
+        },
+        {
+          "word": "书店",
+          "meaningVi": "hiệu sách"
+        },
+        {
+          "word": "衣架",
+          "meaningVi": "móc áo"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "书架上",
+          "vi": "trên giá sách"
+        },
+        {
+          "text": "一个书架",
+          "vi": "một cái giá sách"
+        },
+        {
+          "text": "放在书架上",
+          "vi": "để trên giá sách"
+        }
+      ],
+      "synonyms": [
+        "书柜"
+      ],
+      "examples": [
+        {
+          "text": "他把书放在了书架上。",
+          "vi": "Anh ấy để quyển sách lên giá sách rồi.",
+          "en": "He put the book on the shelf.",
+          "source": "tatoeba",
+          "tatoebaId": 1862607,
+          "viSource": "ai"
+        },
+        {
+          "text": "书架上有几本书。",
+          "vi": "Trên giá sách có vài quyển sách.",
+          "en": "There are a few books on the shelf.",
+          "source": "tatoeba",
+          "tatoebaId": 2062972,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-白菜",
+      "meaningVi": "cải thảo; cải trắng",
+      "usageNote": "Món rất phổ biến trong bữa ăn Trung Quốc. 大白菜 là cải thảo to.",
+      "emoji": "🥬",
+      "isAbstract": false,
+      "topic": "food-drink",
+      "hanViet": "bạch thái",
+      "radicals": [
+        {
+          "char": "白",
+          "hanViet": "bạch",
+          "meaningVi": "trắng",
+          "parts": [
+            {
+              "part": "白",
+              "meaningVi": "trắng"
+            }
+          ]
+        },
+        {
+          "char": "菜",
+          "hanViet": "thái",
+          "meaningVi": "rau; món ăn",
+          "parts": [
+            {
+              "part": "艹",
+              "meaningVi": "cỏ, cây"
+            },
+            {
+              "part": "采",
+              "meaningVi": "hái"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "青菜",
+          "meaningVi": "rau xanh"
+        },
+        {
+          "word": "菜单",
+          "meaningVi": "thực đơn"
+        },
+        {
+          "word": "白色",
+          "meaningVi": "màu trắng"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "大白菜",
+          "vi": "cải thảo"
+        },
+        {
+          "text": "炒白菜",
+          "vi": "cải thảo xào"
+        },
+        {
+          "text": "买白菜",
+          "vi": "mua cải thảo"
+        }
+      ],
+      "synonyms": [],
+      "examples": [
+        {
+          "text": "今天晚上我们吃炒白菜。",
+          "vi": "Tối nay nhà mình ăn cải thảo xào nhé.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "白菜今天很便宜。",
+          "vi": "Hôm nay cải thảo rẻ lắm.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-普及",
+      "meaningVi": "phổ biến; phổ cập",
+      "usageNote": "Dùng cho thứ gì đó lan rộng đến nhiều người (điện thoại, giáo dục). Có thể là động từ hoặc tính từ.",
+      "emoji": "📈",
+      "isAbstract": true,
+      "topic": "society",
+      "hanViet": "phổ cập",
+      "radicals": [
+        {
+          "char": "普",
+          "hanViet": "phổ",
+          "meaningVi": "rộng khắp",
+          "parts": [
+            {
+              "part": "并",
+              "meaningVi": "cùng nhau"
+            },
+            {
+              "part": "日",
+              "meaningVi": "mặt trời"
+            }
+          ]
+        },
+        {
+          "char": "及",
+          "hanViet": "cập",
+          "meaningVi": "đạt tới; kịp",
+          "parts": [
+            {
+              "part": "及",
+              "meaningVi": "tay với tới người"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "普通",
+          "meaningVi": "bình thường"
+        },
+        {
+          "word": "普通话",
+          "meaningVi": "tiếng phổ thông"
+        },
+        {
+          "word": "及时",
+          "meaningVi": "kịp thời"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "普及教育",
+          "vi": "phổ cập giáo dục"
+        },
+        {
+          "text": "非常普及",
+          "vi": "rất phổ biến"
+        },
+        {
+          "text": "普及率",
+          "vi": "tỉ lệ phổ cập"
+        }
+      ],
+      "synonyms": [
+        "流行"
+      ],
+      "examples": [
+        {
+          "text": "现今手机非常普及。",
+          "vi": "Ngày nay điện thoại di động rất phổ biến.",
+          "en": "Nowadays mobile phones are very popular.",
+          "source": "tatoeba",
+          "tatoebaId": 3700299,
+          "viSource": "ai"
+        },
+        {
+          "text": "网络现在已经普及了。",
+          "vi": "Giờ internet đã phổ biến rồi.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-年初",
+      "meaningVi": "đầu năm",
+      "usageNote": "Trái nghĩa là 年底 (cuối năm). Thường đứng đầu câu làm trạng ngữ thời gian.",
+      "emoji": "🗓️",
+      "isAbstract": true,
+      "topic": "time",
+      "hanViet": "niên sơ",
+      "radicals": [
+        {
+          "char": "年",
+          "hanViet": "niên",
+          "meaningVi": "năm",
+          "parts": [
+            {
+              "part": "年",
+              "meaningVi": "năm"
+            }
+          ]
+        },
+        {
+          "char": "初",
+          "hanViet": "sơ",
+          "meaningVi": "đầu; ban đầu",
+          "parts": [
+            {
+              "part": "衤",
+              "meaningVi": "áo"
+            },
+            {
+              "part": "刀",
+              "meaningVi": "dao cắt"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "年底",
+          "meaningVi": "cuối năm"
+        },
+        {
+          "word": "初一",
+          "meaningVi": "mùng một"
+        },
+        {
+          "word": "年轻",
+          "meaningVi": "trẻ"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "今年年初",
+          "vi": "đầu năm nay"
+        },
+        {
+          "text": "年初到现在",
+          "vi": "từ đầu năm đến giờ"
+        },
+        {
+          "text": "年初计划",
+          "vi": "kế hoạch đầu năm"
+        }
+      ],
+      "synonyms": [
+        "年头"
+      ],
+      "examples": [
+        {
+          "text": "我年初换了新工作。",
+          "vi": "Đầu năm mình đã đổi công việc mới.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "年初的时候我们去了北京。",
+          "vi": "Hồi đầu năm bọn mình có đi Bắc Kinh.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-试题",
+      "meaningVi": "đề thi; câu hỏi thi",
+      "usageNote": "Chỉ các câu hỏi trong bài thi/kiểm tra. Gần với 考题.",
+      "emoji": "📝",
+      "isAbstract": false,
+      "topic": "education",
+      "hanViet": "thí đề",
+      "radicals": [
+        {
+          "char": "试",
+          "hanViet": "thí",
+          "meaningVi": "thử; thi",
+          "parts": [
+            {
+              "part": "讠",
+              "meaningVi": "lời nói"
+            },
+            {
+              "part": "式",
+              "meaningVi": "kiểu (phần âm)"
+            }
+          ]
+        },
+        {
+          "char": "题",
+          "hanViet": "đề",
+          "meaningVi": "đề; câu hỏi",
+          "parts": [
+            {
+              "part": "是",
+              "meaningVi": "là (phần âm)"
+            },
+            {
+              "part": "页",
+              "meaningVi": "trang, đầu"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "考试",
+          "meaningVi": "kỳ thi"
+        },
+        {
+          "word": "问题",
+          "meaningVi": "vấn đề; câu hỏi"
+        },
+        {
+          "word": "题目",
+          "meaningVi": "đề bài"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "考试试题",
+          "vi": "đề thi"
+        },
+        {
+          "text": "做试题",
+          "vi": "làm đề thi"
+        },
+        {
+          "text": "试题很难",
+          "vi": "đề thi rất khó"
+        }
+      ],
+      "synonyms": [
+        "考题",
+        "题目"
+      ],
+      "examples": [
+        {
+          "text": "这次的试题太难了。",
+          "vi": "Đề thi lần này khó quá.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "老师正在出试题。",
+          "vi": "Thầy giáo đang ra đề thi.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-积极性",
+      "meaningVi": "tính tích cực; sự hăng hái",
+      "usageNote": "Hay dùng với 调动/提高/影响 积极性. Không dùng cho 'người tích cực' (dùng 积极).",
+      "emoji": "🔥",
+      "isAbstract": true,
+      "topic": "abstract",
+      "hanViet": "tích cực tính",
+      "radicals": [
+        {
+          "char": "积",
+          "hanViet": "tích",
+          "meaningVi": "tích lũy",
+          "parts": [
+            {
+              "part": "禾",
+              "meaningVi": "lúa"
+            },
+            {
+              "part": "只",
+              "meaningVi": "chỉ (phần âm)"
+            }
+          ]
+        },
+        {
+          "char": "极",
+          "hanViet": "cực",
+          "meaningVi": "cực; rất",
+          "parts": [
+            {
+              "part": "木",
+              "meaningVi": "gỗ"
+            },
+            {
+              "part": "及",
+              "meaningVi": "đạt tới"
+            }
+          ]
+        },
+        {
+          "char": "性",
+          "hanViet": "tính",
+          "meaningVi": "tính chất",
+          "parts": [
+            {
+              "part": "忄",
+              "meaningVi": "tâm"
+            },
+            {
+              "part": "生",
+              "meaningVi": "sinh"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "积极",
+          "meaningVi": "tích cực"
+        },
+        {
+          "word": "极了",
+          "meaningVi": "cực kỳ"
+        },
+        {
+          "word": "性格",
+          "meaningVi": "tính cách"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "提高积极性",
+          "vi": "nâng cao sự hăng hái"
+        },
+        {
+          "text": "调动积极性",
+          "vi": "khơi dậy sự nhiệt tình"
+        },
+        {
+          "text": "没有积极性",
+          "vi": "không có động lực"
+        }
+      ],
+      "synonyms": [
+        "热情"
+      ],
+      "examples": [
+        {
+          "text": "奖金能提高大家的积极性。",
+          "vi": "Tiền thưởng giúp mọi người hăng hái hơn.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "他最近学习没什么积极性。",
+          "vi": "Dạo này cậu ấy chẳng mấy hứng thú học tập.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-初一",
+      "meaningVi": "mùng một (âm lịch); lớp 7",
+      "usageNote": "初一 là mùng một đầu tháng âm lịch, đặc biệt là mùng một Tết. Cũng chỉ lớp 7 ở Trung Quốc.",
+      "emoji": "🧧",
+      "isAbstract": true,
+      "topic": "time",
+      "hanViet": "sơ nhất",
+      "radicals": [
+        {
+          "char": "初",
+          "hanViet": "sơ",
+          "meaningVi": "đầu; ban đầu",
+          "parts": [
+            {
+              "part": "衤",
+              "meaningVi": "áo"
+            },
+            {
+              "part": "刀",
+              "meaningVi": "dao cắt"
+            }
+          ]
+        },
+        {
+          "char": "一",
+          "hanViet": "nhất",
+          "meaningVi": "một",
+          "parts": [
+            {
+              "part": "一",
+              "meaningVi": "một"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "初二",
+          "meaningVi": "mùng hai"
+        },
+        {
+          "word": "年初",
+          "meaningVi": "đầu năm"
+        },
+        {
+          "word": "初中",
+          "meaningVi": "trung học cơ sở"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "大年初一",
+          "vi": "mùng một Tết"
+        },
+        {
+          "text": "正月初一",
+          "vi": "mùng một tháng Giêng"
+        },
+        {
+          "text": "初一那天",
+          "vi": "ngày mùng một"
+        }
+      ],
+      "synonyms": [],
+      "examples": [
+        {
+          "text": "大年初一我们去奶奶家拜年。",
+          "vi": "Mùng một Tết nhà mình qua nhà bà chúc Tết.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "我弟弟今年上初一。",
+          "vi": "Em trai mình năm nay học lớp 7.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-奶茶",
+      "meaningVi": "trà sữa",
+      "usageNote": "Món uống rất phổ biến, hay gọi 一杯奶茶. Có thể thêm 少糖 (ít đường), 去冰 (không đá).",
+      "emoji": "🧋",
+      "isAbstract": false,
+      "topic": "food-drink",
+      "hanViet": "nãi trà",
+      "radicals": [
+        {
+          "char": "奶",
+          "hanViet": "nãi",
+          "meaningVi": "sữa",
+          "parts": [
+            {
+              "part": "女",
+              "meaningVi": "phụ nữ"
+            },
+            {
+              "part": "乃",
+              "meaningVi": "nãi (phần âm)"
+            }
+          ]
+        },
+        {
+          "char": "茶",
+          "hanViet": "trà",
+          "meaningVi": "trà",
+          "parts": [
+            {
+              "part": "艹",
+              "meaningVi": "cỏ, cây"
+            },
+            {
+              "part": "人",
+              "meaningVi": "người"
+            },
+            {
+              "part": "木",
+              "meaningVi": "cây"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "牛奶",
+          "meaningVi": "sữa bò"
+        },
+        {
+          "word": "红茶",
+          "meaningVi": "trà đen"
+        },
+        {
+          "word": "奶奶",
+          "meaningVi": "bà nội"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "一杯奶茶",
+          "vi": "một ly trà sữa"
+        },
+        {
+          "text": "喝奶茶",
+          "vi": "uống trà sữa"
+        },
+        {
+          "text": "珍珠奶茶",
+          "vi": "trà sữa trân châu"
+        }
+      ],
+      "synonyms": [],
+      "examples": [
+        {
+          "text": "我想喝一杯奶茶。",
+          "vi": "Mình muốn uống một ly trà sữa.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "这家的奶茶特别好喝。",
+          "vi": "Trà sữa quán này ngon cực.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-银牌",
+      "meaningVi": "huy chương bạc",
+      "usageNote": "Thường nói 拿到/获得银牌. Cùng bộ: 金牌 (vàng), 铜牌 (đồng).",
+      "emoji": "🥈",
+      "isAbstract": false,
+      "topic": "sports-hobbies",
+      "hanViet": "ngân bài",
+      "radicals": [
+        {
+          "char": "银",
+          "hanViet": "ngân",
+          "meaningVi": "bạc",
+          "parts": [
+            {
+              "part": "钅",
+              "meaningVi": "kim loại"
+            },
+            {
+              "part": "艮",
+              "meaningVi": "cấn (phần âm)"
+            }
+          ]
+        },
+        {
+          "char": "牌",
+          "hanViet": "bài",
+          "meaningVi": "tấm bảng; thẻ",
+          "parts": [
+            {
+              "part": "片",
+              "meaningVi": "mảnh"
+            },
+            {
+              "part": "卑",
+              "meaningVi": "phần âm"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "金牌",
+          "meaningVi": "huy chương vàng"
+        },
+        {
+          "word": "银行",
+          "meaningVi": "ngân hàng"
+        },
+        {
+          "word": "牌子",
+          "meaningVi": "nhãn hiệu; biển"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "获得银牌",
+          "vi": "giành huy chương bạc"
+        },
+        {
+          "text": "拿银牌",
+          "vi": "đoạt huy chương bạc"
+        },
+        {
+          "text": "一块银牌",
+          "vi": "một tấm huy chương bạc"
+        }
+      ],
+      "synonyms": [],
+      "examples": [
+        {
+          "text": "他在比赛中拿到了银牌。",
+          "vi": "Anh ấy đã giành huy chương bạc trong cuộc thi.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "我们队得了一块银牌。",
+          "vi": "Đội mình được một tấm huy chương bạc.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-红茶",
+      "meaningVi": "trà đen",
+      "usageNote": "Chú ý: 红茶 dịch là 'trà đỏ' nhưng nghĩa là trà đen (black tea) kiểu phương Tây.",
+      "emoji": "🫖",
+      "isAbstract": false,
+      "topic": "food-drink",
+      "hanViet": "hồng trà",
+      "radicals": [
+        {
+          "char": "红",
+          "hanViet": "hồng",
+          "meaningVi": "đỏ",
+          "parts": [
+            {
+              "part": "纟",
+              "meaningVi": "tơ lụa"
+            },
+            {
+              "part": "工",
+              "meaningVi": "công (phần âm)"
+            }
+          ]
+        },
+        {
+          "char": "茶",
+          "hanViet": "trà",
+          "meaningVi": "trà",
+          "parts": [
+            {
+              "part": "艹",
+              "meaningVi": "cỏ, cây"
+            },
+            {
+              "part": "人",
+              "meaningVi": "người"
+            },
+            {
+              "part": "木",
+              "meaningVi": "cây"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "绿茶",
+          "meaningVi": "trà xanh"
+        },
+        {
+          "word": "奶茶",
+          "meaningVi": "trà sữa"
+        },
+        {
+          "word": "红色",
+          "meaningVi": "màu đỏ"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "喝红茶",
+          "vi": "uống trà đen"
+        },
+        {
+          "text": "冰红茶",
+          "vi": "trà đen đá"
+        },
+        {
+          "text": "柠檬红茶",
+          "vi": "trà chanh"
+        }
+      ],
+      "synonyms": [],
+      "examples": [
+        {
+          "text": "我要一杯冰红茶。",
+          "vi": "Cho tôi một ly trà đen đá.",
+          "en": "I want a cup of iced tea.",
+          "source": "tatoeba",
+          "tatoebaId": 400186,
+          "viSource": "ai"
+        },
+        {
+          "text": "红茶里要加糖吗？",
+          "vi": "Bạn có muốn cho đường vào trà không?",
+          "en": "Would you like some sugar in your tea?",
+          "source": "tatoeba",
+          "tatoebaId": 8891565,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-人民币",
+      "meaningVi": "Nhân dân tệ",
+      "usageNote": "Tiền tệ Trung Quốc, viết tắt RMB hoặc CNY. Khi nói giá thường dùng 块 (khẩu ngữ) hoặc 元.",
+      "emoji": "💴",
+      "isAbstract": false,
+      "topic": "shopping-money",
+      "hanViet": "nhân dân tệ",
+      "radicals": [
+        {
+          "char": "人",
+          "hanViet": "nhân",
+          "meaningVi": "người",
+          "parts": [
+            {
+              "part": "人",
+              "meaningVi": "người"
+            }
+          ]
+        },
+        {
+          "char": "民",
+          "hanViet": "dân",
+          "meaningVi": "dân",
+          "parts": [
+            {
+              "part": "民",
+              "meaningVi": "dân chúng"
+            }
+          ]
+        },
+        {
+          "char": "币",
+          "hanViet": "tệ",
+          "meaningVi": "tiền tệ",
+          "parts": [
+            {
+              "part": "巾",
+              "meaningVi": "khăn vải"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "外币",
+          "meaningVi": "ngoại tệ"
+        },
+        {
+          "word": "人民",
+          "meaningVi": "nhân dân"
+        },
+        {
+          "word": "人口",
+          "meaningVi": "dân số"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "换人民币",
+          "vi": "đổi sang Nhân dân tệ"
+        },
+        {
+          "text": "用人民币",
+          "vi": "dùng Nhân dân tệ"
+        },
+        {
+          "text": "一百人民币",
+          "vi": "một trăm Nhân dân tệ"
+        }
+      ],
+      "synonyms": [
+        "元"
+      ],
+      "examples": [
+        {
+          "text": "我想把美元换成人民币。",
+          "vi": "Mình muốn đổi đô la sang Nhân dân tệ.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "这个多少人民币？",
+          "vi": "Cái này bao nhiêu Nhân dân tệ vậy?",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-老头儿",
+      "meaningVi": "ông lão; ông cụ",
+      "usageNote": "Khẩu ngữ, thân mật, đôi khi hơi suồng sã. Đôi khi gọi cha hoặc chồng một cách thân mật. Không nên dùng trực tiếp với người lạ.",
+      "emoji": "👴",
+      "isAbstract": false,
+      "topic": "people",
+      "hanViet": "lão đầu nhi",
+      "radicals": [
+        {
+          "char": "老",
+          "hanViet": "lão",
+          "meaningVi": "già",
+          "parts": [
+            {
+              "part": "耂",
+              "meaningVi": "người già"
+            },
+            {
+              "part": "匕",
+              "meaningVi": "biến đổi"
+            }
+          ]
+        },
+        {
+          "char": "头",
+          "hanViet": "đầu",
+          "meaningVi": "đầu",
+          "parts": [
+            {
+              "part": "头",
+              "meaningVi": "đầu"
+            }
+          ]
+        },
+        {
+          "char": "儿",
+          "hanViet": "nhi",
+          "meaningVi": "con; hậu tố",
+          "parts": [
+            {
+              "part": "儿",
+              "meaningVi": "trẻ con"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "老人",
+          "meaningVi": "người già"
+        },
+        {
+          "word": "老师",
+          "meaningVi": "thầy cô"
+        },
+        {
+          "word": "老太太",
+          "meaningVi": "bà cụ"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "一个老头儿",
+          "vi": "một ông lão"
+        },
+        {
+          "text": "老头儿老太太",
+          "vi": "các ông bà già"
+        },
+        {
+          "text": "那个老头儿",
+          "vi": "ông lão kia"
+        }
+      ],
+      "synonyms": [
+        "老人",
+        "老爷爷"
+      ],
+      "examples": [
+        {
+          "text": "那个老头儿每天都在公园下棋。",
+          "vi": "Ông cụ đó ngày nào cũng chơi cờ ở công viên.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "一个老头儿在路边卖水果。",
+          "vi": "Một ông lão đang bán trái cây bên đường.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-划船",
+      "meaningVi": "chèo thuyền",
+      "usageNote": "Là động từ ly hợp: 划了一个小时船. Cũng chỉ môn thể thao chèo thuyền.",
+      "emoji": "🚣",
+      "isAbstract": false,
+      "topic": "sports-hobbies",
+      "hanViet": "hoạch thuyền",
+      "radicals": [
+        {
+          "char": "划",
+          "hanViet": "hoạch",
+          "meaningVi": "chèo; vạch",
+          "parts": [
+            {
+              "part": "戈",
+              "meaningVi": "cây giáo"
+            },
+            {
+              "part": "刂",
+              "meaningVi": "dao"
+            }
+          ]
+        },
+        {
+          "char": "船",
+          "hanViet": "thuyền",
+          "meaningVi": "thuyền",
+          "parts": [
+            {
+              "part": "舟",
+              "meaningVi": "thuyền"
+            },
+            {
+              "part": "㕣",
+              "meaningVi": "phần âm"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "划船比赛",
+          "meaningVi": "cuộc đua thuyền"
+        },
+        {
+          "word": "小船",
+          "meaningVi": "thuyền nhỏ"
+        },
+        {
+          "word": "坐船",
+          "meaningVi": "đi thuyền"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "去划船",
+          "vi": "đi chèo thuyền"
+        },
+        {
+          "text": "在湖上划船",
+          "vi": "chèo thuyền trên hồ"
+        },
+        {
+          "text": "划船比赛",
+          "vi": "cuộc thi chèo thuyền"
+        }
+      ],
+      "synonyms": [],
+      "examples": [
+        {
+          "text": "周末我们去公园划船吧。",
+          "vi": "Cuối tuần mình đi công viên chèo thuyền nhé.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "你会划船吗？",
+          "vi": "Bạn biết chèo thuyền không?",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-交费",
+      "meaningVi": "đóng phí; nộp tiền",
+      "usageNote": "Động từ ly hợp: 交了费, 交过费. Dùng cho học phí, phí điện nước, v.v.",
+      "emoji": "💳",
+      "isAbstract": false,
+      "topic": "shopping-money",
+      "hanViet": "giao phí",
+      "radicals": [
+        {
+          "char": "交",
+          "hanViet": "giao",
+          "meaningVi": "giao; nộp",
+          "parts": [
+            {
+              "part": "亠",
+              "meaningVi": "đầu"
+            },
+            {
+              "part": "父",
+              "meaningVi": "chéo nhau"
+            }
+          ]
+        },
+        {
+          "char": "费",
+          "hanViet": "phí",
+          "meaningVi": "phí; tiêu tốn",
+          "parts": [
+            {
+              "part": "弗",
+              "meaningVi": "phần âm"
+            },
+            {
+              "part": "贝",
+              "meaningVi": "tiền"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "交钱",
+          "meaningVi": "nộp tiền"
+        },
+        {
+          "word": "免费",
+          "meaningVi": "miễn phí"
+        },
+        {
+          "word": "学费",
+          "meaningVi": "học phí"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "去交费",
+          "vi": "đi đóng phí"
+        },
+        {
+          "text": "按时交费",
+          "vi": "đóng phí đúng hạn"
+        },
+        {
+          "text": "交费处",
+          "vi": "quầy thu phí"
+        }
+      ],
+      "synonyms": [
+        "付费",
+        "缴费"
+      ],
+      "examples": [
+        {
+          "text": "请到前台交费。",
+          "vi": "Mời bạn ra quầy lễ tân đóng phí nhé.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "我今天要去交费。",
+          "vi": "Hôm nay mình phải đi đóng tiền.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-凉水",
+      "meaningVi": "nước lạnh; nước chưa đun",
+      "usageNote": "Chỉ nước lạnh, không nóng. Người Trung Quốc thường thích uống nước nóng hơn.",
+      "emoji": "🚰",
+      "isAbstract": false,
+      "topic": "food-drink",
+      "hanViet": "lương thủy",
+      "radicals": [
+        {
+          "char": "凉",
+          "hanViet": "lương",
+          "meaningVi": "mát; lạnh",
+          "parts": [
+            {
+              "part": "冫",
+              "meaningVi": "băng"
+            },
+            {
+              "part": "京",
+              "meaningVi": "kinh (phần âm)"
+            }
+          ]
+        },
+        {
+          "char": "水",
+          "hanViet": "thủy",
+          "meaningVi": "nước",
+          "parts": [
+            {
+              "part": "水",
+              "meaningVi": "nước"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "凉快",
+          "meaningVi": "mát mẻ"
+        },
+        {
+          "word": "开水",
+          "meaningVi": "nước sôi"
+        },
+        {
+          "word": "冷水",
+          "meaningVi": "nước lạnh"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "喝凉水",
+          "vi": "uống nước lạnh"
+        },
+        {
+          "text": "用凉水洗",
+          "vi": "rửa bằng nước lạnh"
+        },
+        {
+          "text": "一杯凉水",
+          "vi": "một cốc nước lạnh"
+        }
+      ],
+      "synonyms": [
+        "冷水"
+      ],
+      "examples": [
+        {
+          "text": "肚子不舒服，别喝凉水。",
+          "vi": "Bụng không khỏe thì đừng uống nước lạnh.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "用凉水洗一下脸吧。",
+          "vi": "Rửa mặt bằng nước lạnh đi cho tỉnh.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-跳高",
+      "meaningVi": "nhảy cao",
+      "usageNote": "Vừa là động từ vừa là tên môn điền kinh. Nói 跳高比赛 cho cuộc thi nhảy cao.",
+      "emoji": "🏃",
+      "isAbstract": false,
+      "topic": "sports-hobbies",
+      "hanViet": "khiêu cao",
+      "radicals": [
+        {
+          "char": "跳",
+          "hanViet": "khiêu",
+          "meaningVi": "nhảy",
+          "parts": [
+            {
+              "part": "⻊",
+              "meaningVi": "chân"
+            },
+            {
+              "part": "兆",
+              "meaningVi": "triệu (phần âm)"
+            }
+          ]
+        },
+        {
+          "char": "高",
+          "hanViet": "cao",
+          "meaningVi": "cao",
+          "parts": [
+            {
+              "part": "高",
+              "meaningVi": "tòa nhà cao"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "跳远",
+          "meaningVi": "nhảy xa"
+        },
+        {
+          "word": "跳舞",
+          "meaningVi": "khiêu vũ"
+        },
+        {
+          "word": "高兴",
+          "meaningVi": "vui"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "跳高比赛",
+          "vi": "cuộc thi nhảy cao"
+        },
+        {
+          "text": "练习跳高",
+          "vi": "tập nhảy cao"
+        },
+        {
+          "text": "参加跳高",
+          "vi": "tham gia nhảy cao"
+        }
+      ],
+      "synonyms": [],
+      "examples": [
+        {
+          "text": "他跳高跳得特别好。",
+          "vi": "Anh ấy nhảy cao giỏi lắm.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "我们明天有跳高比赛。",
+          "vi": "Ngày mai bọn mình có cuộc thi nhảy cao.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-衣架",
+      "meaningVi": "móc áo; giá treo quần áo",
+      "usageNote": "Chỉ cả móc treo nhỏ lẫn giá treo đồ. Lượng từ thường dùng: 个.",
+      "emoji": "🧥",
+      "isAbstract": false,
+      "topic": "home",
+      "hanViet": "y giá",
+      "radicals": [
+        {
+          "char": "衣",
+          "hanViet": "y",
+          "meaningVi": "áo",
+          "parts": [
+            {
+              "part": "衣",
+              "meaningVi": "áo"
+            }
+          ]
+        },
+        {
+          "char": "架",
+          "hanViet": "giá",
+          "meaningVi": "giá; kệ",
+          "parts": [
+            {
+              "part": "加",
+              "meaningVi": "thêm (phần âm)"
+            },
+            {
+              "part": "木",
+              "meaningVi": "gỗ"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "衣服",
+          "meaningVi": "quần áo"
+        },
+        {
+          "word": "书架",
+          "meaningVi": "giá sách"
+        },
+        {
+          "word": "衣柜",
+          "meaningVi": "tủ quần áo"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "挂在衣架上",
+          "vi": "treo trên móc áo"
+        },
+        {
+          "text": "一个衣架",
+          "vi": "một cái móc áo"
+        },
+        {
+          "text": "买衣架",
+          "vi": "mua móc áo"
+        }
+      ],
+      "synonyms": [],
+      "examples": [
+        {
+          "text": "我需要几个衣架。",
+          "vi": "Mình cần vài cái móc áo.",
+          "en": "I require a few clothes hangers.",
+          "source": "tatoeba",
+          "tatoebaId": 373431,
+          "viSource": "ai"
+        },
+        {
+          "text": "衣架在哪？",
+          "vi": "Móc áo ở đâu vậy?",
+          "en": "Where are the hangers?",
+          "source": "tatoeba",
+          "tatoebaId": 14061589,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-外文",
+      "meaningVi": "ngoại văn; tiếng nước ngoài (chữ viết)",
+      "usageNote": "Thiên về văn bản, sách báo viết bằng ngoại ngữ. Nói về ngôn ngữ nói chung thì dùng 外语.",
+      "emoji": "🌐",
+      "isAbstract": false,
+      "topic": "education",
+      "hanViet": "ngoại văn",
+      "radicals": [
+        {
+          "char": "外",
+          "hanViet": "ngoại",
+          "meaningVi": "ngoài",
+          "parts": [
+            {
+              "part": "夕",
+              "meaningVi": "buổi tối"
+            },
+            {
+              "part": "卜",
+              "meaningVi": "bói"
+            }
+          ]
+        },
+        {
+          "char": "文",
+          "hanViet": "văn",
+          "meaningVi": "chữ; văn",
+          "parts": [
+            {
+              "part": "文",
+              "meaningVi": "chữ viết"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "外语",
+          "meaningVi": "ngoại ngữ"
+        },
+        {
+          "word": "中文",
+          "meaningVi": "tiếng Trung"
+        },
+        {
+          "word": "英文",
+          "meaningVi": "tiếng Anh"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "外文书",
+          "vi": "sách ngoại văn"
+        },
+        {
+          "text": "看外文",
+          "vi": "đọc tiếng nước ngoài"
+        },
+        {
+          "text": "外文资料",
+          "vi": "tài liệu tiếng nước ngoài"
+        }
+      ],
+      "synonyms": [
+        "外语"
+      ],
+      "examples": [
+        {
+          "text": "这本书是外文的，我看不懂。",
+          "vi": "Cuốn sách này bằng tiếng nước ngoài, mình đọc không hiểu.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "图书馆有很多外文书。",
+          "vi": "Thư viện có rất nhiều sách ngoại văn.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-短处",
+      "meaningVi": "điểm yếu; khuyết điểm",
+      "usageNote": "Trái nghĩa với 长处. Nói 揭短处 là vạch ra chỗ yếu của người khác, nên tránh.",
+      "emoji": "👎",
+      "isAbstract": true,
+      "topic": "abstract",
+      "hanViet": "đoản xứ",
+      "radicals": [
+        {
+          "char": "短",
+          "hanViet": "đoản",
+          "meaningVi": "ngắn; thiếu",
+          "parts": [
+            {
+              "part": "矢",
+              "meaningVi": "mũi tên"
+            },
+            {
+              "part": "豆",
+              "meaningVi": "đậu (phần âm)"
+            }
+          ]
+        },
+        {
+          "char": "处",
+          "hanViet": "xứ",
+          "meaningVi": "nơi; điểm",
+          "parts": [
+            {
+              "part": "夂",
+              "meaningVi": "bước đi"
+            },
+            {
+              "part": "几",
+              "meaningVi": "cái ghế, chỗ"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "长处",
+          "meaningVi": "điểm mạnh"
+        },
+        {
+          "word": "短信",
+          "meaningVi": "tin nhắn"
+        },
+        {
+          "word": "好处",
+          "meaningVi": "lợi ích"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "长处和短处",
+          "vi": "điểm mạnh và điểm yếu"
+        },
+        {
+          "text": "克服短处",
+          "vi": "khắc phục điểm yếu"
+        },
+        {
+          "text": "自己的短处",
+          "vi": "điểm yếu của bản thân"
+        }
+      ],
+      "synonyms": [
+        "缺点"
+      ],
+      "examples": [
+        {
+          "text": "公司的长处和短处是什么？",
+          "vi": "Điểm mạnh và điểm yếu của công ty là gì?",
+          "en": "What are the company's strengths and weaknesses?",
+          "source": "tatoeba",
+          "tatoebaId": 9415212,
+          "viSource": "ai"
+        },
+        {
+          "text": "每个人都有自己的短处。",
+          "vi": "Ai cũng có điểm yếu của riêng mình.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-空儿",
+      "meaningVi": "thời gian rảnh; lúc rảnh",
+      "usageNote": "Khẩu ngữ Bắc Kinh, đọc kòngr. Hay dùng: 有空儿 (có rảnh), 没空儿 (không rảnh).",
+      "emoji": "⏳",
+      "isAbstract": true,
+      "topic": "time",
+      "hanViet": "không nhi",
+      "radicals": [
+        {
+          "char": "空",
+          "hanViet": "không",
+          "meaningVi": "trống; rảnh",
+          "parts": [
+            {
+              "part": "穴",
+              "meaningVi": "hang"
+            },
+            {
+              "part": "工",
+              "meaningVi": "công (phần âm)"
+            }
+          ]
+        },
+        {
+          "char": "儿",
+          "hanViet": "nhi",
+          "meaningVi": "hậu tố nhi hóa",
+          "parts": [
+            {
+              "part": "儿",
+              "meaningVi": "trẻ con"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "空调",
+          "meaningVi": "điều hòa"
+        },
+        {
+          "word": "空气",
+          "meaningVi": "không khí"
+        },
+        {
+          "word": "有空",
+          "meaningVi": "có rảnh"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "有空儿",
+          "vi": "có rảnh"
+        },
+        {
+          "text": "没空儿",
+          "vi": "không rảnh"
+        },
+        {
+          "text": "抽空儿",
+          "vi": "dành thời gian"
+        }
+      ],
+      "synonyms": [
+        "空闲",
+        "时间"
+      ],
+      "examples": [
+        {
+          "text": "你明天有空儿吗？",
+          "vi": "Mai bạn có rảnh không?",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "我现在没空儿，一会儿再说。",
+          "vi": "Giờ mình không rảnh, lát nữa nói nhé.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "zh-预习",
+      "meaningVi": "chuẩn bị bài; học trước",
+      "usageNote": "Học trước bài mới trước khi lên lớp. Trái nghĩa: 复习 (ôn tập).",
+      "emoji": "📖",
+      "isAbstract": false,
+      "topic": "education",
+      "hanViet": "dự tập",
+      "radicals": [
+        {
+          "char": "预",
+          "hanViet": "dự",
+          "meaningVi": "trước",
+          "parts": [
+            {
+              "part": "予",
+              "meaningVi": "cho (phần âm)"
+            },
+            {
+              "part": "页",
+              "meaningVi": "trang, đầu"
+            }
+          ]
+        },
+        {
+          "char": "习",
+          "hanViet": "tập",
+          "meaningVi": "luyện tập",
+          "parts": [
+            {
+              "part": "习",
+              "meaningVi": "chim vỗ cánh tập bay"
+            }
+          ]
+        }
+      ],
+      "relatedWords": [
+        {
+          "word": "复习",
+          "meaningVi": "ôn tập"
+        },
+        {
+          "word": "学习",
+          "meaningVi": "học tập"
+        },
+        {
+          "word": "预定",
+          "meaningVi": "đặt trước"
+        }
+      ],
+      "collocations": [
+        {
+          "text": "预习课文",
+          "vi": "chuẩn bị bài khóa"
+        },
+        {
+          "text": "课前预习",
+          "vi": "học trước khi vào lớp"
+        },
+        {
+          "text": "预习新课",
+          "vi": "xem trước bài mới"
+        }
+      ],
+      "synonyms": [],
+      "examples": [
+        {
+          "text": "明天要考试，你预习了吗？",
+          "vi": "Mai có bài kiểm tra, bạn đã xem trước bài chưa?",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "我晚上要预习明天的课。",
+          "vi": "Tối nay mình phải học trước bài ngày mai.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    }
+  ]
+}

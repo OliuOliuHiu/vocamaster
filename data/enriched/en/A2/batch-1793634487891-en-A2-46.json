@@ -1,0 +1,1132 @@
+{
+  "model": "claude-sonnet-5-5",
+  "createdAt": "2026-11-02T15:48:07.891Z",
+  "usage": {
+    "input": 3611,
+    "output": 9950,
+    "cacheRead": 2265,
+    "cacheWrite": 0
+  },
+  "items": [
+    {
+      "id": "en-advertisement-n",
+      "meaningVi": "quảng cáo; mẩu quảng cáo",
+      "meaningEn": "a notice or video that promotes a product or service",
+      "ipa": "/ˌædvərˈtaɪzmənt/",
+      "usageNote": "Thường nói tắt là \"ad\" trong giao tiếp hằng ngày. Chú ý trọng âm rơi vào âm thứ ba (-TISE) trong giọng Mỹ.",
+      "emoji": "📢",
+      "isAbstract": false,
+      "topic": "arts-media",
+      "collocations": [
+        {
+          "text": "a TV advertisement",
+          "vi": "quảng cáo trên TV"
+        },
+        {
+          "text": "place an advertisement",
+          "vi": "đăng quảng cáo"
+        },
+        {
+          "text": "job advertisement",
+          "vi": "tin tuyển dụng"
+        }
+      ],
+      "wordFamily": [
+        "advertise (v)",
+        "advertising (n)",
+        "advertiser (n)"
+      ],
+      "synonyms": [
+        "ad",
+        "commercial"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "That's not an advertisement.",
+          "vi": "Đấy không phải quảng cáo.",
+          "source": "tatoeba",
+          "tatoebaId": 13579162,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "I saw an advertisement for a new phone.",
+          "vi": "Mình thấy quảng cáo một chiếc điện thoại mới.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-reunion-n",
+      "meaningVi": "buổi họp mặt; cuộc đoàn tụ",
+      "meaningEn": "a meeting of people who have not seen each other for a long time",
+      "ipa": "/riˈjuːnjən/",
+      "usageNote": "Hay dùng với family reunion (họp mặt gia đình) hoặc class reunion (họp lớp). Dùng giới từ \"with\" hoặc \"of\" đi kèm.",
+      "emoji": "🤗",
+      "isAbstract": false,
+      "topic": "society",
+      "collocations": [
+        {
+          "text": "family reunion",
+          "vi": "họp mặt gia đình"
+        },
+        {
+          "text": "class reunion",
+          "vi": "họp lớp"
+        },
+        {
+          "text": "have a reunion",
+          "vi": "tổ chức họp mặt"
+        }
+      ],
+      "wordFamily": [
+        "reunite (v)",
+        "unite (v)"
+      ],
+      "synonyms": [
+        "get-together"
+      ],
+      "antonyms": [
+        "separation"
+      ],
+      "examples": [
+        {
+          "text": "We have a family reunion every summer.",
+          "vi": "Hè nào nhà mình cũng họp mặt gia đình.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "Are you going to the class reunion?",
+          "vi": "Bạn có đi họp lớp không?",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-unhealthy-adj",
+      "meaningVi": "không tốt cho sức khỏe; ốm yếu",
+      "meaningEn": "not good for your health, or not in good health",
+      "ipa": "/ʌnˈhelθi/",
+      "usageNote": "Nói về đồ ăn, thói quen hoặc người. Đừng dịch là \"không lành mạnh\" máy móc, thường nói \"không tốt cho sức khỏe\".",
+      "emoji": "🍔",
+      "isAbstract": false,
+      "topic": "body-health",
+      "collocations": [
+        {
+          "text": "unhealthy food",
+          "vi": "đồ ăn không tốt cho sức khỏe"
+        },
+        {
+          "text": "unhealthy habit",
+          "vi": "thói quen xấu"
+        },
+        {
+          "text": "unhealthy lifestyle",
+          "vi": "lối sống thiếu lành mạnh"
+        }
+      ],
+      "wordFamily": [
+        "healthy (adj)",
+        "health (n)"
+      ],
+      "synonyms": [
+        "bad for you"
+      ],
+      "antonyms": [
+        "healthy"
+      ],
+      "examples": [
+        {
+          "text": "Smoking is unhealthy.",
+          "vi": "Hút thuốc không tốt cho sức khoẻ.",
+          "source": "tatoeba",
+          "tatoebaId": 5955998,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "I don't like to eat fast food, because it has a lot of unhealthy stuff.",
+          "vi": "Tôi không thích ăn đồ ăn nhanh, vì nó có nhiều thứ không tốt cho sức khỏe.",
+          "source": "tatoeba",
+          "tatoebaId": 11268583,
+          "viSource": "tatoeba"
+        }
+      ]
+    },
+    {
+      "id": "en-off-adv",
+      "meaningVi": "xuống (xe); tắt, rời đi; nghỉ (làm)",
+      "meaningEn": "away from a place, or not at work",
+      "ipa": "/ɔːf/",
+      "usageNote": "Hay đi với động từ: get off (xuống xe), take a day off (nghỉ một ngày), take off (cởi ra). Nghĩa thay đổi theo động từ đi kèm.",
+      "emoji": "🚪",
+      "isAbstract": true,
+      "topic": "function-words",
+      "collocations": [
+        {
+          "text": "get off the bus",
+          "vi": "xuống xe buýt"
+        },
+        {
+          "text": "take a day off",
+          "vi": "nghỉ một ngày"
+        },
+        {
+          "text": "take off your shoes",
+          "vi": "cởi giày ra"
+        }
+      ],
+      "wordFamily": [],
+      "synonyms": [],
+      "antonyms": [
+        "on"
+      ],
+      "examples": [
+        {
+          "text": "Helen got off at the next stop.",
+          "vi": "Helen xuống ở trạm tiếp theo.",
+          "source": "tatoeba",
+          "tatoebaId": 33839,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "I'll take two or three days off.",
+          "vi": "Tôi sẽ nghỉ phép 2 hoặc 3 ngày.",
+          "source": "tatoeba",
+          "tatoebaId": 1229052,
+          "viSource": "tatoeba"
+        }
+      ]
+    },
+    {
+      "id": "en-board-game-n",
+      "meaningVi": "trò chơi bàn cờ; board game",
+      "meaningEn": "a game played on a board with pieces or cards",
+      "ipa": "/ˈbɔːrd ˌɡeɪm/",
+      "usageNote": "Chỉ các trò như cờ vua, cờ tỷ phú (Monopoly). Động từ đi kèm thường là \"play\".",
+      "emoji": "🎲",
+      "isAbstract": false,
+      "topic": "sports-hobbies",
+      "collocations": [
+        {
+          "text": "play a board game",
+          "vi": "chơi board game"
+        },
+        {
+          "text": "board game night",
+          "vi": "buổi tối chơi board game"
+        },
+        {
+          "text": "a popular board game",
+          "vi": "một board game nổi tiếng"
+        }
+      ],
+      "wordFamily": [],
+      "synonyms": [],
+      "antonyms": [
+        "video game"
+      ],
+      "examples": [
+        {
+          "text": "Let's play a board game tonight.",
+          "vi": "Tối nay mình chơi board game nhé.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "This board game is fun for the whole family.",
+          "vi": "Board game này cả nhà chơi đều vui.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-pal-n",
+      "meaningVi": "bạn; bạn thân",
+      "meaningEn": "a friend (informal)",
+      "ipa": "/pæl/",
+      "usageNote": "Từ thân mật, hay dùng với pen pal (bạn qua thư). Gọi \"buddy\" hoặc \"pal\" khi nói chuyện thân mật, nhưng giọng gắt có thể mang ý mỉa mai.",
+      "emoji": "🧑‍🤝‍🧑",
+      "isAbstract": false,
+      "topic": "people",
+      "collocations": [
+        {
+          "text": "pen pal",
+          "vi": "bạn qua thư"
+        },
+        {
+          "text": "old pal",
+          "vi": "bạn cũ"
+        },
+        {
+          "text": "a good pal",
+          "vi": "một người bạn tốt"
+        }
+      ],
+      "wordFamily": [],
+      "synonyms": [
+        "friend",
+        "buddy",
+        "mate"
+      ],
+      "antonyms": [
+        "enemy"
+      ],
+      "examples": [
+        {
+          "text": "He's an old pal of mine.",
+          "vi": "Anh ấy là bạn cũ của mình.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "I have a pen pal in Japan.",
+          "vi": "Mình có một người bạn qua thư ở Nhật.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-meaning-n",
+      "meaningVi": "nghĩa; ý nghĩa",
+      "meaningEn": "what a word, sentence or action expresses",
+      "ipa": "/ˈmiːnɪŋ/",
+      "usageNote": "Hỏi nghĩa của từ: \"What's the meaning of...?\" hoặc \"What does ... mean?\". Danh từ, đừng nhầm với động từ mean.",
+      "emoji": "💭",
+      "isAbstract": true,
+      "topic": "communication",
+      "collocations": [
+        {
+          "text": "the meaning of a word",
+          "vi": "nghĩa của một từ"
+        },
+        {
+          "text": "deep meaning",
+          "vi": "ý nghĩa sâu sắc"
+        },
+        {
+          "text": "have no meaning",
+          "vi": "vô nghĩa"
+        }
+      ],
+      "wordFamily": [
+        "mean (v)",
+        "meaningful (adj)",
+        "meaningless (adj)"
+      ],
+      "synonyms": [
+        "sense"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "What's the meaning of this phrase?",
+          "vi": "Cụm từ này nghĩa là gì?",
+          "source": "tatoeba",
+          "tatoebaId": 7784959,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "I use a dictionary when I don't understand the meaning of words.",
+          "vi": "Tôi dùng từ điển khi tôi không hiểu nghĩa của một từ nào đó.",
+          "source": "tatoeba",
+          "tatoebaId": 11021480,
+          "viSource": "tatoeba"
+        }
+      ]
+    },
+    {
+      "id": "en-audio-adj",
+      "meaningVi": "(thuộc) âm thanh; âm thanh",
+      "meaningEn": "related to sound, especially recorded or played sound",
+      "ipa": "/ˈɔːdioʊ/",
+      "usageNote": "Thường đứng trước danh từ: audio file, audio book. Trái nghĩa với visual (hình ảnh).",
+      "emoji": "🎧",
+      "isAbstract": false,
+      "topic": "technology",
+      "collocations": [
+        {
+          "text": "audio file",
+          "vi": "tập tin âm thanh"
+        },
+        {
+          "text": "audio book",
+          "vi": "sách nói"
+        },
+        {
+          "text": "audio quality",
+          "vi": "chất lượng âm thanh"
+        }
+      ],
+      "wordFamily": [
+        "audible (adj)"
+      ],
+      "synonyms": [],
+      "antonyms": [
+        "visual"
+      ],
+      "examples": [
+        {
+          "text": "Can you send me the audio file?",
+          "vi": "Bạn gửi mình file âm thanh được không?",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "I listen to audio books on the bus.",
+          "vi": "Mình nghe sách nói trên xe buýt.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-midday-n",
+      "meaningVi": "buổi trưa; giữa trưa",
+      "meaningEn": "twelve o'clock in the day; the middle of the day",
+      "ipa": "/ˌmɪdˈdeɪ/",
+      "usageNote": "Thường dùng với giới từ \"at\" hoặc \"by\": at midday. Gần nghĩa với noon nhưng có thể chỉ khoảng thời gian quanh trưa.",
+      "emoji": "🌞",
+      "isAbstract": false,
+      "topic": "time",
+      "collocations": [
+        {
+          "text": "at midday",
+          "vi": "vào buổi trưa"
+        },
+        {
+          "text": "by midday",
+          "vi": "trước giữa trưa"
+        },
+        {
+          "text": "midday sun",
+          "vi": "nắng trưa"
+        }
+      ],
+      "wordFamily": [],
+      "synonyms": [
+        "noon"
+      ],
+      "antonyms": [
+        "midnight"
+      ],
+      "examples": [
+        {
+          "text": "Let's meet at midday.",
+          "vi": "Mình gặp nhau vào buổi trưa nhé.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "It gets really hot at midday.",
+          "vi": "Trưa đến là nóng lắm.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-over-adv",
+      "meaningVi": "qua, sang; hơn, trên; xong, kết thúc",
+      "meaningEn": "across, above a number, or finished",
+      "ipa": "/ˈoʊvər/",
+      "usageNote": "Nghĩa thay đổi theo ngữ cảnh: come over (ghé qua), over 40 (trên 40), It's over (kết thúc rồi). Với thời gian, \"over the weekend\" là trong dịp cuối tuần.",
+      "emoji": "🔁",
+      "isAbstract": true,
+      "topic": "function-words",
+      "collocations": [
+        {
+          "text": "come over",
+          "vi": "ghé qua nhà"
+        },
+        {
+          "text": "over and over",
+          "vi": "lặp đi lặp lại"
+        },
+        {
+          "text": "bend over",
+          "vi": "cúi xuống"
+        }
+      ],
+      "wordFamily": [],
+      "synonyms": [
+        "above"
+      ],
+      "antonyms": [
+        "under"
+      ],
+      "examples": [
+        {
+          "text": "I bent over to take the pen.",
+          "vi": "Tôi cúi xuống để nhặt cái bút.",
+          "source": "tatoeba",
+          "tatoebaId": 3835270,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "Why don't you come over tonight?",
+          "vi": "Tối nay bạn qua nhà mình chơi nhé?",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-robin-n",
+      "meaningVi": "chim cổ đỏ",
+      "meaningEn": "a small brown bird with a red chest",
+      "ipa": "/ˈrɑːbɪn/",
+      "usageNote": "Là loài chim nhỏ, ngực đỏ cam, hay gắn với mùa xuân và Giáng sinh. Cũng là tên người (Robin).",
+      "emoji": "🐦",
+      "isAbstract": false,
+      "topic": "nature-weather",
+      "collocations": [
+        {
+          "text": "a robin's nest",
+          "vi": "tổ chim cổ đỏ"
+        },
+        {
+          "text": "a robin sings",
+          "vi": "chim cổ đỏ hót"
+        }
+      ],
+      "wordFamily": [],
+      "synonyms": [],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "A robin is singing in the garden.",
+          "vi": "Một chú chim cổ đỏ đang hót ngoài vườn.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "I saw a robin on the fence.",
+          "vi": "Mình thấy một con chim cổ đỏ đậu trên hàng rào.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-footballer-n",
+      "meaningVi": "cầu thủ bóng đá",
+      "meaningEn": "a person who plays football (soccer), especially as a job",
+      "ipa": "/ˈfʊtbɔːlər/",
+      "usageNote": "Hay dùng trong tiếng Anh Anh. Ở Mỹ, người ta nói \"soccer player\" vì football là bóng bầu dục.",
+      "emoji": "⚽",
+      "isAbstract": false,
+      "topic": "sports-hobbies",
+      "collocations": [
+        {
+          "text": "professional footballer",
+          "vi": "cầu thủ chuyên nghiệp"
+        },
+        {
+          "text": "famous footballer",
+          "vi": "cầu thủ nổi tiếng"
+        },
+        {
+          "text": "become a footballer",
+          "vi": "trở thành cầu thủ"
+        }
+      ],
+      "wordFamily": [
+        "football (n)"
+      ],
+      "synonyms": [
+        "soccer player"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "My brother wants to be a footballer.",
+          "vi": "Em trai mình muốn làm cầu thủ bóng đá.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "He's a famous footballer in Spain.",
+          "vi": "Anh ấy là cầu thủ nổi tiếng ở Tây Ban Nha.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-photography-n",
+      "meaningVi": "nhiếp ảnh; việc chụp ảnh",
+      "meaningEn": "the art or activity of taking photographs",
+      "ipa": "/fəˈtɑːɡrəfi/",
+      "usageNote": "Trọng âm rơi vào âm thứ hai (-TOG-). Người làm nghề là photographer, đừng nhầm hai từ.",
+      "emoji": "📷",
+      "isAbstract": false,
+      "topic": "arts-media",
+      "collocations": [
+        {
+          "text": "digital photography",
+          "vi": "nhiếp ảnh kỹ thuật số"
+        },
+        {
+          "text": "be into photography",
+          "vi": "mê chụp ảnh"
+        },
+        {
+          "text": "photography class",
+          "vi": "lớp nhiếp ảnh"
+        }
+      ],
+      "wordFamily": [
+        "photograph (n, v)",
+        "photographer (n)",
+        "photographic (adj)"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Photography and video recording are prohibited.",
+          "vi": "Cấm quay phim, chụp ảnh.",
+          "source": "tatoeba",
+          "tatoebaId": 14036356,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "I'm really into photography these days.",
+          "vi": "Dạo này mình mê chụp ảnh lắm.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-rap-n",
+      "meaningVi": "nhạc rap",
+      "meaningEn": "a style of music with spoken rhyming words over a beat",
+      "ipa": "/ræp/",
+      "usageNote": "Là danh từ không đếm được khi nói về thể loại nhạc. Người hát là rapper.",
+      "emoji": "🎤",
+      "isAbstract": false,
+      "topic": "arts-media",
+      "collocations": [
+        {
+          "text": "rap music",
+          "vi": "nhạc rap"
+        },
+        {
+          "text": "rap song",
+          "vi": "bài rap"
+        },
+        {
+          "text": "listen to rap",
+          "vi": "nghe rap"
+        }
+      ],
+      "wordFamily": [
+        "rapper (n)"
+      ],
+      "synonyms": [
+        "hip-hop"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I like listening to rap on my way to work.",
+          "vi": "Mình thích nghe rap trên đường đi làm.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "This rap song is really catchy.",
+          "vi": "Bài rap này nghe cuốn thật.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-chart-n",
+      "meaningVi": "biểu đồ; bảng xếp hạng",
+      "meaningEn": "a drawing that shows information in a clear way",
+      "ipa": "/tʃɑːrt/",
+      "usageNote": "Dùng cho biểu đồ (pie chart, bar chart). Số nhiều \"the charts\" còn là bảng xếp hạng nhạc.",
+      "emoji": "📊",
+      "isAbstract": false,
+      "topic": "work",
+      "collocations": [
+        {
+          "text": "pie chart",
+          "vi": "biểu đồ tròn"
+        },
+        {
+          "text": "bar chart",
+          "vi": "biểu đồ cột"
+        },
+        {
+          "text": "top of the charts",
+          "vi": "đứng đầu bảng xếp hạng"
+        }
+      ],
+      "wordFamily": [],
+      "synonyms": [
+        "graph",
+        "diagram"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Look at the chart on page five.",
+          "vi": "Bạn xem biểu đồ ở trang năm nhé.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "Her new song is at the top of the charts.",
+          "vi": "Bài hát mới của cô ấy đứng đầu bảng xếp hạng.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-cola-n",
+      "meaningVi": "cô-ca; nước ngọt có ga vị cola",
+      "meaningEn": "a sweet brown fizzy drink",
+      "ipa": "/ˈkoʊlə/",
+      "usageNote": "Khi gọi món, thường nói \"a cola\" hoặc \"a Coke\". Có thể đếm được khi nói một lon hoặc ly.",
+      "emoji": "🥤",
+      "isAbstract": false,
+      "topic": "food-drink",
+      "collocations": [
+        {
+          "text": "a can of cola",
+          "vi": "một lon cô-ca"
+        },
+        {
+          "text": "diet cola",
+          "vi": "cô-ca không đường"
+        },
+        {
+          "text": "cola with ice",
+          "vi": "cô-ca với đá"
+        }
+      ],
+      "wordFamily": [],
+      "synonyms": [
+        "Coke",
+        "soda"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Can I have a cola, please?",
+          "vi": "Cho mình một ly cô-ca nhé.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "I don't drink cola very often.",
+          "vi": "Mình không hay uống cô-ca lắm.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-sandy-adj",
+      "meaningVi": "có nhiều cát; màu cát",
+      "meaningEn": "covered with sand, or light yellow-brown in color",
+      "ipa": "/ˈsændi/",
+      "usageNote": "Hay dùng cho bãi biển (sandy beach). Cũng chỉ màu tóc vàng nâu nhạt (sandy hair).",
+      "emoji": "🏖️",
+      "isAbstract": false,
+      "topic": "nature-weather",
+      "collocations": [
+        {
+          "text": "sandy beach",
+          "vi": "bãi biển cát"
+        },
+        {
+          "text": "sandy soil",
+          "vi": "đất cát"
+        },
+        {
+          "text": "sandy hair",
+          "vi": "tóc vàng nâu nhạt"
+        }
+      ],
+      "wordFamily": [
+        "sand (n)"
+      ],
+      "synonyms": [],
+      "antonyms": [
+        "rocky"
+      ],
+      "examples": [
+        {
+          "text": "The white sandy beach is very beautiful.",
+          "vi": "Bãi biển cát trắng rất đẹp.",
+          "source": "tatoeba",
+          "tatoebaId": 11296772,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "My feet are all sandy.",
+          "vi": "Chân mình dính đầy cát.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-before-conj",
+      "meaningVi": "trước khi",
+      "meaningEn": "earlier than the time when something happens",
+      "ipa": "/bɪˈfɔːr/",
+      "usageNote": "Sau \"before\" dùng thì hiện tại cho tương lai: \"before I leave\", không nói \"before I will leave\". Mệnh đề sau before là hành động xảy ra sau.",
+      "emoji": "⏪",
+      "isAbstract": true,
+      "topic": "function-words",
+      "collocations": [],
+      "wordFamily": [],
+      "synonyms": [],
+      "antonyms": [
+        "after"
+      ],
+      "examples": [
+        {
+          "text": "Wash your hands before you eat.",
+          "vi": "Rửa tay trước khi ăn nhé.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "Call me before you leave.",
+          "vi": "Trước khi đi thì gọi mình nhé.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-gram-n",
+      "meaningVi": "gam (đơn vị khối lượng)",
+      "meaningEn": "a small unit of weight; 1/1000 of a kilogram",
+      "ipa": "/ɡræm/",
+      "usageNote": "Viết tắt là g. Dễ nhầm với \"grammar\" (ngữ pháp) khi nghe. Số nhiều: grams.",
+      "emoji": "⚖️",
+      "isAbstract": false,
+      "topic": "science",
+      "collocations": [
+        {
+          "text": "100 grams of sugar",
+          "vi": "100 gam đường"
+        },
+        {
+          "text": "per gram",
+          "vi": "mỗi gam"
+        },
+        {
+          "text": "grams of protein",
+          "vi": "gam đạm"
+        }
+      ],
+      "wordFamily": [
+        "kilogram (n)",
+        "milligram (n)"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Add two hundred grams of flour.",
+          "vi": "Cho thêm hai trăm gam bột mì vào nhé.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "This cake has 30 grams of sugar.",
+          "vi": "Cái bánh này có 30 gam đường.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-badminton-n",
+      "meaningVi": "cầu lông",
+      "meaningEn": "a sport where players hit a shuttlecock over a net",
+      "ipa": "/ˈbædmɪntən/",
+      "usageNote": "Dùng động từ \"play\": play badminton. Không dùng \"the\" trước tên môn thể thao.",
+      "emoji": "🏸",
+      "isAbstract": false,
+      "topic": "sports-hobbies",
+      "collocations": [
+        {
+          "text": "play badminton",
+          "vi": "chơi cầu lông"
+        },
+        {
+          "text": "badminton court",
+          "vi": "sân cầu lông"
+        },
+        {
+          "text": "badminton racket",
+          "vi": "vợt cầu lông"
+        }
+      ],
+      "wordFamily": [],
+      "synonyms": [],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I like to play badminton and tennis.",
+          "vi": "Tôi thích chơi cầu lông và quần vợt.",
+          "source": "tatoeba",
+          "tatoebaId": 11363894,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "I used to play badminton a lot, but I don’t play anymore.",
+          "vi": "Tôi từng chơi cầu lông rất nhiều, nhưng giờ tôi không chơi nữa.",
+          "source": "tatoeba",
+          "tatoebaId": 13590008,
+          "viSource": "tatoeba"
+        }
+      ]
+    },
+    {
+      "id": "en-other-pron",
+      "meaningVi": "cái kia; người kia; người còn lại",
+      "meaningEn": "the second of two things or people; something different",
+      "ipa": "/ˈʌðər/",
+      "usageNote": "Đại từ: \"the other\" (cái còn lại trong hai), \"others\" (những cái khác). \"each other\" nghĩa là nhau.",
+      "emoji": "👉",
+      "isAbstract": true,
+      "topic": "function-words",
+      "collocations": [
+        {
+          "text": "each other",
+          "vi": "nhau"
+        },
+        {
+          "text": "the other one",
+          "vi": "cái còn lại"
+        },
+        {
+          "text": "one after the other",
+          "vi": "lần lượt từng cái"
+        }
+      ],
+      "wordFamily": [
+        "another (pron)",
+        "others (pron)"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "One boy is taller than the other.",
+          "vi": "Một cậu bé cao hơn người còn lại.",
+          "source": "tatoeba",
+          "tatoebaId": 1116327,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "We haven't seen each other in ages.",
+          "vi": "Chúng tôi đã không gặp nhau từ lâu rồi.",
+          "source": "tatoeba",
+          "tatoebaId": 13602344,
+          "viSource": "tatoeba"
+        }
+      ]
+    },
+    {
+      "id": "en-bonus-n",
+      "meaningVi": "tiền thưởng; điều có thêm",
+      "meaningEn": "extra money or something extra that is good",
+      "ipa": "/ˈboʊnəs/",
+      "usageNote": "Trong công việc nghĩa là tiền thưởng (year-end bonus). Trong đời thường, \"It's a bonus!\" nghĩa là thêm được điều tốt.",
+      "emoji": "🎁",
+      "isAbstract": false,
+      "topic": "work",
+      "collocations": [
+        {
+          "text": "year-end bonus",
+          "vi": "thưởng cuối năm"
+        },
+        {
+          "text": "get a bonus",
+          "vi": "nhận tiền thưởng"
+        },
+        {
+          "text": "bonus point",
+          "vi": "điểm cộng"
+        }
+      ],
+      "wordFamily": [],
+      "synonyms": [
+        "reward",
+        "extra"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I got a bonus at the end of the year.",
+          "vi": "Cuối năm mình được thưởng đấy.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "Free parking is a nice bonus.",
+          "vi": "Có chỗ đậu xe miễn phí là một điểm cộng đấy.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-thunderstorm-n",
+      "meaningVi": "bão có sấm sét; giông",
+      "meaningEn": "a storm with thunder, lightning and heavy rain",
+      "ipa": "/ˈθʌndərstɔːrm/",
+      "usageNote": "Là bão kèm sấm chớp và mưa lớn, thường ngắn. Hay đi với \"a heavy thunderstorm\".",
+      "emoji": "⛈️",
+      "isAbstract": false,
+      "topic": "nature-weather",
+      "collocations": [
+        {
+          "text": "a heavy thunderstorm",
+          "vi": "cơn giông lớn"
+        },
+        {
+          "text": "thunderstorm warning",
+          "vi": "cảnh báo giông"
+        },
+        {
+          "text": "caught in a thunderstorm",
+          "vi": "bị kẹt trong cơn giông"
+        }
+      ],
+      "wordFamily": [
+        "thunder (n)",
+        "storm (n)"
+      ],
+      "synonyms": [
+        "storm"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "There's a thunderstorm coming tonight.",
+          "vi": "Tối nay sắp có giông đấy.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "We got caught in a thunderstorm on the way home.",
+          "vi": "Bọn mình bị mắc mưa giông trên đường về nhà.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-sure-adv",
+      "meaningVi": "chắc chắn rồi; được thôi",
+      "meaningEn": "yes, of course (informal answer)",
+      "ipa": "/ʃʊr/",
+      "usageNote": "Dùng như lời đáp thân mật: \"Can you help me?\" \"Sure!\" Nghĩa là được chứ, không có vấn đề gì. Nghe tự nhiên hơn \"certainly\".",
+      "emoji": "👍",
+      "isAbstract": true,
+      "topic": "communication",
+      "collocations": [
+        {
+          "text": "Sure thing!",
+          "vi": "Được chứ!"
+        },
+        {
+          "text": "Sure, no problem",
+          "vi": "Được, không sao"
+        },
+        {
+          "text": "Sure enough",
+          "vi": "quả nhiên"
+        }
+      ],
+      "wordFamily": [
+        "surely (adv)",
+        "unsure (adj)"
+      ],
+      "synonyms": [
+        "of course",
+        "certainly"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Can you give me a hand? Sure!",
+          "vi": "Giúp mình một tay được không? Được chứ!",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "Do you want some coffee? Sure, thanks.",
+          "vi": "Bạn uống cà phê không? Có chứ, cảm ơn nhé.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-bookcase-n",
+      "meaningVi": "tủ sách; kệ sách",
+      "meaningEn": "a piece of furniture with shelves for books",
+      "ipa": "/ˈbʊkkeɪs/",
+      "usageNote": "Là tủ có nhiều ngăn để sách. Cũng có thể nói \"bookshelf\" (kệ sách), nghĩa gần giống.",
+      "emoji": "📚",
+      "isAbstract": false,
+      "topic": "home",
+      "collocations": [
+        {
+          "text": "a wooden bookcase",
+          "vi": "tủ sách gỗ"
+        },
+        {
+          "text": "fill the bookcase",
+          "vi": "xếp đầy tủ sách"
+        },
+        {
+          "text": "build a bookcase",
+          "vi": "đóng tủ sách"
+        }
+      ],
+      "wordFamily": [
+        "book (n)"
+      ],
+      "synonyms": [
+        "bookshelf"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "There's a painting over the bookcase.",
+          "vi": "Có một bức tranh bên trên tủ sách.",
+          "source": "tatoeba",
+          "tatoebaId": 11377041,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "I need a bigger bookcase for all my books.",
+          "vi": "Mình cần một cái tủ sách to hơn để chứa hết sách.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    }
+  ]
+}

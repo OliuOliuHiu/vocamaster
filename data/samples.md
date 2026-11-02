@@ -5,634 +5,1397 @@
 
 ## EN A2 (20/1411)
 
--  **root**  _(noun)_ — A2  `en-root-n`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
-  - 💬 What is the square root of nine? → Căn bậc hai của chín là bao nhiêu? `Tatoeba #13602321`
-  - 💬 What's the square root of 100? → Căn bậc hai của 100 là bao nhiêu? `Tatoeba #1056333`
--  **apartment**  _(noun)_ — A2  `en-apartment-n`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
-  - 💬 I wasn't allowed to leave my apartment. → Tôi không được phép rời khỏi căn hộ của tôi. `Tatoeba #13901071`
-  - 💬 I live by myself in a small apartment. → Tôi sống một mình trong một căn hộ nhỏ. `Tatoeba #5915339`
--  **face**  _(verb)_ — A2  `en-face-v`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
-  - 💬 You ought to face the stark reality. → Bạn cần phải nhìn thẳng vào sự thật trần trụi. `Tatoeba #69161`
-  - 💬 They could face a ten-year prison term. → Tụi nó có thể đối mặt với mức án 10 năm tù. `Tatoeba #715603`
--  **control**  _(noun)_ — A2  `en-control-n`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
-  - 💬 The rich and powerful often control education. → Kẻ giàu và kẻ mạnh thường kiểm soát giáo dục. `Tatoeba #13495773`
-  - 💬 Bob could not control his anger. → Bob đã không thể kiềm chế cơn giận của mình. `Tatoeba #33165`
--  **complain**  _(verb)_ — A2  `en-complain-v`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
-  - 💬 She is always complaining of her job. → Cô ta luôn phàn nàn về công việc của mình. `Tatoeba #310442`
-  - 💬 Have you ever complained to the manager? → Bạn đã bao giờ phàn nàn với quản lý chưa? `Tatoeba #1717566`
--  **climbing**  _(noun)_ — A2  `en-climbing-n`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
-  - 💬 The boys were climbing about on the rocks. → Bọn con trai đang leo lên khắp các tảng đá. `Tatoeba #1547688`
-  - 💬 As he was climbing the ladder, his hammer slipped from his belt. → Khi anh ấy đang leo lên thang, chiếc búa của anh ấy đã tuột khỏi thắt lưng. `Tatoeba #11311544`
--  **blood**  _(noun)_ — A2  `en-blood-n`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
-  - 💬 Blood is red, but veins are blue. → Máu thì đỏ, nhưng tĩnh mạch thì xanh. `Tatoeba #13738968`
-  - 💬 I need to check your blood pressure. → Tôi cần kiểm tra huyết áp của bạn. `Tatoeba #13593675`
--  **ability**  _(noun)_ — A2  `en-ability-n`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
-  - 💬 He was not at all surprised at her ability. → Anh ta hoàn toàn không ngạc nhiên về khà năng của cô ta. `Tatoeba #302801`
-  - 💬 I know your abilities. → Tôi biết khả năng của bạn. `Tatoeba #7155943`
--  **committee**  _(noun)_ — A2  `en-committee-n`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
-  - 💬 Are you on the committee? → Bạn có ở trong hội đồng không? `Tatoeba #16808`
--  **clear**  _(adjective)_ — A2  `en-clear-adj`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
-  - 💬 The sky isn't clear. It is overcast. → Trời không quang. Nó u ám. `Tatoeba #13921466`
-  - 💬 It's pretty clear you have a problem. → Rõ ràng là cậu có vấn đề. `Tatoeba #2865814`
--  **alarm**  _(noun)_ — A2  `en-alarm-n`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
-  - 💬 My alarm goes off at 7:20. → Báo thức của tôi kêu lên lúc 7:20. `Tatoeba #13932305`
-  - 💬 The fire alarm rang. → Chuông báo cháy vang lên. `Tatoeba #23849`
--  **audience**  _(noun)_ — A2  `en-audience-n`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
-  - 💬 His lecture had a large audience. → Buổi thuyết giảng của anh ta có rất đông khán giả. `Tatoeba #286313`
-  - 💬 There was a large audience in the theater. → Có một lượng lớn khán giả tại rạp chiếu phim. `Tatoeba #238473`
--  **background**  _(noun)_ — A2  `en-background-n`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
-  - 💬 Sami could hear a lot of background noise. → Sami có thể nghe thấy rất nhiều tiếng ồn. `Tatoeba #7987414`
-  - 💬 There is a castle in the background of the picture. → Phần phông nền của bức tranh có một tòa lâu đài. `Tatoeba #49018`
--  **bargain**  _(noun)_ — A2  `en-bargain-n`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
--  **check**  _(verb)_ — A2  `en-check-v`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
-  - 💬 I just wanted to check my email. → Tôi chỉ muốn kiểm tra hòm thư điện tử thôi. `Tatoeba #1488`
-  - 💬 Check how much money you have left. → Hãy kiểm tra xem bạn còn bao nhiêu tiền. `Tatoeba #13731136`
--  **column**  _(noun)_ — A2  `en-column-n`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
--  **clown**  _(noun)_ — A2  `en-clown-n`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
--  **coin**  _(noun)_ — A2  `en-coin-n`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
-  - 💬 My hobby is collecting old coins. → Sở thích của tôi là sưu tập những đồng xu cổ. `Tatoeba #321510`
-  - 💬 Let's flip the coin. → Hãy tung đồng xu đi. `Tatoeba #14022546`
--  **citizen**  _(noun)_ — A2  `en-citizen-n`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
-  - 💬 Alvaro is a Cuban citizen. → Alvaro là một công dân Cuba. `Tatoeba #7840877`
-  - 💬 The citizens immediately prepared everything to defend the city. → Dân chúng ngay lập tức chuẩn bị những gì có thể để bảo vệ thành phố. `Tatoeba #2163105`
--  **attractive**  _(adjective)_ — A2  `en-attractive-adj`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
-  - 💬 She's young and attractive. → Cô ấy trẻ trung và cuốn hút. `Tatoeba #2220967`
-  - 💬 Of the three boys, the youngest is the most attractive. → Trong ba cậu bé đó, cậu bé trẻ tuổi nhất là người hấp dẫn nhất. `Tatoeba #72681`
+- 🛹 **skateboarding** /ˈskeɪtbɔːrdɪŋ/ _(noun)_ — A2  `en-skateboarding-n`
+  - Nghĩa: môn trượt ván · EN: the sport of riding a skateboard
+  - Ghi chú: Hay dùng 'go skateboarding' để nói đi trượt ván.
+  - Cụm từ: go skateboarding (đi trượt ván), skateboarding park (công viên trượt ván), love skateboarding (mê trượt ván)
+  - Họ từ: skateboard (n), skateboarder (n)
+  - 💬 I go skateboarding at the weekend. → Cuối tuần mình đi trượt ván. `Tatoeba #11414386, dịch: AI`
+  - 💬 Skateboarding is harder than it looks. → Trượt ván khó hơn nhìn bề ngoài nhiều. `AI tạo`
+- 👏 **audience** /ˈɔːdiəns/ _(noun)_ — A2  `en-audience-n`
+  - Nghĩa: khán giả, thính giả · EN: the people who watch or listen to a show or talk
+  - Ghi chú: Là danh từ tập hợp, chỉ người xem/nghe tại một sự kiện; không dùng cho 'người xem' riêng lẻ (dùng viewer).
+  - Cụm từ: a large audience (đông khán giả), the audience clapped (khán giả vỗ tay), a target audience (đối tượng mục tiêu)
+  - 💬 His lecture had a large audience. → Buổi thuyết trình của anh ấy có rất đông người nghe. `Tatoeba #286313, dịch: AI`
+  - 💬 The singer will sing a nice song to the audience. → Ca sĩ sẽ hát tặng khán giả một bài thật hay. `Tatoeba #14026515, dịch: AI`
+- 🏷️ **cost** /kɔːst/ _(noun)_ — A2  `en-cost-n`
+  - Nghĩa: giá; chi phí · EN: the amount of money needed to buy or do something
+  - Ghi chú: Chỉ chi phí để làm/mua gì đó; "price" là giá bán ghi trên hàng. Hay dùng "the cost of living".
+  - Cụm từ: the cost of living (chi phí sinh hoạt), high cost (chi phí cao), at no cost (miễn phí)
+  - Họ từ: cost (v), costly (adj)
+  - 💬 The cost of living is high here. → Chi phí sinh hoạt ở đây cao lắm. `AI tạo`
+  - 💬 We need to cut the cost of the trip. → Mình cần giảm chi phí cho chuyến đi. `AI tạo`
+- 🧾 **cheque** /tʃek/ _(noun)_ — A2  `en-cheque-n`
+  - Nghĩa: séc (chi phiếu) · EN: a printed paper you sign to pay money from your bank
+  - Ghi chú: Cách viết Anh-Anh; Anh-Mỹ viết 'check'. Hay dùng: 'pay by cheque', 'write a cheque'.
+  - Cụm từ: write a cheque (viết séc), pay by cheque (trả bằng séc), cash a cheque (đổi séc lấy tiền mặt)
+  - 💬 Can I pay by cheque? → Mình trả bằng séc được không ạ? `AI tạo`
+  - 💬 I need to cash this cheque at the bank. → Mình cần đổi tờ séc này ở ngân hàng. `AI tạo`
+- 😠 **angrily** /ˈæŋɡrəli/ _(adverb)_ — A2  `en-angrily-adv`
+  - Nghĩa: một cách giận dữ; giận dữ · EN: in a way that shows you are angry
+  - Ghi chú: Trạng từ của 'angry', bổ nghĩa cho động từ: 'say angrily', 'shout angrily'. Đừng viết 'angryly'.
+  - Cụm từ: react angrily (phản ứng giận dữ), say angrily (giận dữ nói), shout angrily (quát lên giận dữ)
+  - Họ từ: angry (adj), anger (n), anger (v)
+  - 💬 Tom angrily closed the door. → Tom giận dữ đóng cửa lại. `Tatoeba #2543425, dịch: AI`
+  - 💬 She looked at me angrily and left. → Cô ấy nhìn mình giận dữ rồi bỏ đi. `AI tạo`
+- ♟️ **chess** /tʃɛs/ _(noun)_ — A2  `en-chess-n`
+  - Nghĩa: cờ vua · EN: a board game for two players with sixteen pieces each
+  - Ghi chú: Không đếm được, không thêm 's'. Nói 'play chess' (không dùng 'the').
+  - Cụm từ: play chess (chơi cờ vua), a chess game (ván cờ vua), chess board (bàn cờ vua)
+  - 💬 I would like to play chess tonight. → Tối nay mình muốn chơi cờ vua. `Tatoeba #11450654, dịch: AI`
+  - 💬 I heard you're pretty good at chess. → Nghe nói bạn chơi cờ vua khá giỏi đấy. `Tatoeba #3736005, dịch: AI`
+- 💪 **ability** /əˈbɪləti/ _(noun)_ — A2  `en-ability-n`
+  - Nghĩa: khả năng; năng lực · EN: the power or skill to do something
+  - Ghi chú: Cấu trúc: the ability to + động từ (không dùng 'ability of doing'). Số nhiều abilities nói về những năng lực khác nhau.
+  - Cụm từ: the ability to do (khả năng làm gì), to the best of my ability (hết khả năng của mình), natural ability (năng khiếu bẩm sinh)
+  - Họ từ: able (adj), enable (v), unable (adj), disability (n)
+  - 💬 I know your abilities. → Mình biết năng lực của bạn mà. `Tatoeba #7155943, dịch: AI`
+  - 💬 He overestimated his ability. → Anh ấy đã đánh giá quá cao khả năng của mình. `Tatoeba #6477593`
+  - ⚠️ Câu ví dụ dùng từ vượt cấp quá 1 bậc
+- ⏰ **alarm clock** /əˈlɑːrm klɑːk/ _(noun)_ — A2  `en-alarm-clock-n`
+  - Nghĩa: đồng hồ báo thức · EN: a clock that rings at a set time to wake you
+  - Ghi chú: Hay đi với 'set' (cài) và 'go off' (kêu). Nói 'set the alarm for 6' là cài báo thức lúc 6 giờ.
+  - Cụm từ: set an alarm clock (cài đồng hồ báo thức), the alarm clock goes off (đồng hồ báo thức reo), alarm clock app (ứng dụng báo thức)
+  - 💬 I hate alarm clocks. → Tôi ghét đồng hồ báo thức. `Tatoeba #2334079`
+  - 💬 I forgot to set my alarm clock. → Mình quên cài đồng hồ báo thức rồi. `AI tạo`
+- 🚏 **bus stop** /ˈbʌs stɑːp/ _(noun)_ — A2  `en-bus-stop-n`
+  - Nghĩa: trạm xe buýt · EN: a place where buses stop for passengers
+  - Ghi chú: Nói 'at the bus stop' (tại trạm). Đừng nhầm với 'bus station' là bến xe lớn.
+  - Cụm từ: wait at the bus stop (đợi ở trạm xe buýt), the next bus stop (trạm xe buýt tiếp theo), get off at the bus stop (xuống ở trạm xe buýt)
+  - 💬 How far is the bus stop to your school? → Từ trạm xe buýt đến trường bạn bao xa? `Tatoeba #11373343, dịch: AI`
+  - 💬 I got off at the bus stop and went to the right. → Mình xuống ở trạm xe buýt rồi rẽ phải. `Tatoeba #255415, dịch: AI`
+- 💯 **all** /ɔːl/ _(adverb)_ — A2  `en-all-adv`
+  - Nghĩa: hoàn toàn; toàn bộ; cả · EN: completely or entirely
+  - Ghi chú: Dùng như trạng từ trước tính từ hoặc giới từ để nhấn mạnh 'hoàn toàn'. Hay gặp: all alone, all over, all by myself.
+  - Cụm từ: all alone (một mình hoàn toàn), all over (khắp nơi), all by myself (tự mình làm hết)
+  - 💬 I was all alone at home. → Lúc đó mình ở nhà một mình hoàn toàn. `AI tạo`
+  - 💬 There was mud all over my shoes. → Bùn dính khắp giày của mình luôn. `AI tạo`
+- 🏆 **championship** /ˈtʃæmpiənʃɪp/ _(noun)_ — A2  `en-championship-n`
+  - Nghĩa: giải vô địch; chức vô địch · EN: a competition to decide the best player or team
+  - Ghi chú: Dùng cho cả giải đấu lẫn danh hiệu: 'win the championship'. Chú ý có 'ship' ở cuối.
+  - Cụm từ: win the championship (giành chức vô địch), world championship (giải vô địch thế giới), championship game (trận chung kết)
+  - Họ từ: champion (n), champion (v)
+  - 💬 Our team won the championship last year. → Đội mình đã giành chức vô địch năm ngoái. `AI tạo`
+  - 💬 The championship starts next week. → Giải vô địch bắt đầu vào tuần sau. `AI tạo`
+- 👌 **alright** /ɔːlˈraɪt/ _(adjective)_ — A2  `en-alright-adj`
+  - Nghĩa: ổn; không sao; khỏe · EN: fine, okay, not hurt or upset
+  - Ghi chú: Dạng thân mật của 'all right'. Hay dùng sau động từ 'be' để hỏi thăm hoặc trấn an.
+  - Cụm từ: Are you alright? (Bạn không sao chứ?), be alright (ổn, không sao), feel alright (thấy ổn)
+  - 💬 Are you alright? → Bạn có sao không? `Tatoeba #982273`
+  - 💬 Is everything alright? → Mọi thứ vẫn ổn chứ? `Tatoeba #11479249`
+- 🧗 **adventure** /ədˈventʃər/ _(noun)_ — A2  `en-adventure-n`
+  - Nghĩa: cuộc phiêu lưu; chuyến khám phá · EN: an exciting or unusual experience
+  - Ghi chú: Dùng cho trải nghiệm mới mẻ, hơi mạo hiểm. Tính từ là 'adventurous'.
+  - Cụm từ: go on an adventure (đi phiêu lưu), sense of adventure (tinh thần phiêu lưu), adventure story (truyện phiêu lưu)
+  - Họ từ: adventurous (adj), adventurer (n)
+  - 💬 Young people love adventure. → Người trẻ thích phiêu lưu. `Tatoeba #265828`
+  - 💬 Our trip to Da Lat was a real adventure. → Chuyến đi Đà Lạt của bọn mình đúng là một cuộc phiêu lưu. `AI tạo`
+- 🏆 **award** /əˈwɔːrd/ _(noun)_ — A2  `en-award-n`
+  - Nghĩa: giải thưởng · EN: a prize given for achievement
+  - Ghi chú: Hay đi với 'win an award' (đoạt giải) hoặc 'receive an award' (nhận giải). Trọng âm ở âm thứ hai.
+  - Cụm từ: win an award (đoạt giải thưởng), receive an award (nhận giải thưởng), award ceremony (lễ trao giải)
+  - Họ từ: award (v), awardee (n)
+  - 💬 She won an award for her short film. → Cô ấy đã đoạt giải với bộ phim ngắn của mình. `AI tạo`
+  - 💬 Are you going to the award ceremony tonight? → Tối nay bạn có đi lễ trao giải không? `AI tạo`
+- 🔋 **battery** /ˈbætəri/ _(noun)_ — A2  `en-battery-n`
+  - Nghĩa: pin; ắc quy · EN: a device that stores power for phones, toys, or cars
+  - Ghi chú: Hết pin: "The battery is dead" hoặc "ran out". Sắp hết pin: "low battery".
+  - Cụm từ: battery life (thời lượng pin), low battery (pin yếu), charge the battery (sạc pin)
+  - 💬 The watch battery was dead. → Đồng hồ hết pin rồi. `Tatoeba #3344548`
+  - 💬 The toy ran out of batteries. → Món đồ chơi hết pin rồi. `Tatoeba #9331357, dịch: AI`
+- 🏁 **finally** /ˈfaɪnəli/ _(adverb)_ — A2  `en-finally-adv`
+  - Nghĩa: cuối cùng; rốt cuộc · EN: after a long time; at last
+  - Ghi chú: Dùng khi điều mong đợi cuối cùng cũng xảy ra: 'Finally!' = Cuối cùng cũng xong! Còn dùng liệt kê ý cuối cùng.
+  - Cụm từ: finally arrive (cuối cùng cũng đến), finally decide (cuối cùng quyết định), finally got it (cuối cùng cũng hiểu)
+  - Họ từ: final (adj), final (n), finalize (v)
+  - 💬 I finally graduated from junior high school. → Cuối cùng mình cũng tốt nghiệp cấp hai. `Tatoeba #1477313, dịch: AI`
+  - 💬 I finally managed to do that. → Cuối cùng mình cũng làm được việc đó. `Tatoeba #6262924, dịch: AI`
+- 🤩 **impress** /ɪmˈprɛs/ _(verb)_ — A2  `en-impress-v`
+  - Nghĩa: gây ấn tượng; làm cho khâm phục · EN: to make someone feel admiration or respect
+  - Ghi chú: Hay dùng bị động: "I'm impressed" (mình thấy ấn tượng). Người gây ấn tượng dùng impress, người cảm nhận dùng impressed.
+  - Cụm từ: impress someone (gây ấn tượng với ai), be impressed by (bị ấn tượng bởi), impress the boss (gây ấn tượng với sếp)
+  - Họ từ: impression (n), impressive (adj), impressed (adj)
+  - 💬 How am I going to impress Tom? → Làm sao để mình gây ấn tượng với Tom đây? `Tatoeba #3448857, dịch: AI`
+  - 💬 I'm very impressed. → Mình rất ấn tượng. `Tatoeba #2173911, dịch: AI`
+- 💊 **drug** /drʌɡ/ _(noun)_ — A2  `en-drug-n`
+  - Nghĩa: thuốc; ma túy · EN: a medicine, or an illegal substance people take
+  - Ghi chú: Drug có thể là thuốc chữa bệnh hoặc ma túy tùy ngữ cảnh. Trong đời thường, thuốc chữa bệnh hay nói medicine.
+  - Cụm từ: take drugs (dùng ma túy; uống thuốc), drug dealer (kẻ buôn ma túy), addictive drug (chất gây nghiện)
+  - Họ từ: druggist (n)
+  - 💬 This drug works only for men. → Loại thuốc này chỉ có tác dụng với nam giới. `Tatoeba #11195075, dịch: AI`
+  - 💬 Caffeine is an addictive drug. → Caffeine là một chất gây nghiện. `Tatoeba #5315169, dịch: AI`
+- 📖 **guidebook** /ˈɡaɪdbʊk/ _(noun)_ — A2  `en-guidebook-n`
+  - Nghĩa: sách hướng dẫn du lịch · EN: a book with information for tourists about a place
+  - Ghi chú: Là sách giới thiệu địa điểm, đường đi, chỗ ăn cho khách du lịch. Thường đi với 'travel guidebook'.
+  - Cụm từ: travel guidebook (sách hướng dẫn du lịch), buy a guidebook (mua sách hướng dẫn), according to the guidebook (theo sách hướng dẫn)
+  - Họ từ: guide (n), guide (v)
+  - 💬 I bought a guidebook for our trip to Japan. → Mình đã mua sách hướng dẫn cho chuyến đi Nhật. `AI tạo`
+  - 💬 The guidebook says this café is great. → Sách hướng dẫn bảo quán cà phê này tuyệt lắm. `AI tạo`
+- 😢 **cry** /kraɪ/ _(verb)_ — A2  `en-cry-v`
+  - Nghĩa: khóc · EN: to have tears come from your eyes because of emotion
+  - Ghi chú: Còn có nghĩa 'kêu to', nhưng nghĩa thường gặp nhất là khóc. Quá khứ là 'cried'. Hay nói 'Don't cry' (đừng khóc).
+  - Cụm từ: cry over (khóc vì), cry out (kêu lên), make someone cry (làm ai đó khóc)
+  - Họ từ: cry (n), crying (adj)
+  - 💬 I didn't mean to make him cry. → Tôi không có ý làm cho cậu ta khóc. `Tatoeba #1956009`
+  - 💬 I promise that I won't cry. → Tôi hứa rằng tôi sẽ không khóc. `Tatoeba #7199861`
 
 ## EN B1 (20/2445)
 
--  **burden**  _(noun)_ — B1  `en-burden-n`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
-  - 💬 We have to share the burden together. → Chúng ta phải cùng san sẻ gánh nặng. `Tatoeba #14055813`
-  - 💬 That poor young boy has to shoulder the burden of his mother's illness. → Cậu bé tội nghiệp ấy phải gánh trên vai gánh nặng bệnh tật của mẹ mình. `Tatoeba #11325241`
--  **gentleman**  _(noun)_ — B1  `en-gentleman-n`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
-  - 💬 I do not know that gentleman. → Tôi không biết người đàn ông đó. `Tatoeba #8969336`
-  - 💬 Tom has always been a gentleman. → Tom luôn luôn là một quý ông. `Tatoeba #5099670`
--  **crossroads**  _(noun)_ — B1  `en-crossroads-n`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
--  **disastrous**  _(adjective)_ — B1  `en-disastrous-adj`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
--  **care**  _(verb)_ — B1  `en-care-v`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
-  - 💬 You must take care of the dog. → Bạn phải chăm chó đấy. `Tatoeba #69460`
-  - 💬 They are free from care and anxiety. → Những người đó không phải lo nghĩ về điều gì. `Tatoeba #68066`
--  **conflict**  _(noun)_ — B1  `en-conflict-n`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
-  - 💬 It is impossible to resolve the conflict. → Việc giải quyết tranh chấp đó là bất khả thi. `Tatoeba #44126`
-  - 💬 The conflicts among leaders resulted in unhealthy sectionalism. → Sự mâu thuẫn giữa các nhà lãnh đạo dẫn đến chủ nghĩa vùng miền không lành mạnh. `Tatoeba #29710`
--  **conduct**  _(noun)_ — B1  `en-conduct-n`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
-  - 💬 Water conducts electricity. → Nước dẫn điện. `Tatoeba #4016079`
--  **divorced**  _(adjective)_ — B1  `en-divorced-adj`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
-  - 💬 That's the reason we got divorced. → Đó là lý do chúng tôi ly dị. `Tatoeba #4016373`
-  - 💬 Tom and Mary finally decided to get divorced. → Tom và Mary cuối cùng cũng quyết định li hôn. `Tatoeba #1095977`
--  **comet**  _(noun)_ — B1  `en-comet-n`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
--  **cough**  _(verb)_ — B1  `en-cough-v`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
-  - 💬 I have a cough and a little fever. → Tôi bị ho và sốt nhẹ. `Tatoeba #135968`
-  - 💬 Does the cough disturb your sleep? → Cơn ho có làm bạn mất ngủ? `Tatoeba #1507568`
--  **complement**  _(noun)_ — B1  `en-complement-n`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
--  **environmental**  _(adjective)_ — B1  `en-environmental-adj`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
-  - 💬 Environmental pollution triggered climatic changes all over Earth. → Ô nhiễm môi trường đã gây ra thay đổi khí hậu khắp Trái đất. `Tatoeba #1594185`
--  **digital**  _(adjective)_ — B1  `en-digital-adj`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
-  - 💬 Don’t touch my digital camera or I’ll hit you. → Đừng đụng vào máy ảnh kỹ thuật số của tôi hoặc tôi sẽ đánh bạn đấy. `Tatoeba #11291222`
--  **conservation**  _(noun)_ — B1  `en-conservation-n`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
--  **ecstasy**  _(noun)_ — B1  `en-ecstasy-n`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
--  **construction**  _(noun)_ — B1  `en-construction-n`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
-  - 💬 A new road is under construction. → Người ta đang thi công một con đường mới. `Tatoeba #269214`
--  **concept**  _(noun)_ — B1  `en-concept-n`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
-  - 💬 The math teacher explained the concept of partial differentiation. → Giảng viên toán giải thích về khái niệm đạo hàm riêng. `Tatoeba #2459183`
-  - 💬 What a ridiculous concept! → Thật là một khái niệm buồn cười. `Tatoeba #4496811`
--  **conscious**  _(adjective)_ — B1  `en-conscious-adj`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
--  **frequency**  _(noun)_ — B1  `en-frequency-n`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
--  **dishwasher**  _(noun)_ — B1  `en-dishwasher-n`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
-  - 💬 I wish I had a dishwasher. → Tôi ước mình có một chiếc máy rửa bát. `Tatoeba #13883927`
-  - 💬 The dishwasher has broken again! → Máy rửa bát lại hỏng nữa rồi! `Tatoeba #13929545`
+- 🏘️ **residential** /ˌrezɪˈdenʃəl/ _(adjective)_ — B1  `en-residential-adj`
+  - Nghĩa: thuộc khu dân cư; để ở · EN: having to do with homes rather than businesses
+  - Ghi chú: Hay đi với 'area', 'street', 'building'. Trái với 'commercial' (thương mại).
+  - Cụm từ: a residential area (khu dân cư), residential street (đường phố khu dân cư), residential building (tòa nhà dân cư)
+  - Họ từ: resident (n), residence (n), reside (v)
+  - 💬 The fire came really close to residential buildings. → Đám cháy đã đến rất gần các tòa nhà dân cư. `Tatoeba #9000333, dịch: AI`
+  - 💬 We live in a quiet residential area. → Nhà mình ở một khu dân cư yên tĩnh. `AI tạo`
+- 🌾 **agricultural** /ˌæɡrɪˈkʌltʃərəl/ _(adjective)_ — B1  `en-agricultural-adj`
+  - Nghĩa: thuộc nông nghiệp · EN: relating to farming and growing crops
+  - Ghi chú: Chỉ là tính từ, đứng trước danh từ: agricultural land. Danh từ là 'agriculture'.
+  - Cụm từ: agricultural land (đất nông nghiệp), agricultural products (nông sản), agricultural worker (công nhân nông nghiệp)
+  - Họ từ: agriculture (n), agriculturalist (n)
+  - 💬 This region has a lot of agricultural land. → Vùng này có rất nhiều đất nông nghiệp. `AI tạo`
+  - 💬 My uncle works in an agricultural company. → Chú mình làm ở một công ty nông nghiệp. `AI tạo`
+- 🧤 **goalkeeper** /ˈɡoʊlˌkiːpər/ _(noun)_ — B1  `en-goalkeeper-n`
+  - Nghĩa: thủ môn · EN: the player who defends the goal in a sport
+  - Ghi chú: Dùng trong bóng đá, khúc côn cầu... Nói tắt là 'keeper', hoặc 'goalie' (thân mật).
+  - Cụm từ: the team's goalkeeper (thủ môn của đội), a great goalkeeper (thủ môn xuất sắc), goalkeeper saves (thủ môn cản phá)
+  - Họ từ: goal (n), keep (v)
+  - 💬 The ball went one way and the goalkeeper went the other. → Bóng đi một đường và thủ môn đi một nẻo. `Tatoeba #3318872`
+  - 💬 My brother wants to be a goalkeeper. → Em trai mình muốn làm thủ môn. `AI tạo`
+- 🧪 **chemistry** /ˈkeməstri/ _(noun)_ — B1  `en-chemistry-n`
+  - Nghĩa: môn hóa học; hóa học · EN: the science of substances and how they change
+  - Ghi chú: Không đếm được, không thêm 's'. Còn dùng nghĩa 'sự hợp nhau': 'There's chemistry between them.'
+  - Cụm từ: chemistry class (giờ hóa), chemistry lab (phòng thí nghiệm hóa), study chemistry (học hóa)
+  - Họ từ: chemical (adj/n), chemist (n)
+  - 💬 Are you studying chemistry? → Bạn đang học Hóa à? `Tatoeba #528499`
+  - 💬 I hate chemistry. → Mình ghét môn hóa. `Tatoeba #1445, dịch: AI`
+- 🎺 **brass** /bræs/ _(noun)_ — B1  `en-brass-n`
+  - Nghĩa: đồng thau; kèn đồng · EN: a yellow metal made of copper and zinc
+  - Ghi chú: Là kim loại vàng (đồng thau), khác 'bronze' (đồng thiếc). 'The brass' còn chỉ nhóm nhạc cụ kèn đồng.
+  - Cụm từ: brass band (ban nhạc kèn đồng), solid brass (đồng thau nguyên khối), brass instrument (nhạc cụ kèn đồng)
+  - Họ từ: brassy (adj)
+  - 💬 The door handle is made of brass. → Tay nắm cửa này làm bằng đồng thau. `AI tạo`
+  - 💬 A brass band was playing in the park. → Một ban nhạc kèn đồng đang chơi trong công viên. `AI tạo`
+- 💵 **allowance** /əˈlaʊəns/ _(noun)_ — B1  `en-allowance-n`
+  - Nghĩa: tiền tiêu vặt; khoản trợ cấp · EN: money given regularly, often to a child or for expenses
+  - Ghi chú: Tiếng Anh Mỹ dùng allowance cho tiền tiêu vặt của trẻ (Anh Anh: pocket money). Cũng là khoản phụ cấp, như 'travel allowance'.
+  - Cụm từ: weekly allowance (tiền tiêu vặt hàng tuần), travel allowance (phụ cấp đi lại), baggage allowance (hạn mức hành lý)
+  - Họ từ: allow (v)
+  - 💬 I get a small allowance every week. → Mỗi tuần mình được cho một ít tiền tiêu vặt. `AI tạo`
+  - 💬 What is the baggage allowance on this flight? → Chuyến bay này được mang bao nhiêu ký hành lý vậy? `AI tạo`
+- 📈 **demand** /dɪˈmænd/ _(noun)_ — B1  `en-demand-n`
+  - Nghĩa: nhu cầu (thị trường); yêu cầu · EN: a strong request, or how much people want something
+  - Ghi chú: 'In demand' nghĩa là đang được nhiều người cần/tìm. 'Supply and demand' là cung và cầu.
+  - Cụm từ: in demand (được săn đón), supply and demand (cung và cầu), high demand (nhu cầu cao)
+  - Họ từ: demand (v), demanding (adj)
+  - 💬 There's a high demand for nurses now. → Hiện giờ nhu cầu tuyển y tá rất cao. `AI tạo`
+  - 💬 Good teachers are always in demand. → Giáo viên giỏi lúc nào cũng được săn đón. `AI tạo`
+- 👯 **alike** /əˈlaɪk/ _(adjective)_ — B1  `en-alike-adj`
+  - Nghĩa: giống nhau · EN: similar to each other
+  - Ghi chú: Làm tính từ thì chỉ đứng sau động từ (be alike), không đứng trước danh từ. Nói: They are alike, không nói an alike pair.
+  - Cụm từ: look alike (trông giống nhau), be very much alike (rất giống nhau), think alike (suy nghĩ giống nhau)
+  - Họ từ: like (adj)
+  - 💬 My sister and I are very much alike. → Chị em mình giống nhau lắm. `AI tạo`
+  - 💬 The two houses are so alike. → Hai căn nhà này giống nhau quá. `AI tạo`
+- 👏 **applause** /əˈplɔːz/ _(noun)_ — B1  `en-applause-n`
+  - Nghĩa: tràng pháo tay; sự vỗ tay tán thưởng · EN: the sound of people clapping to show approval
+  - Ghi chú: Danh từ không đếm được, không nói 'an applause'. Hay dùng: a round of applause.
+  - Cụm từ: a round of applause (một tràng pháo tay), loud applause (tiếng vỗ tay lớn), burst into applause (vỗ tay rộ lên)
+  - Họ từ: applaud (v)
+  - 💬 Let's give her a big round of applause! → Chúng ta hãy dành cho cô ấy một tràng pháo tay thật lớn nào! `AI tạo`
+  - 💬 The audience burst into applause. → Khán giả vỗ tay vang dội. `AI tạo`
+- 🔄 **adapt** /əˈdæpt/ _(verb)_ — B1  `en-adapt-v`
+  - Nghĩa: thích nghi; điều chỉnh · EN: to change to suit a new situation
+  - Ghi chú: Cấu trúc: adapt to + danh từ (thích nghi với). Cũng có nghĩa chuyển thể: adapt a book into a film.
+  - Cụm từ: adapt to change (thích nghi với thay đổi), adapt quickly (thích nghi nhanh), adapt to a new job (làm quen công việc mới)
+  - Họ từ: adaptation (n), adaptable (adj), adaptive (adj)
+  - 💬 I adapt easily to change. → Mình dễ thích nghi với thay đổi. `Tatoeba #13675594, dịch: AI`
+  - 💬 She's learned how to adapt. → Cô ấy đã học được cách thích nghi. `Tatoeba #13223030, dịch: AI`
+- 🛡️ **defender** /dɪˈfendər/ _(noun)_ — B1  `en-defender-n`
+  - Nghĩa: người bảo vệ; hậu vệ · EN: a person who protects; a player who stops the other team scoring
+  - Ghi chú: Trong bóng đá, defender là hậu vệ. Nghĩa rộng là người bảo vệ một quan điểm hoặc quyền lợi.
+  - Cụm từ: a central defender (trung vệ), defender of human rights (người bảo vệ nhân quyền), a strong defender (hậu vệ giỏi)
+  - Họ từ: defend (v), defense (n), defensive (adj)
+  - 💬 He plays as a defender on our team. → Anh ấy đá hậu vệ trong đội mình. `AI tạo`
+  - 💬 She is a strong defender of animal rights. → Cô ấy là người tích cực bảo vệ quyền động vật. `AI tạo`
+- ⬆️ **above** /əˈbʌv/ _(adjective)_ — B1  `en-above-adj`
+  - Nghĩa: nêu ở trên; đã đề cập ở trên · EN: mentioned or written earlier in a text
+  - Ghi chú: Dùng như tính từ đứng trước danh từ trong văn bản, thư từ: 'the above address'. Khá trang trọng.
+  - Cụm từ: the above address (địa chỉ nêu trên), the above information (thông tin nêu trên), the above number (số nêu trên)
+  - Họ từ: above (prep), above (adv)
+  - 💬 Contact me at the above address. → Hãy liên lạc với tôi theo địa chỉ ở trên nhé. `Tatoeba #11439082, dịch: AI`
+  - 💬 When replying, quote the reference number above. → Khi trả lời, hãy ghi lại số tham chiếu bên trên. `Tatoeba #11439129, dịch: AI`
+- 🤝 **aid** /eɪd/ _(verb)_ — B1  `en-aid-v`
+  - Nghĩa: giúp đỡ; hỗ trợ · EN: to help someone or something
+  - Ghi chú: Trang trọng hơn 'help'. Hay gặp trong tin tức, văn bản: 'aid in recovery'. Giao tiếp hằng ngày nên dùng 'help'.
+  - Cụm từ: aid in (hỗ trợ trong việc), aid recovery (hỗ trợ hồi phục), aid and abet (tiếp tay)
+  - Họ từ: aid (n), aide (n)
+  - 💬 Drinking water can aid your digestion. → Uống nước giúp tiêu hóa tốt hơn. `AI tạo`
+  - 💬 Volunteers aided the families after the storm. → Các tình nguyện viên đã giúp đỡ các gia đình sau cơn bão. `AI tạo`
+- 🛫 **depart** /dɪˈpɑːrt/ _(verb)_ — B1  `en-depart-v`
+  - Nghĩa: khởi hành; rời đi · EN: to leave a place, especially to start a journey
+  - Ghi chú: Khá trang trọng, hay thấy ở sân bay, nhà ga. Nói hằng ngày thường dùng leave.
+  - Cụm từ: depart from (khởi hành từ), depart for (khởi hành đi), flight departs at (chuyến bay khởi hành lúc)
+  - Họ từ: departure (n), departed (adj)
+  - 💬 As far as I know, she hasn't departed yet. → Theo mình biết thì cô ấy chưa đi đâu. `Tatoeba #471323, dịch: AI`
+  - 💬 The train departs from platform five. → Tàu khởi hành từ sân ga số năm. `AI tạo`
+- 🛫 **departure** /dɪˈpɑːrtʃər/ _(noun)_ — B1  `en-departure-n`
+  - Nghĩa: sự khởi hành; chuyến đi (rời đi) · EN: the act of leaving a place, especially to start a trip
+  - Ghi chú: Hay thấy ở sân bay, nhà ga: "departure time" (giờ khởi hành). Trái nghĩa với arrival.
+  - Cụm từ: departure time (giờ khởi hành), departure gate (cổng khởi hành), departure date (ngày khởi hành)
+  - Họ từ: depart (v)
+  - 💬 Have you arranged things for our departure? → Bạn đã sắp xếp mọi thứ để chúng ta xuất phát chưa? `Tatoeba #3258060`
+  - 💬 What's the departure time of your flight? → Chuyến bay của bạn khởi hành lúc mấy giờ vậy? `AI tạo`
+- ✈️ **airline** /ˈerlaɪn/ _(noun)_ — B1  `en-airline-n`
+  - Nghĩa: hãng hàng không · EN: a company that flies passengers by plane
+  - Ghi chú: Chỉ công ty, không phải chuyến bay (flight). Ví dụ: 'Which airline are you flying with?'
+  - Cụm từ: airline ticket (vé máy bay), budget airline (hãng bay giá rẻ), airline pilot (phi công hãng bay)
+  - Họ từ: airliner (n)
+  - 💬 This morning, my friend and I went to buy airline tickets. → Sáng nay, tôi cùng bạn tôi đi mua vé máy bay. `Tatoeba #2979580`
+  - 💬 Which airline are you flying with? → Bạn bay hãng nào vậy? `AI tạo`
+- 😨 **alarm** /əˈlɑːrm/ _(verb)_ — B1  `en-alarm-v`
+  - Nghĩa: làm lo sợ; làm hoảng · EN: to make someone feel worried or frightened
+  - Ghi chú: Hay dùng bị động: 'be alarmed by/at'. Nhẹ hơn 'terrify'. 'Don't be alarmed' = đừng lo.
+  - Cụm từ: be alarmed by (hoảng vì), don't be alarmed (đừng hoảng), alarm someone (làm ai lo sợ)
+  - Họ từ: alarm (n), alarming (adj), alarmed (adj)
+  - 💬 I didn't want to alarm you. → Mình không muốn làm bạn hoảng. `AI tạo`
+  - 💬 She was alarmed by the strange noise. → Cô ấy hoảng vì tiếng động lạ. `AI tạo`
+- 💊 **aspirin** /ˈæspərɪn/ _(noun)_ — B1  `en-aspirin-n`
+  - Nghĩa: thuốc aspirin; thuốc giảm đau · EN: a common medicine for pain, fever and headaches
+  - Ghi chú: Nhớ nói 'take an aspirin' (uống một viên). Vừa là tên thuốc vừa chỉ viên thuốc.
+  - Cụm từ: take an aspirin (uống một viên aspirin), aspirin tablet (viên aspirin), aspirin for a headache (aspirin trị đau đầu)
+  - 💬 I have a headache. Do you have an aspirin? → Mình đau đầu quá. Bạn có aspirin không? `AI tạo`
+  - 💬 He takes an aspirin every morning. → Anh ấy uống một viên aspirin mỗi sáng. `AI tạo`
+- 🤝 **accompany** /əˈkʌmpəni/ _(verb)_ — B1  `en-accompany-v`
+  - Nghĩa: đi cùng; đệm nhạc cho · EN: to go somewhere with someone; to play music while someone sings
+  - Ghi chú: Trang trọng hơn 'go with'. Khi nói về nhạc: accompany someone on the guitar/piano là đệm đàn cho ai.
+  - Cụm từ: accompany someone to the airport (đi cùng ai ra sân bay), accompanied by his wife (đi cùng vợ), accompany on the piano (đệm piano)
+  - Họ từ: accompaniment (n), accompanist (n)
+  - 💬 Tom accompanied Mary on the guitar. → Tom đệm ghi-ta cho Mary hát. `Tatoeba #1030007, dịch: AI`
+  - 💬 Can I accompany you to the station? → Mình đi cùng bạn ra ga nhé? `AI tạo`
+- 🏁 **conclude** /kənˈkluːd/ _(verb)_ — B1  `en-conclude-v`
+  - Nghĩa: kết luận; kết thúc · EN: to decide something after thinking, or to finish something
+  - Ghi chú: Hay dùng trong văn nói trang trọng hoặc văn viết: conclude that... (kết luận rằng). Thân mật hơn thì dùng end hoặc finish.
+  - Cụm từ: conclude that (kết luận rằng), conclude a meeting (kết thúc cuộc họp), to conclude (để kết luận)
+  - Họ từ: conclusion (n), conclusive (adj)
+  - 💬 After the test, we concluded that the plan was good. → Sau khi thử, tụi mình kết luận kế hoạch này ổn. `AI tạo`
+  - 💬 The meeting concluded at five o'clock. → Cuộc họp kết thúc lúc năm giờ. `AI tạo`
 
 ## EN B2 (20/2778)
 
--  **compassion**  _(noun)_ — B2  `en-compassion-n`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
--  **nobleman**  _(noun)_ — B2  `en-nobleman-n`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
--  **hook**  _(verb)_ — B2  `en-hook-v`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
-  - 💬 Don't ever hook up with bad guys. → Đừng bao giờ dang díu vớ những gã xấu. `Tatoeba #1787433`
-  - 💬 She's hooked on Farmville. → Cô ấy đang nghiện chơi trò Farmville. `Tatoeba #4703077`
--  **approximate**  _(adjective)_ — B2  `en-approximate-adj`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
--  **catalyst**  _(noun)_ — B2  `en-catalyst-n`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
--  **backward**  _(adverb)_ — B2  `en-backward-adv`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
-  - 💬 That was a big step backward. → Đó đã là một bước lùi lớn. `Tatoeba #11223946`
-  - 💬 You have your hat on backwards. → Bạn đội mũ ngược rồi kìa. `Tatoeba #6951866`
--  **armful**  _(noun)_ — B2  `en-armful-n`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
--  **ballad**  _(noun)_ — B2  `en-ballad-n`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
--  **attainable**  _(adjective)_ — B2  `en-attainable-adj`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
--  **actively**  _(adverb)_ — B2  `en-actively-adv`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
--  **astronomy**  _(noun)_ — B2  `en-astronomy-n`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
-  - 💬 I love astronomy. → Tôi yêu thích thiên văn học. `Tatoeba #1444925`
--  **balky**  _(adjective)_ — B2  `en-balky-adj`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
--  **badge**  _(noun)_ — B2  `en-badge-n`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
--  **advancement**  _(noun)_ — B2  `en-advancement-n`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
--  **adversity**  _(noun)_ — B2  `en-adversity-n`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
--  **ax**  _(noun)_ — B2  `en-ax-n`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
--  **authoritative**  _(adjective)_ — B2  `en-authoritative-adj`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
--  **beak**  _(noun)_ — B2  `en-beak-n`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
--  **brochure**  _(noun)_ — B2  `en-brochure-n`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
--  **bold**  _(noun)_ — B2  `en-bold-n`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
+- ✅ **once** /wʌns/ _(conjunction)_ — B2  `en-once-conj`
+  - Nghĩa: một khi; ngay khi · EN: as soon as or after something happens
+  - Ghi chú: Làm liên từ, 'once' + mệnh đề nghĩa là 'một khi/sau khi'. Đừng nhầm với 'once' = 'một lần' hoặc 'từng'.
+  - Cụm từ: once you finish (một khi bạn xong), once it starts (khi nó bắt đầu), once I get home (ngay khi mình về nhà)
+  - 💬 Youth doesn't return once it is gone. → Thanh xuân đi qua rồi thì sẽ không trở lại. `Tatoeba #13855525`
+  - 💬 Call me once you get home. → Về đến nhà thì gọi mình nhé. `AI tạo`
+- 🎤 **karaoke** /ˌkæriˈoʊki/ _(noun)_ — B2  `en-karaoke-n`
+  - Nghĩa: karaoke; hát karaoke · EN: entertainment where people sing along to recorded music
+  - Ghi chú: Danh từ không đếm được. Nói sing karaoke hoặc go to karaoke. Phát âm 'ca-ri-ô-ki', không phải 'ka-ra-ô-kê'.
+  - Cụm từ: karaoke bar (quán karaoke), sing karaoke (hát karaoke), karaoke night (đêm karaoke)
+  - 💬 I love karaoke. → Mình thích hát karaoke lắm. `Tatoeba #5257428, dịch: AI`
+  - 💬 Let's go to karaoke after dinner. → Ăn tối xong mình đi hát karaoke đi. `AI tạo`
+- 🗯️ **blurt** /blɜːrt/ _(noun)_ — B2  `en-blurt-n`
+  - Nghĩa: tiếng buột miệng; lời nói bột phát · EN: a sudden, thoughtless remark said without planning
+  - Ghi chú: Danh từ này hiếm; thường dùng động từ 'blurt out' (buột miệng nói). Hay đi với 'in a blurt'.
+  - Cụm từ: a sudden blurt (một câu buột miệng), in a blurt (buột miệng), blurt out (thốt ra)
+  - Họ từ: blurt (v), blurt out (phr v)
+  - 💬 His blurt surprised everyone at the table. → Câu buột miệng của anh ấy làm cả bàn ngạc nhiên. `AI tạo`
+  - 💬 The answer came out as a blurt. → Câu trả lời bật ra như một lời buột miệng. `AI tạo`
+- 😢 **anguish** /ˈæŋɡwɪʃ/ _(noun)_ — B2  `en-anguish-n`
+  - Nghĩa: nỗi đau đớn; sự thống khổ · EN: severe mental or physical pain or suffering
+  - Ghi chú: Danh từ không đếm được, mạnh hơn 'sadness'. Hay dùng: in anguish, cry out in anguish. Khá văn viết.
+  - Cụm từ: in anguish (trong đau khổ), mental anguish (đau khổ tinh thần), cry out in anguish (kêu lên đau đớn)
+  - Họ từ: anguished (adj)
+  - 💬 She takes a new lover while he is in anguish. → Trong khi anh ta đang đau khổ thì cô ta có người yêu mới. `Tatoeba #1280967`
+  - 💬 I could see the anguish on her face. → Mình thấy rõ nỗi đau trên gương mặt cô ấy. `AI tạo`
+- ✈️ **aircraft** /ˈerkræft/ _(noun)_ — B2  `en-aircraft-n`
+  - Nghĩa: máy bay; phi cơ · EN: any vehicle that can fly, such as a plane or helicopter
+  - Ghi chú: Số ít và số nhiều giống nhau: one aircraft, two aircraft (không thêm s). Trang trọng hơn 'plane'.
+  - Cụm từ: a military aircraft (máy bay quân sự), aircraft carrier (tàu sân bay), board the aircraft (lên máy bay)
+  - 💬 Please stay seated until the aircraft stops. → Xin quý khách ngồi yên cho đến khi máy bay dừng hẳn. `AI tạo`
+  - 💬 The aircraft landed ten minutes early. → Máy bay hạ cánh sớm mười phút. `AI tạo`
+- 🛋️ **cozy** /ˈkoʊzi/ _(adjective)_ — B2  `en-cozy-adj`
+  - Nghĩa: ấm cúng; thoải mái dễ chịu · EN: warm, comfortable and relaxing
+  - Ghi chú: Dùng cho phòng, quán, quần áo mang lại cảm giác ấm áp. Anh-Anh viết là 'cosy'.
+  - Cụm từ: a cozy room (căn phòng ấm cúng), cozy up (nép vào cho ấm), a cozy café (quán cà phê ấm cúng)
+  - Họ từ: cozily (adv), coziness (n)
+  - 💬 Your apartment is really cozy. → Căn hộ của bạn ấm cúng thật đấy. `AI tạo`
+  - 💬 Let's stay in and have a cozy night. → Mình ở nhà và có một buổi tối thật ấm cúng nhé. `AI tạo`
+- ☕ **cocoa** /ˈkoʊkoʊ/ _(noun)_ — B2  `en-cocoa-n`
+  - Nghĩa: ca cao (bột); cacao nóng · EN: a brown powder from cacao beans, or a hot drink made from it
+  - Ghi chú: Chỉ cả bột ca cao lẫn đồ uống nóng. Hay nói 'a cup of hot cocoa' vào mùa lạnh.
+  - Cụm từ: hot cocoa (ca cao nóng), cocoa powder (bột ca cao), cocoa beans (hạt ca cao)
+  - Họ từ: cacao (n)
+  - 💬 I'd love a cup of hot cocoa on a cold night. → Đêm lạnh mà có một cốc ca cao nóng thì tuyệt. `AI tạo`
+  - 💬 Add two spoons of cocoa to the cake mix. → Cho hai thìa bột ca cao vào hỗn hợp làm bánh nhé. `AI tạo`
+- 🔤 **determiner** /dɪˈtɜːrmənər/ _(noun)_ — B2  `en-determiner-n`
+  - Nghĩa: từ hạn định (ngữ pháp) · EN: a word like 'the', 'my' or 'some' that comes before a noun
+  - Ghi chú: Thuật ngữ ngữ pháp, gồm a, the, this, my, some, many... Đứng trước danh từ để xác định nó.
+  - Cụm từ: a possessive determiner (từ hạn định sở hữu), use a determiner (dùng từ hạn định)
+  - Họ từ: determine (v), determination (n)
+  - 💬 In 'my book', the word 'my' is a determiner. → Trong 'my book', từ 'my' là từ hạn định. `AI tạo`
+  - 💬 Articles like 'the' are a kind of determiner. → Mạo từ như 'the' là một loại từ hạn định. `AI tạo`
+- 🤝 **bargain** /ˈbɑːrɡɪn/ _(verb)_ — B2  `en-bargain-v`
+  - Nghĩa: mặc cả; thương lượng · EN: to discuss a price to get a better deal
+  - Ghi chú: Thường đi với 'with' (người) và 'for' (thứ muốn mua). Mặc cả ở chợ: bargain with the seller.
+  - Cụm từ: bargain with someone (mặc cả với ai), bargain for a price (trả giá), bargain over the price (mặc cả về giá)
+  - Họ từ: bargain (n), bargaining (n)
+  - 💬 You have to bargain at the market. → Ở chợ thì phải mặc cả nhé. `AI tạo`
+  - 💬 She bargained with the seller for a lower price. → Cô ấy mặc cả với người bán để được giá rẻ hơn. `AI tạo`
+- 📺 **anchorman** /ˈæŋkərmæn/ _(noun)_ — B2  `en-anchorman-n`
+  - Nghĩa: người dẫn chương trình thời sự (nam) · EN: a man who presents the news on TV
+  - Ghi chú: Hiện nay hay dùng "anchor" cho cả nam và nữ. Anchorman chỉ nam.
+  - Cụm từ: news anchorman (biên tập viên bản tin), TV anchorman (người dẫn bản tin truyền hình)
+  - Họ từ: anchorwoman (n), anchor (n)
+  - 💬 My uncle is an anchorman on the evening news. → Chú mình là người dẫn bản tin buổi tối. `AI tạo`
+  - 💬 The anchorman said hello and started the show. → Người dẫn chương trình chào khán giả rồi bắt đầu bản tin. `AI tạo`
+- 🏙️ **densely** /ˈdensli/ _(adverb)_ — B2  `en-densely-adv`
+  - Nghĩa: dày đặc; đông đúc · EN: with many people or things close together
+  - Ghi chú: Hay dùng trong 'densely populated' (dân cư đông đúc) hoặc 'densely packed'. Đừng nhầm với nghĩa 'ngu đần' của 'dense'.
+  - Cụm từ: densely populated (dân cư đông đúc), densely packed (chen chúc), densely forested (rừng rậm rạp)
+  - Họ từ: dense (adj), density (n)
+  - 💬 Tokyo is a densely populated city. → Tokyo là thành phố có mật độ dân cư rất cao. `AI tạo`
+  - 💬 The houses are densely packed along the river. → Nhà cửa san sát nhau dọc bờ sông. `AI tạo`
+- 🏜️ **desolation** /ˌdɛsəˈleɪʃən/ _(noun)_ — B2  `en-desolation-n`
+  - Nghĩa: sự hoang vắng; nỗi cô quạnh · EN: a feeling of great sadness, or an empty lonely place
+  - Ghi chú: Mang sắc thái văn chương, chỉ nơi hoang tàn hoặc nỗi buồn tuyệt vọng, ít dùng khi nói chuyện hằng ngày.
+  - Cụm từ: a feeling of desolation (cảm giác cô quạnh), utter desolation (sự hoang vắng hoàn toàn), scene of desolation (cảnh hoang tàn)
+  - Họ từ: desolate (adj), desolate (v)
+  - 💬 The empty town was a scene of desolation. → Thị trấn vắng tanh trông thật hoang tàn. `AI tạo`
+  - 💬 I felt total desolation after she left. → Sau khi cô ấy đi, mình thấy trống trải vô cùng. `AI tạo`
+- 🥚 **crack** /kræk/ _(verb)_ — B2  `en-crack-v`
+  - Nghĩa: nứt; làm nứt; đập vỡ (trứng) · EN: to break with a line on the surface, or to break open
+  - Ghi chú: Hay dùng: 'crack an egg' (đập trứng), 'crack up' (cười phá lên), 'crack a joke' (kể chuyện cười). Nứt nhưng chưa vỡ hẳn.
+  - Cụm từ: crack an egg (đập trứng), crack a joke (kể chuyện cười), crack up (cười phá lên)
+  - Họ từ: crack (n), cracked (adj), cracker (n)
+  - 💬 The ice will crack beneath our weight. → Băng sẽ nứt dưới sức nặng của chúng ta. `Tatoeba #23391`
+  - 💬 Crack two eggs into the bowl. → Đập hai quả trứng vào tô nhé. `AI tạo`
+- 😲 **awe** /ɔː/ _(noun)_ — B2  `en-awe-n`
+  - Nghĩa: sự kinh ngạc kính phục; sự sợ hãi pha ngưỡng mộ · EN: a feeling of respect and wonder, mixed with a little fear
+  - Ghi chú: Hay dùng 'in awe of' (ngưỡng mộ, kính nể). Đừng nhầm với 'awful' (tồi tệ).
+  - Cụm từ: in awe of (kinh ngạc và ngưỡng mộ), stand in awe (đứng sững vì kính phục), full of awe (tràn đầy sự thán phục)
+  - Họ từ: awesome (adj), awestruck (adj)
+  - 💬 We stood in awe of the huge waterfall. → Chúng mình đứng sững nhìn thác nước khổng lồ. `AI tạo`
+  - 💬 The kids watched the fireworks in awe. → Bọn trẻ ngẩn ngơ ngắm pháo hoa. `AI tạo`
+- 🔧 **adjustment** /əˈdʒʌstmənt/ _(noun)_ — B2  `en-adjustment-n`
+  - Nghĩa: sự điều chỉnh; sự thích nghi · EN: a small change made to improve or fit something
+  - Ghi chú: Thường đi với make: make an adjustment (điều chỉnh). Cũng chỉ sự thích nghi với hoàn cảnh mới.
+  - Cụm từ: make an adjustment (điều chỉnh), minor adjustment (chỉnh sửa nhỏ), adjustment to a new job (thích nghi với công việc mới)
+  - Họ từ: adjust (v), adjustable (adj)
+  - 💬 I made a small adjustment to the plan. → Mình đã chỉnh lại kế hoạch một chút. `AI tạo`
+  - 💬 Moving abroad takes a lot of adjustment. → Chuyển ra nước ngoài cần nhiều thời gian để thích nghi. `AI tạo`
+- 🔗 **corresponding** /ˌkɔːrəˈspɑːndɪŋ/ _(adjective)_ — B2  `en-corresponding-adj`
+  - Nghĩa: tương ứng · EN: matching or connected to something else
+  - Ghi chú: Thường đứng trước danh từ: 'the corresponding number'. Thường đi với 'to': corresponding to something.
+  - Cụm từ: the corresponding number (số tương ứng), corresponding changes (những thay đổi tương ứng), corresponding to (tương ứng với)
+  - Họ từ: correspond (v), correspondence (n)
+  - 💬 Match each word with the corresponding picture. → Hãy nối mỗi từ với bức hình tương ứng. `AI tạo`
+  - 💬 Prices went up, with a corresponding drop in sales. → Giá tăng lên, kéo theo doanh số giảm tương ứng. `AI tạo`
+- 🚔 **criminal** /ˈkrɪmənəl/ _(adjective)_ — B2  `en-criminal-adj`
+  - Nghĩa: phạm tội; hình sự · EN: related to crime or illegal acts
+  - Ghi chú: Dùng cho hành vi phạm pháp hoặc luật hình sự. Nói 'criminal record' là tiền án.
+  - Cụm từ: criminal record (tiền án), criminal law (luật hình sự), criminal act (hành vi phạm pháp)
+  - Họ từ: criminal (n), crime (n), criminally (adv)
+  - 💬 Arson is a criminal act. → Đốt phá là hành vi phạm pháp. `Tatoeba #4530041, dịch: AI`
+  - 💬 He has no criminal record. → Anh ấy không có tiền án. `AI tạo`
+- 💪 **competence** /ˈkɑːmpɪtəns/ _(noun)_ — B2  `en-competence-n`
+  - Nghĩa: năng lực; trình độ chuyên môn · EN: the ability to do something well
+  - Ghi chú: Danh từ không đếm được, mang tính trang trọng. Đừng nhầm với 'competition' (cuộc thi, sự cạnh tranh).
+  - Cụm từ: professional competence (năng lực chuyên môn), show competence (thể hiện năng lực), level of competence (mức độ năng lực)
+  - Họ từ: competent (adj), competently (adv), incompetence (n)
+  - 💬 Her competence impressed the whole team. → Năng lực của cô ấy làm cả nhóm ấn tượng. `AI tạo`
+  - 💬 Nobody doubts his competence as a driver. → Không ai nghi ngờ tay nghề lái xe của anh ấy. `AI tạo`
+- 👜 **designer** /dɪˈzaɪnər/ _(adjective)_ — B2  `en-designer-adj`
+  - Nghĩa: hàng hiệu; do nhà thiết kế nổi tiếng làm · EN: made by a famous fashion designer
+  - Ghi chú: Làm tính từ đứng trước danh từ: designer bag, designer clothes. Nghĩa là đồ hiệu, thường đắt tiền.
+  - Cụm từ: designer clothes (quần áo hàng hiệu), designer bag (túi hàng hiệu), designer label (nhãn hiệu thiết kế)
+  - Họ từ: design (v), design (n), designer (n)
+  - 💬 She only buys designer clothes. → Cô ấy chỉ mua quần áo hàng hiệu thôi. `AI tạo`
+  - 💬 That designer bag costs a fortune. → Cái túi hàng hiệu đó đắt khủng khiếp. `AI tạo`
+- 🔭 **astronomy** /əˈstrɑːnəmi/ _(noun)_ — B2  `en-astronomy-n`
+  - Nghĩa: thiên văn học · EN: the scientific study of stars, planets and space
+  - Ghi chú: Đừng nhầm với 'astrology' (chiêm tinh, xem sao). Astronomy là khoa học thật.
+  - Cụm từ: study astronomy (học thiên văn), amateur astronomy (thiên văn nghiệp dư), interested in astronomy (quan tâm đến thiên văn)
+  - Họ từ: astronomer (n), astronomical (adj)
+  - 💬 I love astronomy. → Mình mê thiên văn học lắm. `Tatoeba #1444925, dịch: AI`
+  - 💬 He studies astronomy at university. → Anh ấy học thiên văn ở trường đại học. `AI tạo`
 
 ## EN C1 (20/1064)
 
--  **relapse**  _(noun)_ — C1  `en-relapse-n`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
--  **elaboration**  _(noun)_ — C1  `en-elaboration-n`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
--  **enviable**  _(adverb)_ — C1  `en-enviable-adv`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
--  **coverage**  _(noun)_ — C1  `en-coverage-n`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
--  **methodical**  _(adjective)_ — C1  `en-methodical-adj`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
--  **wary**  _(adjective)_ — C1  `en-wary-adj`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
--  **malfunction**  _(verb)_ — C1  `en-malfunction-v`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
--  **depiction**  _(noun)_ — C1  `en-depiction-n`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
+- 🐕 **domesticate** /dəˈmɛstɪkeɪt/ _(verb)_ — C1  `en-domesticate-v`
+  - Nghĩa: thuần hóa (động vật, cây trồng); quen với việc nhà · EN: to tame an animal or plant for human use
+  - Ghi chú: Thường ở dạng bị động: 'domesticated animals' (vật nuôi). Khác 'tame' ở chỗ chỉ cả loài được thuần hóa qua nhiều đời.
+  - Cụm từ: domesticated animals (vật nuôi đã thuần hóa), domesticate wild animals (thuần hóa thú hoang), first domesticated (được thuần hóa lần đầu)
+  - Họ từ: domestic (adj), domestication (n)
+  - 💬 People domesticated dogs thousands of years ago. → Con người đã thuần hóa chó từ hàng ngàn năm trước. `AI tạo`
+  - 💬 Cats were domesticated much later than dogs. → Mèo được thuần hóa muộn hơn chó nhiều. `AI tạo`
+- 🤨 **wary** /ˈwɛri/ _(adjective)_ — C1  `en-wary-adj`
+  - Nghĩa: thận trọng; dè chừng · EN: careful because you think something may be dangerous
+  - Ghi chú: Hay dùng với of: wary of strangers. Nhẹ hơn afraid, nghĩa là cảnh giác chứ chưa chắc sợ.
+  - Cụm từ: wary of strangers (dè chừng người lạ), a wary look (ánh mắt dè chừng), be wary of something (cẩn trọng với điều gì)
+  - Họ từ: warily (adv), wariness (n)
+  - 💬 I'm wary of emails asking for my password. → Mình rất dè chừng mấy email hỏi mật khẩu. `AI tạo`
+  - 💬 The dog was wary of the new visitor. → Con chó tỏ ra dè chừng người khách lạ. `AI tạo`
+- 📖 **citation** /saɪˈteɪʃn/ _(noun)_ — C1  `en-citation-n`
+  - Nghĩa: đoạn trích dẫn; nguồn dẫn; giấy phạt · EN: a quotation or reference to a source
+  - Ghi chú: Trong học thuật là trích dẫn nguồn tham khảo. Ở Mỹ còn chỉ giấy phạt (parking citation).
+  - Cụm từ: a citation from (đoạn trích từ), add a citation (thêm trích dẫn), a parking citation (giấy phạt đỗ xe)
+  - Họ từ: cite (v)
+  - 💬 Your essay needs a citation for this fact. → Bài luận của bạn cần dẫn nguồn cho thông tin này. `AI tạo`
+  - 💬 I got a citation for parking in the wrong place. → Mình bị phạt vì đỗ xe sai chỗ. `AI tạo`
+- 🎭 **reenact** /ˌriːɪˈnækt/ _(verb)_ — C1  `en-reenact-v`
+  - Nghĩa: tái hiện; diễn lại · EN: to act out something that happened in the past
+  - Ghi chú: Dùng khi diễn lại sự kiện đã xảy ra, như cảnh lịch sử hay vụ việc. Gốc là 'enact'.
+  - Cụm từ: reenact a scene (diễn lại một cảnh), reenact a battle (tái hiện một trận đánh), reenact history (tái hiện lịch sử)
+  - Họ từ: reenactment (n), enact (v)
+  - 💬 The kids reenacted their favorite movie scene. → Tụi nhỏ diễn lại cảnh phim yêu thích của chúng. `AI tạo`
+  - 💬 Every year, they reenact a famous battle here. → Năm nào họ cũng tái hiện một trận đánh nổi tiếng ở đây. `AI tạo`
+- 🎭 **manipulation** /məˌnɪpjəˈleɪʃən/ _(noun)_ — C1  `en-manipulation-n`
+  - Nghĩa: sự thao túng; sự điều khiển, xử lý khéo · EN: controlling someone or something in a clever, unfair way
+  - Ghi chú: Thường mang nghĩa xấu: thao túng người khác hoặc số liệu. Cũng có nghĩa trung tính là điều chỉnh bằng tay.
+  - Cụm từ: emotional manipulation (thao túng cảm xúc), media manipulation (thao túng truyền thông), data manipulation (chỉnh sửa dữ liệu)
+  - Họ từ: manipulate (v), manipulative (adj), manipulator (n)
+  - 💬 I felt like it was emotional manipulation. → Mình cảm thấy đó là thao túng cảm xúc. `AI tạo`
+  - 💬 Photo manipulation is very common online. → Chỉnh sửa ảnh rất phổ biến trên mạng. `AI tạo`
+- 🎭 **protagonist** /proʊˈtæɡənɪst/ _(noun)_ — C1  `en-protagonist-n`
+  - Nghĩa: nhân vật chính · EN: the main character in a story, film or play
+  - Ghi chú: Dùng khi nói về phim, truyện, kịch. Đối lập với antagonist (nhân vật phản diện). Nói thường ngày có thể dùng main character.
+  - Cụm từ: the main protagonist (nhân vật chính), the protagonist of the film (nhân vật chính của bộ phim), a likeable protagonist (nhân vật chính dễ mến)
+  - Họ từ: antagonist (n)
+  - 💬 The protagonist of this movie is a young chef. → Nhân vật chính của phim này là một đầu bếp trẻ. `AI tạo`
+  - 💬 I didn't like the protagonist at all. → Mình chẳng ưa nhân vật chính chút nào. `AI tạo`
+- 🔍 **rediscover** /ˌriːdɪˈskʌvər/ _(verb)_ — C1  `en-rediscover-v`
+  - Nghĩa: khám phá lại; tìm lại · EN: to find or learn to enjoy something again
+  - Ghi chú: Dùng khi tìm lại món đồ, sở thích hoặc cảm giác đã quên. Tiền tố 're-' nghĩa là 'lại'.
+  - Cụm từ: rediscover a passion (tìm lại niềm đam mê), rediscover yourself (khám phá lại bản thân)
+  - Họ từ: discover (v), discovery (n)
+  - 💬 I rediscovered my love for painting during the holidays. → Kỳ nghỉ vừa rồi mình tìm lại được niềm yêu thích vẽ tranh. `AI tạo`
+  - 💬 We rediscovered an old photo album in the attic. → Tụi mình tình cờ tìm lại được cuốn album ảnh cũ trên gác mái. `AI tạo`
+- 📏 **norms** /nɔːrmz/ _(noun)_ — C1  `en-norms-n`
+  - Nghĩa: chuẩn mực; quy tắc ứng xử · EN: accepted standards of behavior in a group or society
+  - Ghi chú: Dạng số nhiều chỉ chuẩn mực xã hội: social norms, cultural norms. Khác với rules (có văn bản quy định).
+  - Cụm từ: social norms (chuẩn mực xã hội), cultural norms (chuẩn mực văn hóa), break the norms (phá vỡ chuẩn mực)
+  - Họ từ: norm (n), normal (adj)
+  - 💬 Social norms are different in every country. → Chuẩn mực xã hội ở mỗi nước mỗi khác. `AI tạo`
+  - 💬 I'm still learning the cultural norms here. → Mình vẫn đang học các chuẩn mực văn hóa ở đây. `AI tạo`
+- 🖼️ **depiction** /dɪˈpɪkʃn/ _(noun)_ — C1  `en-depiction-n`
+  - Nghĩa: sự miêu tả; hình ảnh thể hiện · EN: a picture or description showing something in a certain way
+  - Ghi chú: Dùng cho cách một cuốn sách, bức tranh hay phim thể hiện điều gì. Hay đi với 'of'.
+  - Cụm từ: accurate depiction (sự miêu tả chính xác), a depiction of (sự thể hiện của), realistic depiction (cách thể hiện chân thực)
+  - Họ từ: depict (v)
   - 💬 This novel includes depictions of death, depression, suicide, and pregnancy. → Tiểu thuyết này có miêu tả cái chết, trầm cảm, tự tử và mang thai. `Tatoeba #13786934`
--  **dependent**  _(noun)_ — C1  `en-dependent-n`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
--  **ruthlessness**  _(noun)_ — C1  `en-ruthlessness-n`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
--  **fusion**  _(noun)_ — C1  `en-fusion-n`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
--  **suitor**  _(noun)_ — C1  `en-suitor-n`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
--  **subtly**  _(adverb)_ — C1  `en-subtly-adv`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
--  **flashback**  _(noun)_ — C1  `en-flashback-n`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
--  **rally**  _(verb)_ — C1  `en-rally-v`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
--  **insightfully**  _(adverb)_ — C1  `en-insightfully-adv`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
--  **remedial**  _(adjective)_ — C1  `en-remedial-adj`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
--  **puzzle**  _(verb)_ — C1  `en-puzzle-v`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
-  - 💬 She explained to him how to solve the puzzle. → Cô ấy đang giải thích cho anh ấy cách giải câu đố đó. `Tatoeba #887104`
--  **bribe**  _(verb)_ — C1  `en-bribe-v`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
-  - 💬 The police officer accepted a bribe. → Sĩ quan cảnh sát đồng ý nhận hối lộ. `Tatoeba #2628467`
--  **condition**  _(verb)_ — C1  `en-condition-v`
-  - Nghĩa: _(chưa làm giàu)_ · EN: 
-  - 💬 I accept, but only under one condition. → Tôi chấp nhận, nhưng có một điều kiện. `Tatoeba #1826`
-  - 💬 There is nobody who fulfils these conditions. → Không một ai đáp ứng được những điều kiện này. `Tatoeba #58393`
+  - 💬 The film's depiction of Hanoi felt very real. → Cách bộ phim thể hiện Hà Nội rất chân thực. `AI tạo`
+- 📈 **substantially** /səbˈstænʃəli/ _(adverb)_ — C1  `en-substantially-adv`
+  - Nghĩa: đáng kể; về cơ bản · EN: by a large amount; mostly
+  - Ghi chú: Thường đứng trước động từ như increase, improve, reduce. Khá trang trọng, trong lời nói thường dùng 'a lot'.
+  - Cụm từ: increase substantially (tăng đáng kể), substantially lower (thấp hơn nhiều), improve substantially (cải thiện rõ rệt)
+  - Họ từ: substantial (adj), substance (n)
+  - 💬 Prices have gone up substantially this year. → Năm nay giá cả đã tăng đáng kể. `AI tạo`
+  - 💬 My English has improved substantially. → Tiếng Anh của mình đã tiến bộ rõ rệt. `AI tạo`
+- 😏 **smugly** /ˈsmʌɡli/ _(adverb)_ — C1  `en-smugly-adv`
+  - Nghĩa: một cách tự mãn, vênh váo · EN: in a way that shows you are too pleased with yourself
+  - Ghi chú: Mang sắc thái tiêu cực, chỉ vẻ mặt hay giọng điệu đắc ý, tự mãn. Hay đi với 'smile', 'say', 'grin'.
+  - Cụm từ: smile smugly (cười tự mãn), say smugly (nói vẻ đắc ý), smugly confident (tự tin một cách vênh váo)
+  - Họ từ: smug (adj), smugness (n)
+  - 💬 He smiled smugly when he won the game. → Anh ta cười đắc ý khi thắng ván đó. `AI tạo`
+  - 💬 "I told you so," she said smugly. → "Thấy chưa, tôi nói rồi mà," cô ấy nói vẻ vênh váo. `AI tạo`
+- 🌩️ **rumble** /ˈrʌmbəl/ _(noun)_ — C1  `en-rumble-n`
+  - Nghĩa: tiếng ầm ầm; tiếng sôi bụng · EN: a low, continuous heavy sound
+  - Ghi chú: Hay dùng cho tiếng sấm, xe tải hoặc bụng đói. Thường đi với 'a rumble of'.
+  - Cụm từ: a rumble of thunder (tiếng sấm ầm ầm), the rumble of traffic (tiếng xe cộ ầm ầm), a stomach rumble (tiếng sôi bụng)
+  - Họ từ: rumble (v), rumbling (n)
+  - 💬 I heard a rumble of thunder in the distance. → Mình nghe thấy tiếng sấm ầm ầm ở xa. `AI tạo`
+  - 💬 The rumble of trucks woke me up. → Tiếng xe tải ầm ầm làm mình tỉnh giấc. `AI tạo`
+- 😠 **hostile** /ˈhɑːstl/ _(adjective)_ — C1  `en-hostile-adj`
+  - Nghĩa: thù địch; không thân thiện; khắc nghiệt · EN: unfriendly and aggressive, or very difficult to live in
+  - Ghi chú: Dùng cho người, thái độ hoặc môi trường (hostile environment). Thường đi với 'to/towards'.
+  - Cụm từ: hostile environment (môi trường khắc nghiệt), hostile to someone (thù địch với ai), hostile reaction (phản ứng gay gắt)
+  - Họ từ: hostility (n), hostilely (adv)
+  - 💬 Why is he so hostile to me? → Sao anh ấy lại có thái độ thù địch với mình vậy? `AI tạo`
+  - 💬 The crowd was hostile to the new rule. → Đám đông phản đối gay gắt quy định mới. `AI tạo`
+- ✂️ **cleanly** /ˈkliːnli/ _(adverb)_ — C1  `en-cleanly-adv`
+  - Nghĩa: gọn gàng; sạch sẽ; dứt khoát · EN: in a neat way without mess or rough edges
+  - Ghi chú: Thường đi với cut, break, burn: cắt/gãy gọn. Đừng nhầm với "clearly" (rõ ràng).
+  - Cụm từ: cut cleanly (cắt gọn), break cleanly (gãy gọn), burn cleanly (cháy sạch)
+  - Họ từ: clean (adj), cleanliness (n)
+  - 💬 This knife cuts cleanly through bread. → Con dao này cắt bánh mì rất gọn. `AI tạo`
+  - 💬 The bone broke cleanly, so it should heal well. → Xương gãy gọn nên chắc sẽ lành tốt. `AI tạo`
+- ❓ **inexplicably** /ˌɪnɪkˈsplɪkəbli/ _(adverb)_ — C1  `en-inexplicably-adv`
+  - Nghĩa: một cách khó hiểu; không rõ vì sao · EN: in a way that cannot be explained
+  - Ghi chú: Thường đứng đầu câu hoặc trước tính từ/động từ để nói điều gì đó lạ, không giải thích được.
+  - Cụm từ: inexplicably disappear (biến mất một cách khó hiểu), inexplicably angry (giận không rõ lý do), inexplicably missing (mất tích không rõ lý do)
+  - Họ từ: inexplicable (adj), explain (v)
+  - 💬 Inexplicably, the lights went out at noon. → Không hiểu sao đèn tắt hết vào giữa trưa. `AI tạo`
+  - 💬 He was inexplicably angry with me all day. → Cả ngày anh ấy giận mình mà chẳng hiểu vì sao. `AI tạo`
+- 😬 **unenviably** /ʌnˈenviəbli/ _(adverb)_ — C1  `en-unenviably-adv`
+  - Nghĩa: một cách không đáng ghen tị; trong hoàn cảnh khó khăn · EN: in a way that nobody would want to be in
+  - Ghi chú: Hay đứng trước tính từ hoặc phân từ: 'unenviably difficult'. Dùng khi hoàn cảnh của ai đó thật khó khăn.
+  - Cụm từ: unenviably difficult (khó khăn chẳng ai muốn), an unenviably long list (danh sách dài đến phát sợ)
+  - Họ từ: envy (n), envy (v), enviable (adj), unenviable (adj)
+  - 💬 She was in an unenviably tough position. → Cô ấy ở trong hoàn cảnh khó khăn chẳng ai muốn. `AI tạo`
+  - 💬 He has an unenviably long list of chores today. → Hôm nay anh ấy có một danh sách việc nhà dài phát khiếp. `AI tạo`
+- 😟 **insecure** /ˌɪnsɪˈkjʊr/ _(adjective)_ — C1  `en-insecure-adj`
+  - Nghĩa: thiếu tự tin; không an toàn · EN: not confident; not safe or protected
+  - Ghi chú: Khi nói về người nghĩa là thiếu tự tin, hay mặc cảm. Khi nói về nơi chốn, công việc nghĩa là không an toàn, không ổn định.
+  - Cụm từ: feel insecure (cảm thấy bất an), insecure about (thiếu tự tin về), insecure job (công việc bấp bênh)
+  - Họ từ: insecurity (n), secure (adj), insecurely (adv)
+  - 💬 He feels insecure about his English. → Anh ấy thấy thiếu tự tin về tiếng Anh của mình. `AI tạo`
+  - 💬 Freelance work can feel insecure. → Làm tự do đôi khi cảm thấy bấp bênh. `AI tạo`
+- 😍 **enviable** /ˈenviəbəl/ _(adverb)_ — C1  `en-enviable-adv`
+  - Nghĩa: đáng ghen tị (từ này thực chất là tính từ) · EN: so good that others wish they had it
+  - Ghi chú: Thực ra 'enviable' là tính từ, không phải trạng từ. Trạng từ là 'enviably'. Dùng để khen điều người khác có.
+  - Cụm từ: an enviable position (vị trí đáng ghen tị), enviable skills (kỹ năng đáng ngưỡng mộ)
+  - Họ từ: envy (n), envy (v), enviably (adv)
+  - 💬 She has an enviable job at a big company. → Cô ấy có một công việc đáng ghen tị ở công ty lớn. `AI tạo`
+  - 💬 You have an enviable talent for languages. → Bạn có năng khiếu ngoại ngữ làm người ta phải ghen tị đấy. `AI tạo`
+- 🦄 **fanciful** /ˈfænsɪfəl/ _(adjective)_ — C1  `en-fanciful-adj`
+  - Nghĩa: viển vông; kỳ ảo; giàu tưởng tượng · EN: imaginative but not realistic
+  - Ghi chú: Chỉ ý tưởng hoặc thiết kế giàu tưởng tượng, đôi khi hơi xa thực tế. Sắc thái có thể nhẹ nhàng chê là viển vông.
+  - Cụm từ: fanciful idea (ý tưởng viển vông), fanciful story (câu chuyện kỳ ảo), fanciful design (thiết kế bay bổng)
+  - Họ từ: fancy (n), fancy (adj), fancifully (adv)
+  - 💬 Her plan to live on the moon sounds fanciful. → Kế hoạch sống trên mặt trăng của cô ấy nghe thật viển vông. `AI tạo`
+  - 💬 The book is full of fanciful creatures. → Cuốn sách đầy những sinh vật kỳ ảo. `AI tạo`
+- ⚡ **adrenaline** /əˈdrenələn/ _(noun)_ — C1  `en-adrenaline-n`
+  - Nghĩa: adrenaline (hormone gây hưng phấn) · EN: a hormone your body makes when you are excited or scared
+  - Ghi chú: Hay nói adrenaline rush là cảm giác phấn khích dâng trào khi sợ hoặc làm việc mạo hiểm.
+  - Cụm từ: adrenaline rush (cơn hưng phấn), adrenaline junkie (người nghiện cảm giác mạnh), pump adrenaline (tăng adrenaline)
+  - Họ từ: adrenal (adj)
+  - 💬 I felt a rush of adrenaline before the race. → Mình thấy adrenaline dâng lên trước cuộc đua. `AI tạo`
+  - 💬 He loves skydiving because of the adrenaline. → Anh ấy mê nhảy dù vì cảm giác adrenaline đó. `AI tạo`
 
 ## ZH HSK1 (20/508)
 
--  **电视机** diàn shì jī  _(n)_ — HSK1  `zh-电视机`
-  - Nghĩa: máy thu hình · EN: television set
-  - 💬 我买了台新电视机。 _(wǒ mǎi le tái xīn diàn shì jī。)_ → _(EN: I bought a new television.)_ `Tatoeba #785933`
-  - 💬 不要让电视机开着。 _(bú yào ràng diàn shì jī kāi zhe。)_ → _(EN: Don't leave the TV on.)_ `Tatoeba #1438536`
--  **外国** wài guó  _(n)_ — HSK1  `zh-外国`
-  - Nghĩa: nước ngoài · EN: foreign (country)
-  - 💬 大部分客人是外国人。 _(dà bù fen kè rén shì wài guó rén。)_ → Hầu hết khách hàng là người nước ngoài. `Tatoeba #414246`
-  - 💬 他习惯和外国人说话。 _(tā xí guàn hé wài guó rén shuō huà。)_ → _(EN: He's accustomed to speaking to foreigners.)_ `Tatoeba #797543`
--  **正在** zhèng zài  _(d)_ — HSK1 (HSK 2.0: 2)  `zh-正在`
-  - Nghĩa: đang ở; ngay tại; đang trong quá trình · EN: just at (that time); right in (that place); right in the middle of (doing sth)
-  - 💬 我正在跟谁讲话？ _(wǒ zhèng zài gēn shuí jiǎng huà？)_ → Tôi đang nói chuyện với ai đây? `Tatoeba #353485`
-  - 💬 今晚正在下倾盆大雨。 _(jīn wǎn zhèng zài xià qīng pén dà yǔ。)_ → _(EN: It's raining cats and dogs tonight.)_ `Tatoeba #338384`
--  **东边** dōng bian  _(f)_ — HSK1  `zh-东边`
-  - Nghĩa: hướng đông; phía đông; phần phía đông; về phía đông của · EN: east; east side; eastern part
-  - 💬 太阳从东边升起，西边落下。 _(tài yáng cóng dōng biān shēng qǐ， xī biān luò xià。)_ → _(EN: The sun rises in the east and sets in the west.)_ `Tatoeba #2595789`
-  - 💬 贵族住在故宫的东边和西边。 _(guì zú zhù zài gù gōng de dōng biān hé xī biān。)_ → _(EN: Aristocrats lived to the east and west of the imperial palace.)_ `Tatoeba #747889`
--  **家里** jiā lǐ  _(s, n)_ — HSK1  `zh-家里`
-  - Nghĩa: nhà · EN: home
-  - 💬 你家里都有谁？ _(nǐ jiā lǐ dōu yǒu shuí？)_ → Nhà anh có những ai? `Tatoeba #3537983`
-  - 💬 他很少和家里人吃饭。 _(tā hěn shǎo hé jiā lǐ rén chī fàn。)_ → _(EN: He rarely eats with his family.)_ `Tatoeba #375296`
--  **们** men  _(k)_ — HSK1  `zh-们`
-  - Nghĩa: dùng để chỉ số nhiều cho đại từ và danh từ chỉ người · EN: plural marker for pronouns, and nouns referring to individuals
-  - 💬 孩子们洗了他们的脚。 _(hái zi men xǐ le tā men de jiǎo。)_ → _(EN: The children washed their feet.)_ `Tatoeba #332642`
-  - 💬 我看孩子们过了马路。 _(wǒ kàn hái zi men guò le mǎ lù。)_ → _(EN: I saw the children walk across the street.)_ `Tatoeba #673293`
--  **工作** gōng zuò  _(vn, v, n)_ — HSK1 (HSK 2.0: 1)  `zh-工作`
-  - Nghĩa: làm việc; vận hành; công việc; việc · EN: to work; (of a machine) to operate; job
-  - 💬 这工作花了我五小时。 _(zhè gōng zuò huā le wǒ wǔ xiǎo shí。)_ → Tôi đã tốn năm giờ đồng hồ cho công việc này. `Tatoeba #2032300`
-  - 💬 他曾在河内工作过。 _(tā céng zài hé nèi gōng zuò guò。)_ → Anh ấy từng làm việc ở Hà Nội. `Tatoeba #3538060`
--  **回来** huí lai  _(v)_ — HSK1  `zh-回来`
-  - Nghĩa: trở về; quay lại · EN: to return; to come back
-  - 💬 他六点回来了。 _(tā liù diǎn huí lái le。)_ → Anh ta quay trở lại vào lúc 6 giờ. `Tatoeba #429099`
-  - 💬 你必须在天黑前回来。 _(nǐ bì xū zài tiān hēi qián huí lái。)_ → _(EN: You must come back before it gets dark.)_ `Tatoeba #333233`
--  **坐** zuò  _(v)_ — HSK1 (HSK 2.0: 1)  `zh-坐`
-  - Nghĩa: ngồi; ngồi xuống; đi; kết trái · EN: to sit; to take a seat; to take (a bus, airplane etc)
-  - 💬 大家都想坐在她旁边。 _(dà jiā dōu xiǎng zuò zài tā páng biān。)_ → _(EN: Everybody wants to sit beside her.)_ `Tatoeba #405261`
-  - 💬 他坐在那里看着窗外。 _(tā zuò zài nà lǐ kàn zhe chuāng wài。)_ → _(EN: He sat there looking out the window.)_ `Tatoeba #453731`
--  **见面** jiàn miàn  _(v)_ — HSK1 (HSK 2.0: 3)  `zh-见面`
-  - Nghĩa: gặp mặt; gặp nhau · EN: to meet; to see each other
-  - 💬 我们还可以再见面吗? _(wǒ men hái kě yǐ zài jiàn miàn ma?)_ → _(EN: Could I see you again?)_ `Tatoeba #6402750`
-  - 💬 我要在那里跟她见面。 _(wǒ yào zài nà lǐ gēn tā jiàn miàn。)_ → _(EN: I'm going to meet her there.)_ `Tatoeba #9970072`
--  **等** děng  _(v, u)_ — HSK1 (HSK 2.0: 4)  `zh-等`
-  - Nghĩa: đợi; chờ đợi; đến lúc; khi · EN: class; rank; grade
-  - 💬 已经等了半个小时了。 _(yǐ jīng děng le bàn gè xiǎo shí le。)_ → _(EN: I have already waited for half an hour.)_ `Tatoeba #420122`
-  - 💬 你到了以后等一会儿。 _(nǐ dào le yǐ hòu děng yí huì er。)_ → _(EN: When you get there, wait for a while.)_ `Tatoeba #1305918`
--  **还** hái  _(d, v)_ — HSK1 (HSK 2.0: 2)  `zh-还`
-  - Nghĩa: vẫn; còn đang; càng thêm; còn nữa · EN: still; still in progress; still more
-  - 💬 那件事我们还不知道。 _(nà jiàn shì wǒ men hái bù zhī dào。)_ → Việc đó, chúng tôi chưa biết. `Tatoeba #3526210`
-  - 💬 这首歌也还可以吧？ _(zhè shǒu gē yě hái kě yǐ ba？)_ → Bài hát ấy cũng hay đấy chứ? `Tatoeba #3526263`
--  **真** zhēn  _(d, a, g)_ — HSK1 (HSK 2.0: 2)  `zh-真`
-  - Nghĩa: thật; sự thật; quả thật; có thật · EN: really; truly; indeed
-  - 💬 你的房间真干净。 _(nǐ de fáng jiān zhēn gān jìng。)_ → Phòng của bạn thật sạch sẽ. `Tatoeba #3537636`
-  - 💬 你真是个大好人！ _(nǐ zhēn shì gè dà hǎo rén！)_ → Bạn đúng là người tốt bụng! `Tatoeba #3537652`
--  **国家** guó jiā  _(n)_ — HSK1 (HSK 2.0: 3)  `zh-国家`
-  - Nghĩa: quốc gia; dân tộc; nhà nước · EN: country; nation; state
+- 📄 **课文** kè wén [khoá văn] _(n)_ — HSK1  `zh-课文`
+  - Nghĩa: bài khóa; bài đọc · EN: text
+  - Ghi chú: Bài đọc chính trong mỗi bài của sách giáo khoa. Hay đi với 读, 背, 学.
+  - Bộ thủ: 课 (khoá: bài học) = 讠 lời nói + 果 quả (phần âm); 文 (văn: văn; chữ viết) = 文 hình hoa văn trên ngực người
+  - Cụm từ: 读课文 (đọc bài khóa), 背课文 (học thuộc bài khóa), 新课文 (bài khóa mới)
+  - Từ liên quan: 课本 kè běn (sách giáo khoa), 中文 zhōng wén (tiếng Trung), 上课 shàng kè (vào học)
+  - 💬 请你读一下课文。 _(qǐng nǐ dú yí xià kè wén。)_ → Bạn đọc bài khóa một lượt nhé. `Tatoeba #7817194, dịch: AI`
+  - 💬 我最讨厌背诵课文了。 _(wǒ zuì tǎo yàn bèi sòng kè wén le。)_ → Mình ghét nhất là phải học thuộc bài khóa. `Tatoeba #1750554, dịch: AI`
+  - ⚠️ Câu ví dụ dùng từ vượt cấp quá 1 bậc
+- 👀 **看见** kàn jiàn [khán kiến] _(v)_ — HSK1 (HSK 2.0: 1)  `zh-看见`
+  - Nghĩa: nhìn thấy; trông thấy · EN: to see; to catch sight of
+  - Ghi chú: Nhấn vào kết quả thấy được; 看 chỉ hành động nhìn. Phủ định: 没看见.
+  - Bộ thủ: 看 (khán: nhìn) = 手 tay (che mắt) + 目 mắt; 见 (kiến: thấy) = 目 mắt + 儿 người
+  - Cụm từ: 没看见 (không thấy), 看见他 (thấy anh ấy), 看见了 (đã thấy)
+  - Từ liên quan: 看 kàn (nhìn, xem), 再见 zài jiàn (tạm biệt), 见面 jiàn miàn (gặp mặt)
+  - 💬 你在哪里看见他了？ _(nǐ zài nǎ lǐ kàn jiàn tā le？)_ → Bạn thấy anh ấy ở đâu vậy? `Tatoeba #4148218, dịch: AI`
+  - 💬 我们昨晚看见了他们。 _(wǒ men zuó wǎn kàn jiàn le tā men。)_ → Tối qua tụi mình có gặp họ. `Tatoeba #2585761, dịch: AI`
+- 👩 **妈妈** mā ma [ma ma] _(n)_ — HSK1 (HSK 2.0: 1)  `zh-妈妈`
+  - Nghĩa: mẹ; má · EN: mama; mommy; mother
+  - Ghi chú: Cách gọi thân mật, dùng cả để xưng hô trực tiếp lẫn nhắc đến mẹ. Trang trọng hơn là 母亲.
+  - Bộ thủ: 妈 (ma: mẹ) = 女 phụ nữ + 马 ngựa (phần âm); 妈 (ma: mẹ) = 女 phụ nữ + 马 ngựa (phần âm)
+  - Cụm từ: 我妈妈 (mẹ mình), 妈妈做的菜 (món mẹ nấu), 给妈妈打电话 (gọi điện cho mẹ)
+  - Từ liên quan: 爸爸 bà ba (bố), 妈 mā (mẹ), 姥姥 lǎo lao (bà ngoại)
+  - 💬 她的妈妈给她打电话。 _(tā de mā ma gěi tā dǎ diàn huà。)_ → Mẹ cô ấy gọi điện cho cô ấy. `Tatoeba #4761851, dịch: AI`
+  - 💬 今天妈妈做了很多菜。 _(jīn tiān mā ma zuò le hěn duō cài。)_ → Hôm nay mẹ nấu nhiều món lắm. `Tatoeba #10961173, dịch: AI`
+- 🛣️ **路** lù [lộ] _(n, qv)_ — HSK1 (HSK 2.0: 2)  `zh-路`
+  - Nghĩa: đường; lộ trình, tuyến (xe buýt) · EN: road; journey; route
+  - Ghi chú: Dùng cho cả đường đi lẫn tuyến xe buýt (几路车). Hỏi đường hay nói 怎么走 hoặc 问路.
+  - Bộ thủ: 路 (lộ: con đường) = 足 chân + 各 mỗi (thành phần chỉ âm)
+  - Cụm từ: 走路 (đi bộ), 问路 (hỏi đường), 回家的路 (đường về nhà), 迷路 (lạc đường)
+  - Từ liên quan: 马路 mǎ lù (đường phố), 走路 zǒu lù (đi bộ), 路上 lù shang (trên đường), 铁路 tiě lù (đường sắt)
+  - ⚠️ Thiếu trường bắt buộc
+- 💰 **贵** guì [quý] _(a, r, b, g)_ — HSK1 (HSK 2.0: 2)  `zh-贵`
+  - Nghĩa: đắt; quý · EN: expensive; noble; precious
+  - Ghi chú: Trái nghĩa 便宜. Còn dùng lịch sự: 贵姓 (quý danh, hỏi họ), 贵公司 (quý công ty).
+  - Bộ thủ: 贵 (quý: đắt, quý) = 中 giữa + 贝 tiền, vỏ sò
+  - Cụm từ: 太贵了 (đắt quá), 很贵 (rất đắt), 您贵姓 (ông/bà họ gì ạ)
+  - Từ liên quan: 贵姓 guì xìng (quý danh (hỏi họ)), 宝贵 bǎo guì (quý báu), 便宜 pián yi (rẻ)
+  - 💬 可是太贵了！ _(kě shì tài guì le！)_ → Nhưng mà nó đắt quá! `Tatoeba #4761402`
+  - 💬 你的手表比我的贵。 _(nǐ de shǒu biǎo bǐ wǒ de guì。)_ → Đồng hồ của bạn đắt hơn của mình. `Tatoeba #481172, dịch: AI`
+- 💻 **网友** wǎng yǒu [võng hữu] _(n)_ — HSK1  `zh-网友`
+  - Nghĩa: bạn online; bạn quen qua mạng · EN: online friend; Internet user
+  - Ghi chú: Chỉ người quen biết qua mạng. Cũng chỉ cư dân mạng nói chung, như 网友们说…
+  - Bộ thủ: 网 (võng: lưới; mạng) = 网 hình tấm lưới; 友 (hữu: bạn) = ナ tay trái + 又 tay phải
+  - Cụm từ: 一个网友 (một người bạn online), 见网友 (gặp bạn online), 网友们 (cư dân mạng)
+  - Từ liên quan: 朋友 péng yǒu (bạn bè), 网上 wǎng shàng (trên mạng), 网站 wǎng zhàn (trang web)
+  - 💬 他是我的网友。 _(tā shì wǒ de wǎng yǒu。)_ → Anh ấy là bạn online của mình. `AI tạo`
+  - 💬 我今天要去见一个网友。 _(wǒ jīn tiān yào qù jiàn yí gè wǎng yǒu。)_ → Hôm nay mình đi gặp một người bạn quen qua mạng. `AI tạo`
+- ⬅️ **后** hòu [hậu] _(f, g, t)_ — HSK1  `zh-后`
+  - Nghĩa: sau; phía sau · EN: empress; queen; (archaic) monarch
+  - Ghi chú: Đứng sau từ chỉ thời gian/hành động: 吃饭后 (sau khi ăn), 三天后 (ba ngày sau). Trái nghĩa với 前.
+  - Bộ thủ: 后 (hậu: sau; hoàng hậu) = 厂 mái nhà; vách + 一 một + 口 miệng
+  - Cụm từ: 以后 (sau này), 后天 (ngày kia), 后面 (phía sau), 吃饭后 (sau khi ăn)
+  - Từ liên quan: 后面 hòu miàn (phía sau), 以后 yǐ hòu (sau này), 后天 hòu tiān (ngày kia), 最后 zuì hòu (cuối cùng)
+  - 💬 我们一个小时后离开。 _(wǒ men yí gè xiǎo shí hòu lí kāi。)_ → Một tiếng nữa bọn mình sẽ đi. `Tatoeba #1188436, dịch: AI`
+  - 💬 我天黑后不喜欢出门。 _(wǒ tiān hēi hòu bù xǐ huan chū mén。)_ → Mình không thích ra ngoài sau khi trời tối. `Tatoeba #333762, dịch: AI`
+- 📅 **今天** jīn tiān [kim thiên] _(t)_ — HSK1 (HSK 2.0: 1)  `zh-今天`
+  - Nghĩa: hôm nay · EN: today; at the present; now
+  - Ghi chú: Từ chỉ thời gian, đứng trước động từ hoặc đầu câu: 今天我很忙. Không cần giới từ như "vào".
+  - Bộ thủ: 今 (kim: nay) = 人 người + 一 một; 天 (thiên: trời; ngày) = 一 một + 大 to, người lớn
+  - Cụm từ: 今天早上 (sáng nay), 今天晚上 (tối nay), 今天几号 (hôm nay ngày mấy)
+  - Từ liên quan: 今年 jīn nián (năm nay), 明天 míng tiān (ngày mai), 今晚 jīn wǎn (tối nay)
+  - 💬 我今天有很多事要做。 _(wǒ jīn tiān yǒu hěn duō shì yào zuò。)_ → Hôm nay mình có nhiều việc phải làm. `Tatoeba #345688, dịch: AI`
+  - 💬 我今天早上看了电视。 _(wǒ jīn tiān zǎo shàng kàn le diàn shì。)_ → Sáng nay mình có xem tivi. `Tatoeba #389795, dịch: AI`
+- 🚶 **来** lái [lai] _(v, f, m, u, y)_ — HSK1 (HSK 2.0: 1)  `zh-来`
+  - Nghĩa: đến; tới; (dùng thay động từ cụ thể) làm · EN: to come; (used as a substitute for a more specific verb); hither (directional complement for motion toward the speaker, as in 回来)
+  - Ghi chú: Đặt sau động từ làm bổ ngữ chỉ hướng về phía người nói (回来, 起来). Cũng dùng khi chủ động đề nghị làm gì: 我来 = để mình làm.
+  - Bộ thủ: 来 (lai: đến) = 木 cây + 米 gạo (hình lúa mạch)
+  - Cụm từ: 过来 (qua đây), 回来 (về lại), 进来 (đi vào), 来电话 (có điện thoại gọi đến)
+  - Từ liên quan: 回来 huí lái (trở về), 起来 qǐ lái (đứng dậy; bắt đầu), 来自 lái zì (đến từ), 以来 yǐ lái (kể từ)
   - 💬 你是从哪个国家来的？ _(nǐ shì cóng nǎ gè guó jiā lái de？)_ → Bạn đến từ nước nào vậy? `Tatoeba #75`
-  - 💬 在你们国家吃米饭吗？ _(zài nǐ men guó jiā chī mǐ fàn ma？)_ → _(EN: Do you eat rice in your country?)_ `Tatoeba #504875`
--  **国** guó  _(n)_ — HSK1  `zh-国`
-  - Nghĩa: quốc gia; dân tộc · EN: country; nation; state; (bound form) national
-  - 💬 我是中国人，我爱中国。 _(wǒ shì zhōng guó rén， wǒ ài zhōng guó。)_ → Tôi là người Trung Quốc và tôi yêu Trung Quốc. `Tatoeba #12996270`
-  - 💬 日本的人口比英国多。 _(rì běn de rén kǒu bǐ yīng guó duō。)_ → _(EN: The population of Japan is larger than that of Britain.)_ `Tatoeba #483040`
--  **高** gāo  _(a, ad, v, g)_ — HSK1 (HSK 2.0: 2)  `zh-高`
-  - Nghĩa: cao; khoảng trên trung bình; to; lớn · EN: high; tall; above average
-  - 💬 你和我一样高。 _(nǐ hé wǒ yí yàng gāo。)_ → Bạn cao bằng tôi. `Tatoeba #1778304`
-  - 💬 日本的人口密度很高。 _(rì běn de rén kǒu mì dù hěn gāo。)_ → _(EN: Japan has a high population density.)_ `Tatoeba #390850`
--  **教** jiào  _(v, g)_ — HSK1 (HSK 2.0: 3)  `zh-教`
-  - Nghĩa: tôn giáo; giảng dạy; làm; khiến · EN: religion; teaching; to make
-  - 💬 加藤先生教我们英语。 _(jiā téng xiān shēng jiào wǒ men yīng yǔ。)_ → _(EN: Mr. Kato teaches us English.)_ `Tatoeba #390440`
-  - 💬 他们就教我脏话来着。 _(tā men jiù jiào wǒ zāng huà lái zhe。)_ → _(EN: They just taught me to swear.)_ `Tatoeba #1517369`
--  **早饭** zǎo fàn  _(n)_ — HSK1  `zh-早饭`
-  - Nghĩa: bữa sáng · EN: breakfast
-  - 💬 汤姆什么时候吃早饭？ _(tāng mǔ shén me shí hòu chī zǎo fàn？)_ → _(EN: When does Tom eat breakfast?)_ `Tatoeba #5856755`
-  - 💬 我已经吃过早饭了。 _(wǒ yǐ jīng chī guò zǎo fàn le。)_ → _(EN: I've already eaten breakfast.)_ `Tatoeba #414240`
--  **知道** zhī dào  _(v)_ — HSK1 (HSK 2.0: 2)  `zh-知道`
-  - Nghĩa: biết; nhận thức được · EN: to know; to become aware of; also pr. [zhī dao]
-  - 💬 那件事我们还不知道。 _(nà jiàn shì wǒ men hái bù zhī dào。)_ → Việc đó, chúng tôi chưa biết. `Tatoeba #3526210`
-  - 💬 我知道相信这一点。 _(wǒ zhī dào xiāng xìn zhè yì diǎn。)_ → Tôi được biết tin đó. `Tatoeba #6678087`
--  **电话** diàn huà  _(n)_ — HSK1  `zh-电话`
-  - Nghĩa: điện thoại; cuộc gọi điện thoại; số điện thoại · EN: telephone; phone call; phone number
-  - 💬 他半夜打了个电话给我。 _(tā bàn yè dǎ le gè diàn huà gěi wǒ。)_ → Anh ấy đã gọi cho tôi một cuộc vào lúc nửa đêm. `Tatoeba #333194`
-  - 💬 明早九点给我打电话。 _(míng zǎo jiǔ diǎn gěi wǒ dǎ diàn huà。)_ → _(EN: Call me at nine tomorrow morning.)_ `Tatoeba #332739`
+  - 💬 你该早一点来的。 _(nǐ gāi zǎo yì diǎn lái de。)_ → Lẽ ra bạn nên đến sớm hơn một chút. `Tatoeba #471376`
+- 👧 **妹妹** mèi mei [muội muội] _(n)_ — HSK1 (HSK 2.0: 2)  `zh-妹妹`
+  - Nghĩa: em gái · EN: younger sister; young woman
+  - Ghi chú: Dùng cho em gái ruột; cách gọi thân mật cũng dùng cho cô gái nhỏ tuổi. Chữ thứ hai đọc nhẹ (mèi mei).
+  - Bộ thủ: 妹 (muội: em gái) = 女 phụ nữ + 未 chưa (âm), nhỏ
+  - Cụm từ: 我妹妹 (em gái mình), 亲妹妹 (em gái ruột), 小妹妹 (bé gái)
+  - Từ liên quan: 姐姐 jiě jie (chị gái), 弟弟 dì di (em trai), 姐妹 jiě mèi (chị em gái)
+  - 💬 我妹妹21岁，是个大学生。 _(wǒ mèi mei 21 suì， shì gè dà xué shēng。)_ → Em gái mình 21 tuổi, là sinh viên đại học. `Tatoeba #332794, dịch: AI`
+  - 💬 我妹妹正在玩洋娃娃。 _(wǒ mèi mei zhèng zài wán yáng wá wa。)_ → Em gái mình đang chơi búp bê. `Tatoeba #891763, dịch: AI`
+  - ⚠️ Thiếu trường bắt buộc
+- 🧭 **北** běi [bắc] _(f)_ — HSK1  `zh-北`
+  - Nghĩa: phía bắc; hướng bắc · EN: north; (classical) to be defeated
+  - Ghi chú: Thường ghép: 北边, 北方, 北京. Khi nói phương hướng trong tiếng Trung thường theo thứ tự 东南西北.
+  - Bộ thủ: 北 (bắc: phía bắc) = 北 hai người quay lưng vào nhau
+  - Cụm từ: 北方 (miền bắc), 北边 (phía bắc), 坐北向南 (lưng hướng bắc, mặt hướng nam)
+  - Từ liên quan: 北京 běi jīng (Bắc Kinh), 北边 běi biān (phía bắc), 东北 dōng běi (đông bắc)
+  - 💬 北海道在仙台的北方。 _(běi hǎi dào zài xiān tái de běi fāng。)_ → Hokkaido nằm ở phía bắc Sendai. `Tatoeba #798086, dịch: AI`
+  - 💬 我的家坐北向南。 _(wǒ de jiā zuò běi xiàng nán。)_ → Nhà mình quay lưng về hướng bắc, mặt hướng nam. `Tatoeba #365790, dịch: AI`
+- 🏠 **家** jiā [gia] _(n, q)_ — HSK1 (HSK 2.0: 1)  `zh-家`
+  - Nghĩa: nhà; gia đình; (lượng từ) tiệm, quán · EN: used in 家伙 and 家俱; home; family
+  - Ghi chú: 家 là nhà/gia đình, cũng là lượng từ cho cửa hàng, công ty: 一家饭馆. 回家 = về nhà.
+  - Bộ thủ: 家 (gia: nhà) = 宀 mái nhà + 豕 con heo
+  - Cụm từ: 回家 (về nhà), 在家 (ở nhà), 你家 (nhà bạn), 一家饭馆 (một quán ăn)
+  - Từ liên quan: 回家 huí jiā (về nhà), 家人 jiā rén (người nhà), 大家 dà jiā (mọi người), 家庭 jiā tíng (gia đình)
+  - 💬 明天我能去你家。 _(míng tiān wǒ néng qù nǐ jiā。)_ → Ngày mai mình đến nhà bạn được. `Tatoeba #3537825, dịch: AI`
+  - 💬 这家饭馆的咖哩挺好。 _(zhè jiā fàn guǎn de kā lī tǐng hǎo。)_ → Món cà ri ở quán này khá ngon. `Tatoeba #392764, dịch: AI`
+- 🙋 **请问** qǐng wèn [thỉnh vấn] _(v)_ — HSK1  `zh-请问`
+  - Nghĩa: xin hỏi; cho hỏi · EN: Excuse me, may I ask...?
+  - Ghi chú: Dùng để mở đầu khi hỏi người lạ một cách lịch sự, như "Cho mình hỏi". Đặt ở đầu câu hỏi.
+  - Bộ thủ: 请 (thỉnh: mời; xin) = 讠 lời nói + 青 xanh (phần chỉ âm); 问 (vấn: hỏi) = 门 cửa + 口 miệng
+  - Cụm từ: 请问一下 (cho hỏi chút), 请问在哪儿 (xin hỏi ở đâu)
+  - Từ liên quan: 请坐 qǐng zuò (mời ngồi), 问题 wèn tí (câu hỏi; vấn đề), 请进 qǐng jìn (mời vào)
+  - 💬 请问，中国银行在哪儿？ _(qǐng wèn， zhōng guó yín háng zài nǎ ér？)_ → Cho hỏi, Ngân hàng Trung Quốc ở đâu vậy ạ? `Tatoeba #3702838, dịch: AI`
+  - 💬 请问这儿是什么地方？ _(qǐng wèn zhè ér shì shén me dì fāng？)_ → Xin hỏi, đây là chỗ nào vậy ạ? `Tatoeba #392196, dịch: AI`
+- 🛫 **起** qǐ [khởi] _(v, q, f)_ — HSK1  `zh-起`
+  - Nghĩa: dậy; nổi lên; bắt đầu · EN: to rise; to raise; to get up
+  - Ghi chú: Thường gặp trong từ ghép và bổ ngữ: 起床, 起来, 对不起, 买得起 (đủ tiền mua).
+  - Bộ thủ: 起 (khởi: dậy) = 走 đi + 己 mình (phát âm)
+  - Cụm từ: 起床 (ngủ dậy), 对不起 (xin lỗi), 买得起 (đủ tiền mua)
+  - Từ liên quan: 起床 qǐ chuáng (ngủ dậy), 起来 qǐ lái (đứng dậy; bắt đầu), 对不起 duì bù qǐ (xin lỗi)
+  - 💬 我每天六点起床。 _(wǒ měi tiān liù diǎn qǐ chuáng。)_ → Ngày nào mình cũng dậy lúc sáu giờ. `AI tạo`
+  - 💬 对不起，我来晚了。 _(duì bù qǐ， wǒ lái wǎn le。)_ → Xin lỗi, mình đến trễ. `AI tạo`
+  - ⚠️ Câu ví dụ không chứa từ khóa
+- 🤷 **干什么** gàn shén me [cán thập ma] _(v)_ — HSK1  `zh-干什么`
+  - Nghĩa: làm gì; làm gì vậy · EN: what are you doing?; what's he up to?
+  - Ghi chú: Khẩu ngữ, hỏi việc đang làm hoặc lý do: 你干什么? Giọng hơi mạnh có thể nghe như 'làm gì thế?'. Lịch sự hơn là 做什么.
+  - Bộ thủ: 干 (cán: làm) = 干 cái que, cái khiên; 什 (thập: gì) = 亻 người + 十 mười; 么 (ma: gì (hậu tố)) = 么 hậu tố nghi vấn
+  - Cụm từ: 你在干什么 (bạn đang làm gì), 干什么工作 (làm nghề gì), 干什么去 (đi làm gì)
+  - Từ liên quan: 什么 shén me (cái gì), 做什么 zuò shén me (làm gì), 为什么 wèi shén me (tại sao)
+  - 💬 你放学以后干什么？ _(nǐ fàng xué yǐ hòu gàn shén me？)_ → Tan học xong bạn làm gì? `Tatoeba #427648, dịch: AI`
+  - 💬 你是干什么工作的？ _(nǐ shì gàn shén me gōng zuò de？)_ → Bạn làm nghề gì vậy? `Tatoeba #2076335, dịch: AI`
+- 🧳 **准备** zhǔn bèi [chuẩn bị] _(v, vn)_ — HSK1 (HSK 2.0: 2)  `zh-准备`
+  - Nghĩa: chuẩn bị; định; sắp · EN: preparation; to prepare; to intend
+  - Ghi chú: Dùng như động từ 'chuẩn bị' (准备午饭) hoặc 'định làm gì' (准备去…). 准备好了 = đã sẵn sàng.
+  - Bộ thủ: 准 (chuẩn: chuẩn, đúng) = 冫 băng lạnh + 隹 chim (thành phần chỉ âm); 备 (bị: đầy đủ, sẵn) = 夂 bước chân + 田 ruộng
+  - Cụm từ: 准备好 (chuẩn bị xong), 准备考试 (chuẩn bị thi), 准备出发 (sắp xuất phát)
+  - Từ liên quan: 准时 zhǔn shí (đúng giờ), 预备 yù bèi (dự bị), 准确 zhǔn què (chính xác), 设备 shè bèi (thiết bị)
+  - 💬 妈妈为我准备了午饭。 _(mā ma wèi wǒ zhǔn bèi le wǔ fàn。)_ → Mẹ đã chuẩn bị bữa trưa cho mình. `Tatoeba #332840, dịch: AI`
+  - 💬 所有人都准备好了吗？ _(suǒ yǒu rén dōu zhǔn bèi hǎo le ma？)_ → Mọi người đã sẵn sàng chưa? `Tatoeba #5663533, dịch: AI`
+- 🍜 **面条儿** miàn tiáo r [diện điều nhi] _()_ — HSK1  `zh-面条儿`
+  - Nghĩa: mì sợi; mì · EN: erhua variant of 面条; noodles
+  - Ghi chú: Dạng nhi hóa của 面条, khẩu ngữ miền Bắc. Món thường gặp: 牛肉面, 炸酱面.
+  - Bộ thủ: 面 (diện: mặt; bột mì) = 面 hình khuôn mặt; 条 (điều: sợi; dải) = 夂 bước chân + 木 cây; 儿 (nhi: con; hậu tố nhi hóa) = 儿 hình đứa trẻ
+  - Cụm từ: 吃面条儿 (ăn mì), 煮面条儿 (nấu mì), 一碗面条儿 (một bát mì)
+  - Từ liên quan: 面包 miàn bāo (bánh mì), 牛肉面 niú ròu miàn (mì bò), 一条 yì tiáo (một sợi)
+  - 💬 中午我想吃面条儿。 _(zhōng wǔ wǒ xiǎng chī miàn tiáo ér。)_ → Trưa nay mình muốn ăn mì. `AI tạo`
+  - 💬 他做的面条儿特别好吃。 _(tā zuò de miàn tiáo ér tè bié hǎo chī。)_ → Mì anh ấy nấu ngon cực kỳ. `AI tạo`
+  - ⚠️ Câu ví dụ dùng từ vượt cấp quá 1 bậc; Pinyin của từ trong câu khác pinyin nguồn
+- 🧍 **站** zhàn [trạm] _(v, n, q)_ — HSK1 (HSK 2.0: 3)  `zh-站`
+  - Nghĩa: đứng; ga, trạm · EN: station; to stand; to halt
+  - Ghi chú: Vừa là động từ "đứng" vừa là danh từ "ga, trạm" (火车站, 地铁站). Khác 坐 là ngồi.
+  - Bộ thủ: 站 (trạm: đứng; trạm) = 立 đứng + 占 chiếm (thành phần chỉ âm)
+  - Cụm từ: 地铁站 (ga tàu điện ngầm), 站起来 (đứng dậy), 站着 (đứng (trong trạng thái))
+  - Từ liên quan: 火车站 huǒ chē zhàn (ga tàu hỏa), 车站 chē zhàn (bến xe, nhà ga), 站起来 zhàn qǐ lái (đứng dậy)
+  - 💬 他说完就站起来走了。 _(tā shuō wán jiù zhàn qǐ lái zǒu le。)_ → Nói xong, anh ấy đứng dậy bỏ đi. `Tatoeba #3541778, dịch: AI`
+  - 💬 最近的地铁站在哪里？ _(zuì jìn de dì tiě zhàn zài nǎ lǐ？)_ → Ga tàu điện ngầm gần nhất ở đâu vậy? `Tatoeba #623171, dịch: AI`
+- 🔍 **找** zhǎo [trảo] _(v)_ — HSK1 (HSK 2.0: 2)  `zh-找`
+  - Nghĩa: tìm; tìm thấy; tìm gặp (ai) · EN: to try to find; to look for; to call on sb
+  - Ghi chú: 找人 vừa là tìm người vừa là đến gặp ai. Thêm 到 để nhấn mạnh đã tìm thấy: 找到了.
+  - Bộ thủ: 找 (trảo: tìm) = 扌 tay + 戈 cây giáo
+  - Cụm từ: 找工作 (tìm việc), 找人 (tìm người), 找不到 (không tìm thấy), 找钱 (thối tiền)
+  - Từ liên quan: 找到 zhǎo dào (tìm thấy), 找工作 zhǎo gōng zuò (tìm việc), 找钱 zhǎo qián (thối tiền)
+  - 💬 我找不到我的手提箱。 _(wǒ zhǎo bú dào wǒ de shǒu tí xiāng。)_ → Mình không tìm thấy vali của mình. `Tatoeba #918543, dịch: AI`
+  - 💬 有事可以找我。 _(yǒu shì kě yǐ zhǎo wǒ。)_ → Có việc gì cứ tìm mình nhé. `AI tạo`
+  - ⚠️ Câu ví dụ dùng từ vượt cấp quá 1 bậc
+- 👉 **右边** yòu bian [hữu biên] _(f)_ — HSK1 (HSK 2.0: 2)  `zh-右边`
+  - Nghĩa: bên phải · EN: right side; right, to the right
+  - Ghi chú: Danh từ chỉ phương vị, đặt sau danh từ: 桌子右边. Đối lập với 左边.
+  - Bộ thủ: 右 (hữu: phải) = ナ bàn tay + 口 miệng; 边 (biên: bên) = 辶 bước đi + 力 sức
+  - Cụm từ: 往右边走 (đi về bên phải), 在右边 (ở bên phải), 右边的人 (người bên phải)
+  - Từ liên quan: 左边 zuǒ biān (bên trái), 右手 yòu shǒu (tay phải), 旁边 páng biān (bên cạnh)
+  - 💬 他往右边移了书桌。 _(tā wǎng yòu biān yí le shū zhuō。)_ → Anh ấy dời cái bàn sang bên phải. `Tatoeba #659864, dịch: AI`
+  - 💬 超市在银行右边。 _(chāo shì zài yín háng yòu biān。)_ → Siêu thị ở bên phải ngân hàng. `AI tạo`
+  - ⚠️ Câu ví dụ dùng từ vượt cấp quá 1 bậc
 
 ## ZH HSK2 (20/752)
 
--  **点头** diǎn tóu  _(v)_ — HSK2 (HSK 2.0: 5)  `zh-点头`
-  - Nghĩa: gật đầu · EN: to nod
-  - 💬 汤姆点头了。 _(tāng mǔ diǎn tóu le。)_ → _(EN: Tom nodded.)_ `Tatoeba #9409623`
-  - 💬 汤姆点头以示鼓励。 _(tāng mǔ diǎn tóu yǐ shì gǔ lì。)_ → _(EN: Tom nodded encouragingly.)_ `Tatoeba #10099048`
--  **练习** liàn xí  _(v, vn)_ — HSK2 (HSK 2.0: 3)  `zh-练习`
-  - Nghĩa: luyện tập; bài tập; rèn luyện; thực hành · EN: to practice; exercise; drill
-  - 💬 是的，你需要每天练习。 _(shì de， nǐ xū yào měi tiān liàn xí。)_ → _(EN: Yes, you need to practice every day.)_ `Tatoeba #380887`
-  - 💬 她在开始练习。 _(tā zài kāi shǐ liàn xí。)_ → _(EN: She's starting to practice.)_ `Tatoeba #8932437`
--  **机会** jī huì  _(n)_ — HSK2 (HSK 2.0: 3)  `zh-机会`
-  - Nghĩa: cơ hội; thời cơ; dịp · EN: opportunity; chance; occasion
-  - 💬 我又失去了一次机会。 _(wǒ yòu shī qù le yí cì jī huì。)_ → _(EN: I've missed another chance.)_ `Tatoeba #1415794`
-  - 💬 你已经有了很多机会。 _(nǐ yǐ jīng yǒu le hěn duō jī huì。)_ → _(EN: You've had plenty of chances to do that.)_ `Tatoeba #9408592`
--  **加油** jiā yóu  _(v, vn)_ — HSK2  `zh-加油`
-  - Nghĩa: thêm dầu; đổ xăng; tiếp nhiên liệu; tăng tốc · EN: to add oil; to top up with gas; to refuel
-  - 💬 考试加油！ _(kǎo shì jiā yóu！)_ → _(EN: Good luck on your test.)_ `Tatoeba #4885094`
-  - 💬 虽然明天好像会下雨，但我会加油的。 _(suī rán míng tiān hǎo xiàng huì xià yǔ， dàn wǒ huì jiā yóu de。)_ → _(EN: It looks like rain tomorrow, but I'll try my best.)_ `Tatoeba #8682684`
--  **故事** gù shì  _(n)_ — HSK2 (HSK 2.0: 3)  `zh-故事`
-  - Nghĩa: tục lệ cũ · EN: old practice
-  - 💬 我非常喜欢这些故事。 _(wǒ fēi cháng xǐ huan zhè xiē gù shì。)_ → _(EN: I really like these stories.)_ `Tatoeba #686978`
-  - 💬 他的故事不会是假的。 _(tā de gù shì bú huì shì jiǎ de。)_ → _(EN: His story can't be false.)_ `Tatoeba #713100`
--  **可是** kě shì  _(c, d, v)_ — HSK2 (HSK 2.0: 4)  `zh-可是`
-  - Nghĩa: nhưng; tuy nhiên; thật sự · EN: but; however; (used for emphasis) indeed
-  - 💬 可是太贵了！ _(kě shì tài guì le！)_ → Nhưng mà nó đắt quá! `Tatoeba #4761402`
-  - 💬 你们的计划很好，可是我的更好。 _(nǐ men de jì huà hěn hǎo， kě shì wǒ de gèng hǎo。)_ → _(EN: Your plan is a good one, but mine is a better one.)_ `Tatoeba #676555`
--  **那时候** nà shí hou  _()_ — HSK2  `zh-那时候`
-  - Nghĩa: lúc đó · EN: at that time
-  - 💬 那时候我不喜欢啤酒。 _(nà shí hòu wǒ bù xǐ huan pí jiǔ。)_ → _(EN: I didn't like beer at that time.)_ `Tatoeba #336274`
-  - 💬 那时候就该听汤姆的。 _(nà shí hòu jiù gāi tīng tāng mǔ de。)_ → _(EN: I should've listened to Tom at that time.)_ `Tatoeba #4879020`
--  **眼睛** yǎn jing  _(n)_ — HSK2 (HSK 2.0: 2)  `zh-眼睛`
-  - Nghĩa: mắt · EN: eye
-  - 💬 日本人有黑色的眼睛。 _(rì běn rén yǒu hēi sè de yǎn jīng。)_ → _(EN: The Japanese have dark eyes.)_ `Tatoeba #794015`
-  - 💬 汤姆的眼睛是蓝色的。 _(tāng mǔ de yǎn jīng shì lán sè de。)_ → _(EN: Tom's eyes are blue.)_ `Tatoeba #5072398`
--  **练** liàn  _(v)_ — HSK2  `zh-练`
-  - Nghĩa: luyện tập; huấn luyện; diễn tập; hoàn thiện · EN: to practice; to train; to drill
-  - 💬 他是个老练的侦查员。 _(tā shì gè lǎo liàn de zhēn chá yuán。)_ → _(EN: He's a seasoned investigator.)_ `Tatoeba #4764662`
-  - 💬 她花很多时间练钢琴。 _(tā huā hěn duō shí jiān liàn gāng qín。)_ → _(EN: She spends a lot of time practicing the piano.)_ `Tatoeba #336428`
--  **碰** pèng  _(v)_ — HSK2  `zh-碰`
-  - Nghĩa: chạm; gặp; va phải · EN: variant of 碰; to touch; to meet with
-  - 💬 别用你的脏手碰这个。 _(bié yòng nǐ de zāng shǒu pèng zhè ge。)_ → _(EN: Don't touch this with your dirty hands.)_ `Tatoeba #3783444`
-  - 💬 我没时间跟您碰头。 _(wǒ méi shí jiān gēn nín pèng tóu。)_ → _(EN: I don't have time to meet up with you.)_ `Tatoeba #461669`
--  **广场** guǎng chǎng  _(n)_ — HSK2 (HSK 2.0: 5)  `zh-广场`
-  - Nghĩa: quảng trường · EN: public square; plaza
-  - 💬 她住在罗素广场56号。 _(tā zhù zài luó sù guǎng chǎng 56 hào。)_ → _(EN: She lived at 56 Russell Square.)_ `Tatoeba #332600`
-  - 💬 广场的暴徒被强制驱离。 _(guǎng chǎng de bào tú bèi qiáng zhì qū lí。)_ → _(EN: The rioters were forcibly removed from the plaza.)_ `Tatoeba #602927`
--  **全年** quán nián  _(n)_ — HSK2  `zh-全年`
-  - Nghĩa: cả năm; suốt cả năm · EN: the whole year; all year long
-  - 💬 和你在一起，全年都是夏天。 _(hé nǐ zài yì qǐ， quán nián dōu shì xià tiān。)_ → _(EN: With you it's summer all year round.)_ `Tatoeba #829707`
-  - 💬 这树全年常绿。 _(zhè shù quán nián cháng lǜ。)_ → _(EN: The tree is green all year round.)_ `Tatoeba #7768333`
--  **夜里** yè li  _(t)_ — HSK2  `zh-夜里`
-  - Nghĩa: trong đêm; vào ban đêm; ban đêm · EN: during the night; at night; nighttime
-  - 💬 猫在夜里看得更清楚。 _(māo zài yè lǐ kàn dé gèng qīng chǔ。)_ → _(EN: Cats see better at night.)_ `Tatoeba #346752`
-  - 💬 夜里游泳很危险。 _(yè lǐ yóu yǒng hěn wēi xiǎn。)_ → _(EN: Swimming at night is dangerous.)_ `Tatoeba #487582`
--  **以上** yǐ shàng  _(f)_ — HSK2  `zh-以上`
-  - Nghĩa: mức đó hoặc cao hơn; số lượng đó hoặc nhiều hơn · EN: that level or higher; that amount or more; the above-mentioned
-  - 💬 他有五本以上的字典。 _(tā yǒu wǔ běn yǐ shàng de zì diǎn。)_ → _(EN: He has more than five dictionaries.)_ `Tatoeba #802020`
-  - 💬 40%以上的学生去读大学。 _(40% yǐ shàng de xué shēng qù dú dà xué。)_ → _(EN: More than 40 percent of the students go to university.)_ `Tatoeba #1753097`
--  **院长** yuàn zhǎng  _(n)_ — HSK2  `zh-院长`
-  - Nghĩa: chủ tịch hội đồng; hiệu trưởng đại học; trưởng khoa · EN: the head of an institution whose name ends in 院; chair of a board; president of a university
--  **阴天** yīn tiān  _(n)_ — HSK2  `zh-阴天`
-  - Nghĩa: ngày nhiều mây; trời u ám · EN: cloudy day; overcast sky
-  - 💬 今天是个阴天。 _(jīn tiān shì gè yīn tiān。)_ → _(EN: Today is a cloudy day.)_ `Tatoeba #4625757`
--  **中小学** zhōng xiǎo xué  _(n)_ — HSK2  `zh-中小学`
-  - Nghĩa: trường trung học và tiểu học · EN: middle and elementary school
--  **日报** rì bào  _(n)_ — HSK2  `zh-日报`
-  - Nghĩa: báo hàng ngày · EN: daily newspaper
-  - 💬 我买了一张日报。 _(wǒ mǎi le yì zhāng rì bào。)_ → _(EN: I bought a Daily News.)_ `Tatoeba #400947`
-  - 💬 今天就去把每日报告写好。 _(jīn tiān jiù qù bǎ měi rì bào gào xiě hǎo。)_ → _(EN: Write up the daily report today!)_ `Tatoeba #8897469`
--  **有意思** yǒu yì si  _(l)_ — HSK2  `zh-有意思`
-  - Nghĩa: thú vị; có ý nghĩa; vui vẻ; vui · EN: interesting; meaningful; enjoyable
-  - 💬 我觉得他们很有意思。 _(wǒ jué de tā men hěn yǒu yì sī。)_ → _(EN: I think that they're a lot of fun.)_ `Tatoeba #455523`
-  - 💬 他讲的笑话很有意思。 _(tā jiǎng de xiào huà hěn yǒu yì sī。)_ → _(EN: His joke was great.)_ `Tatoeba #788657`
--  **刻** kè  _(v, qt)_ — HSK2 (HSK 2.0: 3)  `zh-刻`
-  - Nghĩa: một phần tư; khoảnh khắc; khắc; chạm khắc · EN: quarter (hour); moment; to carve
-  - 💬 现在是八点一刻。 _(xiàn zài shì bā diǎn yí kè。)_ → _(EN: It's a quarter past eight.)_ `Tatoeba #410466`
-  - 💬 男孩把他的名字刻在树上。 _(nán hái bǎ tā de míng zì kè zài shù shàng。)_ → _(EN: The boy carved his name into the tree.)_ `Tatoeba #3487188`
+- 📥 **受到** shòu dào [thụ đáo] _(v)_ — HSK2 (HSK 2.0: 4)  `zh-受到`
+  - Nghĩa: nhận được; bị (khen, phạt, ảnh hưởng...) · EN: to receive (praise, an education, punishment etc); to be ...ed (praised, educated, punished etc)
+  - Ghi chú: Thường đi với danh từ trừu tượng như 欢迎, 影响, 批评, 重视. Dùng được cho cả điều tốt lẫn xấu, tùy danh từ theo sau.
+  - Bộ thủ: 受 (thụ: nhận, chịu) = 爫 bàn tay trên + 冖 cái mái che + 又 bàn tay; 到 (đáo: đến, tới) = 至 đến + 刂 dao
+  - Cụm từ: 受到欢迎 (được chào đón), 受到影响 (bị ảnh hưởng), 受到批评 (bị phê bình)
+  - Từ liên quan: 接受 jiē shòu (tiếp nhận, chấp nhận), 受伤 shòu shāng (bị thương), 感受 gǎn shòu (cảm nhận)
+  - 💬 我受到了热烈欢迎。 _(wǒ shòu dào le rè liè huān yíng。)_ → Mình đã được chào đón rất nhiệt tình. `Tatoeba #465873, dịch: AI`
+  - 💬 他的生命受到了威胁。 _(tā de shēng mìng shòu dào le wēi xié。)_ → Tính mạng của anh ấy bị đe dọa. `Tatoeba #1944870, dịch: AI`
+  - ⚠️ Câu ví dụ dùng từ vượt cấp quá 1 bậc
+- 🎨 **画** huà [họa] _(n, v, q)_ — HSK2 (HSK 2.0: 3)  `zh-画`
+  - Nghĩa: vẽ; bức tranh · EN: to draw; to paint; picture; painting; to draw (a line) (variant of 划)
+  - Ghi chú: Đọc huà. Vừa là động từ (画画 = vẽ tranh) vừa là danh từ (一幅画 = một bức tranh). Lượng từ thường dùng: 幅, 张.
+  - Bộ thủ: 画 (họa: vẽ; tranh) = 田 ruộng (khung tranh) + 凵 khung viền + 一 nét vạch
+  - Cụm từ: 画画 (vẽ tranh), 一幅画 (một bức tranh), 画一张画 (vẽ một bức tranh), 国画 (tranh quốc họa Trung Hoa)
+  - Từ liên quan: 画家 huà jiā (họa sĩ), 画儿 huà ér (bức tranh), 电影画面 diàn yǐng huà miàn (hình ảnh phim)
+  - 💬 汤姆画了一个雪人。 _(tāng mǔ huà le yí gè xuě rén。)_ → Tom đã vẽ một người tuyết. `Tatoeba #8858206, dịch: AI`
+  - 💬 你可以给我画张画。 _(nǐ kě yǐ gěi wǒ huà zhāng huà。)_ → Bạn vẽ cho mình một bức tranh nhé. `Tatoeba #5576815, dịch: AI`
+- 🚪 **机会** jī huì [cơ hội] _(n)_ — HSK2 (HSK 2.0: 3)  `zh-机会`
+  - Nghĩa: cơ hội; dịp · EN: opportunity; chance; occasion
+  - Ghi chú: Hay đi với 有, 没有, 给, 抓住, 错过. Không dùng 机会 cho 'cơ hội' kiểu trúng thưởng bằng 运气.
+  - Bộ thủ: 机 (cơ: máy; cơ hội) = 木 gỗ + 几 mấy (chỉ âm); 会 (hội: họp; gặp; biết) = 人 người + 云 mây
+  - Cụm từ: 有机会 (có cơ hội), 给你一次机会 (cho bạn một cơ hội), 错过机会 (bỏ lỡ cơ hội), 抓住机会 (nắm bắt cơ hội)
+  - Từ liên quan: 飞机 fēi jī (máy bay), 手机 shǒu jī (điện thoại), 会议 huì yì (cuộc họp), 开会 kāi huì (họp)
+  - 💬 不要让这个机会溜走。 _(bú yào ràng zhè ge jī huì liū zǒu。)_ → Đừng để cơ hội này vụt mất. `Tatoeba #13907693, dịch: AI`
+  - 💬 我再给你一次机会。 _(wǒ zài gěi nǐ yí cì jī huì。)_ → Mình cho bạn thêm một cơ hội nữa. `Tatoeba #9401417, dịch: AI`
+- ↙️ **西南** xī nán [tây nam] _(s, f, ns)_ — HSK2  `zh-西南`
+  - Nghĩa: tây nam · EN: southwest
+  - Ghi chú: Chỉ hướng, khác tiếng Việt ở chỗ Trung Quốc nói 西南 (tây nam) theo thứ tự tây trước. Cũng chỉ vùng Tây Nam Trung Quốc.
+  - Bộ thủ: 西 (tây: phía tây) = 西 chim về tổ lúc hoàng hôn; 南 (nam: phía nam) = 南 hướng nam
+  - Cụm từ: 西南方向 (hướng tây nam), 中国西南 (tây nam Trung Quốc), 西南风 (gió tây nam)
+  - Từ liên quan: 东南 dōng nán (đông nam), 西边 xī biān (phía tây), 南方 nán fāng (miền nam)
+  - 💬 我家在城市的西南。 _(wǒ jiā zài chéng shì de xī nán。)_ → Nhà mình ở phía tây nam thành phố. `AI tạo`
+  - 💬 今天刮西南风。 _(jīn tiān guā xī nán fēng。)_ → Hôm nay có gió tây nam. `AI tạo`
+  - ⚠️ Câu ví dụ dùng từ vượt cấp quá 1 bậc
+- 👨‍👩‍👧‍👦 **人们** rén men [nhân môn] _(n)_ — HSK2  `zh-人们`
+  - Nghĩa: mọi người; người ta · EN: people
+  - Ghi chú: Chỉ chung nhiều người, không dùng với số lượng cụ thể (không nói 三个人们). Nói về nhóm cụ thể thì dùng 大家.
+  - Bộ thủ: 人 (nhân: người) = 人 hình người đứng; 们 (môn: hậu tố số nhiều) = 亻 người + 门 cửa (phát âm)
+  - Cụm từ: 人们常说 (người ta thường nói), 年轻人们 (những người trẻ), 人们认为 (người ta cho rằng)
+  - Từ liên quan: 我们 wǒ men (chúng tôi), 大家 dà jiā (mọi người), 人口 rén kǒu (dân số)
+  - 💬 人们说爱情是盲目的。 _(rén men shuō ài qíng shì máng mù dì。)_ → Người ta nói tình yêu là mù quáng. `Tatoeba #334333, dịch: AI`
+  - 💬 在澳洲，人们说英语。 _(zài ào zhōu， rén men shuō yīng yǔ。)_ → Ở Úc, người ta nói tiếng Anh. `Tatoeba #1020153, dịch: AI`
+- 📢 **大声** dà shēng [đại thanh] _(d)_ — HSK2  `zh-大声`
+  - Nghĩa: to tiếng; lớn tiếng · EN: loud voice; in a loud voice; loudly
+  - Ghi chú: Thường đứng trước động từ: 大声说, 大声读. Trái nghĩa là 小声 (nhỏ tiếng).
+  - Bộ thủ: 大 (đại: to) = 大 người dang tay, to; 声 (thanh: âm thanh) = 士 sĩ + 尸 hình người (biến thể)
+  - Cụm từ: 大声说话 (nói to), 大声读 (đọc to), 大声喊 (hét lớn)
+  - Từ liên quan: 小声 xiǎo shēng (nhỏ tiếng), 声音 shēng yīn (âm thanh), 大家 dà jiā (mọi người)
+  - 💬 他说得很大声。 _(tā shuō dé hěn dà shēng。)_ → Anh ấy nói rất to. `Tatoeba #332473, dịch: AI`
+  - 💬 汤姆大声念出了那封信。 _(tāng mǔ dà shēng niàn chū le nà fēng xìn。)_ → Tom đọc to lá thư lên. `Tatoeba #13942538, dịch: AI`
+- 👟 **球鞋** qiú xié [cầu hài] _(n)_ — HSK2  `zh-球鞋`
+  - Nghĩa: giày thể thao · EN: athletic shoes
+  - Ghi chú: Chỉ giày dùng chơi thể thao hoặc đi hằng ngày kiểu sneaker. Lượng từ: 一双球鞋.
+  - Bộ thủ: 球 (cầu: quả bóng) = 王 ngọc + 求 cầu (thành phần âm); 鞋 (hài: giày) = 革 da thuộc + 圭 khuê (thành phần âm)
+  - Cụm từ: 一双球鞋 (một đôi giày thể thao), 穿球鞋 (đi giày thể thao), 买球鞋 (mua giày thể thao)
+  - Từ liên quan: 足球 zú qiú (bóng đá), 篮球 lán qiú (bóng rổ), 皮鞋 pí xié (giày da), 拖鞋 tuō xié (dép lê)
+  - 💬 我想买一双新球鞋。 _(wǒ xiǎng mǎi yì shuāng xīn qiú xié。)_ → Mình muốn mua một đôi giày thể thao mới. `AI tạo`
+  - 💬 去爬山要穿球鞋。 _(qù pá shān yào chuān qiú xié。)_ → Đi leo núi thì phải đi giày thể thao nhé. `AI tạo`
+- 🔹 **少数** shǎo shù [thiểu số] _(m)_ — HSK2  `zh-少数`
+  - Nghĩa: số ít; thiểu số · EN: small number; few; minority
+  - Ghi chú: Hay đi với 人/民族: 少数人 (một số ít người), 少数民族 (dân tộc thiểu số). Trái nghĩa là 多数.
+  - Bộ thủ: 少 (thiểu: ít) = 小 nhỏ + 丿 nét bớt đi; 数 (số: số) = 娄 thành phần chỉ âm + 攵 tay cầm roi, hành động
+  - Cụm từ: 少数人 (số ít người), 少数民族 (dân tộc thiểu số), 极少数 (cực kỳ ít)
+  - Từ liên quan: 多数 duō shù (đa số), 少数民族 shǎo shù mín zú (dân tộc thiểu số), 数字 shù zì (con số), 数学 shù xué (toán học)
+  - 💬 只有少数的人才懂了我的意思。 _(zhǐ yǒu shǎo shù de rén cái dǒng le wǒ de yì sī。)_ → Chỉ có số ít người hiểu ý mình. `Tatoeba #2485701, dịch: AI`
+  - 💬 只有少数的人是无忧无虑的。 _(zhǐ yǒu shǎo shù de rén shì wú yōu wú lǜ de。)_ → Chỉ có số ít người là không phải lo nghĩ gì. `Tatoeba #429480, dịch: AI`
+  - ⚠️ Câu ví dụ dùng từ vượt cấp quá 1 bậc
+- 🍱 **食物** shí wù [thực vật] _(n)_ — HSK2 (HSK 2.0: 5)  `zh-食物`
+  - Nghĩa: thức ăn; đồ ăn · EN: food
+  - Ghi chú: Chỉ thức ăn nói chung, hơi trung tính. Khi nói về món cụ thể thì dùng 菜 hay 东西.
+  - Bộ thủ: 食 (thực: ăn) = 人 người + 良 ngon, tốt; 物 (vật: vật, đồ) = 牜 bò + 勿 phần gợi âm
+  - Cụm từ: 足够的食物 (đủ thức ăn), 健康食物 (đồ ăn lành mạnh), 意大利食物 (đồ ăn Ý)
+  - Từ liên quan: 食品 shí pǐn (thực phẩm), 动物 dòng wù (động vật), 礼物 lǐ wù (quà tặng)
+  - 💬 我们有足够的食物吗？ _(wǒ men yǒu zú gòu de shí wù ma？)_ → Nhà mình có đủ đồ ăn không? `Tatoeba #1786148, dịch: AI`
+  - 💬 我不喜欢意大利食物。 _(wǒ bù xǐ huan yì dà lì shí wù。)_ → Mình không thích đồ ăn Ý. `Tatoeba #9415232, dịch: AI`
+- ⏭️ **然后** rán hòu [nhiên hậu] _(c)_ — HSK2 (HSK 2.0: 3)  `zh-然后`
+  - Nghĩa: sau đó; rồi · EN: then; after that; afterwards
+  - Ghi chú: Nối hai hành động nối tiếp: 先…然后… (trước… rồi…). Trong khẩu ngữ hay dùng để kể chuyện nối nhau.
+  - Bộ thủ: 然 (nhiên: như vậy) = 月 thịt + 犬 con chó + 灬 lửa; 后 (hậu: sau) = 厂 sườn núi + 口 miệng
+  - Cụm từ: 先…然后… (trước… rồi…), 然后呢 (rồi sao nữa)
+  - Từ liên quan: 当然 dāng rán (đương nhiên), 后来 hòu lái (về sau), 以后 yǐ hòu (sau này)
+  - 💬 我们先吃饭，然后再走。 _(wǒ men xiān chī fàn， rán hòu zài zǒu。)_ → Mình ăn cơm trước, rồi mới đi nhé. `Tatoeba #400336, dịch: AI`
+  - 💬 我看着汤姆，然后笑了。 _(wǒ kàn zhe tāng mǔ， rán hòu xiào le。)_ → Mình nhìn Tom, rồi bật cười. `Tatoeba #9501217, dịch: AI`
+- 🤔 **如果** rú guǒ [như quả] _(c, v)_ — HSK2 (HSK 2.0: 3)  `zh-如果`
+  - Nghĩa: nếu, nếu như · EN: if; in case; in the event that
+  - Ghi chú: Thường đi cùng 就 ở vế sau: 如果……就……. Khẩu ngữ hay dùng 要是 hoặc 如果的话.
+  - Bộ thủ: 如 (như: như) = 女 phụ nữ + 口 miệng; 果 (quả: quả, kết quả) = 木 cây + 田 hình quả trên cây
+  - Cụm từ: 如果你喜欢 (nếu bạn thích), 如果可以的话 (nếu được thì), 如果……就…… (nếu... thì...)
+  - Từ liên quan: 结果 jié guǒ (kết quả), 水果 shuǐ guǒ (trái cây), 如何 rú hé (như thế nào)
+  - 💬 如果你喜欢，买就是了。 _(rú guǒ nǐ xǐ huan， mǎi jiù shì le。)_ → Nếu bạn thích thì mua đi. `Tatoeba #3709334, dịch: AI`
+  - 💬 如果我是你，我会帮他一把。 _(rú guǒ wǒ shì nǐ， wǒ huì bāng tā yì bǎ。)_ → Nếu mình là bạn, mình sẽ giúp anh ấy một tay. `Tatoeba #2411936, dịch: AI`
+- 😨 **怕** pà [phạ] _(v)_ — HSK2  `zh-怕`
+  - Nghĩa: sợ; e rằng · EN: to be afraid; to fear; to dread
+  - Ghi chú: 怕 + danh từ/động từ: sợ cái gì. Cũng dùng như 'e rằng' khi đoán điều không hay: 我怕他不来.
+  - Bộ thủ: 怕 (phạ: sợ) = 忄 tim, tâm trạng + 白 trắng (âm)
+  - Cụm từ: 怕黑 (sợ bóng tối), 不怕 (không sợ), 怕冷 (sợ lạnh)
+  - Từ liên quan: 可怕 kě pà (đáng sợ), 害怕 hài pà (sợ hãi), 恐怕 kǒng pà (e rằng)
+  - 💬 我一点儿也不怕狗。 _(wǒ yì diǎn ér yě bú pà gǒu。)_ → Mình không sợ chó chút nào. `Tatoeba #2325071, dịch: AI`
+  - 💬 他说他怕天会下雨。 _(tā shuō tā pà tiān huì xià yǔ。)_ → Anh ấy bảo e là trời sẽ mưa. `Tatoeba #334831, dịch: AI`
+- 🗺️ **省** shěng [tỉnh] _(n, v)_ — HSK2 (HSK 2.0: 4)  `zh-省`
+  - Nghĩa: tỉnh; tiết kiệm; lược bỏ · EN: to save; to economize; to be frugal; to omit; to delete; to leave out; province
+  - Ghi chú: Đọc shěng nghĩa là 'tỉnh' (行政区) hoặc 'tiết kiệm' (省钱, 省油). Khác nghĩa khi đọc xǐng (tỉnh táo).
+  - Bộ thủ: 省 (tỉnh: tỉnh; tiết kiệm) = 少 ít + 目 mắt
+  - Cụm từ: 省钱 (tiết kiệm tiền), 省时间 (tiết kiệm thời gian), 省油 (tiết kiệm xăng), 浙江省 (tỉnh Chiết Giang)
+  - Từ liên quan: 省钱 shěng qián (tiết kiệm tiền), 省会 shěng huì (tỉnh lỵ), 节省 jié shěng (tiết kiệm)
+  - 💬 这辆车很省油。 _(zhè liàng chē hěn shěng yóu。)_ → Chiếc xe này rất tiết kiệm xăng. `Tatoeba #791419, dịch: AI`
+  - 💬 浙江省在哪里？ _(zhè jiāng shěng zài nǎ lǐ？)_ → Tỉnh Chiết Giang ở đâu vậy? `Tatoeba #13953752, dịch: AI`
+- 🤝 **身边** shēn biān [thân biên] _(s)_ — HSK2  `zh-身边`
+  - Nghĩa: bên cạnh; ngay bên mình · EN: at one's side; on hand
+  - Ghi chú: Chỉ nơi gần người nào đó: 在我身边. Cũng nói vật mang theo bên người: 身边没带钱.
+  - Bộ thủ: 身 (thân: thân thể) = 身 hình người đang mang thai; 边 (biên: bên, cạnh) = 辶 bước đi + 力 sức
+  - Cụm từ: 在我身边 (bên cạnh mình), 身边的人 (những người xung quanh), 身边没钱 (không mang theo tiền)
+  - Từ liên quan: 身体 shēn tǐ (cơ thể), 旁边 páng biān (bên cạnh), 周边 zhōu biān (xung quanh)
+  - 💬 我希望你在我身边。 _(wǒ xī wàng nǐ zài wǒ shēn biān。)_ → Mình mong bạn ở bên cạnh mình. `Tatoeba #1501737, dịch: AI`
+  - 💬 不要担心，我会一直在你身边。 _(bú yào dān xīn， wǒ huì yì zhí zài nǐ shēn biān。)_ → Đừng lo lắng, anh sẽ luôn ở bên em. `Tatoeba #375982`
+  - ⚠️ Câu ví dụ dùng từ vượt cấp quá 1 bậc
+- 👉 **比如** bǐ rú [tỉ như] _(v)_ — HSK2 (HSK 2.0: 5)  `zh-比如`
+  - Nghĩa: ví dụ; chẳng hạn như · EN: for example; for instance; such as
+  - Ghi chú: Dùng để đưa ví dụ, hay nói 比如说 trong hội thoại. Đặt trước ví dụ, tương đương 'ví dụ như'.
+  - Bộ thủ: 比 (tỉ: so sánh) = 比 hai người đứng cạnh nhau; 如 (như: như, giống) = 女 phụ nữ + 口 miệng
+  - Cụm từ: 比如说 (ví dụ như), 比如……等等 (chẳng hạn… vân vân)
+  - Từ liên quan: 比较 bǐ jiào (tương đối; so sánh), 比赛 bǐ sài (cuộc thi), 如果 rú guǒ (nếu)
+  - 💬 我喜欢花，比如说，玫瑰。 _(wǒ xǐ huan huā， bǐ rú shuō， méi guī。)_ → Mình thích hoa, ví dụ như hoa hồng. `Tatoeba #357946, dịch: AI`
+  - 💬 爬树的动物, 比如猫, 长有爪子。 _(pá shù de dòng wù,  bǐ rú māo,  cháng yǒu zhuǎ zi。)_ → Những con vật leo cây, chẳng hạn như mèo, đều có móng vuốt. `Tatoeba #12568677, dịch: AI`
+  - ⚠️ Câu ví dụ dùng từ vượt cấp quá 1 bậc
+- ✅ **称** chèn [xứng] _(v, g, vn)_ — HSK2  `zh-称-chen4`
+  - Nghĩa: vừa; hợp; xứng · EN: to fit; balanced; suitable
+  - Ghi chú: Đọc chèn thường chỉ gặp trong từ ghép như 称职 (xứng chức), 对称 (đối xứng), 称心 (vừa ý).
+  - Bộ thủ: 称 (xứng: vừa, hợp) = 禾 cây lúa + 尔 thành phần gợi âm
+  - Cụm từ: 称职 (xứng chức), 不称职 (không xứng chức), 称心 (vừa lòng)
+  - Từ liên quan: 称职 chèn zhí (xứng đáng với chức vụ), 对称 duì chèn (đối xứng), 称心 chèn xīn (vừa ý)
+  - 💬 我们需要称职的领导人。 _(wǒ men xū yào chèn zhí de lǐng dǎo rén。)_ → Chúng ta cần những nhà lãnh đạo xứng chức. `Tatoeba #8792037, dịch: AI`
+  - 💬 他们俩都是很称职的法官。 _(tā men liǎ dōu shì hěn chèn zhí de fǎ guān。)_ → Cả hai người họ đều là những thẩm phán rất xứng chức. `Tatoeba #803486, dịch: AI`
+  - ⚠️ Câu ví dụ dùng từ vượt cấp quá 1 bậc
+- 👃 **闻** wén [văn] _(v)_ — HSK2 (HSK 2.0: 5)  `zh-闻`
+  - Nghĩa: ngửi; nghe thấy (văn viết) · EN: to hear; news; well-known
+  - Ghi chú: Trong khẩu ngữ, 闻 chủ yếu nghĩa là 'ngửi', như 闻一闻. Nghĩa 'nghe' chỉ gặp trong từ ghép như 新闻.
+  - Bộ thủ: 闻 (văn: nghe; ngửi) = 门 cửa + 耳 tai
+  - Cụm từ: 闻一闻 (ngửi thử), 闻起来很香 (ngửi thấy thơm), 难闻 (hôi, khó ngửi)
+  - Từ liên quan: 新闻 xīn wén (tin tức), 闻名 wén míng (nổi tiếng), 难闻 nán wén (khó ngửi)
+  - 💬 那花闻起来很香。 _(nà huā wén qǐ lái hěn xiāng。)_ → Bông hoa kia ngửi thơm lắm. `Tatoeba #363881, dịch: AI`
+  - 💬 你闻闻，这是什么味道？ _(nǐ wén wén， zhè shì shén me wèi dào？)_ → Bạn ngửi thử xem, mùi gì vậy? `AI tạo`
+- 🌊 **大海** dà hǎi [đại hải] _(n)_ — HSK2  `zh-大海`
+  - Nghĩa: biển; đại dương · EN: sea; ocean
+  - Ghi chú: Chỉ biển rộng lớn, thường dùng trong lời nói và văn miêu tả. Nói về bãi biển thì hay dùng 海边.
+  - Bộ thủ: 大 (đại: to, lớn) = 大 người dang tay chân, to lớn; 海 (hải: biển) = 氵 nước + 每 thành phần chỉ âm
+  - Cụm từ: 看大海 (ngắm biển), 蓝色的大海 (biển xanh), 靠近大海 (gần biển)
+  - Từ liên quan: 海边 hǎi biān (bờ biển), 大家 dà jiā (mọi người), 海水 hǎi shuǐ (nước biển)
+  - 💬 大海是蓝色的。 _(dà hǎi shì lán sè de。)_ → Biển có màu xanh lam. `Tatoeba #8821386, dịch: AI`
+  - 💬 我住的城市靠近大海。 _(wǒ zhù de chéng shì kào jìn dà hǎi。)_ → Thành phố mình sống gần biển. `Tatoeba #2393880, dịch: AI`
+  - ⚠️ Câu ví dụ dùng từ vượt cấp quá 1 bậc
+- 🚪 **大门** dà mén [đại môn] _(n)_ — HSK2  `zh-大门`
+  - Nghĩa: cổng chính; cửa lớn · EN: entrance; door; gate
+  - Ghi chú: Chỉ cổng ngoài của nhà, trường, cơ quan. Cửa trong phòng thì dùng 房门.
+  - Bộ thủ: 大 (đại: to, lớn) = 大 người dang tay, to lớn; 门 (môn: cửa) = 门 hai cánh cửa
+  - Cụm từ: 关上大门 (đóng cổng lại), 学校大门 (cổng trường), 大门口 (trước cổng)
+  - Từ liên quan: 门口 mén kǒu (cửa ra vào), 开门 kāi mén (mở cửa), 大家 dà jiā (mọi người)
+  - 💬 我在学校大门口等你。 _(wǒ zài xué xiào dà mén kǒu děng nǐ。)_ → Mình đợi bạn ở cổng trường nhé. `AI tạo`
+  - 💬 晚上记得关大门。 _(wǎn shàng jì de guān dà mén。)_ → Tối nhớ đóng cổng nhé. `AI tạo`
+- ❓ **为什么** wèi shén me [vi thập ma] _(r)_ — HSK2 (HSK 2.0: 3)  `zh-为什么`
+  - Nghĩa: tại sao; vì sao · EN: why?; for what reason?
+  - Ghi chú: Đứng trước động từ hoặc đầu câu. Trong nói chuyện hàng ngày cũng hay nói 干嘛 hoặc 怎么 (sao lại).
+  - Bộ thủ: 为 (vi: vì, làm) = 为 vì, làm; 什 (thập: gì) = 亻 người + 十 mười; 么 (ma: hậu tố nghi vấn) = 么 hậu tố nghi vấn
+  - Từ liên quan: 为了 wèi le (để, vì), 因为 yīn wèi (bởi vì), 什么 shén me (cái gì)
+  - 💬 为什么现在才来？ _(wèi shén me xiàn zài cái lái？)_ → Sao bây giờ mới đến? `Tatoeba #3538053`
+  - 💬 你为什么不回答？ _(nǐ wèi shén me bù huí dá？)_ → Sao bạn không trả lời? `Tatoeba #5158829`
 
 ## ZH HSK3 (20/955)
 
--  **深刻** shēn kè  _(a, ad)_ — HSK3 (HSK 2.0: 5)  `zh-深刻`
-  - Nghĩa: sâu sắc; sâu; chuyên sâu · EN: profound; deep; deep-going
-  - 💬 我对那天的印象很深刻。 _(wǒ duì nà tiān de yìn xiàng hěn shēn kè。)_ → _(EN: That day left a deep impression on me.)_ `Tatoeba #801919`
-  - 💬 我对她有很深刻的印象。 _(wǒ duì tā yǒu hěn shēn kè de yìn xiàng。)_ → _(EN: I find her very impressive.)_ `Tatoeba #801982`
--  **飞行** fēi xíng  _(vn, v)_ — HSK3  `zh-飞行`
-  - Nghĩa: bay; đang bay; chuyến bay; hàng không · EN: (of planes etc) to fly; flying; flight
-  - 💬 将来我想做飞行员。 _(jiāng lái wǒ xiǎng zuò fēi xíng yuán。)_ → _(EN: I want to be a pilot in the future.)_ `Tatoeba #735321`
-  - 💬 我的梦想是成为一名飞行员。 _(wǒ de mèng xiǎng shì chéng wéi yì míng fēi xíng yuán。)_ → _(EN: My dream is to become a pilot.)_ `Tatoeba #405056`
--  **高速公路** gāo sù gōng lù  _(n)_ — HSK3  `zh-高速公路`
-  - Nghĩa: đường cao tốc; xa lộ · EN: expressway; highway; freeway
-  - 💬 奥地利的高速公路是收费的。 _(ào dì lì de gāo sù gōng lù shì shōu fèi de。)_ → _(EN: In Austria, you have to pay to use the highway.)_ `Tatoeba #2054069`
-  - 💬 今天早上高速公路上的交通状况正常。 _(jīn tiān zǎo shàng gāo sù gōng lù shang de jiāo tōng zhuàng kuàng zhèng cháng。)_ → _(EN: Traffic conditions on the highway are normal this morning.)_ `Tatoeba #3695643`
--  **当中** dāng zhōng  _(f)_ — HSK3  `zh-当中`
-  - Nghĩa: giữa; ở giữa; ở trung tâm · EN: among; in the middle; in the center
-  - 💬 他认为我们当中有一个奸细。 _(tā rèn wéi wǒ men dāng zhōng yǒu yí gè jiān xì。)_ → _(EN: He believes that there is a spy among us.)_ `Tatoeba #2252211`
-  - 💬 你是我的生命当中最重要的人。 _(nǐ shì wǒ de shēng mìng dāng zhōng zuì zhòng yào de rén。)_ → _(EN: You are the most important person in my life.)_ `Tatoeba #1315976`
--  **精彩** jīng cǎi  _(a)_ — HSK3 (HSK 2.0: 4)  `zh-精彩`
-  - Nghĩa: tuyệt vời; kỳ diệu; xuất sắc · EN: wonderful; marvelous; brilliant
-  - 💬 那是场精彩的会议。 _(nà shì chǎng jīng cǎi de huì yì。)_ → _(EN: That was an excellent meeting.)_ `Tatoeba #5670789`
-  - 💬 汤姆的演讲很精彩。 _(tāng mǔ de yǎn jiǎng hěn jīng cǎi。)_ → _(EN: Tom's speech was good.)_ `Tatoeba #8756384`
--  **乐** yuè  _(a, g, v, ad, an)_ — HSK3  `zh-乐-yue4`
-  - Nghĩa: âm nhạc · EN: music
-  - 💬 他喜欢爵士乐，我也是。 _(tā xǐ huan jué shì yuè， wǒ yě shì。)_ → _(EN: He likes jazz, and so do I.)_ `Tatoeba #345748`
-  - 💬 她喜欢爵士乐，我也是。 _(tā xǐ huan jué shì yuè， wǒ yě shì。)_ → _(EN: She likes jazz, and so do I.)_ `Tatoeba #415672`
--  **单元** dān yuán  _(n)_ — HSK3 (HSK 2.0: 5)  `zh-单元`
-  - Nghĩa: đơn vị; thành phần; lối vào hoặc cầu thang · EN: unit (forming an entity); element; (in a residential building) entrance or staircase
--  **防止** fáng zhǐ  _(v)_ — HSK3 (HSK 2.0: 6)  `zh-防止`
-  - Nghĩa: ngăn chặn; phòng ngừa; thực hiện biện pháp phòng ngừa · EN: to prevent; to guard against; to take precautions
-  - 💬 律师是防止别人拿你的钱的人。 _(lǜ shī shì fáng zhǐ bié rén ná nǐ de qián de rén。)_ → _(EN: A lawyer is a person who prevents someone else from getting your money.)_ `Tatoeba #5631909`
-  - 💬 她穿著一件厚外套以防止冷。 _(tā chuān zhù yí jiàn hòu wài tào yǐ fáng zhǐ lěng。)_ → _(EN: She was wearing a thick coat against the chill.)_ `Tatoeba #1184101`
--  **工程师** gōng chéng shī  _(n)_ — HSK3 (HSK 2.0: 5)  `zh-工程师`
-  - Nghĩa: kỹ sư · EN: engineer
-  - 💬 我决定当个工程师。 _(wǒ jué dìng dāng gè gōng chéng shī。)_ → _(EN: I've decided to become an engineer.)_ `Tatoeba #9965667`
-  - 💬 相信我，我是工程师! _(xiāng xìn wǒ， wǒ shì gōng chéng shī!)_ → _(EN: Trust me, I'm an engineer!)_ `Tatoeba #3925270`
--  **乐观** lè guān  _(a, an)_ — HSK3 (HSK 2.0: 5)  `zh-乐观`
-  - Nghĩa: lạc quan; đầy hy vọng · EN: optimistic; hopeful
-  - 💬 其他人不那么乐观。 _(qí tā rén bú nà me lè guān。)_ → _(EN: Others are less optimistic.)_ `Tatoeba #5945159`
-  - 💬 我不像你那么乐观。 _(wǒ bú xiàng nǐ nà me lè guān。)_ → _(EN: I'm not as optimistic as you.)_ `Tatoeba #8589652`
--  **发达** fā dá  _(a)_ — HSK3 (HSK 2.0: 5)  `zh-发达`
-  - Nghĩa: phát triển tốt; hưng thịnh; phát triển; thúc đẩy · EN: well-developed; flourishing; to develop; to promote; to expand; (literary) to achieve fame and fortune; to prosper
-  - 💬 中国大陆的沿海城市普遍比内陆城市发达。 _(zhōng guó dà lù de yán hǎi chéng shì pǔ biàn bǐ nèi lù chéng shì fā dá。)_ → _(EN: Chinese coastal cities are generally more developed than the inland ones.)_ `Tatoeba #1746077`
-  - 💬 因为缺乏的政府的关注，这个区域还不发达。 _(yīn wèi quē fá de zhèng fǔ de guān zhù， zhè ge qū yù hái bù fā dá。)_ → _(EN: This area is still underdeveloped because of a lack of interest from the government.)_ `Tatoeba #1538903`
--  **赶快** gǎn kuài  _(d)_ — HSK3 (HSK 2.0: 5)  `zh-赶快`
-  - Nghĩa: nhanh chóng; ngay lập tức · EN: quickly; at once
-  - 💬 您要赶快些。 _(nín yào gǎn kuài xiē。)_ → Bạn phải nhanh lên. `Tatoeba #7768202`
-  - 💬 赶快回家。 _(gǎn kuài huí jiā。)_ → _(EN: Hurry home.)_ `Tatoeba #5092584`
--  **负责** fù zé  _(v, vn, a)_ — HSK3 (HSK 2.0: 4)  `zh-负责`
-  - Nghĩa: chịu trách nhiệm về; phụ trách; gánh vác trách nhiệm · EN: to be in charge of; to take responsibility for; to be to blame
-  - 💬 谁负责这个部门？ _(shuí fù zé zhè ge bù mén？)_ → Ai phụ trách khâu này? `Tatoeba #811005`
-  - 💬 一个人要为他的行为负责。 _(yí gè rén yào wèi tā de xíng wéi fù zé。)_ → Một người phải có trách nhiệm với những hành động của mình. `Tatoeba #332831`
--  **感受** gǎn shòu  _(v, vn)_ — HSK3 (HSK 2.0: 5)  `zh-感受`
-  - Nghĩa: cảm nhận; nhận thức; cảm thấy; trải nghiệm · EN: to sense; perception; to feel (through the senses)
-  - 💬 我不明白他的感受。 _(wǒ bù míng bái tā de gǎn shòu。)_ → _(EN: I can't understand his feelings.)_ `Tatoeba #833790`
-  - 💬 我明白你的感受。 _(wǒ míng bái nǐ de gǎn shòu。)_ → _(EN: I understand how you feel.)_ `Tatoeba #334576`
--  **赶紧** gǎn jǐn  _(d)_ — HSK3 (HSK 2.0: 5)  `zh-赶紧`
-  - Nghĩa: vội vàng; không chậm trễ · EN: hurriedly; without delay
-  - 💬 我觉得你应该赶紧走。 _(wǒ jué de nǐ yīng gāi gǎn jǐn zǒu。)_ → _(EN: I think you should leave as soon as you can.)_ `Tatoeba #8936382`
-  - 💬 最好赶紧离开！ _(zuì hǎo gǎn jǐn lí kāi！)_ → _(EN: Better run away immediately!)_ `Tatoeba #4625750`
--  **动力** dòng lì  _(n)_ — HSK3 (HSK 2.0: 6)  `zh-动力`
-  - Nghĩa: động lực; lực; động cơ; thúc đẩy · EN: motive power; force; (fig.) motivation
--  **欢乐** huān lè  _(a, an)_ — HSK3 (HSK 2.0: 6)  `zh-欢乐`
-  - Nghĩa: sự vui vẻ; vui mừng; hân hoan; hân hỉ · EN: gaiety; gladness; glee
--  **金** jīn  _(b, g, nr, tg)_ — HSK3  `zh-金`
-  - Nghĩa: vàng; nguyên tố hóa học Au · EN: gold; chemical element Au; generic term for lustrous and ductile metals
-  - 💬 我的名字叫霍普金斯。 _(wǒ de míng zì jiào huò pǔ jīn sī。)_ → _(EN: My name is Hopkins.)_ `Tatoeba #482698`
-  - 💬 这酒杯是用金做成的。 _(zhè jiǔ bēi shì yòng jīn zuò chéng de。)_ → _(EN: This goblet is made of gold.)_ `Tatoeba #1401726`
--  **断** duàn  _(v, vn)_ — HSK3 (HSK 2.0: 4)  `zh-断`
-  - Nghĩa: làm gãy; bẻ gãy; cắt đứt; từ bỏ hoặc kiêng cữ cái gì · EN: to break; to snap; to cut off
-  - 💬 她发现她已经断盐了。 _(tā fā xiàn tā yǐ jīng duàn yán le。)_ → _(EN: She discovered that she had run out of salt.)_ `Tatoeba #866748`
-  - 💬 一双红筷子破断了。 _(yì shuāng hóng kuài zi pò duàn le。)_ → _(EN: One pair of red chopsticks broke.)_ `Tatoeba #849530`
--  **会议** huì yì  _(n)_ — HSK3 (HSK 2.0: 3)  `zh-会议`
+- ✍️ **写作** xiě zuò [tả tác] _(v, vn)_ — HSK3 (HSK 2.0: 6)  `zh-写作`
+  - Nghĩa: viết văn; sáng tác; kỹ năng viết · EN: to write; to compose; writing
+  - Ghi chú: Chỉ việc viết bài, viết văn nói chung. Đừng nhầm với 写作业 (làm bài tập), vốn là 写 + 作业.
+  - Bộ thủ: 写 (tả: viết) = 冖 mái che + 与 cho, với; 作 (tác: làm; sáng tác) = 亻 người + 乍 chợt (thành phần âm)
+  - Cụm từ: 写作能力 (năng lực viết), 写作课 (giờ học viết văn), 从事写作 (làm công việc viết lách)
+  - Từ liên quan: 作家 zuò jiā (nhà văn), 作业 zuò yè (bài tập), 写字 xiě zì (viết chữ), 工作 gōng zuò (công việc)
+  - 💬 她靠写作生活。 _(tā kào xiě zuò shēng huó。)_ → Cô ấy sống bằng nghề viết. `Tatoeba #375285, dịch: AI`
+  - 💬 她的写作很好。 _(tā de xiě zuò hěn hǎo。)_ → Khả năng viết của cô ấy rất tốt. `Tatoeba #788164, dịch: AI`
+- 🎯 **集中** jí zhōng [tập trung] _(v, ad, a)_ — HSK3 (HSK 2.0: 5)  `zh-集中`
+  - Nghĩa: tập trung; dồn vào · EN: to concentrate; to centralize; to focus
+  - Ghi chú: Hay dùng 集中注意力/精神 (tập trung chú ý). Cũng có nghĩa tập hợp về một chỗ.
+  - Bộ thủ: 集 (tập: tụ họp) = 隹 chim + 木 cây; 中 (trung: giữa) = 中 mũi tên xuyên giữa
+  - Cụm từ: 集中注意力 (tập trung chú ý), 集中精神 (tập trung tinh thần), 集中在 (tập trung ở)
+  - Từ liên quan: 集合 jí hé (tập hợp), 集体 jí tǐ (tập thể), 中心 zhōng xīn (trung tâm)
+  - 💬 让我们集中注意力。 _(ràng wǒ men jí zhōng zhù yì lì。)_ → Nào, chúng ta tập trung nhé. `Tatoeba #13943571, dịch: AI`
+  - 💬 他们太吵了，我没办法集中精神了。 _(tā men tài chǎo le， wǒ méi bàn fǎ jí zhōng jīng shén le。)_ → Họ ồn quá, mình không tập trung nổi. `Tatoeba #503116, dịch: AI`
+- 🗯️ **吵** chǎo [sảo] _(v)_ — HSK3 (HSK 2.0: 4)  `zh-吵`
+  - Nghĩa: cãi nhau; ồn ào; làm ồn · EN: to quarrel; to make a noise; noisy
+  - Ghi chú: Vừa là động từ (cãi nhau: 吵架) vừa là tính từ (ồn: 很吵). Còn dùng 吵醒 là làm ai thức giấc vì ồn.
+  - Bộ thủ: 吵 (sảo: ồn; cãi) = 口 miệng + 少 gợi âm
+  - Cụm từ: 吵架 (cãi nhau), 太吵了 (ồn quá), 吵醒 (làm ồn đánh thức)
+  - Từ liên quan: 吵架 chǎo jià (cãi nhau), 吵醒 chǎo xǐng (làm ồn đánh thức), 争吵 zhēng chǎo (tranh cãi)
+  - 💬 我不能吵，宝宝在睡觉。 _(wǒ bù néng chǎo， bǎo bao zài shuì jiào。)_ → Mình không được làm ồn, em bé đang ngủ. `Tatoeba #2782522, dịch: AI`
+  - 💬 我经常和汤姆吵起来。 _(wǒ jīng cháng hé tāng mǔ chǎo qǐ lái。)_ → Mình hay cãi nhau với Tom. `Tatoeba #13890327, dịch: AI`
+- 🌐 **广大** guǎng dà [quảng đại] _(b)_ — HSK3 (HSK 2.0: 5)  `zh-广大`
+  - Nghĩa: rộng lớn; đông đảo · EN: (of an area) vast or extensive; large-scale; widespread
+  - Ghi chú: Là tính từ chỉ đứng trước danh từ (b), như 广大群众, 广大地区. Thiên về văn viết, ít dùng một mình.
+  - Bộ thủ: 广 (quảng: rộng) = 广 mái nhà rộng; 大 (đại: to lớn) = 大 người dang tay
+  - Cụm từ: 广大群众 (đông đảo quần chúng), 广大地区 (vùng rộng lớn), 广大观众 (đông đảo khán giả)
+  - Từ liên quan: 广告 guǎng gào (quảng cáo), 广场 guǎng chǎng (quảng trường), 大家 dà jiā (mọi người)
+  - 💬 这部电影受到广大观众的喜爱。 _(zhè bù diàn yǐng shòu dào guǎng dà guān zhòng de xǐ ài。)_ → Bộ phim này được đông đảo khán giả yêu thích. `AI tạo`
+  - 💬 这个地区很广大。 _(zhè ge dì qū hěn guǎng dà。)_ → Vùng này rất rộng lớn. `AI tạo`
+- 🍷 **红酒** hóng jiǔ [hồng tửu] _()_ — HSK3  `zh-红酒`
+  - Nghĩa: rượu vang đỏ · EN: red wine
+  - Ghi chú: Cách nói thông dụng của 红葡萄酒. Lượng từ thường dùng: 一杯红酒, 一瓶红酒.
+  - Bộ thủ: 红 (hồng: đỏ) = 纟 sợi tơ + 工 phần chỉ âm; 酒 (tửu: rượu) = 氵 nước + 酉 bình rượu
+  - Cụm từ: 一杯红酒 (một ly rượu vang đỏ), 喝红酒 (uống rượu vang đỏ), 法国红酒 (rượu vang đỏ Pháp)
+  - Từ liên quan: 白酒 bái jiǔ (rượu trắng), 啤酒 pí jiǔ (bia), 红茶 hóng chá (trà đen), 葡萄酒 pú táo jiǔ (rượu vang)
+  - 💬 你们有哪一种红酒？ _(nǐ men yǒu nǎ yì zhǒng hóng jiǔ？)_ → Quán có những loại rượu vang đỏ nào vậy? `Tatoeba #1516180, dịch: AI`
+  - 💬 我们想要红酒。 _(wǒ men xiǎng yào hóng jiǔ。)_ → Chúng tôi muốn gọi rượu vang đỏ. `Tatoeba #1862266, dịch: AI`
+- 🏁 **结束** jié shù [kết thúc] _(v, vn)_ — HSK3 (HSK 2.0: 3)  `zh-结束`
+  - Nghĩa: kết thúc · EN: termination; to finish; to end
+  - Ghi chú: Dùng cho sự việc, hoạt động: 会议结束, 比赛结束. Đối lập với 开始. Khi nói "xong" việc cá nhân thường dùng 完.
+  - Bộ thủ: 结 (kết: thắt, kết) = 纟 sợi tơ + 吉 may mắn (phần âm); 束 (thúc: bó, buộc) = 木 cây + 口 vòng buộc
+  - Cụm từ: 会议结束 (cuộc họp kết thúc), 结束工作 (kết thúc công việc), 快结束了 (sắp kết thúc rồi)
+  - Từ liên quan: 结果 jié guǒ (kết quả), 结婚 jié hūn (kết hôn), 约束 yuē shù (ràng buộc)
+  - 💬 会议明天就结束了。 _(huì yì míng tiān jiù jié shù le。)_ → Ngày mai cuộc họp sẽ kết thúc. `Tatoeba #405738, dịch: AI`
+  - 💬 什么时候才结束啊？ _(shén me shí hòu cái jié shù a？)_ → Bao giờ mới kết thúc vậy? `Tatoeba #10695977, dịch: AI`
+- 🎤 **发言** fā yán [phát ngôn] _(v, vn)_ — HSK3 (HSK 2.0: 5)  `zh-发言`
+  - Nghĩa: phát biểu; lời phát biểu · EN: to make a speech; statement; utterance
+  - Ghi chú: Dùng khi nói trong cuộc họp, hội nghị. Là động từ ly hợp: 发了言, 发个言. Người phát ngôn là 发言人.
+  - Bộ thủ: 发 (phát: phát ra, gửi đi) = 发 bắn ra, phát ra; 言 (ngôn: lời nói) = 言 lời nói (miệng + lời)
+  - Cụm từ: 会上发言 (phát biểu trong cuộc họp), 积极发言 (tích cực phát biểu), 发言人 (người phát ngôn)
+  - Từ liên quan: 发现 fā xiàn (phát hiện), 发表 fā biǎo (đăng tải, phát biểu), 语言 yǔ yán (ngôn ngữ)
+  - 💬 今晚谁发言？ _(jīn wǎn shuí fā yán？)_ → Tối nay ai sẽ phát biểu vậy? `Tatoeba #811024, dịch: AI`
+  - 💬 他突然发言了。 _(tā tū rán fā yán le。)_ → Anh ấy bỗng nhiên lên tiếng. `Tatoeba #782909, dịch: AI`
+- 👨‍⚕️ **大夫** dài fu [đại phu] _(n)_ — HSK3 (HSK 2.0: 4)  `zh-大夫`
+  - Nghĩa: bác sĩ · EN: doctor; physician
+  - Ghi chú: Đọc dài fu (nhẹ) là 'bác sĩ', khẩu ngữ, nhất là miền Bắc. Gọi trực tiếp: 王大夫. Trang trọng hơn là 医生.
+  - Bộ thủ: 大 (đại: to lớn) = 大 người dang tay; 夫 (phu: chồng; người đàn ông) = 大 người lớn + 一 cây trâm cài tóc
+  - Cụm từ: 看大夫 (đi khám bác sĩ), 王大夫 (bác sĩ Vương), 请大夫 (mời bác sĩ)
+  - Từ liên quan: 医生 yī shēng (bác sĩ), 大人 dà rén (người lớn), 丈夫 zhàng fu (chồng)
+  - 💬 我父亲是个大夫。 _(wǒ fù qīn shì gè dài fu。)_ → Bố mình là bác sĩ. `Tatoeba #787604, dịch: AI`
+  - 💬 她以为我是大夫。 _(tā yǐ wéi wǒ shì dài fu。)_ → Cô ấy tưởng mình là bác sĩ. `Tatoeba #782174, dịch: AI`
+- 🧑‍💼 **会议** huì yì [hội nghị] _(n)_ — HSK3 (HSK 2.0: 3)  `zh-会议`
   - Nghĩa: cuộc họp; hội nghị · EN: meeting; conference
-  - 💬 我会参加下次的会议。 _(wǒ huì cān jiā xià cì de huì yì。)_ → _(EN: I'll attend the next meeting.)_ `Tatoeba #466200`
-  - 💬 你们准备参加会议吗？ _(nǐ men zhǔn bèi cān jiā huì yì ma？)_ → _(EN: Are you planning to take part in the meeting?)_ `Tatoeba #819749`
+  - Ghi chú: Hơi trang trọng; hội thoại thường nói 开会 (họp). Lượng từ thường dùng là 场 hoặc 次.
+  - Bộ thủ: 会 (hội: họp, hội) = 人 người + 云 mây, tụ lại; 议 (nghị: bàn bạc) = 讠 lời nói + 义 nghĩa, chỉ âm
+  - Cụm từ: 参加会议 (tham gia cuộc họp), 开会议 (tổ chức cuộc họp), 会议室 (phòng họp)
+  - Từ liên quan: 开会 kāi huì (họp), 会议室 huì yì shì (phòng họp), 议论 yì lùn (bàn luận)
+  - 💬 我会参加下次的会议。 _(wǒ huì cān jiā xià cì de huì yì。)_ → Mình sẽ tham dự cuộc họp lần sau. `Tatoeba #466200, dịch: AI`
+  - 💬 他正坐在会议室里。 _(tā zhèng zuò zài huì yì shì lǐ。)_ → Anh ấy đang ngồi trong phòng họp. `Tatoeba #332471, dịch: AI`
+- 🏃‍♂️ **赶** gǎn [cản] _(v)_ — HSK3  `zh-赶`
+  - Nghĩa: đuổi theo, kịp; vội, gấp; đuổi đi · EN: to overtake; to catch up with; to hurry; to rush; to try to catch (the bus etc)
+  - Ghi chú: Hay dùng: 赶时间 (đang vội), 赶火车/赶公交 (chạy cho kịp), 赶走 (đuổi đi). Cần chú ý ngữ cảnh để chọn nghĩa.
+  - Bộ thủ: 赶 (cản: đuổi theo, vội) = 走 đi, chạy + 干 gợi âm đọc
+  - Cụm từ: 赶时间 (đang vội), 赶火车 (chạy cho kịp tàu), 赶到 (chạy tới nơi), 赶走 (đuổi đi)
+  - Từ liên quan: 赶紧 gǎn jǐn (mau lên), 赶快 gǎn kuài (nhanh lên), 赶上 gǎn shàng (theo kịp)
+  - 💬 我们没空儿，得赶时间。 _(wǒ men méi kòng ér， dé gǎn shí jiān。)_ → Bọn mình không rảnh, phải tranh thủ thời gian thôi. `Tatoeba #899611, dịch: AI`
+  - 💬 我们会及时赶到吗? _(wǒ men huì jí shí gǎn dào ma?)_ → Liệu chúng ta có đến kịp không? `Tatoeba #349291, dịch: AI`
+- ❌ **错误** cuò wù [thác ngộ] _(n, a)_ — HSK3 (HSK 2.0: 5)  `zh-错误`
+  - Nghĩa: lỗi; sai lầm; sai · EN: mistaken; false; wrong; error; mistake
+  - Ghi chú: Là danh từ (犯错误) và tính từ (错误的想法). Trang trọng hơn 错; nói thường ngày hay dùng 错.
+  - Bộ thủ: 错 (thác: sai) = 钅 kim loại + 昔 xưa, phần âm; 误 (ngộ: nhầm lẫn) = 讠 lời nói + 吴 phần âm
+  - Cụm từ: 犯错误 (mắc lỗi), 承认错误 (thừa nhận sai lầm), 错误的决定 (quyết định sai)
+  - Từ liên quan: 错过 cuò guò (bỏ lỡ), 误会 wù huì (hiểu lầm), 对错 duì cuò (đúng sai)
+  - 💬 我可能犯了个错误。 _(wǒ kě néng fàn le gè cuò wù。)_ → Có thể mình đã mắc lỗi. `Tatoeba #1408001, dịch: AI`
+  - 💬 老师指出了你的错误。 _(lǎo shī zhǐ chū le nǐ de cuò wù。)_ → Thầy giáo đã chỉ ra lỗi của bạn. `Tatoeba #2257013, dịch: AI`
+- 📅 **后年** hòu nián [hậu niên] _(t)_ — HSK3  `zh-后年`
+  - Nghĩa: năm sau nữa; sang năm nữa · EN: the year after next
+  - Ghi chú: Chỉ năm sau năm sau (năm kia ở tương lai). Đối lập với 前年 (năm kia, quá khứ), thường đứng trước chủ ngữ hoặc động từ.
+  - Bộ thủ: 后 (hậu: sau) = 厂 mái, vách + 一 một + 口 miệng; 年 (niên: năm) = 年 năm (chữ tượng hình mùa gặt)
+  - Cụm từ: 后年夏天 (mùa hè năm sau nữa), 大后年 (năm sau nữa của năm sau nữa)
+  - Từ liên quan: 后天 hòu tiān (ngày kia), 明年 míng nián (sang năm), 以后 yǐ hòu (sau này), 今年 jīn nián (năm nay)
+  - 💬 我后年大学毕业。 _(wǒ hòu nián dà xué bì yè。)_ → Năm sau nữa mình tốt nghiệp đại học. `AI tạo`
+  - 💬 他们打算后年结婚。 _(tā men dǎ suàn hòu nián jié hūn。)_ → Họ định cưới vào năm sau nữa. `AI tạo`
+- 📢 **公开** gōng kāi [công khai] _(v, ad, a, vn)_ — HSK3 (HSK 2.0: 5)  `zh-公开`
+  - Nghĩa: công khai; công bố · EN: open; overt; public; to make public; to release
+  - Ghi chú: Vừa là tính từ/trạng từ (công khai) vừa là động từ (công bố). Trái nghĩa là 秘密.
+  - Bộ thủ: 公 (công: chung; công) = 八 chia ra + 厶 riêng tư; 开 (khai: mở) = 开 hai cánh cửa mở ra
+  - Cụm từ: 公开道歉 (xin lỗi công khai), 公开信息 (công bố thông tin), 不公开 (không công khai)
+  - Từ liên quan: 公司 gōng sī (công ty), 公共 gōng gòng (công cộng), 开始 kāi shǐ (bắt đầu), 打开 dǎ kāi (mở ra)
+  - 💬 公开表示你对某人的爱。 _(gōng kāi biǎo shì nǐ duì mǒu rén de ài。)_ → Hãy công khai bày tỏ tình yêu với ai đó. `Tatoeba #336926, dịch: AI`
+  - 💬 他威胁要公开。 _(tā wēi xié yào gōng kāi。)_ → Anh ta dọa sẽ tung chuyện ra công khai. `Tatoeba #816461, dịch: AI`
+  - ⚠️ Câu ví dụ dùng từ vượt cấp quá 1 bậc
+- 🏺 **古** gǔ [cổ] _(a, tg)_ — HSK3  `zh-古`
+  - Nghĩa: cổ; xưa · EN: ancient; old; paleo-
+  - Ghi chú: Thường ghép với từ khác: 古代, 古老, 古城. Ít đứng riêng; trái nghĩa là 今.
+  - Bộ thủ: 古 (cổ: xưa) = 十 mười, nhiều đời + 口 miệng, truyền miệng
+  - Cụm từ: 古代 (thời cổ đại), 古城 (thành cổ), 古典音乐 (nhạc cổ điển)
+  - Từ liên quan: 古代 gǔ dài (cổ đại), 古老 gǔ lǎo (cổ xưa), 古城 gǔ chéng (thành cổ)
+  - 💬 这座古城很有名。 _(zhè zuò gǔ chéng hěn yǒu míng。)_ → Thành cổ này rất nổi tiếng. `AI tạo`
+  - 💬 我喜欢古典音乐。 _(wǒ xǐ huan gǔ diǎn yīn yuè。)_ → Mình thích nhạc cổ điển. `AI tạo`
+  - ⚠️ Câu ví dụ không chứa từ khóa; Câu ví dụ dùng từ vượt cấp quá 1 bậc
+- 🙋 **各位** gè wèi [các vị] _(r)_ — HSK3  `zh-各位`
+  - Nghĩa: các vị; mọi người · EN: everybody; all (guests, colleagues etc); all of you
+  - Ghi chú: Cách gọi lịch sự khi nói với nhiều người (các vị, quý vị), dùng trong phát biểu, thông báo. Không dùng cho một người.
+  - Bộ thủ: 各 (các: mỗi) = 夂 bước đi + 口 miệng; 位 (vị: vị trí; vị) = 亻 người + 立 đứng
+  - Cụm từ: 各位同学 (các bạn học sinh), 各位朋友 (các bạn), 各位观众 (quý khán giả)
+  - Từ liên quan: 各种 gè zhǒng (các loại), 各自 gè zì (mỗi người), 位置 wèi zhì (vị trí)
+  - 💬 各位想喝果汁还是水？ _(gè wèi xiǎng hē guǒ zhī hái shì shuǐ？)_ → Mọi người muốn uống nước ép hay nước lọc ạ? `Tatoeba #11706396, dịch: AI`
+  - 💬 “全世界的各位，你们好！” _(“ quán shì jiè de gè wèi， nǐ men hǎo！”)_ → “Xin chào mọi người trên khắp thế giới!” `Tatoeba #8936336, dịch: AI`
+  - ⚠️ Câu ví dụ dùng từ vượt cấp quá 1 bậc
+- ✈️ **架** jià [giá] _(qv, v, g)_ — HSK3  `zh-架`
+  - Nghĩa: lượng từ cho máy bay, máy móc; giá, khung · EN: to support; frame; rack
+  - Ghi chú: Làm lượng từ cho máy bay (一架飞机), máy ảnh, đàn piano. Còn là danh từ: 书架 (giá sách).
+  - Bộ thủ: 架 (giá: giá; khung) = 加 thêm (chỉ âm) + 木 gỗ
+  - Cụm từ: 一架飞机 (một chiếc máy bay), 一架钢琴 (một cây đàn piano), 书架 (giá sách)
+  - Từ liên quan: 书架 shū jià (giá sách), 吵架 chǎo jià (cãi nhau), 打架 dǎ jià (đánh nhau)
+  - 💬 那架飞机五点起飞。 _(nà jià fēi jī wǔ diǎn qǐ fēi。)_ → Chiếc máy bay đó cất cánh lúc năm giờ. `Tatoeba #405224, dịch: AI`
+  - 💬 这架照相机我不喜欢。 _(zhè jià zhào xiàng jī wǒ bù xǐ huan。)_ → Mình không thích chiếc máy ảnh này. `Tatoeba #545870, dịch: AI`
+- 🪢 **解开** jiě kāi [giải khai] _(v)_ — HSK3  `zh-解开`
+  - Nghĩa: cởi ra, tháo ra; giải (câu đố, bí ẩn) · EN: to untie; to undo; to solve (a mystery)
+  - Ghi chú: 解 là gỡ, 开 là kết quả mở ra. Dùng cho dây, nút thắt và cả bí ẩn, câu đố.
+  - Bộ thủ: 解 (giải: cởi, giải) = 角 sừng + 刀 dao + 牛 bò; 开 (khai: mở) = 开 hai tay mở then cửa
+  - Cụm từ: 解开绳子 (cởi dây), 解开扣子 (cởi cúc), 解开谜团 (giải bí ẩn)
+  - Từ liên quan: 解决 jiě jué (giải quyết), 了解 liǎo jiě (hiểu rõ), 打开 dǎ kāi (mở ra)
+  - 💬 你解开谜团了吗？ _(nǐ jiě kāi mí tuán le ma？)_ → Bạn giải được câu đố chưa? `Tatoeba #817295, dịch: AI`
+  - 💬 这个结我解不开。 _(zhè ge jié wǒ jiě bù kāi。)_ → Cái nút này mình không gỡ ra được. `AI tạo`
+  - ⚠️ Câu ví dụ dùng từ vượt cấp quá 1 bậc; Câu ví dụ không chứa từ khóa
+- 🚂 **带动** dài dòng [đới động] _(v, vn)_ — HSK3  `zh-带动`
+  - Nghĩa: thúc đẩy; lôi kéo (cùng phát triển) · EN: to spur; to provide impetus; to drive
+  - Ghi chú: Dùng khi một người hay một yếu tố kéo theo cái khác cùng tiến: 带动经济, 带动大家. Hơi trang trọng.
+  - Bộ thủ: 带 (đới: mang; dẫn; dây đai) = 带 hình thắt lưng có vật đeo; 动 (động: động; chuyển động) = 云 mây (phần âm) + 力 sức lực
+  - Cụm từ: 带动经济 (thúc đẩy kinh tế), 带动大家 (lôi kéo mọi người), 带动消费 (kích thích tiêu dùng)
+  - Từ liên quan: 带来 dài lái (mang lại), 活动 huó dòng (hoạt động), 运动 yùn dòng (vận động; thể thao)
+  - 💬 旅游带动了这个小城的经济。 _(lǚ yóu dài dòng le zhè ge xiǎo chéng de jīng jì。)_ → Du lịch đã thúc đẩy kinh tế của thị trấn nhỏ này. `AI tạo`
+  - 💬 他很爱运动，也带动了我们。 _(tā hěn ài yùn dòng， yě dài dòng le wǒ men。)_ → Anh ấy rất mê thể thao, và cũng lôi kéo cả bọn mình theo. `AI tạo`
+- 🏗️ **建立** jiàn lì [kiến lập] _(v, vn)_ — HSK3 (HSK 2.0: 5)  `zh-建立`
+  - Nghĩa: thành lập; thiết lập; xây dựng (quan hệ) · EN: to establish; to set up; to found
+  - Ghi chú: Thường dùng với đối tượng trừu tượng: 关系, 信任, 制度, 公司. Không dùng cho xây nhà (dùng 盖/建).
+  - Bộ thủ: 建 (kiến: xây dựng) = 廴 bước đi dài + 聿 cây bút; 立 (lập: đứng; dựng) = 立 người đứng trên mặt đất
+  - Cụm từ: 建立关系 (thiết lập quan hệ), 建立信任 (xây dựng lòng tin), 建立公司 (thành lập công ty)
+  - Từ liên quan: 建设 jiàn shè (xây dựng), 建议 jiàn yì (đề nghị), 成立 chéng lì (thành lập)
+  - 💬 萨米建立了自己的队伍。 _(sà mǐ jiàn lì le zì jǐ de duì wu。)_ → Sami đã thành lập đội của riêng mình. `Tatoeba #13881333, dịch: AI`
+  - 💬 人们在那里建立了教堂和学校。 _(rén men zài nà lǐ jiàn lì le jiào táng hé xué xiào。)_ → Người ta đã xây dựng nhà thờ và trường học ở đó. `Tatoeba #14023306, dịch: AI`
+  - ⚠️ Câu ví dụ dùng từ vượt cấp quá 1 bậc
+- 🏯 **古代** gǔ dài [cổ đại] _(t)_ — HSK3 (HSK 2.0: 5)  `zh-古代`
+  - Nghĩa: thời cổ đại, xưa · EN: ancient times
+  - Ghi chú: Chỉ thời xa xưa (trước cận đại). Đối lập với 现代. Có thể làm định ngữ: 古代人, 古代文化.
+  - Bộ thủ: 古 (cổ: cổ, xưa) = 十 mười + 口 miệng (truyền miệng nhiều đời); 代 (đại: thời đại; thay) = 亻 người + 弋 cọc (phần âm)
+  - Cụm từ: 古代人 (người xưa), 古代历史 (lịch sử cổ đại), 中国古代 (Trung Quốc cổ đại)
+  - Từ liên quan: 古典 gǔ diǎn (cổ điển), 现代 xiàn dài (hiện đại), 时代 shí dài (thời đại)
+  - 💬 古代人没有手机。 _(gǔ dài rén méi yǒu shǒu jī。)_ → Người xưa làm gì có điện thoại. `AI tạo`
+  - 💬 我喜欢看古代故事。 _(wǒ xǐ huan kàn gǔ dài gù shì。)_ → Mình thích đọc truyện cổ đại. `AI tạo`
 
 ## ZH HSK4 (20/977)
 
--  **台阶** tái jiē  _(n)_ — HSK4 (HSK 2.0: 5)  `zh-台阶`
-  - Nghĩa: bậc thềm; bậc thang; bước · EN: steps; flight of steps; step (over obstacle)
-  - 💬 他俩的爱情，已经上升了一个台阶。 _(tā liǎ de ài qíng， yǐ jīng shàng shēng le yí gè tái jiē。)_ → _(EN: Their love has gone to the next level.)_ `Tatoeba #420810`
--  **祝福** zhù fú  _(v, vn)_ — HSK4 (HSK 2.0: 5)  `zh-祝福`
-  - Nghĩa: lời chúc; phù hộ · EN: blessings; to wish sb well
-  - 💬 我们所有人都祝福你。 _(wǒ men suǒ yǒu rén dōu zhù fú nǐ。)_ → _(EN: Best wishes from all of us.)_ `Tatoeba #2819988`
-  - 💬 谢谢你的祝福。 _(xiè xiè nǐ de zhù fú。)_ → _(EN: Thanks for your well-wishes.)_ `Tatoeba #7787475`
--  **透** tòu  _(a, v)_ — HSK4  `zh-透`
-  - Nghĩa: thâm nhập; thấm qua; nói bí mật; rò rỉ · EN: (bound form) to penetrate; to seep through; to tell secretly; to leak; thoroughly; through and through
-  - 💬 他让人讨厌透顶。 _(tā ràng rén tǎo yàn tòu dǐng。)_ → _(EN: He is below contempt.)_ `Tatoeba #1565713`
-  - 💬 我看那糟透了。 _(wǒ kàn nà zāo tòu le。)_ → _(EN: I think that's awful.)_ `Tatoeba #5576797`
--  **帅** shuài  _(nr, g)_ — HSK4 (HSK 2.0: 4)  `zh-帅`
-  - Nghĩa: tổng tư lệnh; dẫn dắt; chỉ huy; đẹp trai · EN: (bound form) commander-in-chief; (bound form) to lead; to command; handsome; graceful; dashing; elegant
-  - 💬 你男朋友真帅！ _(nǐ nán péng yǒu zhēn shuài！)_ → Bạn trai của bạn đẹp trai quá! `Tatoeba #3537648`
-  - 💬 他很聪明，而且他很帅。 _(tā hěn cōng ming， ér qiě tā hěn shuài。)_ → _(EN: He's very smart, and he's handsome too.)_ `Tatoeba #346771`
--  **投资** tóu zī  _(vn, v, n)_ — HSK4 (HSK 2.0: 5)  `zh-投资`
-  - Nghĩa: đầu tư · EN: investment; to invest
-  - 💬 她能很准确地评估投资。 _(tā néng hěn zhǔn què dì píng gū tóu zī。)_ → _(EN: She can assess investments very accurately.)_ `Tatoeba #802914`
-  - 💬 谁来为风险投资提供资金？ _(shuí lái wèi fēng xiǎn tóu zī tí gōng zī jīn？)_ → _(EN: Who will provide capital for the venture?)_ `Tatoeba #332673`
--  **网址** wǎng zhǐ  _(n)_ — HSK4  `zh-网址`
-  - Nghĩa: trang web; địa chỉ web; URL · EN: website; web address; URL
--  **塑料** sù liào  _(n)_ — HSK4  `zh-塑料`
-  - Nghĩa: nhựa · EN: plastics
-  - 💬 这把椅子是塑料做的。 _(zhè bǎ yǐ zi shì sù liào zuò de。)_ → _(EN: This chair is made of plastic.)_ `Tatoeba #2915491`
-  - 💬 这把塑料椅子很便宜。 _(zhè bǎ sù liào yǐ zi hěn pián yi。)_ → _(EN: This plastic chair is very cheap.)_ `Tatoeba #2915788`
--  **巧克力** qiǎo kè lì  _(n)_ — HSK4 (HSK 2.0: 4)  `zh-巧克力`
-  - Nghĩa: sô-cô-la · EN: chocolate (loanword)
-  - 💬 我的巧克力盒在哪里？ _(wǒ de qiǎo kè lì hé zài nǎ lǐ？)_ → _(EN: Where's my box of chocolates?)_ `Tatoeba #1192442`
-  - 💬 你喜欢吃什么巧克力？ _(nǐ xǐ huan chī shén me qiǎo kè lì？)_ → _(EN: What chocolate do you like to eat?)_ `Tatoeba #1201918`
--  **似乎** sì hū  _(d)_ — HSK4 (HSK 2.0: 5)  `zh-似乎`
-  - Nghĩa: dường như; hình như · EN: it seems; seemingly; as if
-  - 💬 其中一些似乎太难了。 _(qí zhōng yì xiē sì hū tài nán le。)_ → _(EN: Some of them seem to be too difficult.)_ `Tatoeba #1423331`
-  - 💬 杰夫似乎知道她是谁。 _(jié fū sì hū zhī dào tā shì shuí。)_ → _(EN: It seems that Jeff knows who she is.)_ `Tatoeba #3087006`
--  **神话** shén huà  _(n)_ — HSK4 (HSK 2.0: 5)  `zh-神话`
-  - Nghĩa: truyền thuyết; câu chuyện cổ tích; thần thoại · EN: legend; fairy tale; myth
-  - 💬 保罗的成功是一个神话。 _(bǎo luó de chéng gōng shì yí gè shén huà。)_ → _(EN: Paul's success was a myth.)_ `Tatoeba #380732`
-  - 💬 在希腊神话中，阿瑞斯是战争之神。 _(zài xī là shén huà zhōng， ā ruì sī shì zhàn zhēng zhī shén。)_ → _(EN: In Greek mythology, Ares was the god of war.)_ `Tatoeba #10871961`
--  **身份** shēn fèn  _(n)_ — HSK4 (HSK 2.0: 5)  `zh-身份`
-  - Nghĩa: nhân dạng; khía cạnh của nhân dạng; vai trò; địa vị · EN: identity; aspect of one's identity (i.e. sth that one is – mayor, father, permanent resident etc); role
-  - 💬 保镖要求看她的身份证。 _(bǎo biāo yāo qiú kàn tā de shēn fèn zhèng。)_ → _(EN: The bouncer asked to see her I.D.)_ `Tatoeba #6559052`
-  - 💬 身份证你带来吗？ _(shēn fèn zhèng nǐ dài lái ma？)_ → _(EN: Have you brought your ID card with you?)_ `Tatoeba #420564`
--  **叔叔** shū shu  _(n)_ — HSK4 (HSK 2.0: 3)  `zh-叔叔`
-  - Nghĩa: em trai của bố; chú; cách đọc tại Đài Loan · EN: father's younger brother; uncle; Taiwan pr. [shú shu]
-  - 💬 他不是我父亲，他是我叔叔。 _(tā bú shì wǒ fù qīn， tā shì wǒ shū shu。)_ → Ông ấy không phải ba tôi, ông ta là chú của tôi. `Tatoeba #4915624`
-  - 💬 我叔叔住在学校附近。 _(wǒ shū shu zhù zài xué xiào fù jìn。)_ → _(EN: My uncle lives near the school.)_ `Tatoeba #332488`
--  **塑料袋** sù liào dài  _(n)_ — HSK4 (HSK 2.0: 4)  `zh-塑料袋`
-  - Nghĩa: túi nhựa · EN: plastic bag
-  - 💬 不，谢谢。我不需要塑料袋。 _(bù， xiè xiè。 wǒ bù xū yào sù liào dài。)_ → _(EN: No thank you, I don't need a plastic bag.)_ `Tatoeba #1545675`
-  - 💬 不用，谢谢。不需要塑料袋。 _(bú yòng， xiè xiè。 bù xū yào sù liào dài。)_ → _(EN: No thank you, I don't need a plastic bag.)_ `Tatoeba #1635908`
--  **期间** qī jiān  _(f)_ — HSK4 (HSK 2.0: 5)  `zh-期间`
-  - Nghĩa: khoảng thời gian; thời gian; giai đoạn; thời kỳ · EN: period of time; time; time period
-  - 💬 现在是看樱桃树的期间。 _(xiàn zài shì kàn yīng táo shù de qī jiān。)_ → _(EN: Right now is the time of year to see the cherry blossoms.)_ `Tatoeba #856605`
-  - 💬 汤姆在会议期间打瞌睡。 _(tāng mǔ zài huì yì qī jiān dǎ kē shuì。)_ → _(EN: Tom dozed off during the meeting.)_ `Tatoeba #9959059`
--  **爱护** ài hù  _(v, vn)_ — HSK4 (HSK 2.0: 5)  `zh-爱护`
-  - Nghĩa: yêu quý; trân trọng; chăm sóc; yêu thương và bảo vệ · EN: to cherish; to treasure; to take care of
-  - 💬 爱护文物, 人人有责。 _(ài hù wén wù,  rén rén yǒu zé。)_ → _(EN: It is everyone's duty to cherish cultural relics.)_ `Tatoeba #6089712`
--  **毕业** bì yè  _(v, vn)_ — HSK4 (HSK 2.0: 4)  `zh-毕业`
-  - Nghĩa: tốt nghiệp; hoàn thành khóa học · EN: graduation; to graduate; to finish school
-  - 💬 他毕业后回到了农村。 _(tā bì yè hòu huí dào le nóng cūn。)_ → _(EN: He went back to the village after he graduated.)_ `Tatoeba #3544971`
-  - 💬 您是从哪个学校毕业的？ _(nín shì cóng nǎ gè xué xiào bì yè de？)_ → _(EN: From what school did you graduate?)_ `Tatoeba #805541`
--  **燃料** rán liào  _(n)_ — HSK4  `zh-燃料`
-  - Nghĩa: nhiên liệu · EN: fuel
-  - 💬 褐煤是一种化石燃料。 _(hè méi shì yì zhǒng huà shí rán liào。)_ → _(EN: Lignite is a fossil fuel.)_ `Tatoeba #2028045`
-  - 💬 燃料短缺。 _(rán liào duǎn quē。)_ → _(EN: There was a shortage of fuel.)_ `Tatoeba #801472`
--  **冰箱** bīng xiāng  _(n)_ — HSK4 (HSK 2.0: 3)  `zh-冰箱`
-  - Nghĩa: tủ lạnh; thùng đá · EN: icebox; freezer cabinet; refrigerator
-  - 💬 冰箱里什么都没剩下。 _(bīng xiāng lǐ shén me dōu méi shèng xià。)_ → _(EN: There was nothing left in the refrigerator.)_ `Tatoeba #8635477`
-  - 💬 冰箱里什么也没有了。 _(bīng xiāng lǐ shén me yě méi yǒu le。)_ → _(EN: There's nothing left in the fridge.)_ `Tatoeba #12686326`
--  **独立** dú lì  _(a, v, ad, an, vn)_ — HSK4 (HSK 2.0: 5)  `zh-独立`
-  - Nghĩa: độc lập; sự độc lập; đứng một mình · EN: independent; independence; to stand alone
-  - 💬 我们的人民渴望独立。 _(wǒ men de rén mín kě wàng dú lì。)_ → _(EN: Our people thirst for independence.)_ `Tatoeba #1397115`
-  - 💬 他是个独立思考者。 _(tā shì gè dú lì sī kǎo zhě。)_ → _(EN: He is an independent thinker.)_ `Tatoeba #4757723`
--  **潮湿** cháo shī  _(a, an)_ — HSK4 (HSK 2.0: 6)  `zh-潮湿`
-  - Nghĩa: ẩm ướt · EN: damp; moist
-  - 💬 夏天总是闷热而又潮湿。 _(xià tiān zǒng shì mēn rè ér yòu cháo shī。)_ → _(EN: Summer is always hot and humid.)_ `Tatoeba #10024462`
-  - 💬 这里的夏天很潮湿，另外，冬天很干燥。 _(zhè lǐ de xià tiān hěn cháo shī， lìng wài， dōng tiān hěn gān zào。)_ → _(EN: It gets very humid here in the summer. In the winter, on the other hand, it gets very dry.)_ `Tatoeba #334378`
+- 🎓 **研究生** yán jiū shēng [nghiên cứu sinh] _(n)_ — HSK4 (HSK 2.0: 4)  `zh-研究生`
+  - Nghĩa: học viên cao học; nghiên cứu sinh · EN: graduate student; postgraduate student; research student
+  - Ghi chú: Chỉ người học thạc sĩ hoặc tiến sĩ. "考研究生" (thi cao học) nói tắt là 考研.
+  - Bộ thủ: 研 (nghiên: nghiên cứu; mài) = 石 đá + 开 mở (âm); 究 (cứu: tìm hiểu đến cùng) = 穴 hang + 九 chín (âm); 生 (sinh: sinh; học sinh) = 生 cây mọc lên, sinh ra
+  - Cụm từ: 考研究生 (thi cao học), 读研究生 (học cao học), 研究生院 (trường sau đại học)
+  - Từ liên quan: 研究 yán jiū (nghiên cứu), 大学生 dà xué shēng (sinh viên), 学生 xué shēng (học sinh)
+  - 💬 大学毕业以后我也想考研究生。 _(dà xué bì yè yǐ hòu wǒ yě xiǎng kǎo yán jiū shēng。)_ → Tốt nghiệp đại học xong mình cũng muốn thi cao học. `Tatoeba #4273635, dịch: AI`
+  - 💬 我姐姐是研究生。 _(wǒ jiě jie shì yán jiū shēng。)_ → Chị mình đang học cao học. `AI tạo`
+- ➕ **既** jì [kí] _(c, d)_ — HSK4  `zh-既`
+  - Nghĩa: đã; vừa… vừa… (既……又……) · EN: already; since; both... (and...)
+  - Ghi chú: Hay dùng trong cấu trúc 既……又/也……, nghĩa 'vừa… vừa…', nối hai tính chất. Mang sắc thái hơi văn viết.
+  - Bộ thủ: 既 (kí: đã) = 旡 nghẹn, ăn xong + 皀 thức ăn
+  - Cụm từ: 既……又…… (vừa… vừa…), 既……也…… (vừa… cũng…), 既便宜又好 (vừa rẻ vừa tốt)
+  - Từ liên quan: 既然 jì rán (đã… thì), 既往 jì wǎng (quá khứ)
+  - 💬 这种布既便宜又结实。 _(zhè zhǒng bù jì pián yi yòu jiē shi。)_ → Loại vải này vừa rẻ vừa bền. `Tatoeba #3538027, dịch: AI`
+  - 💬 我既不抽烟也不喝酒。 _(wǒ jì bù chōu yān yě bù hē jiǔ。)_ → Mình không hút thuốc mà cũng không uống rượu. `Tatoeba #4765407, dịch: AI`
+- 📋 **复制** fù zhì [phục chế] _(v, vn)_ — HSK4 (HSK 2.0: 5)  `zh-复制`
+  - Nghĩa: sao chép; nhân bản · EN: to duplicate; to make a copy of; to copy
+  - Ghi chú: Dùng nhiều với máy tính: 复制粘贴 (copy-paste). Cũng dùng cho sao chép đồ vật, mô hình.
+  - Bộ thủ: 复 (phục: lặp lại) = 夂 bước đi + 日 ngày; 制 (chế: chế tạo) = 刂 dao + 未 cây cối
+  - Cụm từ: 复制粘贴 (sao chép và dán), 复制文件 (sao chép tệp), 复制链接 (sao chép liên kết)
+  - Từ liên quan: 复习 fù xí (ôn tập), 复印 fù yìn (photocopy), 制造 zhì zào (chế tạo)
+  - 💬 复制/粘贴是很有用的。 _(fù zhì / nián tiē shì hěn yǒu yòng de。)_ → Sao chép/dán rất hữu ích. `Tatoeba #619799, dịch: AI`
+  - 💬 你把这个链接复制一下发给我。 _(nǐ bǎ zhè ge liàn jiē fù zhì yí xià fā gěi wǒ。)_ → Bạn copy đường link này gửi cho mình nhé. `AI tạo`
+- 🪑 **摆** bǎi [bãi] _(v)_ — HSK4 (HSK 2.0: 5)  `zh-摆`
+  - Nghĩa: bày, đặt; lắc, đung đưa · EN: to arrange; to exhibit; to move to and fro
+  - Ghi chú: Dùng khi bày đồ lên chỗ nào đó: 摆在桌子上. Cũng có nghĩa 'bày ra trước mắt': 摆在面前.
+  - Bộ thủ: 摆 (bãi: bày; lắc) = 扌 tay + 罢 phần âm đọc
+  - Cụm từ: 摆在桌子上 (bày trên bàn), 摆桌子 (dọn bàn), 摆摊 (bày sạp bán hàng)
+  - Từ liên quan: 摆放 bǎi fàng (bày đặt), 摆脱 bǎi tuō (thoát khỏi), 摆摊 bǎi tān (bày sạp)
+  - 💬 那件家具不适合摆在客厅。 _(nà jiàn jiā jù bú shì hé bǎi zài kè tīng。)_ → Món đồ nội thất đó không hợp để ở phòng khách. `Tatoeba #5085554, dịch: AI`
+  - 💬 大好的前途摆在他面前。 _(dà hǎo de qián tú bǎi zài tā miàn qián。)_ → Một tương lai tươi sáng đang mở ra trước mắt anh ấy. `Tatoeba #333125, dịch: AI`
+- 👩 **大姐** dà jiě [đại tỷ] _(n)_ — HSK4  `zh-大姐`
+  - Nghĩa: chị cả; chị (gọi người phụ nữ lớn tuổi hơn một chút) · EN: big sister; elder sister; older sister (also polite term of address for a girl or woman slightly older than the speaker)
+  - Ghi chú: Vừa chỉ chị cả trong nhà, vừa là cách gọi lịch sự với phụ nữ lớn hơn mình. Thân mật, gần gũi.
+  - Bộ thủ: 大 (đại: to, lớn) = 大 người dang tay; 姐 (tỷ: chị) = 女 phụ nữ + 且 phần âm
+  - Cụm từ: 大姐，您好 (chào chị ạ), 我大姐 (chị cả của mình), 邻居大姐 (chị hàng xóm)
+  - Từ liên quan: 姐姐 jiě jie (chị gái), 大哥 dà gē (anh cả), 小姐 xiǎo jiě (cô, tiểu thư)
+  - 💬 Nancy很像我的大姐。 _(Nancy hěn xiàng wǒ de dà jiě。)_ → Nancy trông rất giống chị cả của mình. `Tatoeba #353523, dịch: AI`
+  - 💬 大姐，这个多少钱？ _(dà jiě， zhè ge duō shǎo qián？)_ → Chị ơi, cái này bao nhiêu tiền vậy? `AI tạo`
+  - ⚠️ Có ký tự lạ
+- ⛓️ **摆脱** bǎi tuō [bãi thoát] _(v)_ — HSK4 (HSK 2.0: 6)  `zh-摆脱`
+  - Nghĩa: thoát khỏi; rũ bỏ · EN: to break away from; to cast off (old ideas etc); to get rid of
+  - Ghi chú: Thoát khỏi thứ bất lợi như thói quen xấu, khó khăn, sự ràng buộc: 摆脱困境. Tân ngữ thường là điều tiêu cực.
+  - Bộ thủ: 摆 (bãi: bày; lắc) = 扌 tay + 罢 bãi (phần âm); 脱 (thoát: cởi; thoát) = 月 thịt, cơ thể + 兑 đoái (phần âm)
+  - Cụm từ: 摆脱困境 (thoát khỏi khó khăn), 摆脱坏习惯 (bỏ thói quen xấu), 摆脱控制 (thoát khỏi sự kiểm soát)
+  - Từ liên quan: 摆 bǎi (bày; lắc), 脱掉 tuō diào (cởi bỏ), 解脱 jiě tuō (giải thoát)
+  - 💬 你该摆脱你的坏习惯。 _(nǐ gāi bǎi tuō nǐ de huài xí guàn。)_ → Bạn nên bỏ thói quen xấu đi. `Tatoeba #469260, dịch: AI`
+  - 💬 我要摆脱这一切。 _(wǒ yào bǎi tuō zhè yí qiè。)_ → Mình muốn thoát khỏi tất cả những chuyện này. `Tatoeba #5555907, dịch: AI`
+- 🥣 **淡** dàn [đạm] _(a, g)_ — HSK4 (HSK 2.0: 5)  `zh-淡`
+  - Nghĩa: nhạt (vị, màu); loãng; thờ ơ · EN: insipid; diluted; weak
+  - Ghi chú: Dùng cho vị (汤很淡), màu (淡蓝色) và thái độ lạnh nhạt. Đối lập: 咸 (mặn), 浓 (đậm).
+  - Bộ thủ: 淡 (đạm: nhạt) = 氵 nước + 炎 lửa bốc, thành phần chỉ âm
+  - Cụm từ: 味道淡 (vị nhạt), 淡蓝色 (màu xanh nhạt), 淡淡一笑 (cười nhạt)
+  - Từ liên quan: 淡季 dàn jì (mùa ế khách), 冷淡 lěng dàn (lạnh nhạt), 淡水 dàn shuǐ (nước ngọt)
+  - 💬 这太淡了。 _(zhè tài dàn le。)_ → Cái này nhạt quá. `Tatoeba #9419109, dịch: AI`
+  - 💬 她淡淡一笑。 _(tā dàn dàn yí xiào。)_ → Cô ấy cười nhạt một cái. `Tatoeba #13890362, dịch: AI`
+- 🕊️ **安** ān [an] _(v, g, nr, b, r)_ — HSK4  `zh-安`
+  - Nghĩa: yên ổn; bình an; lắp đặt · EN: (bound form) calm; peaceful; to calm; to set at ease; safe; secure; in good health
+  - Ghi chú: Thường nằm trong từ ghép: 安全, 平安, 安静, 安排. Cũng có thể là động từ 'lắp': 安空调.
+  - Bộ thủ: 安 (an: yên) = 宀 mái nhà + 女 phụ nữ
+  - Cụm từ: 平安 (bình an), 安心 (yên tâm), 晚安 (chúc ngủ ngon)
+  - Từ liên quan: 安全 ān quán (an toàn), 安静 ān jìng (yên tĩnh), 安排 ān pái (sắp xếp)
+  - 💬 他的行为让我坐立不安。 _(tā de xíng wéi ràng wǒ zuò lì bù ān。)_ → Hành vi của anh ta khiến mình ngồi đứng không yên. `Tatoeba #817268, dịch: AI`
+  - 💬 我刚到，让我安顿一下。 _(wǒ gāng dào， ràng wǒ ān dùn yí xià。)_ → Mình vừa đến, để mình ổn định chỗ ở một chút. `Tatoeba #9804908, dịch: AI`
+- 🏡 **老家** lǎo jiā [lão gia] _(n)_ — HSK4  `zh-老家`
+  - Nghĩa: quê nhà; quê gốc · EN: native place; place of origin; home state or region
+  - Ghi chú: Chỉ quê của mình hoặc gia đình, nơi ông bà cha mẹ sinh ra: 回老家 (về quê). Rất thông dụng, thân mật.
+  - Bộ thủ: 老 (lão: già; cũ) = 耂 người già + 匕 thay đổi; 家 (gia: nhà) = 宀 mái nhà + 豕 con heo
+  - Cụm từ: 回老家 (về quê), 老家在哪儿 (quê ở đâu), 老家的亲戚 (họ hàng ở quê)
+  - Từ liên quan: 老人 lǎo rén (người già), 回家 huí jiā (về nhà), 家乡 jiā xiāng (quê hương)
+  - 💬 他住得离老家很远。 _(tā zhù dé lí lǎo jiā hěn yuǎn。)_ → Anh ấy sống cách quê nhà rất xa. `Tatoeba #10048849, dịch: AI`
+  - 💬 过年我要回老家。 _(guò nián wǒ yào huí lǎo jiā。)_ → Tết mình sẽ về quê. `AI tạo`
+- 🍈 **瓜** guā [qua] _(n)_ — HSK4  `zh-瓜`
+  - Nghĩa: dưa; bầu; bí · EN: melon; gourd; squash
+  - Ghi chú: Tên chung cho các loại dưa, bí, bầu: 西瓜, 黄瓜, 冬瓜. Ít dùng đơn lẻ trong khẩu ngữ.
+  - Bộ thủ: 瓜 (qua: dưa) = 瓜 hình quả dưa treo trên giàn
+  - Cụm từ: 吃瓜 (ăn dưa; (nghĩa bóng) hóng chuyện), 种瓜 (trồng dưa), 切瓜 (cắt dưa)
+  - Từ liên quan: 西瓜 xī guā (dưa hấu), 黄瓜 huáng guā (dưa chuột), 哈密瓜 hā mì guā (dưa Hami)
+  - 💬 我爱吃哈密瓜。 _(wǒ ài chī hā mì guā。)_ → Mình thích ăn dưa Hami. `Tatoeba #2196046, dịch: AI`
+  - 💬 把瓜切成六等分。 _(bǎ guā qiè chéng liù děng fēn。)_ → Cắt quả dưa thành sáu phần bằng nhau nhé. `Tatoeba #389419, dịch: AI`
+- 💭 **含义** hán yì [hàm nghĩa] _(n)_ — HSK4 (HSK 2.0: 6)  `zh-含义`
+  - Nghĩa: ý nghĩa; hàm ý · EN: meaning (implicit in a phrase); implied meaning; hidden meaning
+  - Ghi chú: Chỉ nghĩa của từ, câu hoặc ý ẩn bên trong: 词的含义, 深刻的含义. Gần với 意思 nhưng trang trọng hơn.
+  - Bộ thủ: 含 (hàm: ngậm, chứa) = 今 bây giờ, phần âm + 口 miệng; 义 (nghĩa: nghĩa, ý nghĩa) = 丶 dấu chấm + 乂 cắt, xén
+  - Cụm từ: 词的含义 (nghĩa của từ), 深刻的含义 (hàm ý sâu sắc), 字面含义 (nghĩa đen)
+  - Từ liên quan: 意义 yì yì (ý nghĩa), 包含 bāo hán (bao hàm), 义务 yì wù (nghĩa vụ)
+  - 💬 这个词有两种含义。 _(zhè ge cí yǒu liǎng zhǒng hán yì。)_ → Từ này có hai nghĩa. `Tatoeba #11243372, dịch: AI`
+  - 💬 我抓不到句子的确切含义。 _(wǒ zhuā bú dào jù zi dí què qiè hán yì。)_ → Mình không nắm được chính xác ý nghĩa của câu này. `Tatoeba #343799, dịch: AI`
+  - ⚠️ Câu ví dụ dùng từ vượt cấp quá 1 bậc
+- 🛒 **购物** gòu wù [cấu vật] _(v, vn)_ — HSK4 (HSK 2.0: 4)  `zh-购物`
+  - Nghĩa: mua sắm · EN: shopping
+  - Ghi chú: Là động từ ly hợp: 去购物, 购个物. Khẩu ngữ hay nói 逛街 (đi dạo phố) hoặc 买东西.
+  - Bộ thủ: 购 (cấu: mua) = 贝 tiền, vỏ sò + 勾 móc (phần chỉ âm); 物 (vật: đồ vật) = 牜 trâu bò + 勿 vật (phần chỉ âm)
+  - Cụm từ: 去购物 (đi mua sắm), 网上购物 (mua sắm online), 购物中心 (trung tâm thương mại), 购物车 (giỏ hàng)
+  - Từ liên quan: 购买 gòu mǎi (mua), 购物袋 gòu wù dài (túi mua sắm), 物品 wù pǐn (đồ vật)
+  - 💬 我明天要去购物。 _(wǒ míng tiān yào qù gòu wù。)_ → Ngày mai mình sẽ đi mua sắm. `Tatoeba #343266, dịch: AI`
+  - 💬 我妈妈去购物了。 _(wǒ mā ma qù gòu wù le。)_ → Mẹ mình đi mua sắm rồi. `Tatoeba #13853016, dịch: AI`
+- 🤷 **不在乎** bù zài hu [bất tại hồ] _(v)_ — HSK4  `zh-不在乎`
+  - Nghĩa: không để ý; không bận tâm · EN: not to care
+  - Ghi chú: Dùng để nói không quan tâm/không bận lòng: 我不在乎. Nhẹ hơn 不关心; hay đi với 钱, 别人怎么说.
+  - Bộ thủ: 不 (bất: không) = 不 phủ định; 在 (tại: ở) = 土 đất + 才 phần phát âm; 乎 (hồ: trợ từ) = 乎 hơi thở, ngữ khí
+  - Cụm từ: 我不在乎 (mình không bận tâm), 不在乎钱 (không quan tâm tiền), 满不在乎 (tỉnh bơ)
+  - Từ liên quan: 在乎 zài hū (để ý), 不在 bú zài (không có mặt), 不管 bù guǎn (bất kể)
+  - 💬 我不在乎是否下雪。 _(wǒ bú zài hu shì fǒu xià xuě。)_ → Mình không quan tâm trời có tuyết hay không. `Tatoeba #846054, dịch: AI`
+  - 💬 我不在乎花多少钱。 _(wǒ bú zài hu huā duō shǎo qián。)_ → Mình không để ý tốn bao nhiêu tiền. `Tatoeba #2301991, dịch: AI`
+- 💡 **灯光** dēng guāng [đăng quang] _(n)_ — HSK4  `zh-灯光`
+  - Nghĩa: ánh đèn; ánh sáng đèn; (sân khấu) hệ thống chiếu sáng · EN: (stage) lighting; light
+  - Ghi chú: Chỉ ánh sáng phát ra từ đèn, không dùng cho ánh nắng (阳光). Trong sân khấu, 灯光 còn là hệ thống đèn chiếu.
+  - Bộ thủ: 灯 (đăng: đèn) = 火 lửa + 丁 thành phần chỉ âm; 光 (quang: ánh sáng) = 儿 người + ⺌ tia sáng
+  - Cụm từ: 舞台灯光 (ánh đèn sân khấu), 灯光昏暗 (ánh đèn mờ tối), 灯光明亮 (ánh đèn sáng rõ)
+  - Từ liên quan: 灯 dēng (cái đèn), 阳光 yáng guāng (ánh nắng), 光线 guāng xiàn (tia sáng, ánh sáng)
+  - 💬 灯光太暗了，我没法阅读。 _(dēng guāng tài àn le， wǒ méi fǎ yuè dú。)_ → Đèn tối quá, mình không đọc sách được. `Tatoeba #4948530, dịch: AI`
+  - 💬 我看见远处有灯光。 _(wǒ kàn jiàn yuǎn chù yǒu dēng guāng。)_ → Mình thấy có ánh đèn ở phía xa. `Tatoeba #346462, dịch: AI`
+- 🚧 **隔开** gé kāi [cách khai] _()_ — HSK4  `zh-隔开`
+  - Nghĩa: ngăn cách; tách ra · EN: to separate
+  - Ghi chú: Dùng khi có vật ở giữa chia hai thứ ra. Cấu trúc: 用/把…隔开.
+  - Bộ thủ: 隔 (cách: ngăn cách) = 阝 gò đồi + 鬲 cái vạc (phần âm); 开 (khai: mở; tách ra) = 一 then cài + 廾 hai tay
+  - Cụm từ: 用墙隔开 (dùng tường ngăn ra), 被隔开 (bị ngăn cách), 隔开两个房间 (ngăn hai căn phòng)
+  - Từ liên quan: 隔壁 gé bì (nhà bên cạnh), 间隔 jiàn gé (khoảng cách), 分开 fēn kāi (tách ra)
+  - 💬 我们用屏风把房间隔开吧。 _(wǒ men yòng píng fēng bǎ fáng jiàn gé kāi ba。)_ → Mình dùng bình phong ngăn căn phòng ra nhé. `AI tạo`
+  - 💬 一条河把两个村子隔开了。 _(yì tiáo hé bǎ liǎng gè cūn zǐ gé kāi le。)_ → Một con sông ngăn cách hai ngôi làng. `AI tạo`
+- 🤲 **爱护** ài hù [ái hộ] _(v, vn)_ — HSK4 (HSK 2.0: 5)  `zh-爱护`
+  - Nghĩa: yêu quý và giữ gìn; chăm sóc bảo vệ · EN: to cherish; to treasure; to take care of
+  - Ghi chú: Dùng với người nhỏ hơn, đồ vật công cộng, môi trường: 爱护公物, 爱护孩子. Nhấn mạnh việc gìn giữ, không làm hỏng.
+  - Bộ thủ: 爱 (ái: yêu) = 爫 bàn tay + 冖 che phủ + 友 bạn; 护 (hộ: bảo vệ) = 扌 tay + 户 cửa, nhà
+  - Cụm từ: 爱护公物 (giữ gìn của công), 爱护环境 (bảo vệ môi trường), 爱护眼睛 (giữ gìn đôi mắt)
+  - Từ liên quan: 爱情 ài qíng (tình yêu), 保护 bǎo hù (bảo vệ), 护士 hù shì (y tá)
+  - 💬 爱护文物, 人人有责。 _(ài hù wén wù,  rén rén yǒu zé。)_ → Giữ gìn di tích văn vật là trách nhiệm của mọi người. `Tatoeba #6089712, dịch: AI`
+  - 💬 我们要爱护身边的小动物。 _(wǒ men yào ài hù shēn biān de xiǎo dòng wù。)_ → Chúng ta nên yêu quý và bảo vệ những con vật nhỏ xung quanh. `AI tạo`
+  - ⚠️ Câu ví dụ dùng từ vượt cấp quá 1 bậc
+- 🛡️ **措施** cuò shī [thố thi] _(n)_ — HSK4 (HSK 2.0: 5)  `zh-措施`
+  - Nghĩa: biện pháp; giải pháp · EN: measure; step
+  - Ghi chú: Danh từ hay đi với 采取 (áp dụng): 采取措施. Thường dùng trong văn cảnh công việc, xã hội.
+  - Bộ thủ: 措 (thố: sắp đặt, xử trí) = 扌 tay + 昔 xưa (phần âm); 施 (thi: thi hành, thực hiện) = 方 phương, cờ + 也 phần âm
+  - Cụm từ: 采取措施 (áp dụng biện pháp), 预防措施 (biện pháp phòng ngừa), 安全措施 (biện pháp an toàn)
+  - Từ liên quan: 实施 shí shī (thực thi), 施工 shī gōng (thi công), 措手不及 cuò shǒu bù jí (trở tay không kịp)
+  - 💬 广泛的安全措施实施了。 _(guǎng fàn de ān quán cuò shī shí shī le。)_ → Các biện pháp an toàn rộng rãi đã được thực hiện. `Tatoeba #829589, dịch: AI`
+  - 💬 我们采取了强有力的预防措施。 _(wǒ men cǎi qǔ le qiáng yǒu lì de yù fáng cuò shī。)_ → Chúng tôi đã áp dụng các biện pháp phòng ngừa mạnh mẽ. `Tatoeba #332769, dịch: AI`
+- 🏗️ **构造** gòu zào [cấu tạo] _(n, v, vn)_ — HSK4  `zh-构造`
+  - Nghĩa: cấu tạo; cấu trúc · EN: structure; composition; tectonic (geology)
+  - Ghi chú: Chỉ cấu tạo bên trong của vật, máy móc, cơ thể: 内部构造. Là danh từ trong đa số trường hợp.
+  - Bộ thủ: 构 (cấu: dựng, kết cấu) = 木 gỗ + 勾 phần chỉ âm; 造 (tạo: làm, chế tạo) = 辶 đi + 告 phần chỉ âm
+  - Cụm từ: 内部构造 (cấu tạo bên trong), 构造简单 (cấu tạo đơn giản), 人体构造 (cấu tạo cơ thể người)
+  - Từ liên quan: 结构 jié gòu (kết cấu), 制造 zhì zào (chế tạo), 创造 chuàng zào (sáng tạo)
+  - 💬 这台机器的构造很简单。 _(zhè tái jī qì de gòu zào hěn jiǎn dān。)_ → Cấu tạo của cái máy này rất đơn giản. `AI tạo`
+  - 💬 你了解人体的构造吗？ _(nǐ liǎo jiě rén tǐ de gòu zào ma？)_ → Bạn có hiểu về cấu tạo cơ thể người không? `AI tạo`
+  - ⚠️ Câu ví dụ dùng từ vượt cấp quá 1 bậc
+- 🚨 **严重** yán zhòng [nghiêm trọng] _(a, ad)_ — HSK4 (HSK 2.0: 4)  `zh-严重`
+  - Nghĩa: nghiêm trọng; nặng · EN: grave; serious; severe
+  - Ghi chú: Dùng cho bệnh, vấn đề, sai lầm: 病情严重, 严重的问题. Vừa là tính từ vừa dùng như phó từ: 严重影响.
+  - Bộ thủ: 严 (nghiêm: nghiêm khắc) = 一 một + 厂 vách; 重 (trọng: nặng) = 千 nghìn + 里 dặm, bên trong
+  - Cụm từ: 严重的问题 (vấn đề nghiêm trọng), 病情严重 (bệnh tình nặng), 严重错误 (sai lầm nghiêm trọng)
+  - Từ liên quan: 严格 yán gé (nghiêm khắc), 重要 zhòng yào (quan trọng), 重量 zhòng liàng (trọng lượng)
+  - 💬 这个问题有多严重？ _(zhè ge wèn tí yǒu duō yán zhòng？)_ → Vấn đề này nghiêm trọng đến mức nào? `Tatoeba #12804047, dịch: AI`
+  - 💬 我患上了严重的感冒。 _(wǒ huàn shàng le yán zhòng de gǎn mào。)_ → Mình bị cảm nặng. `Tatoeba #432962, dịch: AI`
+- 📜 **义务** yì wù [nghĩa vụ] _(n, d)_ — HSK4 (HSK 2.0: 5)  `zh-义务`
+  - Nghĩa: nghĩa vụ; (làm) tình nguyện, không công · EN: duty; obligation; volunteer (work etc)
+  - Ghi chú: Làm danh từ là nghĩa vụ (trái với 权利); làm phó từ nghĩa là tình nguyện, không lấy tiền: 义务劳动.
+  - Bộ thủ: 义 (nghĩa: nghĩa; lẽ phải) = 丶 chấm + 乂 cắt, trừ; 务 (vụ: việc; chuyên tâm) = 夂 bước chân + 力 sức
+  - Cụm từ: 有义务 (có nghĩa vụ), 尽义务 (làm tròn nghĩa vụ), 义务劳动 (lao động tình nguyện)
+  - Từ liên quan: 任务 rèn wu (nhiệm vụ), 意义 yì yì (ý nghĩa), 服务 fú wù (phục vụ)
+  - 💬 我并没有义务帮助你。 _(wǒ bìng méi yǒu yì wù bāng zhù nǐ。)_ → Mình đâu có nghĩa vụ phải giúp bạn. `Tatoeba #9989940, dịch: AI`
+  - 💬 你有义务还债。 _(nǐ yǒu yì wù huán zhài。)_ → Bạn có nghĩa vụ phải trả nợ. `Tatoeba #332812, dịch: AI`
+  - ⚠️ Câu ví dụ dùng từ vượt cấp quá 1 bậc
 
 ## ZH HSK 2.0 bổ sung (20/112)
 
--  **孤单** gū dān  _(a, an)_ — HSK7-9 (HSK 2.0: 4)  `zh-孤单`
-  - Nghĩa: đơn độc; cô đơn; nỗi cô đơn · EN: lone; lonely; loneliness
-  - 💬 汤姆又孤单又不幸。 _(tāng mǔ yòu gū dān yòu bú xìng。)_ → _(EN: Tom is lonely and unhappy.)_ `Tatoeba #8696343`
-  - 💬 我孤单的时候总会想起他。 _(wǒ gū dān de shí hòu zǒng huì xiǎng qǐ tā。)_ → _(EN: I always think of him when I'm alone.)_ `Tatoeba #5574566`
--  **招聘** zhāo pìn  _(v, vn)_ — HSK6 (HSK 2.0: 4)  `zh-招聘`
-  - Nghĩa: mời ứng tuyển vào công việc; tuyển dụng · EN: to invite applications for a job; to recruit
-  - 💬 招聘服务员。 _(zhāo pìn fú wù yuán。)_ → _(EN: Waiter needed.)_ `Tatoeba #1737894`
-  - 💬 计划是在下月底之前招聘5名Java工程师。 _(jì huà shì zài xià yuè dǐ zhī qián zhāo pìn 5 míng Java gōng chéng shī。)_ → _(EN: The plan is to recruit 5 Java engineers before the end of next month.)_ `Tatoeba #2938674`
--  **尝** cháng  _(v)_ — HSK5 (HSK 2.0: 4)  `zh-尝`
-  - Nghĩa: nếm; thử; trải nghiệm; từng · EN: to taste; to try (food); to experience; (literary) ever; once
-  - 💬 为什么不尝尝寿司？ _(wèi shén me bù cháng cháng shòu sī？)_ → _(EN: Why don't you have some sushi?)_ `Tatoeba #427615`
-  - 💬 他们每周尝一次肉。 _(tā men měi zhōu cháng yí cì ròu。)_ → _(EN: They eat meat once a week.)_ `Tatoeba #1946785`
--  **猜** cāi  _(v)_ — HSK5 (HSK 2.0: 4)  `zh-猜`
+- 🏜️ **干燥** gān zào [can táo] _(a, an, ad)_ — HSK7-9 (HSK 2.0: 4)  `zh-干燥`
+  - Nghĩa: khô; hanh khô · EN: to dry (of weather, paint, cement etc); desiccation; dull
+  - Ghi chú: Dùng cho thời tiết, da, không khí: 天气干燥, 皮肤干燥. Ngược lại là 潮湿.
+  - Bộ thủ: 干 (can: khô) = 干 cái sào, khô; 燥 (táo: khô, nóng) = 火 lửa + 喿 chim hót (chỉ âm)
+  - Cụm từ: 天气干燥 (thời tiết hanh khô), 皮肤干燥 (da khô), 空气干燥 (không khí khô)
+  - Từ liên quan: 干净 gān jìng (sạch sẽ), 干杯 gān bēi (cạn ly), 急躁 jí zào (nóng nảy)
+  - 💬 这里的夏天很潮湿，另外，冬天很干燥。 _(zhè lǐ de xià tiān hěn cháo shī， lìng wài， dōng tiān hěn gān zào。)_ → Ở đây mùa hè rất ẩm, còn mùa đông thì rất khô. `Tatoeba #334378, dịch: AI`
+  - 💬 冬天太干燥了，我嘴唇都裂了。 _(dōng tiān tài gān zào le， wǒ zuǐ chún dōu liè le。)_ → Mùa đông hanh khô quá, môi mình nứt nẻ hết. `AI tạo`
+- 🤝 **友谊** yǒu yì [hữu nghị] _(n)_ — HSK5 (HSK 2.0: 4)  `zh-友谊`
+  - Nghĩa: tình bạn; tình hữu nghị · EN: companionship; fellowship; friendship
+  - Ghi chú: Danh từ khá trang trọng, chỉ tình bạn nói chung; nói về một người bạn thì dùng 朋友. Hay đi với 深厚, 珍惜.
+  - Bộ thủ: 友 (hữu: bạn) = 又 bàn tay + ナ tay trái (hai tay giúp nhau); 谊 (nghị: tình nghĩa) = 讠 lời nói + 宜 thích hợp
+  - Cụm từ: 深厚的友谊 (tình bạn sâu đậm), 珍惜友谊 (trân trọng tình bạn), 建立友谊 (xây dựng tình bạn)
+  - Từ liên quan: 朋友 péng yǒu (bạn bè), 友好 yǒu hǎo (thân thiện), 友情 yǒu qíng (tình bạn)
+  - 💬 真正的友谊比金钱更有价值。 _(zhēn zhèng de yǒu yì bǐ jīn qián gèng yǒu jià zhí。)_ → Tình bạn chân thật quý hơn tiền bạc. `Tatoeba #482695, dịch: AI`
+  - 💬 我们的友谊受到了考验。 _(wǒ men de yǒu yì shòu dào le kǎo yàn。)_ → Tình bạn của chúng mình đã bị thử thách. `Tatoeba #8558455, dịch: AI`
+- 🚶 **趟** tàng [thảng] _(qv, v)_ — HSK6 (HSK 2.0: 4)  `zh-趟`
+  - Nghĩa: chuyến; lượt (lượng từ) · EN: classifier for times, round trips or rows; a time; a trip
+  - Ghi chú: Lượng từ cho số lần đi lại: 去一趟, 跑一趟. Khác với 次 ở chỗ nhấn mạnh việc đi và về.
+  - Bộ thủ: 趟 (thảng: chuyến đi) = 走 đi + 尚 thượng (phần gợi âm)
+  - Cụm từ: 去一趟 (đi một chuyến), 跑一趟 (chạy qua một chuyến), 这趟火车 (chuyến tàu này)
+  - Từ liên quan: 一趟 yí tàng (một chuyến), 白跑一趟 bái pǎo yí tàng (đi uổng công), 走 zǒu (đi)
+  - 💬 请来我办公室一趟。 _(qǐng lái wǒ bàn gōng shì yí tàng。)_ → Bạn ghé văn phòng mình một chút nhé. `Tatoeba #9962407, dịch: AI`
+  - 💬 这趟火车开往伦敦。 _(zhè tàng huǒ chē kāi wǎng lún dūn。)_ → Chuyến tàu này đi London. `Tatoeba #1415740, dịch: AI`
+- 😓 **辛苦** xīn kǔ [tân khổ] _(a, v, ad, an)_ — HSK5 (HSK 2.0: 4)  `zh-辛苦`
+  - Nghĩa: vất vả; cực nhọc; làm phiền (lời cảm ơn) · EN: exhausting; hard; tough
+  - Ghi chú: 辛苦了 / 辛苦你了 là câu cảm ơn người vừa làm việc giúp mình, rất hay dùng. Cũng là tính từ: 工作很辛苦.
+  - Bộ thủ: 辛 (tân: cay; cực khổ) = 辛 cay, đắng cay; 苦 (khổ: đắng; khổ) = 艹 cỏ + 古 phần âm đọc
+  - Cụm từ: 辛苦了 (vất vả rồi), 工作辛苦 (công việc vất vả), 太辛苦 (quá cực)
+  - Từ liên quan: 辛苦钱 xīn kǔ qián (tiền mồ hôi nước mắt), 痛苦 tòng kǔ (đau khổ), 苦 kǔ (đắng; khổ)
+  - 💬 真不好意思，辛苦你了！ _(zhēn bù hǎo yì si， xīn kǔ nǐ le！)_ → Ngại quá, làm phiền bạn rồi! `Tatoeba #475216, dịch: AI`
+  - 💬 他们工作的很辛苦。 _(tā men gōng zuò de hěn xīn kǔ。)_ → Họ làm việc rất vất vả. `Tatoeba #4845074, dịch: AI`
+- 🥤 **饮料** yǐn liào [ẩm liệu] _(n)_ — HSK5 (HSK 2.0: 4)  `zh-饮料`
+  - Nghĩa: đồ uống; nước giải khát · EN: drink; beverage
+  - Ghi chú: Chỉ chung các loại nước uống đóng chai, nước ngọt, nước trái cây. Hỏi: 你要喝什么饮料?
+  - Bộ thủ: 饮 (ẩm: uống) = 饣 thức ăn + 欠 há miệng, ngáp; 料 (liệu: nguyên liệu) = 米 gạo + 斗 cái đấu, đong
+  - Cụm từ: 喝饮料 (uống nước giải khát), 冷饮料 (đồ uống lạnh), 一瓶饮料 (một chai nước)
+  - Từ liên quan: 饮食 yǐn shí (ăn uống), 材料 cái liào (nguyên liệu), 冷饮 lěng yǐn (đồ uống lạnh)
+  - 💬 你最喜欢的饮料是什么？ _(nǐ zuì xǐ huan de yǐn liào shì shén me？)_ → Bạn thích đồ uống nào nhất? `Tatoeba #2186246, dịch: AI`
+  - 💬 我不喜欢喝太甜的饮料。 _(wǒ bù xǐ huan hē tài tián de yǐn liào。)_ → Mình không thích uống nước quá ngọt. `Tatoeba #10367140, dịch: AI`
+- 😢 **流泪** liú lèi [lưu lệ] _(v)_ — HSK7-9 (HSK 2.0: 4)  `zh-流泪`
+  - Nghĩa: rơi nước mắt; chảy nước mắt · EN: to shed tears
+  - Ghi chú: Là động từ ly hợp (流 + 泪), có thể nói 流了很多泪. Thường dùng khi xúc động hoặc buồn.
+  - Bộ thủ: 流 (lưu: chảy) = 氵 nước + 㐬 dòng chảy; 泪 (lệ: nước mắt) = 氵 nước + 目 mắt
+  - Cụm từ: 流下眼泪 (rơi nước mắt), 感动得流泪 (cảm động rơi lệ), 忍不住流泪 (không kìm được nước mắt)
+  - Từ liên quan: 流水 liú shuǐ (nước chảy), 眼泪 yǎn lèi (nước mắt), 流行 liú xíng (thịnh hành)
+  - 💬 她流泪看着信。 _(tā liú lèi kàn zhe xìn。)_ → Cô ấy vừa rơi nước mắt vừa đọc thư. `Tatoeba #336910, dịch: AI`
+  - 💬 看这部电影我流泪了。 _(kàn zhè bù diàn yǐng wǒ liú lèi le。)_ → Xem bộ phim này mình đã rơi nước mắt. `AI tạo`
+- 🙏 **尊重** zūn zhòng [tôn trọng] _(v, vn)_ — HSK5 (HSK 2.0: 4)  `zh-尊重`
+  - Nghĩa: tôn trọng; coi trọng · EN: to esteem; to respect; to honor
+  - Ghi chú: Dùng với người, ý kiến, quyết định: 尊重别人. Cũng có thể làm danh từ/tính từ, nhưng phổ biến nhất là động từ.
+  - Bộ thủ: 尊 (tôn: tôn kính) = 酋 chum rượu + 寸 tay; 重 (trọng: nặng, coi trọng) = 千 nghìn + 里 dặm
+  - Cụm từ: 尊重别人 (tôn trọng người khác), 互相尊重 (tôn trọng lẫn nhau), 尊重意见 (tôn trọng ý kiến)
+  - Từ liên quan: 重要 zhòng yào (quan trọng), 尊敬 zūn jìng (kính trọng), 重视 zhòng shì (coi trọng)
+  - 💬 我们必须学会互相尊重。 _(wǒ men bì xū xué huì hù xiāng zūn zhòng。)_ → Chúng ta phải học cách tôn trọng lẫn nhau. `Tatoeba #9409456, dịch: AI`
+  - 💬 汤姆不尊重玛丽的观点。 _(tāng mǔ bù zūn zhòng mǎ lì de guān diǎn。)_ → Tom không tôn trọng quan điểm của Mary. `Tatoeba #8490496, dịch: AI`
+- 🧸 **软** ruǎn [nhuyễn] _(a, ad)_ — HSK5 (HSK 2.0: 4)  `zh-软`
+  - Nghĩa: mềm; dẻo · EN: soft; flexible; variant of 软
+  - Ghi chú: Trái nghĩa với 硬. Dùng cho đồ vật (面包很软), cũng có thể nghĩa bóng như 心软 (mềm lòng).
+  - Bộ thủ: 软 (nhuyễn: mềm) = 车 xe + 欠 thiếu, phần âm đọc
+  - Cụm từ: 很软 (rất mềm), 心软 (mềm lòng), 软软的 (mềm mềm)
+  - Từ liên quan: 软件 ruǎn jiàn (phần mềm), 软饮料 ruǎn yǐn liào (nước ngọt), 柔软 róu ruǎn (mềm mại)
+  - 💬 这很软。 _(zhè hěn ruǎn。)_ → Cái này mềm lắm. `Tatoeba #7772143, dịch: AI`
+  - 💬 这个沙发坐起来很软。 _(zhè ge shā fā zuò qǐ lái hěn ruǎn。)_ → Ghế sofa này ngồi êm lắm. `AI tạo`
+- 🏨 **宾馆** bīn guǎn [tân quán] _(n)_ — HSK5 (HSK 2.0: 3)  `zh-宾馆`
+  - Nghĩa: khách sạn; nhà khách · EN: guesthouse; lodge; hotel
+  - Ghi chú: Chỉ khách sạn, thường quy mô vừa; 酒店 nghe sang hơn, 旅馆 bình dân hơn.
+  - Bộ thủ: 宾 (tân: khách) = 宀 mái nhà + 贝 tiền, quà; 馆 (quán: quán, nhà) = 饣 ăn + 官 quan (phần chỉ âm)
+  - Cụm từ: 住宾馆 (ở khách sạn), 订宾馆 (đặt khách sạn), 宾馆房间 (phòng khách sạn)
+  - Từ liên quan: 酒店 jiǔ diàn (khách sạn), 旅馆 lǚ guǎn (nhà trọ), 图书馆 tú shū guǎn (thư viện)
+  - 💬 那是一家宾馆。 _(nà shì yì jiā bīn guǎn。)_ → Đó là một khách sạn. `Tatoeba #1944777, dịch: AI`
+  - 💬 汤姆在这宾馆待了三周。 _(tāng mǔ zài zhè bīn guǎn dài le sān zhōu。)_ → Tom đã ở khách sạn này ba tuần. `Tatoeba #5780563, dịch: AI`
+- 🍰 **蛋糕** dàn gāo [đản cao] _(n)_ — HSK5 (HSK 2.0: 3)  `zh-蛋糕`
+  - Nghĩa: bánh ngọt; bánh kem · EN: cake
+  - Ghi chú: Lượng từ thường dùng: 块 (miếng), 个 (cái). 生日蛋糕 là bánh sinh nhật.
+  - Bộ thủ: 蛋 (đản: trứng) = 疋 chân, phần âm đọc + 虫 sâu bọ, côn trùng; 糕 (cao: bánh) = 米 gạo + 羔 phần âm đọc
+  - Cụm từ: 生日蛋糕 (bánh sinh nhật), 一块蛋糕 (một miếng bánh), 做蛋糕 (làm bánh)
+  - Từ liên quan: 鸡蛋 jī dàn (trứng gà), 生日蛋糕 shēng rì dàn gāo (bánh sinh nhật), 年糕 nián gāo (bánh gạo Tết)
+  - 💬 我可以吃那个蛋糕吗？ _(wǒ kě yǐ chī nà ge dàn gāo ma？)_ → Mình ăn cái bánh đó được không? `Tatoeba #472300, dịch: AI`
+  - 💬 她为我做了一个蛋糕。 _(tā wèi wǒ zuò le yí gè dàn gāo。)_ → Cô ấy làm cho mình một cái bánh. `Tatoeba #2394583, dịch: AI`
+- 🛂 **签证** qiān zhèng [thiêm chứng] _(n)_ — HSK5 (HSK 2.0: 4)  `zh-签证`
+  - Nghĩa: thị thực; visa · EN: visa; to issue a visa
+  - Ghi chú: Hay dùng: 办签证 (làm visa), 申请签证, 签证过期. Là danh từ, đôi khi là động từ "cấp visa".
+  - Bộ thủ: 签 (thiêm: ký tên; thẻ) = 竹 tre + 佥 thiêm (phần chỉ âm); 证 (chứng: giấy chứng nhận) = 讠 lời nói + 正 chính, đúng
+  - Cụm từ: 办签证 (làm visa), 申请签证 (xin visa), 签证过期 (visa hết hạn), 旅游签证 (visa du lịch)
+  - Từ liên quan: 护照 hù zhào (hộ chiếu), 证件 zhèng jiàn (giấy tờ), 签名 qiān míng (ký tên)
+  - 💬 我申请了签证。 _(wǒ shēn qǐng le qiān zhèng。)_ → Mình đã nộp đơn xin visa rồi. `Tatoeba #512510, dịch: AI`
+  - 💬 只有得了签证才可以来中国。 _(zhǐ yǒu dé le qiān zhèng cái kě yǐ lái zhōng guó。)_ → Phải có visa mới được vào Trung Quốc. `Tatoeba #1477291, dịch: AI`
+- 😔 **抱歉** bào qiàn [bão khiểm] _(a, an, ad)_ — HSK6 (HSK 2.0: 4)  `zh-抱歉`
+  - Nghĩa: xin lỗi; cảm thấy có lỗi · EN: to be sorry; to feel apologetic; sorry!
+  - Ghi chú: Lịch sự hơn 对不起 một chút, hay dùng khi làm phiền hoặc từ chối: 很抱歉, 抱歉啊.
+  - Bộ thủ: 抱 (bão: ôm) = 扌 tay + 包 bao (phần gợi âm); 歉 (khiểm: áy náy) = 兼 kiêm (phần gợi âm) + 欠 thiếu, nợ
+  - Cụm từ: 很抱歉 (rất xin lỗi), 深感抱歉 (vô cùng xin lỗi), 抱歉打扰 (xin lỗi đã làm phiền)
+  - Từ liên quan: 道歉 dào qiàn (xin lỗi), 歉意 qiàn yì (lời xin lỗi), 抱怨 bào yuàn (than phiền)
+  - 💬 抱歉，你能再说一遍吗？ _(bào qiàn， nǐ néng zài shuō yí biàn ma？)_ → Xin lỗi, bạn nói lại một lần nữa được không? `Tatoeba #5617208, dịch: AI`
+  - 💬 很抱歉让你久等了。 _(hěn bào qiàn ràng nǐ jiǔ děng le。)_ → Xin lỗi đã để bạn đợi lâu. `Tatoeba #380893, dịch: AI`
+- 🤩 **羡慕** xiàn mù [tiện mộ] _(v, vn)_ — HSK7-9 (HSK 2.0: 4)  `zh-羡慕`
+  - Nghĩa: ngưỡng mộ; ghen tị (kiểu thèm muốn) · EN: to envy; to admire
+  - Ghi chú: Nghĩa nhẹ nhàng hơn 嫉妒: chỉ thèm muốn, không ác ý. Câu hay dùng: 好羡慕你!
+  - Bộ thủ: 羡 (tiện: thèm muốn) = 羊 con dê + 次 nước dãi (chỉ thèm); 慕 (mộ: ngưỡng mộ) = 艹 cỏ + 日 mặt trời + 小 tâm (忄biến thể)
+  - Cụm từ: 羡慕你 (ngưỡng mộ bạn), 令人羡慕 (đáng ngưỡng mộ), 好羡慕 (thèm quá)
+  - Từ liên quan: 爱慕 ài mù (yêu mến), 嫉妒 jí dù (ghen tị), 羡慕不已 xiàn mù bù yǐ (vô cùng ngưỡng mộ)
+  - 💬 我很羡慕你现在的生活。 _(wǒ hěn xiàn mù nǐ xiàn zài de shēng huó。)_ → Mình thật ngưỡng mộ cuộc sống hiện tại của bạn. `Tatoeba #1298065, dịch: AI`
+  - 💬 好羡慕啊。 _(hǎo xiàn mù a。)_ → Ghen tị quá đi! `Tatoeba #4147364, dịch: AI`
+- 📠 **传真** chuán zhēn [truyền chân] _(n, v)_ — HSK5 (HSK 2.0: 4)  `zh-传真`
+  - Nghĩa: fax; gửi fax · EN: fax; facsimile
+  - Ghi chú: Dùng cả danh từ lẫn động từ: 发传真 (gửi fax). Hiện nay ít dùng hơn email nhưng vẫn gặp trong công ty.
+  - Bộ thủ: 传 (truyền: truyền, chuyển) = 亻 người + 专 chuyên (phần chỉ âm); 真 (chân: thật) = 十 mười + 具 dụng cụ, đầy đủ
+  - Cụm từ: 发传真 (gửi fax), 收传真 (nhận fax), 传真机 (máy fax)
+  - Từ liên quan: 传说 chuán shuō (truyền thuyết), 传递 chuán dì (chuyển giao), 真正 zhēn zhèng (thật sự)
+  - 💬 请把它传真给我。 _(qǐng bǎ tā chuán zhēn gěi wǒ。)_ → Làm ơn fax nó cho mình nhé. `Tatoeba #8800725, dịch: AI`
+  - 💬 您能把地图传真给我吗？ _(nín néng bǎ dì tú chuán zhēn gěi wǒ ma？)_ → Bạn có thể fax bản đồ cho tôi được không? `Tatoeba #346811, dịch: AI`
+- 🤥 **骗** piàn [phiến] _(v, vn)_ — HSK5 (HSK 2.0: 4)  `zh-骗`
+  - Nghĩa: lừa, lừa gạt · EN: to cheat; to swindle; to deceive
+  - Ghi chú: Thường dùng: 骗人 (lừa người), 被骗 (bị lừa). Nói đùa: 你骗我! = bạn lừa mình!
+  - Bộ thủ: 骗 (phiến: lừa) = 马 ngựa + 扁 dẹt (phần âm)
+  - Cụm từ: 骗人 (lừa người), 被骗了 (bị lừa rồi), 骗钱 (lừa tiền)
+  - Từ liên quan: 骗子 piàn zi (kẻ lừa đảo), 欺骗 qī piàn (lừa dối), 受骗 shòu piàn (bị lừa)
+  - 💬 她又被人骗了。 _(tā yòu bèi rén piàn le。)_ → Cô ấy lại bị người ta lừa nữa rồi. `Tatoeba #382435, dịch: AI`
+  - 💬 你别想骗我！ _(nǐ bié xiǎng piàn wǒ！)_ → Đừng hòng lừa mình! `Tatoeba #1862249, dịch: AI`
+- 🍳 **厨房** chú fáng [trù phòng] _(n)_ — HSK5 (HSK 2.0: 3)  `zh-厨房`
+  - Nghĩa: nhà bếp; phòng bếp · EN: kitchen
+  - Ghi chú: Chỉ nơi nấu ăn trong nhà. Đi với giới từ 在: 在厨房. Nhà hàng có "bếp" cũng dùng từ này.
+  - Bộ thủ: 厨 (trù: bếp) = 厂 mái nhà, vách + 豆 đồ đựng + 寸 tay; 房 (phòng: phòng, nhà) = 户 cửa + 方 phần âm đọc
+  - Cụm từ: 在厨房 (ở trong bếp), 厨房用品 (đồ dùng nhà bếp), 打扫厨房 (dọn bếp)
+  - Từ liên quan: 厨师 chú shī (đầu bếp), 房间 fáng jiān (căn phòng), 房子 fáng zi (ngôi nhà)
+  - 💬 我妹妹正在厨房做饭。 _(wǒ mèi mei zhèng zài chú fáng zuò fàn。)_ → Em gái mình đang nấu cơm trong bếp. `Tatoeba #401032, dịch: AI`
+  - 💬 汤姆在厨房里工作吗？ _(tāng mǔ zài chú fáng lǐ gōng zuò ma？)_ → Tom làm việc trong bếp à? `Tatoeba #9965013, dịch: AI`
+- 🤔 **猜** cāi [sai] _(v)_ — HSK5 (HSK 2.0: 4)  `zh-猜`
   - Nghĩa: đoán · EN: to guess
-  - 💬 你能猜到我有什么吗？ _(nǐ néng cāi dào wǒ yǒu shén me ma？)_ → _(EN: Can you guess what I have here?)_ `Tatoeba #333142`
-  - 💬 你能猜到我的年龄吗？ _(nǐ néng cāi dào wǒ de nián líng ma？)_ → _(EN: Can you guess how old I am?)_ `Tatoeba #333677`
--  **可惜** kě xī  _(v, a)_ — HSK5 (HSK 2.0: 4)  `zh-可惜`
-  - Nghĩa: thật đáng tiếc; tiếc quá; không may · EN: it is a pity; what a pity; unfortunately
-  - 💬 可惜这是真的。 _(kě xī zhè shì zhēn de。)_ → Tiếc rằng cái đó là sự thật. `Tatoeba #38`
-  - 💬 可惜我没看到这个。 _(kě xī wǒ méi kàn dào zhè ge。)_ → _(EN: What a pity that I did not see it.)_ `Tatoeba #4264571`
--  **干燥** gān zào  _(a, an, ad)_ — HSK7-9 (HSK 2.0: 4)  `zh-干燥`
-  - Nghĩa: khô; khô cằn; tẻ nhạt; khô khan · EN: to dry (of weather, paint, cement etc); desiccation; dull
-  - 💬 这是片干燥地区，几乎是一片荒漠。 _(zhè shì piàn gān zào dì qū， jī hū shì yí piàn huāng mò。)_ → _(EN: It is an arid region, almost a desert.)_ `Tatoeba #10011733`
-  - 💬 这里的夏天很潮湿，另外，冬天很干燥。 _(zhè lǐ de xià tiān hěn cháo shī， lìng wài， dōng tiān hěn gān zào。)_ → _(EN: It gets very humid here in the summer. In the winter, on the other hand, it gets very dry.)_ `Tatoeba #334378`
--  **浪漫** làng màn  _(a, an)_ — HSK5 (HSK 2.0: 4)  `zh-浪漫`
-  - Nghĩa: lãng mạn · EN: romantic
-  - 💬 汤姆非常的浪漫。 _(tāng mǔ fēi cháng de làng màn。)_ → _(EN: Tom is extremely romantic.)_ `Tatoeba #4147268`
-  - 💬 玛丽总是说汤姆不够浪漫。 _(mǎ lì zǒng shì shuō tāng mǔ bú gòu làng màn。)_ → _(EN: Mary is always saying that Tom isn't romantic enough.)_ `Tatoeba #2332832`
--  **后悔** hòu huǐ  _(v, vn, a)_ — HSK5 (HSK 2.0: 4)  `zh-后悔`
-  - Nghĩa: hối hận; cảm thấy ăn năn · EN: to regret; to feel remorse
-  - 💬 我从来不后悔帮过他。 _(wǒ cóng lái bù hòu huǐ bāng guò tā。)_ → _(EN: I never regretted having helped him.)_ `Tatoeba #4760032`
-  - 💬 马可后悔做了错事。 _(mǎ kě hòu huǐ zuò le cuò shì。)_ → _(EN: Marc regrets his mistake.)_ `Tatoeba #1944798`
--  **鼓励** gǔ lì  _(v, vn)_ — HSK5 (HSK 2.0: 4)  `zh-鼓励`
-  - Nghĩa: khuyến khích · EN: to encourage
-  - 💬 爸爸一直都在鼓励他。 _(bà ba yì zhí dōu zài gǔ lì tā。)_ → _(EN: Dad's always encouraging him.)_ `Tatoeba #382447`
-  - 💬 我正在鼓励我的哥哥。 _(wǒ zhèng zài gǔ lì wǒ de gē ge。)_ → _(EN: I am encouraging my brother.)_ `Tatoeba #10099062`
--  **放弃** fàng qì  _(v)_ — HSK5 (HSK 2.0: 4)  `zh-放弃`
-  - Nghĩa: từ bỏ; bỏ rơi; từ chối; đầu hàng · EN: to renounce; to abandon; to give up
-  - 💬 他放弃了所有希望。 _(tā fàng qì le suǒ yǒu xī wàng。)_ → Anh ta từ bỏ mọi hy vọng `Tatoeba #427597`
-  - 💬 可能你应该放弃。 _(kě néng nǐ yīng gāi fàng qì。)_ → Có lẽ bạn nên bỏ cuộc. `Tatoeba #5617245`
--  **汗** hàn  _(n)_ — HSK5 (HSK 2.0: 4)  `zh-汗`
-  - Nghĩa: mồ hôi; chảy mồ hôi; cạn lời · EN: perspiration; sweat; to be speechless (out of helplessness, embarrassment etc) (Internet slang used as an interjection)
-  - 💬 擦掉你额头上的汗。 _(cā diào nǐ é tóu shàng de hàn。)_ → _(EN: Wipe the sweat from your brow.)_ `Tatoeba #2474903`
-  - 💬 喀布尔是阿富汗的首都。 _(kā bù ěr shì ā fù hàn de shǒu dū。)_ → _(EN: Kabul is the capital of Afghanistan.)_ `Tatoeba #8936653`
--  **朵** duǒ  _(q, g)_ — HSK5 (HSK 2.0: 4)  `zh-朵`
-  - Nghĩa: bông hoa; dái tai; nghĩa bóng: vật ở hai bên · EN: flower; earlobe; fig. item on both sides
-  - 💬 我看见书桌上有朵花。 _(wǒ kàn jiàn shū zhuō shàng yǒu duǒ huā。)_ → _(EN: I see a flower on the desk.)_ `Tatoeba #333005`
-  - 💬 我买了两朵漂亮的花。 _(wǒ mǎi le liǎng duǒ piào liang de huā。)_ → _(EN: I buy two pretty flowers.)_ `Tatoeba #3378125`
--  **可怜** kě lián  _(v, a, vn)_ — HSK5 (HSK 2.0: 4)  `zh-可怜`
-  - Nghĩa: đáng thương; tội nghiệp; thương hại · EN: pitiful; pathetic; to have pity on
-  - 💬 她照顾可怜的小鸟。 _(tā zhào gù kě lián de xiǎo niǎo。)_ → _(EN: She took care of the poor little bird.)_ `Tatoeba #5613613`
-  - 💬 你为什么这么可怜？ _(nǐ wèi shén me zhè me kě lián？)_ → _(EN: Why are you so unfortunate?)_ `Tatoeba #9958376`
--  **肯定** kěn dìng  _(d, v, vn, a)_ — HSK5 (HSK 2.0: 4)  `zh-肯定`
-  - Nghĩa: chắc chắn; tích cực; nhất định; công nhận · EN: to be certain; to be positive; assuredly
-  - 💬 我们之间肯定有误会。 _(wǒ men zhī jiān kěn dìng yǒu wù huì。)_ → _(EN: There must be some misunderstanding between us.)_ `Tatoeba #1328039`
-  - 💬 玛丽承认说她不肯定。 _(mǎ lì chéng rèn shuō tā bù kěn dìng。)_ → _(EN: Mary admits that she wasn't sure.)_ `Tatoeba #9423271`
--  **害羞** hài xiū  _(a)_ — HSK7-9 (HSK 2.0: 4)  `zh-害羞`
-  - Nghĩa: nhút nhát; ngại ngùng; xấu hổ · EN: shy; embarrassed; bashful
-  - 💬 一般而言，日本人很害羞。 _(yì bān ér yán， rì běn rén hěn hài xiū。)_ → _(EN: Generally, Japanese people are shy.)_ `Tatoeba #834350`
-  - 💬 你很害羞。 _(nǐ hěn hài xiū。)_ → Bạn rất nhút nhát. `Tatoeba #5658826`
--  **出差** chū chāi  _(v, vn)_ — HSK5 (HSK 2.0: 4)  `zh-出差`
-  - Nghĩa: đi công tác hoặc chuyến đi kinh doanh · EN: to go on an official or business trip
-  - 💬 你经常去国外出差吗？ _(nǐ jīng cháng qù guó wài chū chāi ma？)_ → _(EN: Do you often travel abroad on business?)_ `Tatoeba #609949`
-  - 💬 他因公出差到名古屋。 _(tā yīn gōng chū chāi dào míng gǔ wū。)_ → _(EN: He's gone to Nagoya on business.)_ `Tatoeba #4953629`
--  **流泪** liú lèi  _(v)_ — HSK7-9 (HSK 2.0: 4)  `zh-流泪`
-  - Nghĩa: rơi nước mắt · EN: to shed tears
-  - 💬 她流泪看着信。 _(tā liú lèi kàn zhe xìn。)_ → _(EN: She wept reading the letter.)_ `Tatoeba #336910`
--  **博士** bó shì  _(n)_ — HSK5 (HSK 2.0: 4)  `zh-博士`
-  - Nghĩa: tiến sĩ · EN: doctor; court academician (in feudal China); Ph.D.
-  - 💬 我正在在波士顿读博士。 _(wǒ zhèng zài zài bō shì dùn dú bó shì。)_ → _(EN: I'm in Boston going for my Ph.D. right now.)_ `Tatoeba #440104`
-  - 💬 预定在一点半与博士见面。 _(yù dìng zài yì diǎn bàn yǔ bó shì jiàn miàn。)_ → _(EN: I planned to meet the professor at 1:30.)_ `Tatoeba #6484890`
--  **即使** jí shǐ  _(c)_ — HSK5 (HSK 2.0: 4)  `zh-即使`
-  - Nghĩa: dù cho; mặc dù · EN: even if; even though
-  - 💬 即使是弯树也能遮阴。 _(jí shǐ shì wān shù yě néng zhē yīn。)_ → _(EN: Even crooked tree gives shade.)_ `Tatoeba #4757598`
-  - 💬 即使我穿得很多仍然是很冷。 _(jí shǐ wǒ chuān dé hěn duō réng rán shì hěn lěng。)_ → _(EN: Even though I'm wearing a lot of clothing, it is still cold.)_ `Tatoeba #1066571`
--  **咳嗽** ké sou  _(v)_ — HSK7-9 (HSK 2.0: 4)  `zh-咳嗽`
-  - Nghĩa: ho · EN: to cough
-  - 💬 咳嗽什么帮好起来？ _(ké sou shén me bāng hǎo qǐ lái？)_ → _(EN: What helps cure a cough?)_ `Tatoeba #6744679`
-  - 💬 我咳嗽，还有点发烧。 _(wǒ ké sou， hái yǒu diǎn fā shāo。)_ → _(EN: I have a cough and a little fever.)_ `Tatoeba #389812`
+  - Ghi chú: Hay dùng 猜猜 hoặc 你猜 để chơi đoán. 猜到/猜出来 = đoán được.
+  - Bộ thủ: 猜 (sai: đoán, nghi) = 犭 thú, chó + 青 xanh (phần âm)
+  - Cụm từ: 猜猜看 (đoán thử xem), 猜对了 (đoán đúng rồi), 猜不到 (không đoán được)
+  - Từ liên quan: 猜测 cāi cè (phỏng đoán), 猜谜 cāi mí (đoán đố), 猜疑 cāi yí (nghi ngờ)
+  - 💬 猜猜我遇到什么事了！ _(cāi cāi wǒ yù dào shén me shì le！)_ → Đoán xem mình gặp chuyện gì nào! `Tatoeba #9496095, dịch: AI`
+  - 💬 我猜明天会是好天气。 _(wǒ cāi míng tiān huì shì hǎo tiān qì。)_ → Mình đoán mai trời sẽ đẹp. `Tatoeba #844554, dịch: AI`
+- 😄 **幽默** yōu mò [u mặc] _(a, an)_ — HSK5 (HSK 2.0: 4)  `zh-幽默`
+  - Nghĩa: hài hước; óc hài hước · EN: (loanword) humor; humorous
+  - Ghi chú: Từ mượn của "humor". Hay nói 有幽默感, 很幽默; khen người nói chuyện duyên dáng.
+  - Bộ thủ: 幽 (u: u tối, sâu kín) = 山 núi + 幺 nhỏ, mờ; 默 (mặc: lặng lẽ) = 黑 đen + 犬 con chó
+  - Cụm từ: 很幽默 (rất hài hước), 幽默感 (khiếu hài hước), 幽默的人 (người hài hước)
+  - Từ liên quan: 幽默感 yōu mò gǎn (khiếu hài hước), 沉默 chén mò (im lặng), 默默 mò mò (lặng lẽ)
+  - 💬 我喜欢有幽默感的人。 _(wǒ xǐ huan yǒu yōu mò gǎn de rén。)_ → Mình thích người có khiếu hài hước. `Tatoeba #1240252, dịch: AI`
+  - 💬 他有很好的幽默感。 _(tā yǒu hěn hǎo de yōu mò gǎn。)_ → Anh ấy rất có khiếu hài hước. `Tatoeba #883411, dịch: AI`
+- 🫳 **丢** diū [đâu] _(v)_ — HSK5 (HSK 2.0: 4)  `zh-丢`
+  - Nghĩa: mất, đánh mất; vứt, ném · EN: to lose; to put aside; to throw
+  - Ghi chú: Nói đời thường: 丢了 = bị mất, 弄丢 = làm mất. Cũng có nghĩa vứt, ném: 丢垃圾.
+  - Bộ thủ: 丢 (đâu: mất, vứt) = 丿 nét phẩy + 去 đi
+  - Cụm từ: 丢了手机 (mất điện thoại), 弄丢 (làm mất), 走丢 (đi lạc)
+  - Từ liên quan: 丢人 diū rén (mất mặt), 丢失 diū shī (thất lạc), 丢脸 diū liǎn (mất mặt)
+  - 💬 我昨天丢了我的手表。 _(wǒ zuó tiān diū le wǒ de shǒu biǎo。)_ → Hôm qua mình làm mất đồng hồ. `Tatoeba #512443, dịch: AI`
+  - 💬 上周我在这里走丢过。 _(shàng zhōu wǒ zài zhè lǐ zǒu diū guò。)_ → Tuần trước mình bị lạc ở đây. `Tatoeba #8501527, dịch: AI`
+- 😤 **脾气** pí qi [tì khí] _(n)_ — HSK5 (HSK 2.0: 4)  `zh-脾气`
+  - Nghĩa: tính khí; tính nết; tính nóng · EN: character; temperament; disposition
+  - Ghi chú: Nói 脾气好/坏 là tính tình tốt/xấu; 发脾气 là nổi giận. Không nhầm với 性格 (tính cách nói chung).
+  - Bộ thủ: 脾 (tì: lá lách) = 月 thịt, cơ quan + 卑 ti (phần chỉ âm); 气 (khí: khí, hơi; giận) = 气 hơi nước bốc lên
+  - Cụm từ: 脾气好 (tính tình hiền), 脾气坏 (tính nóng nảy), 发脾气 (nổi cáu), 好脾气 (tính tốt)
+  - Từ liên quan: 发脾气 fā pí qi (nổi nóng), 生气 shēng qì (tức giận), 脾气好 pí qì hǎo (tính tình tốt)
+  - 💬 她脾气有点坏。 _(tā pí qì yǒu diǎn huài。)_ → Cô ấy tính hơi nóng. `Tatoeba #3031996, dịch: AI`
+  - 💬 别打扰玛丽，她现在脾气不好。 _(bié dǎ rǎo mǎ lì， tā xiàn zài pí qì bù hǎo。)_ → Đừng làm phiền Mary, giờ cô ấy đang khó chịu đấy. `Tatoeba #10484377, dịch: AI`

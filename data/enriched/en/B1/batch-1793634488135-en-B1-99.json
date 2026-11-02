@@ -1,0 +1,1211 @@
+{
+  "model": "claude-sonnet-5-5",
+  "createdAt": "2026-11-02T15:48:08.135Z",
+  "usage": {
+    "input": 2554,
+    "output": 10199,
+    "cacheRead": 2265,
+    "cacheWrite": 0
+  },
+  "items": [
+    {
+      "id": "en-shallow-adj",
+      "meaningVi": "nông; nông cạn (suy nghĩ)",
+      "meaningEn": "not deep; lacking serious thought",
+      "ipa": "/ˈʃæloʊ/",
+      "usageNote": "Dùng cho nước, hồ, đĩa (nông) và cả người/ý nghĩ (nông cạn, hơi chê). Trái nghĩa là deep.",
+      "emoji": "🏖️",
+      "isAbstract": false,
+      "topic": "nature-weather",
+      "collocations": [
+        {
+          "text": "shallow water",
+          "vi": "vùng nước nông"
+        },
+        {
+          "text": "shallow breathing",
+          "vi": "thở nông"
+        },
+        {
+          "text": "a shallow person",
+          "vi": "người nông cạn"
+        }
+      ],
+      "wordFamily": [
+        "shallowness (n)",
+        "shallows (n)"
+      ],
+      "synonyms": [],
+      "antonyms": [
+        "deep"
+      ],
+      "examples": [
+        {
+          "text": "The water is shallow here, so kids can play.",
+          "vi": "Chỗ này nước nông nên bọn trẻ chơi được.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "I don't want a shallow relationship.",
+          "vi": "Mình không muốn một mối quan hệ nông cạn.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-ought-to-modal",
+      "meaningVi": "nên; cần phải; hẳn là",
+      "meaningEn": "should; used to say what is right or expected",
+      "ipa": "/ˈɔːt tuː/",
+      "usageNote": "Nghĩa gần như should nhưng hơi trang trọng hơn. Sau ought luôn có to + động từ nguyên mẫu; phủ định là ought not to.",
+      "emoji": "☝️",
+      "isAbstract": true,
+      "topic": "function-words",
+      "collocations": [
+        {
+          "text": "ought to know",
+          "vi": "lẽ ra phải biết"
+        },
+        {
+          "text": "ought to go",
+          "vi": "nên đi"
+        },
+        {
+          "text": "ought not to",
+          "vi": "không nên"
+        }
+      ],
+      "wordFamily": [],
+      "synonyms": [
+        "should"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Tom and Mary know what they ought to do.",
+          "vi": "Tom và Mary biết mình cần phải làm gì.",
+          "source": "tatoeba",
+          "tatoebaId": 6519039,
+          "viSource": "ai"
+        },
+        {
+          "text": "There ought to be a better bus service.",
+          "vi": "Lẽ ra phải có dịch vụ xe buýt tốt hơn.",
+          "source": "tatoeba",
+          "tatoebaId": 35335,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-critic-n",
+      "meaningVi": "nhà phê bình; người hay chê bai",
+      "meaningEn": "a person who judges or gives opinions on art or things",
+      "ipa": "/ˈkrɪtɪk/",
+      "usageNote": "Có thể là nhà phê bình chuyên nghiệp (film critic) hoặc người hay chỉ trích. Đừng nhầm với critical (adj) và criticize (v).",
+      "emoji": "🧐",
+      "isAbstract": false,
+      "topic": "arts-media",
+      "collocations": [
+        {
+          "text": "film critic",
+          "vi": "nhà phê bình phim"
+        },
+        {
+          "text": "food critic",
+          "vi": "nhà phê bình ẩm thực"
+        },
+        {
+          "text": "harsh critic",
+          "vi": "người chỉ trích gay gắt"
+        }
+      ],
+      "wordFamily": [
+        "criticize (v)",
+        "criticism (n)",
+        "critical (adj)"
+      ],
+      "synonyms": [],
+      "antonyms": [
+        "supporter"
+      ],
+      "examples": [
+        {
+          "text": "The critics loved the new movie.",
+          "vi": "Các nhà phê bình rất thích bộ phim mới.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "My mom is my harshest critic.",
+          "vi": "Mẹ mình là người chê mình gắt nhất.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-faithful-adj",
+      "meaningVi": "chung thủy; trung thành",
+      "meaningEn": "loyal and staying true to a person or promise",
+      "ipa": "/ˈfeɪθfəl/",
+      "usageNote": "Hay dùng cho người yêu, bạn bè, thú cưng. Giới từ đi kèm là faithful to.",
+      "emoji": "🐕",
+      "isAbstract": true,
+      "topic": "emotions",
+      "collocations": [
+        {
+          "text": "faithful to someone",
+          "vi": "chung thủy với ai"
+        },
+        {
+          "text": "a faithful friend",
+          "vi": "người bạn trung thành"
+        },
+        {
+          "text": "faithful dog",
+          "vi": "chú chó trung thành"
+        }
+      ],
+      "wordFamily": [
+        "faith (n)",
+        "faithfully (adv)",
+        "faithfulness (n)"
+      ],
+      "synonyms": [
+        "loyal"
+      ],
+      "antonyms": [
+        "unfaithful",
+        "disloyal"
+      ],
+      "examples": [
+        {
+          "text": "He has always been faithful to his wife.",
+          "vi": "Anh ấy luôn chung thủy với vợ.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "Our dog is very faithful.",
+          "vi": "Chú chó nhà mình rất trung thành.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-rolling-adj",
+      "meaningVi": "nhấp nhô, thoai thoải (đồi); lăn",
+      "meaningEn": "having gentle slopes; moving by turning over and over",
+      "ipa": "/ˈroʊlɪŋ/",
+      "usageNote": "Hay gặp trong rolling hills (đồi thoai thoải). Cũng dùng cho thứ đang lăn hoặc liên tục như rolling news.",
+      "emoji": "⛰️",
+      "isAbstract": false,
+      "topic": "nature-weather",
+      "collocations": [
+        {
+          "text": "rolling hills",
+          "vi": "những ngọn đồi thoai thoải"
+        },
+        {
+          "text": "rolling stone",
+          "vi": "hòn đá lăn"
+        },
+        {
+          "text": "rolling pin",
+          "vi": "cán bột"
+        }
+      ],
+      "wordFamily": [
+        "roll (v)",
+        "roll (n)",
+        "roller (n)"
+      ],
+      "synonyms": [],
+      "antonyms": [
+        "flat"
+      ],
+      "examples": [
+        {
+          "text": "We drove past green rolling hills.",
+          "vi": "Tụi mình lái xe qua những ngọn đồi xanh thoai thoải.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "I need a rolling pin to make this dough.",
+          "vi": "Mình cần cây cán bột để làm bánh này.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-but-prep",
+      "meaningVi": "ngoài ra; trừ",
+      "meaningEn": "except; apart from",
+      "ipa": "/bʌt/",
+      "usageNote": "Khi là giới từ, but = except, thường đi sau no one, nothing, everyone, all. Đừng nhầm với but nghĩa là \"nhưng\".",
+      "emoji": "➖",
+      "isAbstract": true,
+      "topic": "function-words",
+      "collocations": [
+        {
+          "text": "no one but",
+          "vi": "không ai ngoài"
+        },
+        {
+          "text": "nothing but",
+          "vi": "chẳng gì ngoài"
+        },
+        {
+          "text": "everyone but",
+          "vi": "mọi người trừ"
+        }
+      ],
+      "wordFamily": [],
+      "synonyms": [
+        "except"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "There was no one here but me.",
+          "vi": "Ở đây không có ai ngoài mình cả.",
+          "source": "tatoeba",
+          "tatoebaId": 10501927,
+          "viSource": "ai"
+        },
+        {
+          "text": "Everyone but Tom came to the party.",
+          "vi": "Mọi người đều đến dự tiệc trừ Tom.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-delight-n",
+      "meaningVi": "niềm vui sướng; điều thú vị",
+      "meaningEn": "great pleasure or joy",
+      "ipa": "/dɪˈlaɪt/",
+      "usageNote": "Mạnh hơn pleasure, hơi trang trọng. Hay dùng: to my delight, with delight, take delight in.",
+      "emoji": "😄",
+      "isAbstract": true,
+      "topic": "emotions",
+      "collocations": [
+        {
+          "text": "to my delight",
+          "vi": "thật vui là"
+        },
+        {
+          "text": "with delight",
+          "vi": "với niềm vui sướng"
+        },
+        {
+          "text": "squeal with delight",
+          "vi": "reo lên vui sướng"
+        }
+      ],
+      "wordFamily": [
+        "delight (v)",
+        "delighted (adj)",
+        "delightful (adj)"
+      ],
+      "synonyms": [
+        "joy",
+        "pleasure"
+      ],
+      "antonyms": [
+        "sadness"
+      ],
+      "examples": [
+        {
+          "text": "The kids screamed with delight.",
+          "vi": "Bọn trẻ hét lên vì sung sướng.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "To my delight, she said yes!",
+          "vi": "Mình mừng quá, cô ấy đã đồng ý!",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-grant-n",
+      "meaningVi": "khoản tài trợ; học bổng nghiên cứu",
+      "meaningEn": "money given by an organization for a specific purpose",
+      "ipa": "/grænt/",
+      "usageNote": "Là tiền được cấp, thường không phải trả lại (khác loan là khoản vay). Hay đi với research/government grant.",
+      "emoji": "💰",
+      "isAbstract": false,
+      "topic": "shopping-money",
+      "collocations": [
+        {
+          "text": "research grant",
+          "vi": "tài trợ nghiên cứu"
+        },
+        {
+          "text": "apply for a grant",
+          "vi": "xin tài trợ"
+        },
+        {
+          "text": "government grant",
+          "vi": "khoản hỗ trợ của chính phủ"
+        }
+      ],
+      "wordFamily": [
+        "grant (v)",
+        "granted (adj)"
+      ],
+      "synonyms": [
+        "funding",
+        "subsidy"
+      ],
+      "antonyms": [
+        "loan"
+      ],
+      "examples": [
+        {
+          "text": "She got a grant to study abroad.",
+          "vi": "Cô ấy nhận được khoản tài trợ để đi du học.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "We're applying for a grant this month.",
+          "vi": "Tháng này tụi mình sẽ nộp đơn xin tài trợ.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-via-prep",
+      "meaningVi": "qua, thông qua (địa điểm, cách thức)",
+      "meaningEn": "going through a place; by means of",
+      "ipa": "/ˈvaɪə/",
+      "usageNote": "Dùng cho lộ trình (via Dubai) hoặc phương tiện (via email). Hơi trang trọng hơn through/by.",
+      "emoji": "🛫",
+      "isAbstract": true,
+      "topic": "travel-transport",
+      "collocations": [
+        {
+          "text": "via email",
+          "vi": "qua email"
+        },
+        {
+          "text": "fly via Seoul",
+          "vi": "bay quá cảnh qua Seoul"
+        },
+        {
+          "text": "via the website",
+          "vi": "thông qua trang web"
+        }
+      ],
+      "wordFamily": [],
+      "synonyms": [
+        "through",
+        "by way of"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "We flew to Paris via Dubai.",
+          "vi": "Tụi mình bay đến Paris qua Dubai.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "Please send me the file via email.",
+          "vi": "Bạn gửi mình file qua email nhé.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-bacon-n",
+      "meaningVi": "thịt xông khói; thịt ba chỉ muối",
+      "meaningEn": "thin salted pork slices, usually fried",
+      "ipa": "/ˈbeɪkən/",
+      "usageNote": "Danh từ không đếm được; nói a slice/strip of bacon. Thường ăn sáng cùng trứng.",
+      "emoji": "🥓",
+      "isAbstract": false,
+      "topic": "food-drink",
+      "collocations": [
+        {
+          "text": "bacon and eggs",
+          "vi": "thịt xông khói và trứng"
+        },
+        {
+          "text": "crispy bacon",
+          "vi": "bacon giòn"
+        },
+        {
+          "text": "a strip of bacon",
+          "vi": "một lát bacon"
+        }
+      ],
+      "wordFamily": [],
+      "synonyms": [],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I'd like bacon and eggs for breakfast.",
+          "vi": "Sáng nay mình muốn ăn bacon với trứng.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "Can you fry some bacon?",
+          "vi": "Bạn chiên giúp mình ít bacon nhé?",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-dull-adj",
+      "meaningVi": "chán, tẻ nhạt; cùn; xỉn, mờ",
+      "meaningEn": "boring; not sharp; not bright",
+      "ipa": "/dʌl/",
+      "usageNote": "Có nhiều nghĩa: chán (a dull day), cùn (dao), xỉn (màu). Nghĩa \"chán\" nhẹ hơn boring một chút.",
+      "emoji": "😐",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "a dull day",
+          "vi": "một ngày tẻ nhạt"
+        },
+        {
+          "text": "dull knife",
+          "vi": "dao cùn"
+        },
+        {
+          "text": "dull colors",
+          "vi": "màu xỉn"
+        }
+      ],
+      "wordFamily": [
+        "dullness (n)",
+        "dully (adv)",
+        "dull (v)"
+      ],
+      "synonyms": [
+        "boring",
+        "blunt"
+      ],
+      "antonyms": [
+        "sharp",
+        "exciting"
+      ],
+      "examples": [
+        {
+          "text": "This knife is dull.",
+          "vi": "Con dao này bị cùn rồi.",
+          "source": "tatoeba",
+          "tatoebaId": 2627966,
+          "viSource": "ai"
+        },
+        {
+          "text": "Frankly speaking, his speeches are always dull.",
+          "vi": "Nói thật thì bài phát biểu của ông ấy lúc nào cũng chán.",
+          "source": "tatoeba",
+          "tatoebaId": 354192,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-tightly-adv",
+      "meaningVi": "chặt; sát; khít",
+      "meaningEn": "in a firm, close way with little space",
+      "ipa": "/ˈtaɪtli/",
+      "usageNote": "Đi với động từ như hold, hug, close, pack. Đừng nhầm với tight (adj) nghĩa là chật.",
+      "emoji": "🤗",
+      "isAbstract": false,
+      "topic": "communication",
+      "collocations": [
+        {
+          "text": "hold tightly",
+          "vi": "nắm chặt"
+        },
+        {
+          "text": "tightly closed",
+          "vi": "đóng chặt"
+        },
+        {
+          "text": "packed tightly",
+          "vi": "xếp sát nhau"
+        }
+      ],
+      "wordFamily": [
+        "tight (adj)",
+        "tighten (v)"
+      ],
+      "synonyms": [
+        "firmly"
+      ],
+      "antonyms": [
+        "loosely"
+      ],
+      "examples": [
+        {
+          "text": "Hold my hand tightly, okay?",
+          "vi": "Nắm chặt tay mình nhé.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "Make sure the lid is tightly closed.",
+          "vi": "Nhớ đậy nắp thật chặt nhé.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-capacity-n",
+      "meaningVi": "sức chứa; dung lượng; khả năng",
+      "meaningEn": "the amount something can hold; ability to do something",
+      "ipa": "/kəˈpæsəti/",
+      "usageNote": "Nói về sức chứa (sân vận động, bình chứa) hoặc khả năng. Cụm hay gặp: at full capacity, capacity to do.",
+      "emoji": "🏟️",
+      "isAbstract": false,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "full capacity",
+          "vi": "hết công suất/kín chỗ"
+        },
+        {
+          "text": "seating capacity",
+          "vi": "số chỗ ngồi"
+        },
+        {
+          "text": "capacity to learn",
+          "vi": "khả năng học hỏi"
+        }
+      ],
+      "wordFamily": [
+        "capable (adj)",
+        "incapacity (n)"
+      ],
+      "synonyms": [
+        "space",
+        "ability"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "What's the venue's capacity?",
+          "vi": "Địa điểm này chứa được bao nhiêu người vậy?",
+          "source": "tatoeba",
+          "tatoebaId": 13916583,
+          "viSource": "ai"
+        },
+        {
+          "text": "The hall is at full capacity tonight.",
+          "vi": "Tối nay hội trường kín chỗ rồi.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-despair-n",
+      "meaningVi": "sự tuyệt vọng",
+      "meaningEn": "a feeling of having lost all hope",
+      "ipa": "/dɪˈspɛr/",
+      "usageNote": "Mạnh hơn sadness. Hay dùng: in despair, give up in despair, to my despair.",
+      "emoji": "😩",
+      "isAbstract": true,
+      "topic": "emotions",
+      "collocations": [
+        {
+          "text": "in despair",
+          "vi": "trong tuyệt vọng"
+        },
+        {
+          "text": "feel despair",
+          "vi": "cảm thấy tuyệt vọng"
+        },
+        {
+          "text": "deep despair",
+          "vi": "nỗi tuyệt vọng sâu sắc"
+        }
+      ],
+      "wordFamily": [
+        "despair (v)",
+        "desperate (adj)",
+        "desperately (adv)"
+      ],
+      "synonyms": [
+        "hopelessness"
+      ],
+      "antonyms": [
+        "hope"
+      ],
+      "examples": [
+        {
+          "text": "She cried in despair when she lost her job.",
+          "vi": "Cô ấy khóc trong tuyệt vọng khi mất việc.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "He looked at me with despair.",
+          "vi": "Anh ấy nhìn mình với vẻ tuyệt vọng.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-enthusiasm-n",
+      "meaningVi": "sự nhiệt tình; sự hào hứng",
+      "meaningEn": "strong excitement and interest in something",
+      "ipa": "/ɪnˈθuːziæzəm/",
+      "usageNote": "Hay dùng enthusiasm for/about + danh từ. Danh từ không đếm được; phát âm có âm /θ/ như think.",
+      "emoji": "🔥",
+      "isAbstract": true,
+      "topic": "emotions",
+      "collocations": [
+        {
+          "text": "enthusiasm for",
+          "vi": "sự hào hứng với"
+        },
+        {
+          "text": "show enthusiasm",
+          "vi": "thể hiện sự nhiệt tình"
+        },
+        {
+          "text": "lose enthusiasm",
+          "vi": "mất hứng"
+        }
+      ],
+      "wordFamily": [
+        "enthusiastic (adj)",
+        "enthusiast (n)",
+        "enthusiastically (adv)"
+      ],
+      "synonyms": [
+        "excitement",
+        "passion"
+      ],
+      "antonyms": [
+        "apathy"
+      ],
+      "examples": [
+        {
+          "text": "She talks about her job with great enthusiasm.",
+          "vi": "Cô ấy kể về công việc của mình rất hào hứng.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "I lost my enthusiasm for the project.",
+          "vi": "Mình không còn hứng thú với dự án đó nữa.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-freely-adv",
+      "meaningVi": "tự do; thoải mái; tự nhiên",
+      "meaningEn": "without limits or restriction",
+      "ipa": "/ˈfriːli/",
+      "usageNote": "Nghĩa là thoải mái, không bị hạn chế (speak freely). Đừng nhầm với free nghĩa là miễn phí.",
+      "emoji": "🕊️",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "speak freely",
+          "vi": "nói thoải mái"
+        },
+        {
+          "text": "move freely",
+          "vi": "di chuyển tự do"
+        },
+        {
+          "text": "freely available",
+          "vi": "có sẵn miễn phí"
+        }
+      ],
+      "wordFamily": [
+        "free (adj)",
+        "freedom (n)"
+      ],
+      "synonyms": [
+        "openly"
+      ],
+      "antonyms": [
+        "strictly"
+      ],
+      "examples": [
+        {
+          "text": "Ask freely.",
+          "vi": "Bạn cứ hỏi thoải mái nhé.",
+          "source": "tatoeba",
+          "tatoebaId": 5378103,
+          "viSource": "ai"
+        },
+        {
+          "text": "You can speak freely here.",
+          "vi": "Ở đây bạn cứ nói thoải mái.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-sadness-n",
+      "meaningVi": "nỗi buồn",
+      "meaningEn": "the feeling of being unhappy",
+      "ipa": "/ˈsædnəs/",
+      "usageNote": "Danh từ không đếm được, chỉ cảm xúc buồn. Tính từ là sad.",
+      "emoji": "😢",
+      "isAbstract": true,
+      "topic": "emotions",
+      "collocations": [
+        {
+          "text": "deep sadness",
+          "vi": "nỗi buồn sâu sắc"
+        },
+        {
+          "text": "feel sadness",
+          "vi": "cảm thấy buồn"
+        },
+        {
+          "text": "a sense of sadness",
+          "vi": "cảm giác buồn"
+        }
+      ],
+      "wordFamily": [
+        "sad (adj)",
+        "sadly (adv)",
+        "sadden (v)"
+      ],
+      "synonyms": [
+        "sorrow"
+      ],
+      "antonyms": [
+        "happiness",
+        "joy"
+      ],
+      "examples": [
+        {
+          "text": "She was in deep sadness because her dog died.",
+          "vi": "Cô ấy rất buồn vì con chó của mình chết.",
+          "source": "tatoeba",
+          "tatoebaId": 11296804,
+          "viSource": "ai"
+        },
+        {
+          "text": "Even in a crowd, I feel a deep sense of loneliness and sadness.",
+          "vi": "Dù ở giữa đám đông, mình vẫn thấy cô đơn và buồn vô cùng.",
+          "source": "tatoeba",
+          "tatoebaId": 13509675,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-survivor-n",
+      "meaningVi": "người sống sót",
+      "meaningEn": "a person who stays alive after a dangerous event",
+      "ipa": "/sərˈvaɪvər/",
+      "usageNote": "Dùng cho người sống sót sau tai nạn, bệnh nặng, thiên tai. Hay đi với of: cancer survivor.",
+      "emoji": "🦸",
+      "isAbstract": false,
+      "topic": "society",
+      "collocations": [
+        {
+          "text": "cancer survivor",
+          "vi": "người vượt qua ung thư"
+        },
+        {
+          "text": "sole survivor",
+          "vi": "người sống sót duy nhất"
+        },
+        {
+          "text": "survivors of the flood",
+          "vi": "những người sống sót sau lũ"
+        }
+      ],
+      "wordFamily": [
+        "survive (v)",
+        "survival (n)"
+      ],
+      "synonyms": [],
+      "antonyms": [
+        "victim"
+      ],
+      "examples": [
+        {
+          "text": "Tom's grandfather was a concentration camp survivor.",
+          "vi": "Ông của Tom là người sống sót từ trại tập trung.",
+          "source": "tatoeba",
+          "tatoebaId": 2958768,
+          "viSource": "ai"
+        },
+        {
+          "text": "She is a cancer survivor.",
+          "vi": "Cô ấy đã vượt qua căn bệnh ung thư.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-approval-n",
+      "meaningVi": "sự chấp thuận; sự tán thành",
+      "meaningEn": "official permission or a positive opinion",
+      "ipa": "/əˈpruːvəl/",
+      "usageNote": "Hay dùng: need approval, get approval, with approval. Khác permission, approval còn có nghĩa là sự tán thành.",
+      "emoji": "👍",
+      "isAbstract": true,
+      "topic": "society",
+      "collocations": [
+        {
+          "text": "get approval",
+          "vi": "được chấp thuận"
+        },
+        {
+          "text": "need your approval",
+          "vi": "cần sự đồng ý của bạn"
+        },
+        {
+          "text": "approval rating",
+          "vi": "tỷ lệ ủng hộ"
+        }
+      ],
+      "wordFamily": [
+        "approve (v)",
+        "approved (adj)"
+      ],
+      "synonyms": [
+        "permission",
+        "consent"
+      ],
+      "antonyms": [
+        "disapproval"
+      ],
+      "examples": [
+        {
+          "text": "I need my boss's approval first.",
+          "vi": "Mình cần sếp đồng ý trước đã.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "He looked at me for approval.",
+          "vi": "Anh ấy nhìn mình như chờ được tán thành.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-bakery-n",
+      "meaningVi": "tiệm bánh",
+      "meaningEn": "a shop that makes and sells bread and cakes",
+      "ipa": "/ˈbeɪkəri/",
+      "usageNote": "Nói at/to the bakery. Bakery bán bánh mì, bánh ngọt; khác cake shop chỉ chuyên bánh kem.",
+      "emoji": "🥖",
+      "isAbstract": false,
+      "topic": "shopping-money",
+      "collocations": [
+        {
+          "text": "local bakery",
+          "vi": "tiệm bánh trong khu"
+        },
+        {
+          "text": "go to the bakery",
+          "vi": "đi tiệm bánh"
+        },
+        {
+          "text": "bakery goods",
+          "vi": "các loại bánh nướng"
+        }
+      ],
+      "wordFamily": [
+        "bake (v)",
+        "baker (n)"
+      ],
+      "synonyms": [
+        "bread shop"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I'll stop by the bakery on my way home.",
+          "vi": "Mình sẽ ghé tiệm bánh trên đường về nhà.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "There's a nice bakery near my office.",
+          "vi": "Gần chỗ làm mình có một tiệm bánh ngon.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-enthusiastic-adj",
+      "meaningVi": "nhiệt tình; hào hứng",
+      "meaningEn": "showing strong excitement and interest",
+      "ipa": "/ɪnˌθuziˈæstɪk/",
+      "usageNote": "Dùng enthusiastic about + danh từ/V-ing. Nói về người hoặc phản ứng của họ.",
+      "emoji": "🤩",
+      "isAbstract": true,
+      "topic": "emotions",
+      "collocations": [
+        {
+          "text": "enthusiastic about",
+          "vi": "hào hứng về"
+        },
+        {
+          "text": "enthusiastic response",
+          "vi": "phản hồi nhiệt tình"
+        },
+        {
+          "text": "an enthusiastic fan",
+          "vi": "một fan cuồng nhiệt"
+        }
+      ],
+      "wordFamily": [
+        "enthusiasm (n)",
+        "enthusiast (n)",
+        "enthusiastically (adv)"
+      ],
+      "synonyms": [
+        "eager",
+        "excited"
+      ],
+      "antonyms": [
+        "unenthusiastic"
+      ],
+      "examples": [
+        {
+          "text": "She's very enthusiastic about her new job.",
+          "vi": "Cô ấy rất hào hứng với công việc mới.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "The crowd was really enthusiastic.",
+          "vi": "Đám đông rất nhiệt tình cổ vũ.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-representative-n",
+      "meaningVi": "người đại diện; đại biểu",
+      "meaningEn": "a person chosen to act or speak for others",
+      "ipa": "/ˌrɛprɪˈzɛntətɪv/",
+      "usageNote": "Hay gặp: sales representative (nhân viên kinh doanh), customer service representative. Viết tắt rep trong văn nói.",
+      "emoji": "🧑‍💼",
+      "isAbstract": false,
+      "topic": "work",
+      "collocations": [
+        {
+          "text": "sales representative",
+          "vi": "nhân viên kinh doanh"
+        },
+        {
+          "text": "customer service representative",
+          "vi": "nhân viên chăm sóc khách hàng"
+        },
+        {
+          "text": "elected representative",
+          "vi": "đại biểu được bầu"
+        }
+      ],
+      "wordFamily": [
+        "represent (v)",
+        "representation (n)",
+        "representative (adj)"
+      ],
+      "synonyms": [
+        "delegate",
+        "agent"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Representatives from twenty-six countries will take part in the forum.",
+          "vi": "Đại diện từ hai mươi sáu nước sẽ tham dự diễn đàn.",
+          "source": "tatoeba",
+          "tatoebaId": 14026694,
+          "viSource": "ai"
+        },
+        {
+          "text": "I spoke to a sales representative on the phone.",
+          "vi": "Mình đã nói chuyện qua điện thoại với một nhân viên kinh doanh.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-spiritual-adj",
+      "meaningVi": "thuộc về tinh thần; tâm linh",
+      "meaningEn": "related to the human spirit or religion, not physical things",
+      "ipa": "/ˈspɪrɪtʃuəl/",
+      "usageNote": "Chỉ đời sống tinh thần hoặc tâm linh, tôn giáo. Khác mental (trí óc) và emotional (cảm xúc).",
+      "emoji": "🧘",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "spiritual life",
+          "vi": "đời sống tinh thần"
+        },
+        {
+          "text": "spiritual leader",
+          "vi": "lãnh tụ tinh thần"
+        },
+        {
+          "text": "spiritual growth",
+          "vi": "sự phát triển tâm linh"
+        }
+      ],
+      "wordFamily": [
+        "spirit (n)",
+        "spiritually (adv)",
+        "spirituality (n)"
+      ],
+      "synonyms": [
+        "religious"
+      ],
+      "antonyms": [
+        "physical",
+        "material"
+      ],
+      "examples": [
+        {
+          "text": "Yoga is a spiritual practice for her.",
+          "vi": "Với cô ấy, yoga là một cách rèn luyện tinh thần.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "I'm not religious, but I'm quite spiritual.",
+          "vi": "Mình không theo đạo nhưng khá thiên về tâm linh.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-stumble-v",
+      "meaningVi": "vấp, loạng choạng; nói lắp",
+      "meaningEn": "to trip or walk unsteadily; to make a mistake when speaking",
+      "ipa": "/ˈstʌmbəl/",
+      "usageNote": "Hay dùng stumble over/on (vấp phải). Ngoài ra còn là nói vấp, ấp úng: stumble over words.",
+      "emoji": "🤕",
+      "isAbstract": false,
+      "topic": "body-health",
+      "collocations": [
+        {
+          "text": "stumble over",
+          "vi": "vấp phải"
+        },
+        {
+          "text": "stumble and fall",
+          "vi": "vấp và ngã"
+        },
+        {
+          "text": "stumble over words",
+          "vi": "nói vấp, ấp úng"
+        }
+      ],
+      "wordFamily": [
+        "stumble (n)",
+        "stumbling (adj)"
+      ],
+      "synonyms": [
+        "trip"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I stumbled on the stairs this morning.",
+          "vi": "Sáng nay mình bị vấp trên cầu thang.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "He stumbled over his words when she smiled.",
+          "vi": "Cô ấy cười một cái là anh ấy nói lắp bắp.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-adorable-adj",
+      "meaningVi": "đáng yêu; dễ thương",
+      "meaningEn": "very cute and easy to love",
+      "ipa": "/əˈdɔːrəbəl/",
+      "usageNote": "Mạnh hơn cute, hay dùng cho em bé, thú cưng, đồ vật nhỏ xinh. Thân mật, thường là lời khen.",
+      "emoji": "🥰",
+      "isAbstract": false,
+      "topic": "emotions",
+      "collocations": [
+        {
+          "text": "adorable baby",
+          "vi": "em bé đáng yêu"
+        },
+        {
+          "text": "look adorable",
+          "vi": "trông dễ thương"
+        },
+        {
+          "text": "adorable puppy",
+          "vi": "chú chó con đáng yêu"
+        }
+      ],
+      "wordFamily": [
+        "adore (v)",
+        "adoration (n)",
+        "adorably (adv)"
+      ],
+      "synonyms": [
+        "cute",
+        "lovely"
+      ],
+      "antonyms": [
+        "ugly"
+      ],
+      "examples": [
+        {
+          "text": "Your baby is so adorable!",
+          "vi": "Em bé nhà chị đáng yêu quá!",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "That puppy looks adorable in the photo.",
+          "vi": "Chú chó con này trông dễ thương quá trong ảnh.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    }
+  ]
+}
