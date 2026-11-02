@@ -79,6 +79,8 @@ async function newCards(enabled: Set<string>, wordLimit: number, sentenceLimit: 
 export interface SessionOptions {
   /** Chỉ học một bộ (học theo bộ) — không bị trừ phần từ mới đã học hôm nay */
   deckId?: string
+  /** Ôn thẻ hay quên: bỏ qua lịch, lấy thẻ quên nhiều lần nhất */
+  leech?: boolean
   /** Học thêm ngoài mục tiêu ngày */
   extra?: boolean
   now?: Date
@@ -115,7 +117,21 @@ export async function getDailyCounts(opts: SessionOptions = {}): Promise<DailyCo
 const MAX_DUE = 200
 
 /** Hàng đợi cho phiên học hằng ngày (hoặc theo một bộ). */
+/** Thẻ hay quên (từ và câu, ở bộ đang bật), quên nhiều nhất trước. */
+export async function leechCards(limit = 30) {
+  const enabled = await enabledDeckIds()
+  const pick = <T extends { srs: { lapses: number } | null; deckId: string; suspended?: boolean }>(list: T[]) =>
+    list.filter((c) => c.srs && c.srs.lapses >= 2 && enabled.has(c.deckId) && !c.suspended).sort((a, b) => b.srs!.lapses - a.srs!.lapses)
+  const words = pick(await db.words.toArray())
+  const sentences = pick(await db.sentences.filter((s) => s.status === 'active').toArray())
+  return { words: words.slice(0, limit), sentences: sentences.slice(0, limit) }
+}
+
 export async function buildSessionQueue(opts: SessionOptions = {}): Promise<QueueItem[]> {
+  if (opts.leech) {
+    const { words, sentences } = await leechCards()
+    return buildQueue({ dueWords: words.map((w) => w.id), dueSentences: sentences.map((s) => s.id), newWords: [], newSentences: [], wordRatio: 0.5 })
+  }
   const now = opts.now ?? new Date()
   const settings = await getSettings()
   const enabled = await enabledDeckIds(opts.deckId)

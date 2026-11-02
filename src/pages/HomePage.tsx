@@ -2,6 +2,10 @@ import { Link } from 'react-router'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { BookText, Database, Inbox, MessagesSquare, Play, Sparkles } from 'lucide-react'
 import { db } from '@/db/db'
+import { useSettings } from '@/lib/settings'
+import { reviewsPerDay, streaks } from '@/features/stats/stats'
+import { startOfToday } from '@/features/study/store'
+import { ProgressBar } from '@/components/ui'
 import { Button, Card } from '@/components/ui'
 import { QuickAdd } from '@/features/capture/QuickAdd'
 
@@ -16,8 +20,14 @@ export default function HomePage() {
     const due =
       (await db.words.where('due').belowOrEqual(now).filter((w) => enabled.has(w.deckId) && !w.suspended).count()) +
       (await db.sentences.where('due').belowOrEqual(now).filter((s) => enabled.has(s.deckId) && s.status === 'active').count())
-    return { decks: decks.length, words, sentences, inbox, due }
+    const reviews = await db.reviews.toArray()
+    const today = startOfToday(now)
+    const intro = (type: 'word' | 'sentence') =>
+      new Set(reviews.filter((r) => r.at >= today && r.exercise === 'intro' && r.cardType === type && !r.viaSentenceId).map((r) => r.cardId)).size
+    const streak = streaks(new Set(reviewsPerDay(reviews).keys()), now).current
+    return { decks: decks.length, words, sentences, inbox, due, streak, newWords: intro('word'), newSentences: intro('sentence') }
   }, [])
+  const settings = useSettings()
 
   if (!stats) return null
 
@@ -37,6 +47,9 @@ export default function HomePage() {
           </Button>
         </Link>
         <p className="mt-4 text-sm text-slate-500">Ví dụ: Tiếng Anh A2 + câu tình huống, hoặc HSK 1.</p>
+        <Link to="/huong-dan" className="mt-2 inline-block text-sm font-medium text-indigo-600 hover:underline">
+          Lần đầu dùng? Xem hướng dẫn 1 phút →
+        </Link>
       </div>
     )
   }
@@ -53,6 +66,34 @@ export default function HomePage() {
             <Play className="size-5" /> Bắt đầu học
           </Button>
         </Link>
+      </Card>
+
+      <Card className="mb-5 grid gap-4 sm:grid-cols-[auto_1fr]">
+        <div className="flex items-center gap-2">
+          <span className="text-3xl">🔥</span>
+          <div>
+            <p className="text-2xl font-bold tabular-nums">{stats.streak} ngày</p>
+            <p className="text-xs text-slate-500">chuỗi học liên tiếp</p>
+          </div>
+        </div>
+        <div className="space-y-2">
+          <p className="text-sm font-medium">
+            Mục tiêu hôm nay{' '}
+            {stats.newWords >= settings.newWordsPerDay && stats.newSentences >= settings.newSentencesPerDay && <span className="text-emerald-600">— hoàn thành 🎉</span>}
+          </p>
+          <div className="flex items-center gap-2 text-xs text-slate-500">
+            <span className="w-24 shrink-0">
+              Từ mới {stats.newWords}/{settings.newWordsPerDay}
+            </span>
+            <ProgressBar value={Math.min(1, stats.newWords / Math.max(1, settings.newWordsPerDay))} label="Từ mới hôm nay" />
+          </div>
+          <div className="flex items-center gap-2 text-xs text-slate-500">
+            <span className="w-24 shrink-0">
+              Câu mới {stats.newSentences}/{settings.newSentencesPerDay}
+            </span>
+            <ProgressBar value={Math.min(1, stats.newSentences / Math.max(1, settings.newSentencesPerDay))} label="Câu mới hôm nay" />
+          </div>
+        </div>
       </Card>
 
       <Card className="mb-5">

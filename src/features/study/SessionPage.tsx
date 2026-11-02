@@ -6,6 +6,7 @@ import { useSettings } from '@/lib/settings'
 import { useSpeak } from '@/hooks/useSpeak'
 import { playCorrect, playLevelUp, playWrong } from '@/lib/sounds'
 import { Badge, Button, Card, ProgressBar, cx } from '@/components/ui'
+import { Confetti } from '@/components/Confetti'
 import { EXERCISE_LABEL, LADDER_LABEL, availableExercises, pickExercise, suggestRating, type ExerciseKind, type Rating } from './ladder'
 import { buildSpec, capabilities, meaningOf, type ExampleRef, type ExerciseSpec, type SpecContext, type StudyCard } from './spec'
 import { buildSessionQueue, exampleForWord, getDailyCounts, loadPools, loadStudyCard, recordAnswer, type DailyCounts } from './store'
@@ -40,6 +41,7 @@ export default function SessionPage() {
   const [params] = useSearchParams()
   const deckId = params.get('bo') ?? undefined
   const extra = params.get('them') === '1'
+  const leech = params.get('che-do') === 'hay-quen'
   const navigate = useNavigate()
   const settings = useSettings()
   const { say: speakRaw, error: speechError, autoPlay } = useSpeak()
@@ -58,10 +60,10 @@ export default function SessionPage() {
   const swipe = useRef<number | null>(null)
 
   useEffect(() => {
-    buildSessionQueue({ deckId, extra })
+    buildSessionQueue({ deckId, extra, leech })
       .then(setQueue)
       .catch((e: Error) => setError(`Không tạo được phiên học: ${e.message}`))
-  }, [deckId, extra])
+  }, [deckId, extra, leech])
 
   // Chuẩn bị thẻ hiện tại: chọn dạng bài theo bậc, dựng đề
   useEffect(() => {
@@ -342,6 +344,7 @@ function SessionDone({ summary, total, deckId }: { summary: { answered: number; 
         <PartyPopper className="size-10" />
       </span>
       <h1 className="text-3xl font-bold">Xong phiên học!</h1>
+      {goalDone && <Confetti />}
       {goalDone && <p className="rounded-2xl bg-emerald-50 px-4 py-2 font-medium text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300">🎯 Bạn đã hoàn thành mục tiêu hôm nay!</p>}
       <div className="grid w-full grid-cols-3 gap-2">
         <Card className="p-3">

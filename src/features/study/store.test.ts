@@ -3,7 +3,8 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { db } from '@/db/db'
 import { buildWordCard } from '@/db/cards'
 import type { WordEntry } from '@/lib/data-schema'
-import { buildSessionQueue, getDailyCounts, loadStudyCard, recordAnswer } from './store'
+import { buildSessionQueue, getDailyCounts, leechCards, loadStudyCard, recordAnswer } from './store'
+import { createEmptyCard } from 'ts-fsrs'
 
 const entry = (i: number, over: Partial<WordEntry> = {}): WordEntry => ({
   id: `en-w${i}-v`,
@@ -46,6 +47,15 @@ describe('phiên học', () => {
     expect(counts.newWordsLeft).toBe(0)
     expect((await getDailyCounts({ extra: true })).newWordsLeft).toBe(5)
     expect((await getDailyCounts({ deckId: 'en-A2' })).newWordsLeft).toBe(5)
+  })
+
+  it('ôn thẻ hay quên: lấy thẻ quên ≥ 2 lần, quên nhiều nhất trước, không cần đến hạn', async () => {
+    const far = new Date(Date.now() + 30 * 86400_000)
+    await db.words.update('en-w1-v', { srs: { ...createEmptyCard(), lapses: 2, due: far }, due: far })
+    await db.words.update('en-w2-v', { srs: { ...createEmptyCard(), lapses: 5, due: far }, due: far })
+    await db.words.update('en-w3-v', { srs: { ...createEmptyCard(), lapses: 1, due: far }, due: far })
+    expect((await leechCards()).words.map((w) => w.id)).toEqual(['en-w2-v', 'en-w1-v'])
+    expect((await buildSessionQueue({ leech: true })).map((q) => q.id)).toEqual(['en-w2-v', 'en-w1-v'])
   })
 
   it('bộ đang tắt không vào phiên học', async () => {
