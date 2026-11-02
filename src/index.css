@@ -26,3 +26,10 @@ body {
     transform: none;
   }
 }
+
+@keyframes confetti-fall {
+  to {
+    transform: translateY(105vh) rotate(720deg);
+    opacity: 0.2;
+  }
+}

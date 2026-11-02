@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from 'react-router'
-import { BarChart3, BookOpen, GraduationCap, Home, Library, Plus, Settings } from 'lucide-react'
+import { BarChart3, BookOpen, GraduationCap, Home, Library, Plus, Settings, WifiOff } from 'lucide-react'
+import { useOnline } from '@/hooks/useOnline'
 import { cx } from './ui'
 import { LookupProvider } from '@/features/lookup/LookupProvider'
 
@@ -12,6 +13,7 @@ const NAV = [
 ]
 
 export function Layout() {
+  const online = useOnline()
   return (
     <div className="min-h-dvh md:flex">
       {/* Sidebar — máy tính */}
@@ -38,6 +40,11 @@ export function Layout() {
           </NavLink>
         </header>
 
+        {!online && (
+          <p role="status" className="flex items-center justify-center gap-2 bg-amber-100 px-4 py-2 text-center text-sm text-amber-900 dark:bg-amber-500/15 dark:text-amber-100">
+            <WifiOff className="size-4 shrink-0" /> Đang offline — vẫn học và ôn bình thường. Nhận dạng giọng nói, AI và tìm ảnh online tạm không dùng được.
+          </p>
+        )}
         <main className="mx-auto w-full max-w-4xl flex-1 px-4 pt-6 pb-28 md:px-8 md:pt-10 md:pb-10">
           <LookupProvider>
             <Outlet />

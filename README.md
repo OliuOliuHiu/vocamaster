@@ -2,7 +2,16 @@
 
 Web app học **tiếng Anh (A2–C1)** và **tiếng Trung (HSK 1–4)** cho người Việt: từ vựng gắn với câu thật, lặp lại ngắt quãng bằng FSRS, đích cuối là **nói được**.
 
-> Trạng thái: **Giai đoạn 7** — học (FSRS, thang 0–4, bài nói), thêm từ / bắt câu, hiển thị tiếng Trung (pinyin trên chữ, màu thanh, Hán Việt, bộ thủ, luyện viết), chạm để tra, quản lý thẻ/deck, sao lưu và nhập/xuất (JSON, Anki).
+> Trạng thái: **hoàn thành 8 giai đoạn** — xem phần “Tính năng” bên dưới. Lần đầu dùng: mở app → ⚙️ Cài đặt → Bộ dữ liệu → bật một bộ → “Bắt đầu học” (trong app có trang **Hướng dẫn sử dụng**).
+
+## Tính năng
+
+- **Học hằng ngày:** FSRS (ôn đúng lúc sắp quên) + thang 5 bậc mỗi thẻ: làm quen → nhận diện → nhớ một phần → tái tạo (gõ, chép chính tả, viết chữ Hán) → nói (chấm bằng micro).
+- **Dữ liệu:** 11.002 từ (tiếng Anh A2–C1, HSK 1–4) đã làm giàu: nghĩa tiếng Việt, IPA/pinyin, Hán Việt, bộ thủ, ghi chú, câu ví dụ có dịch; 180 câu tình huống + 12 hội thoại mini.
+- **Luyện nói:** nhận dạng giọng nói + ghi âm, chấm từng từ, so giọng mẫu/giọng mình; hội thoại đóng vai; nghe rảnh tay.
+- **Thêm từ / bắt câu:** tự tìm nghĩa, câu ví dụ, emoji, ảnh (Unsplash/Pexels/Pixabay); Inbox; OCR; phụ đề .srt; bookmarklet; chia sẻ trên Android; phím tắt iPhone.
+- **Tiếng Trung:** pinyin trên chữ, màu thanh điệu, Hán Việt, tách bộ thủ, thứ tự nét, luyện viết.
+- **Khác:** chạm từ để tra, sửa/xóa thẻ, deck riêng, sao lưu JSON, xuất Anki, nhập CSV, thống kê (streak, lịch học, tiến độ cấp, dự báo), kiểm tra trình độ, ôn thẻ hay quên, ghép cặp, PWA chạy offline, sáng/tối.
 
 ## 1. Cài đặt
 
@@ -96,7 +105,20 @@ Không có key: tiếng Trung vẫn có nghĩa Việt (CVDICT offline), ảnh d�
 - **iPhone (Shortcuts):** tạo phím tắt nhận Văn bản từ Bảng chia sẻ → Mã hóa URL → mở `https://<địa-chỉ-app>/chia-se?text=<đầu vào>`. Hướng dẫn chi tiết trong app.
 - **OCR ảnh chụp màn hình** (Tesseract.js, lần đầu cần mạng để tải dữ liệu nhận dạng), **phụ đề .srt/.vtt**, ô **Thêm nhanh** có nút đọc clipboard.
 
-## 6. Thử trên điện thoại qua mạng LAN (HTTPS)
+## 6. Build và deploy
+
+**Image nginx (Docker):** `make prod` → http://localhost:8080 (dừng: `make prod-stop`). Image tự chứa mọi thứ, chạy được ở bất kỳ máy chủ nào có Docker:
+
+```bash
+docker build -f Dockerfile.prod -t vocamaster:prod .
+docker run -d -p 80:80 --restart unless-stopped vocamaster:prod
+```
+
+**Vercel / Netlify:** đẩy repo lên GitHub rồi import project — cấu hình có sẵn trong `vercel.json` / `netlify.toml` (lệnh build `npm run build`, thư mục `dist`, SPA fallback, header cho service worker). Bộ dữ liệu `public/data/` (~37 MB) được commit sẵn nên không cần chạy pipeline khi deploy.
+
+**Cài lên điện thoại (PWA):** mở bản deploy (HTTPS) bằng Chrome trên Android → ⋮ → “Cài đặt ứng dụng”; Safari trên iPhone → Chia sẻ → “Thêm vào MH chính”. App chạy offline (trừ nhận dạng giọng nói, AI, tìm ảnh). Trên Android, app đã cài xuất hiện trong menu Chia sẻ để bắt câu.
+
+## 7. Thử trên điện thoại qua mạng LAN (HTTPS)
 
 Micro, nhận dạng giọng nói và cài PWA đều cần **secure context** (HTTPS), nên khi mở bằng IP LAN phải bật HTTPS:
 
@@ -106,11 +128,11 @@ Micro, nhận dạng giọng nói và cài PWA đều cần **secure context** (
 4. Trình duyệt sẽ cảnh báo chứng chỉ tự ký. Chọn **Nâng cao → Tiếp tục truy cập** (Chrome) hoặc **Hiển thị chi tiết → truy cập trang web** (Safari).
 5. Nếu không vào được, hãy mở cổng 5173 trên tường lửa của máy tính.
 
-## 7. VS Code Dev Containers
+## 8. VS Code Dev Containers
 
 Mở thư mục bằng VS Code, chọn **Reopen in Container**. VS Code dùng `docker-compose.yml` (service `app`), terminal chạy bên trong container, cổng 5173 được chuyển tiếp tự động.
 
-## 8. Cấu trúc thư mục
+## 9. Cấu trúc thư mục
 
 ```
 scripts/        Pipeline dữ liệu (chạy trong service "tools")
@@ -123,3 +145,7 @@ docker/         entrypoint dev, cấu hình nginx
 ```
 
 `data/` nằm trong thư mục dự án được mount vào container, nên xóa container không làm mất dữ liệu.
+
+## 10. Nguồn dữ liệu và giấy phép
+
+CEFR-J Vocabulary Profile (Tono Laboratory, TUFS) · Octanove Vocabulary Profile C1/C2 (CC BY-SA 4.0) · complete-hsk-vocabulary (MIT) · Tatoeba (CC BY 2.0 FR) · CC-CEDICT (CC BY-SA 4.0) · CVDICT (CC BY-SA 4.0) · hanzi-writer-data / Make Me a Hanzi (Arphic Public License) · emojilib (MIT) · ảnh: Unsplash, Pexels, Pixabay (theo giấy phép từng dịch vụ, có ghi tác giả). Chi tiết trong app: Cài đặt → Nguồn dữ liệu và giấy phép.
