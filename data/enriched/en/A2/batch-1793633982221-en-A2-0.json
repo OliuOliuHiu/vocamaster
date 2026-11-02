@@ -1,0 +1,173 @@
+{
+  "model": "claude-sonnet-5-5",
+  "createdAt": "2026-11-02T15:39:42.221Z",
+  "usage": {
+    "input": 922,
+    "output": 1213,
+    "cacheRead": 0,
+    "cacheWrite": 2265
+  },
+  "items": [
+    {
+      "id": "en-since-prep",
+      "meaningVi": "từ (khi); kể từ (mốc thời gian)",
+      "meaningEn": "from a point in the past until now",
+      "ipa": "/sɪns/",
+      "usageNote": "Dùng với thì hiện tại hoàn thành và một mốc thời gian (since 2020, since Monday). Đừng nhầm với 'for' dùng cho khoảng thời gian (for two years).",
+      "emoji": "⏳",
+      "isAbstract": true,
+      "topic": "time",
+      "collocations": [
+        {
+          "text": "since last year",
+          "vi": "từ năm ngoái"
+        },
+        {
+          "text": "since then",
+          "vi": "kể từ đó"
+        },
+        {
+          "text": "since childhood",
+          "vi": "từ thuở nhỏ"
+        },
+        {
+          "text": "ever since",
+          "vi": "từ đó đến nay"
+        }
+      ],
+      "wordFamily": [],
+      "synonyms": [
+        "from"
+      ],
+      "antonyms": [
+        "until"
+      ],
+      "examples": [
+        {
+          "text": "They have been married since last year.",
+          "vi": "Họ đã kết hôn từ năm ngoái.",
+          "source": "tatoeba",
+          "tatoebaId": 13891920,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "We have known each other since childhood.",
+          "vi": "Chúng tôi biết nhau từ hồi nhỏ.",
+          "source": "tatoeba",
+          "tatoebaId": 245843,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-far-adv",
+      "meaningVi": "xa; cách xa",
+      "meaningEn": "at or to a great distance",
+      "ipa": "/fɑːr/",
+      "usageNote": "Thường dùng trong câu hỏi và câu phủ định (How far...? It's not far). Trong câu khẳng định thường nói 'a long way' cho tự nhiên hơn.",
+      "emoji": "🛣️",
+      "isAbstract": false,
+      "topic": "travel-transport",
+      "collocations": [
+        {
+          "text": "how far",
+          "vi": "bao xa"
+        },
+        {
+          "text": "far away",
+          "vi": "ở xa"
+        },
+        {
+          "text": "so far",
+          "vi": "cho đến giờ"
+        },
+        {
+          "text": "not far from",
+          "vi": "không xa chỗ"
+        }
+      ],
+      "wordFamily": [
+        "farther (adv)",
+        "further (adv)"
+      ],
+      "synonyms": [
+        "a long way"
+      ],
+      "antonyms": [
+        "near",
+        "close"
+      ],
+      "examples": [
+        {
+          "text": "How far is it to the airport?",
+          "vi": "Đến sân bay bao xa vậy?",
+          "source": "tatoeba",
+          "tatoebaId": 18189,
+          "viSource": "ai"
+        },
+        {
+          "text": "How far will we have to go?",
+          "vi": "Mình sẽ phải đi bao xa nhỉ?",
+          "source": "tatoeba",
+          "tatoebaId": 11369726,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-married-adj",
+      "meaningVi": "đã kết hôn; đã có gia đình",
+      "meaningEn": "having a husband or wife",
+      "ipa": "/ˈmærid/",
+      "usageNote": "Nói 'get married' là hành động cưới, còn 'be married' là tình trạng đã có vợ/chồng. Giới từ đi kèm là 'to': married to someone.",
+      "emoji": "💍",
+      "isAbstract": false,
+      "topic": "family",
+      "collocations": [
+        {
+          "text": "married couple",
+          "vi": "cặp vợ chồng"
+        },
+        {
+          "text": "get married",
+          "vi": "kết hôn"
+        },
+        {
+          "text": "happily married",
+          "vi": "hôn nhân hạnh phúc"
+        },
+        {
+          "text": "married to",
+          "vi": "kết hôn với"
+        }
+      ],
+      "wordFamily": [
+        "marry (v)",
+        "marriage (n)"
+      ],
+      "synonyms": [
+        "wed"
+      ],
+      "antonyms": [
+        "single",
+        "unmarried"
+      ],
+      "examples": [
+        {
+          "text": "I am married and have two children.",
+          "vi": "Tôi đã lập gia đình và có hai đứa con.",
+          "source": "tatoeba",
+          "tatoebaId": 1758,
+          "viSource": "ai"
+        },
+        {
+          "text": "She plans to get married next year.",
+          "vi": "Chị ấy định cưới vào năm tới.",
+          "source": "tatoeba",
+          "tatoebaId": 13155415,
+          "viSource": "ai"
+        }
+      ]
+    }
+  ]
+}

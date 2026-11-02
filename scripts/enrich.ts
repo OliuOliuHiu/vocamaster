@@ -4,9 +4,11 @@
  *   make data-enrich ARGS="--lang en --limit 30"      chạy thử 30 từ tiếng Anh phổ biến nhất
  *   make data-enrich ARGS="--lang zh --level HSK1"    cả cấp HSK1
  *   make data-enrich ARGS="--yes"                     mọi mục chưa làm giàu, không hỏi lại
+ *   make data-enrich ARGS="--batch-api --yes"         gửi qua Message Batches API (rẻ 50%, chờ ≤ 24 giờ)
+ *   make data-enrich ARGS="--collect"                 lấy kết quả các batch đã gửi (chạy lại nếu bị ngắt)
  *
- * Tùy chọn: --lang en|zh  --level <cấp>  --limit N  --batch 25  --concurrency 3
- *           --effort low|medium|high  --model <id>  --yes
+ * Tùy chọn: --lang en|zh  --level <cấp>  --limit N  --batch 25 (số từ mỗi lô)  --concurrency 3
+ *           --effort low|medium|high  --model <id>  --yes  --batch-api  --collect
  * Chạy lại được: mục đã có trong cache sẽ được bỏ qua.
  */
 import { readdirSync } from 'node:fs'
@@ -14,6 +16,7 @@ import { join } from 'node:path'
 import { createInterface } from 'node:readline/promises'
 import Anthropic from '@anthropic-ai/sdk'
 import { betaZodOutputFormat } from '@anthropic-ai/sdk/helpers/beta/zod'
+import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod'
 import { z } from 'zod'
 import { ENRICHED_DIR, NORMALIZED_DIR, fileExists, log, parseArgs, readJson, writeJson } from './lib/common'
 import {
@@ -156,6 +159,40 @@ function cachedIds(lang: Language): Set<string> {
   return ids
 }
 
+// ───────────────────────────── Message Batches API ─────────────────────────────
+
+const BATCH_DIR = join(ENRICHED_DIR, '_batches')
+
+interface BatchJob {
+  lang: Language
+  level: string
+  ids: string[]
+}
+interface BatchState {
+  id: string
+  model: string
+  createdAt: string
+  collected: boolean
+  jobs: Record<string, BatchJob>
+}
+
+function batchStates(): BatchState[] {
+  if (!fileExists(BATCH_DIR)) return []
+  return readdirSync(BATCH_DIR)
+    .filter((f) => f.endsWith('.json'))
+    .map((f) => readJson<BatchState>(join(BATCH_DIR, f)))
+}
+
+/** Mục đang chờ trong batch chưa lấy kết quả — không gửi lại. */
+function pendingIds(lang: Language): Set<string> {
+  const ids = new Set<string>()
+  for (const st of batchStates()) {
+    if (st.collected) continue
+    for (const j of Object.values(st.jobs)) if (j.lang === lang) j.ids.forEach((id) => ids.add(id))
+  }
+  return ids
+}
+
 function batchInput(entry: RawEntry, candidates: TatoebaSentence[]) {
   const tatoeba = candidates.map((c) => ({ tatoebaId: c.id, text: c.text, vi: c.vi, en: c.en }))
   if (entry.language === 'en') {
@@ -202,6 +239,97 @@ export function resolveExamples(
   })
 }
 
+type JobItem = z.infer<typeof EnItem> | z.infer<typeof ZhItem>
+type Usage = EnrichCacheFile['usage']
+
+/** Ghi kết quả một lô vào cache. Trả về số mục đã lưu và số mục thiếu. */
+function saveJobResult(
+  job: { lang: Language; level: string; ids: string[] },
+  parsedItems: JobItem[],
+  candidates: Record<string, TatoebaSentence[]>,
+  usage: Usage,
+  model: string,
+  tag: string,
+) {
+  const wanted = new Set(job.ids)
+  const items: Partial<EnrichedItem>[] = []
+  for (const it of parsedItems) {
+    if (!wanted.has(it.id)) continue
+    wanted.delete(it.id)
+    items.push({ ...it, examples: resolveExamples(it.examples, candidates[it.id] ?? []) })
+  }
+  const file: EnrichCacheFile = { model, createdAt: new Date().toISOString(), usage, items }
+  writeJson(join(ENRICHED_DIR, job.lang, job.level, `batch-${Date.now()}-${tag}.json`), file)
+  return { saved: items.length, missing: wanted.size }
+}
+
+/** Lấy kết quả các batch đã gửi; wait = chờ tới khi xong (kiểm tra mỗi phút). */
+async function collectBatches(client: Anthropic, opts: { wait: boolean }) {
+  const pending = batchStates().filter((s) => !s.collected)
+  if (!pending.length) {
+    console.log('Không có batch nào đang chờ lấy kết quả.')
+    return
+  }
+  const candidatesByLang: Partial<Record<Language, Record<string, TatoebaSentence[]>>> = {}
+  const cands = (lang: Language): Record<string, TatoebaSentence[]> =>
+    (candidatesByLang[lang] ??= readJson<Record<string, TatoebaSentence[]>>(join(NORMALIZED_DIR, `candidates-${lang}.json`)))
+  let totalSaved = 0
+  let totalCost = 0
+  for (const st of pending) {
+    let batch = await client.messages.batches.retrieve(st.id)
+    while (batch.processing_status !== 'ended') {
+      const c = batch.request_counts
+      log('enrich', `Batch ${st.id}: ${batch.processing_status} — xong ${c.succeeded + c.errored + c.expired + c.canceled}/${Object.keys(st.jobs).length} lô`)
+      if (!opts.wait) {
+        console.log('Chưa xong. Chạy lại sau: make data-enrich ARGS="--collect"')
+        return
+      }
+      await new Promise((r) => setTimeout(r, 60_000))
+      batch = await client.messages.batches.retrieve(st.id)
+    }
+    const price = PRICE_PER_MTOK[st.model] ?? PRICE_PER_MTOK['claude-sonnet-5-5']
+    let saved = 0
+    let failed = 0
+    for await (const res of await client.messages.batches.results(st.id)) {
+      const job = st.jobs[res.custom_id]
+      if (!job) continue
+      if (res.result.type !== 'succeeded') {
+        failed++
+        log('enrich', `✗ ${res.custom_id}: ${res.result.type} — các mục này sẽ được gửi lại lần chạy sau`)
+        continue
+      }
+      const msg = res.result.message
+      const u = msg.usage
+      const usage = { input: u.input_tokens, output: u.output_tokens, cacheRead: u.cache_read_input_tokens ?? 0, cacheWrite: u.cache_creation_input_tokens ?? 0 }
+      // Batch API giảm 50% mọi loại token
+      totalCost += (((usage.input + usage.cacheWrite * 1.25 + usage.cacheRead * 0.1) * price.input + usage.output * price.output) / 1e6) * 0.5
+      const text = msg.content.find((b) => b.type === 'text')
+      const schema = job.lang === 'en' ? EnBatch : ZhBatch
+      let parsed: z.infer<typeof schema> | null = null
+      if (msg.stop_reason === 'end_turn' && text?.type === 'text') {
+        try {
+          const r = schema.safeParse(JSON.parse(text.text))
+          if (r.success) parsed = r.data
+        } catch {
+          /* JSON hỏng → coi như lỗi lô */
+        }
+      }
+      if (!parsed) {
+        failed++
+        log('enrich', `✗ ${res.custom_id}: dừng do ${msg.stop_reason} hoặc JSON không hợp lệ — sẽ gửi lại lần sau`)
+        continue
+      }
+      const r = saveJobResult(job, parsed.items as JobItem[], cands(job.lang), usage, st.model, res.custom_id)
+      saved += r.saved
+    }
+    writeJson(join(BATCH_DIR, `${st.id}.json`), { ...st, collected: true })
+    totalSaved += saved
+    log('enrich', `✓ Batch ${st.id}: lưu ${saved} mục, ${failed} lô lỗi`)
+  }
+  console.log(`\nĐã lấy kết quả: ${totalSaved} mục ≈ $${totalCost.toFixed(2)} (giá Batch API).`)
+  console.log('Lô lỗi (nếu có): chạy lại make data-enrich để gửi lại. Bước tiếp theo: make data-validate')
+}
+
 async function confirm(question: string): Promise<boolean> {
   if (!process.stdin.isTTY) return false
   const rl = createInterface({ input: process.stdin, output: process.stdout })
@@ -228,12 +356,18 @@ async function main() {
     process.exit(1)
   }
 
+  if (args.collect === true) {
+    await collectBatches(new Anthropic(), { wait: true })
+    return
+  }
+  const useBatchApi = args['batch-api'] === true
+
   // Gom việc cần làm theo ngôn ngữ, ưu tiên cấp thấp và từ phổ biến
   const jobs: { lang: Language; level: string; entries: RawEntry[] }[] = []
   const candidatesByLang = {} as Record<Language, Record<string, TatoebaSentence[]>>
   for (const lang of langs) {
     candidatesByLang[lang] = readJson(join(NORMALIZED_DIR, `candidates-${lang}.json`))
-    const done = cachedIds(lang)
+    const done = new Set([...cachedIds(lang), ...pendingIds(lang)])
     const todo = readJson<RawEntry[]>(join(NORMALIZED_DIR, `${lang}.json`))
       .filter((e) => !done.has(e.id))
       .filter((e) => !args.level || e.level === args.level)
@@ -259,13 +393,13 @@ async function main() {
     estIn += EST_TOKENS.system + EST_TOKENS[j.lang].inPerWord * j.entries.length
     estOut += EST_TOKENS[j.lang].outPerWord * j.entries.length
   }
-  const estCost = (estIn * price.input + estOut * price.output) / 1e6
-  console.log(`\nModel: ${model} (effort ${effort})`)
+  const estCost = ((estIn * price.input + estOut * price.output) / 1e6) * (useBatchApi ? 0.5 : 1)
+  console.log(`\nModel: ${model} (effort ${effort})${useBatchApi ? ' — Message Batches API: giảm 50%, thường xong trong 1 giờ, tối đa 24 giờ' : ''}`)
   for (const lang of langs) {
     const n = jobs.filter((j) => j.lang === lang)
     if (n.length) console.log(`  ${lang}: ${n.reduce((s, j) => s + j.entries.length, 0)} mục → ${n.length} lô`)
   }
-  console.log(`Tổng: ${words} mục, ${jobs.length} lần gọi API (song song ${concurrency})`)
+  console.log(`Tổng: ${words} mục, ${jobs.length} ${useBatchApi ? 'request trong 1 batch' : `lần gọi API (song song ${concurrency})`}`)
   console.log(`Ước tính: ~${(estIn / 1e3).toFixed(0)}K token vào, ~${(estOut / 1e3).toFixed(0)}K token ra ≈ $${estCost.toFixed(2)} (ước lượng thô)\n`)
 
   if (args.yes !== true && !(await confirm('Tiếp tục? (y/N) '))) {
@@ -274,6 +408,41 @@ async function main() {
   }
 
   const client = new Anthropic()
+
+  if (useBatchApi) {
+    // Batch API không nhận tham số fallbacks → gửi request thường
+    const state: BatchState = { id: '', model, createdAt: new Date().toISOString(), collected: false, jobs: {} }
+    const requests = jobs.map((job, n) => {
+      const customId = `${job.lang}-${job.level}-${n}`
+      state.jobs[customId] = { lang: job.lang, level: job.level, ids: job.entries.map((e) => e.id) }
+      const candidates = candidatesByLang[job.lang]
+      return {
+        custom_id: customId,
+        params: {
+          model,
+          max_tokens: 32000,
+          output_config: { effort, format: zodOutputFormat(job.lang === 'en' ? EnBatch : ZhBatch) },
+          system: [{ type: 'text' as const, text: job.lang === 'en' ? EN_PROMPT : ZH_PROMPT, cache_control: { type: 'ephemeral' as const } }],
+          messages: [{ role: 'user' as const, content: JSON.stringify(job.entries.map((e) => batchInput(e, candidates[e.id] ?? []))) }],
+        },
+      }
+    })
+    try {
+      const batch = await client.messages.batches.create({ requests })
+      state.id = batch.id
+      writeJson(join(BATCH_DIR, `${batch.id}.json`), state)
+      log('enrich', `Đã gửi batch ${batch.id} (${requests.length} request). Trạng thái lưu ở data/enriched/_batches/.`)
+    } catch (err) {
+      if (err instanceof Anthropic.AuthenticationError) console.error('API key không hợp lệ. Kiểm tra ANTHROPIC_API_KEY trong .env.')
+      else if (err instanceof Anthropic.APIError) console.error(`Không gửi được batch (HTTP ${err.status}): ${err.message}`)
+      else console.error(`Không gửi được batch: ${(err as Error).message}`)
+      process.exit(1)
+    }
+    console.log('Đang chờ kết quả (kiểm tra mỗi phút). Có thể Ctrl+C — sau đó chạy: make data-enrich ARGS="--collect"')
+    await collectBatches(client, { wait: true })
+    return
+  }
+
   const total = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 }
   let doneWords = 0
   let failedBatches = 0
@@ -311,18 +480,17 @@ async function main() {
         log('enrich', `✗ ${label}: dừng do ${response.stop_reason} — lô này sẽ được chạy lại lần sau (thử --batch nhỏ hơn)`)
         return
       }
-      const wanted = new Set(job.entries.map((e) => e.id))
-      const items: Partial<EnrichedItem>[] = []
-      for (const it of response.parsed_output.items as (z.infer<typeof EnItem> | z.infer<typeof ZhItem>)[]) {
-        if (!wanted.has(it.id)) continue
-        wanted.delete(it.id)
-        items.push({ ...it, examples: resolveExamples(it.examples, candidates[it.id] ?? []) })
-      }
-      const file: EnrichCacheFile = { model, createdAt: new Date().toISOString(), usage, items }
-      writeJson(join(ENRICHED_DIR, job.lang, job.level, `batch-${Date.now()}-${n}.json`), file)
-      doneWords += items.length
-      const missing = wanted.size ? ` (thiếu ${wanted.size} mục, sẽ chạy lại lần sau)` : ''
-      log('enrich', `✓ ${label}: ${items.length} mục${missing}`)
+      const r = saveJobResult(
+        { lang: job.lang, level: job.level, ids: job.entries.map((e) => e.id) },
+        response.parsed_output.items as JobItem[],
+        candidates,
+        usage,
+        model,
+        String(n),
+      )
+      doneWords += r.saved
+      const missing = r.missing ? ` (thiếu ${r.missing} mục, sẽ chạy lại lần sau)` : ''
+      log('enrich', `✓ ${label}: ${r.saved} mục${missing}`)
     } catch (err) {
       failedBatches++
       if (err instanceof Anthropic.AuthenticationError) {
