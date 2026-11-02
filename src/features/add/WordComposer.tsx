@@ -2,9 +2,9 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import { BookCheck, Check, Loader2, Search, Sparkles, Volume2 } from 'lucide-react'
 import { db } from '@/db/db'
-import type { Language, WordCard } from '@/db/types'
+import type { WordCard } from '@/db/types'
 import { detectLanguage } from '@/lib/detectLanguage'
-import { findInBuiltinDecks, lookupChinese, type ChineseLookup } from '@/lib/dictionary'
+import { type ChineseLookup } from '@/lib/dictionary'
 import { shortViMeaning } from '@/lib/cvdict'
 import { emojiKeywords } from '@/lib/emoji'
 import { aiWordInfo } from '@/lib/ai'
@@ -17,51 +17,10 @@ import { Badge, Button, Card, cx, inputClass } from '@/components/ui'
 import { gatherExamples, type ExampleOption } from './examples'
 import { ImagePicker, type ImageChoice } from './ImagePicker'
 import { findExistingWord, loadTatoebaIndex, saveUserWord, toPinyin, type WordDraft } from './store'
+import { emptyDraft, prefillWord } from './prefill'
 
 const SOURCE_LABEL: Record<ExampleOption['source'], string> = { user: 'Kho của bạn', tatoeba: 'Tatoeba', ai: 'AI tạo' }
 
-const emptyDraft = (language: Language, word: string): WordDraft => ({
-  language,
-  word,
-  pos: [],
-  meaningVi: '',
-  meaningEn: [],
-  isAbstract: false,
-})
-
-/** Đọc sẵn dữ liệu cho một từ (bộ có sẵn → từ điển offline). Trả về bản nháp + câu ví dụ gợi ý. */
-export async function prefillWord(word: string, language: Language): Promise<{ draft: WordDraft; readings: ChineseLookup[] }> {
-  const draft = emptyDraft(language, word)
-  let readings: ChineseLookup[] = []
-  const [builtin] = await findInBuiltinDecks(language, word)
-  if (builtin) {
-    Object.assign(draft, {
-      builtinId: builtin.id,
-      level: builtin.level,
-      pos: builtin.pos,
-      pinyin: builtin.pinyin,
-      ipa: builtin.ipa,
-      meaningVi: builtin.meaningVi ?? '',
-      meaningEn: builtin.meaningEn,
-      hanViet: builtin.hanViet,
-      usageNote: builtin.usageNote,
-      emoji: builtin.emoji,
-      isAbstract: builtin.isAbstract ?? false,
-      enriched: builtin.enriched,
-    })
-  }
-  if (language === 'zh') {
-    readings = await lookupChinese(word).catch(() => [])
-    const r = readings.find((x) => !builtin?.pinyin || x.pinyin.replace(/\s/g, '') === builtin.pinyin.replace(/\s/g, '')) ?? readings[0]
-    if (r) {
-      draft.pinyin ||= r.pinyin
-      draft.meaningVi ||= shortViMeaning(r.meaningVi) ?? ''
-      if (!draft.meaningEn.length) draft.meaningEn = r.meaningEn.slice(0, 4)
-    }
-    draft.pinyin ||= await toPinyin(word)
-  }
-  return { draft, readings }
-}
 
 export function WordComposer({
   initialWord = '',

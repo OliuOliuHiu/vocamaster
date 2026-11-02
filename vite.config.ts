@@ -17,7 +17,7 @@ export default defineConfig({
   optimizeDeps: {
     include: [
       'pinyin-pro', 'ts-fsrs', 'dexie', 'dexie-react-hooks', 'zod', 'react-router', 'lucide-react',
-      'emojilib', 'tesseract.js', '@anthropic-ai/sdk', '@anthropic-ai/sdk/helpers/beta/zod',
+      'emojilib', 'tesseract.js', '@anthropic-ai/sdk', '@anthropic-ai/sdk/helpers/beta/zod', 'hanzi-writer',
     ],
   },
   resolve: {

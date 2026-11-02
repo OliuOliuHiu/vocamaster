@@ -37,6 +37,10 @@ describe('availableExercises', () => {
     expect(availableExercises(2, caps())).not.toContain('tone')
     expect(availableExercises(3, caps())).toEqual(['type-word', 'dictation'])
   })
+  it('tiếng Trung ngắn có bài viết chữ Hán ở bậc 3', () => {
+    expect(availableExercises(3, caps({ zh: true, canWrite: true }))).toContain('write-hanzi')
+    expect(availableExercises(3, caps({ zh: true, canWrite: false }))).not.toContain('write-hanzi')
+  })
   it('từ trừu tượng không có bài nhìn hình', () => {
     expect(availableExercises(1, caps({ hasImage: false }))).not.toContain('image-choose-word')
   })

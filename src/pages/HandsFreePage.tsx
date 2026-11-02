@@ -8,6 +8,7 @@ import { useSettings } from '@/lib/settings'
 import { shuffle } from '@/features/study/distractors'
 import { FlipCard } from '@/components/FlipCard'
 import { zhFont } from '@/components/DiffView'
+import { InteractiveText } from '@/components/InteractiveText'
 import { Button, Card, EmptyState, PageHeader, cx, selectClass } from '@/components/ui'
 
 type Source = 'learning' | 'situation' | 'all'
@@ -161,8 +162,9 @@ export default function HandsFreePage() {
             className="mb-4"
             front={
               <div className={cx(face, 'bg-white ring-slate-200 dark:bg-slate-900 dark:ring-slate-800')}>
-                <p className={cx('text-3xl font-semibold', zhFont(lang))}>{current.text}</p>
-                {current.pinyin && <p className="text-slate-500">{current.pinyin}</p>}
+                <p className="text-3xl leading-loose font-semibold">
+                  <InteractiveText text={current.text} language={lang} tappable={false} />
+                </p>
               </div>
             }
             back={

@@ -81,6 +81,7 @@ export const RadicalBreakdownSchema = z.object({
   meaningVi: z.string(),
   parts: z.array(z.object({ part: z.string(), meaningVi: z.string() })),
 })
+export type RadicalBreakdown = z.infer<typeof RadicalBreakdownSchema>
 export const RelatedWordSchema = z.object({ word: z.string(), meaningVi: z.string(), pinyin: z.string().optional() })
 
 /** Mục hoàn chỉnh đóng gói cho app. Các trường làm giàu là tùy chọn khi enriched=false. */

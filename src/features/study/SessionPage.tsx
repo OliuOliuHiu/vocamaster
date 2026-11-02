@@ -17,6 +17,7 @@ import {
   IntroExercise,
   ReorderExercise,
   SpeakExercise,
+  WriteHanziExercise,
   TypeExercise,
   useKeys,
   zhFont,
@@ -240,6 +241,7 @@ export default function SessionPage() {
           {spec.kind === 'reorder' && <ReorderExercise {...common} spec={spec} />}
           {(spec.kind === 'type-word' || spec.kind === 'dictation' || spec.kind === 'type-sentence') && <TypeExercise {...common} spec={spec} />}
           {spec.kind === 'speak-self' && <SpeakExercise {...common} spec={spec} />}
+          {spec.kind === 'write-hanzi' && <WriteHanziExercise {...common} spec={spec} />}
         </Card>
       </div>
 

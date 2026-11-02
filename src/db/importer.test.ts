@@ -73,6 +73,13 @@ describe('buildWordCard', () => {
     expect(updated.tags).toEqual(['x'])
     expect(updated.createdAt).toEqual(now)
   })
+  it('giữ trường người dùng tự sửa khi cập nhật bộ dữ liệu', () => {
+    const now = new Date()
+    const mine = { ...buildWordCard(word({ meaningVi: 'lo lắng' }), 'en-A2', undefined, now), meaningVi: 'lo âu (nghĩa của tôi)', userEdited: ['meaningVi'] }
+    const updated = buildWordCard(word({ meaningVi: 'lo lắng, bận tâm', enriched: true }), 'en-A2', mine, now)
+    expect(updated.meaningVi).toBe('lo âu (nghĩa của tôi)')
+    expect(updated.userEdited).toEqual(['meaningVi'])
+  })
   it('không ghi đè nội dung đã làm giàu bằng dữ liệu chưa làm giàu', () => {
     const now = new Date()
     const enriched = buildWordCard(word({ meaningVi: 'lo lắng', enriched: true }), 'en-A2', undefined, now)

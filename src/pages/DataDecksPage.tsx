@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { ArrowLeft, CheckCircle2, Download, Loader2, MessagesSquare, RefreshCw } from 'lucide-react'
+import { ArrowLeft, CheckCircle2, Download, FolderPlus, Loader2, MessagesSquare, Pencil, RefreshCw, Trash2 } from 'lucide-react'
+import { createDeck, deleteDeck, renameDeck } from '@/features/manage/store'
+import { inputClass, selectClass } from '@/components/ui'
 import { db } from '@/db/db'
 import { situationDeckId } from '@/db/cards'
 import {
@@ -67,6 +69,7 @@ export default function DataDecksPage() {
           <Loader2 className="size-4 animate-spin" /> Đang tải danh sách bộ dữ liệu…
         </p>
       )}
+      <MyDecks decks={(decks ?? []).filter((d) => d.source === 'user')} />
       {manifest &&
         (['en', 'zh'] as const).map((lang) => (
           <section key={lang} className="mb-8">
@@ -164,5 +167,91 @@ function DeckRow({
         </div>
       )}
     </Card>
+  )
+}
+
+function MyDecks({ decks }: { decks: Deck[] }) {
+  const [title, setTitle] = useState('')
+  const [lang, setLang] = useState<Language>('en')
+  const [kind, setKind] = useState<Deck['kind']>('words')
+  const [renaming, setRenaming] = useState<string | null>(null)
+  const [newName, setNewName] = useState('')
+  const [deleting, setDeleting] = useState<string | null>(null)
+  return (
+    <section className="mb-8">
+      <h2 className="mb-3 text-lg font-semibold">📁 Bộ của tôi</h2>
+      <div className="space-y-2">
+        {decks.map((d) => (
+          <Card key={d.id} className="flex flex-wrap items-center gap-3 p-4">
+            {renaming === d.id ? (
+              <form
+                className="flex flex-1 gap-2"
+                onSubmit={async (e) => {
+                  e.preventDefault()
+                  if (newName.trim()) await renameDeck(d.id, newName)
+                  setRenaming(null)
+                }}
+              >
+                <input className={cx(inputClass, 'py-1.5')} value={newName} onChange={(e) => setNewName(e.target.value)} autoFocus aria-label="Tên mới" />
+                <Button type="submit" className="px-3 py-1.5 text-sm">
+                  Lưu
+                </Button>
+              </form>
+            ) : (
+              <div className="min-w-0 flex-1">
+                <p className="font-semibold">{d.title}</p>
+                <p className="text-sm text-slate-500">
+                  {d.language === 'en' ? 'Tiếng Anh' : 'Tiếng Trung'} · {d.kind === 'words' ? 'từ' : 'câu'} · {d.count} thẻ
+                </p>
+              </div>
+            )}
+            <label className="relative inline-flex cursor-pointer items-center" title={d.enabled ? 'Đang bật' : 'Đang tắt'}>
+              <input type="checkbox" className="peer sr-only" checked={d.enabled} onChange={(e) => setDeckEnabled(d.id, e.target.checked)} aria-label={`Bật bộ ${d.title}`} />
+              <span className="h-6 w-11 rounded-full bg-slate-200 transition-colors peer-checked:bg-indigo-500 dark:bg-slate-700" />
+              <span className="absolute left-0.5 size-5 rounded-full bg-white shadow transition-transform peer-checked:translate-x-5" />
+            </label>
+            <Button variant="ghost" className="px-2 py-1.5" onClick={() => (setRenaming(d.id), setNewName(d.title))} aria-label="Đổi tên">
+              <Pencil className="size-4" />
+            </Button>
+            {deleting === d.id ? (
+              <span className="flex gap-1">
+                <Button variant="ghost" className="px-2 py-1 text-xs" onClick={async () => (await deleteDeck(d, false), setDeleting(null))}>
+                  Xóa bộ, giữ thẻ
+                </Button>
+                <Button variant="danger" className="px-2 py-1 text-xs" onClick={async () => (await deleteDeck(d, true), setDeleting(null))}>
+                  Xóa cả thẻ
+                </Button>
+              </span>
+            ) : (
+              <Button variant="ghost" className="px-2 py-1.5 text-rose-600" onClick={() => setDeleting(d.id)} aria-label="Xóa bộ">
+                <Trash2 className="size-4" />
+              </Button>
+            )}
+          </Card>
+        ))}
+        <form
+          className="flex flex-wrap gap-2"
+          onSubmit={async (e) => {
+            e.preventDefault()
+            if (!title.trim()) return
+            await createDeck(title, lang, kind)
+            setTitle('')
+          }}
+        >
+          <input className={cx(inputClass, 'min-w-48 flex-1 py-2')} value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Tên bộ mới, vd. Từ lóng, Tiếng Anh công sở…" aria-label="Tên bộ mới" />
+          <select className={selectClass} value={lang} onChange={(e) => setLang(e.target.value as Language)} aria-label="Ngôn ngữ">
+            <option value="en">Tiếng Anh</option>
+            <option value="zh">Tiếng Trung</option>
+          </select>
+          <select className={selectClass} value={kind} onChange={(e) => setKind(e.target.value as Deck['kind'])} aria-label="Loại">
+            <option value="words">Từ</option>
+            <option value="sentences">Câu</option>
+          </select>
+          <Button type="submit" variant="secondary" disabled={!title.trim()}>
+            <FolderPlus className="size-4" /> Tạo bộ
+          </Button>
+        </form>
+      </div>
+    </section>
   )
 }

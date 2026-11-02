@@ -1,12 +1,16 @@
 import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { BookText, MessagesSquare, Search } from 'lucide-react'
+import { BookText, MessagesSquare, Pencil, Search } from 'lucide-react'
 import { db } from '@/db/db'
 import { SITUATION_TITLES } from '@/db/cards'
 import type { Language, SentenceCard, WordCard } from '@/db/types'
 import { STATUS_LABEL, isLeech, sentenceStatus, wordStatus, type CardStatus } from '@/lib/status'
-import { Highlighted } from '@/components/Highlighted'
+import { InteractiveText } from '@/components/InteractiveText'
+import { ChineseText } from '@/components/ChineseText'
+import { SentenceEditor } from '@/features/manage/SentenceEditor'
+import { useSettings } from '@/lib/settings'
+import { useState as useStateAlias } from 'react'
 import { Badge, Button, Card, EmptyState, PageHeader, cx, inputClass, selectClass } from '@/components/ui'
 
 const PAGE = 60
@@ -81,11 +85,15 @@ function WordList({ lang }: { lang: Language }) {
   const [limit, setLimit] = useState(PAGE)
   const words = useLiveQuery(() => db.words.where('language').equals(lang).toArray(), [lang])
 
-  const levels = useMemo(() => [...new Set((words ?? []).map((w) => w.level))].sort(), [words])
+  const { hskSystem } = useSettings()
+  // Hệ HSK 2.0: phân loại theo cấp cũ (từ không có trong HSK 2.0 gom vào một nhóm)
+  const levelLabel = (w: WordCard) =>
+    lang === 'zh' && hskSystem === '2.0' && w.origin === 'builtin' ? (w.oldHskLevel ? `HSK ${w.oldHskLevel} (2.0)` : 'Ngoài HSK 2.0') : w.level
+  const levels = useMemo(() => [...new Set((words ?? []).map(levelLabel))].sort(), [words, hskSystem]) // eslint-disable-line react-hooks/exhaustive-deps
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
     return (words ?? [])
-      .filter((w) => level === 'all' || w.level === level)
+      .filter((w) => level === 'all' || levelLabel(w) === level)
       .filter((w) => matchesWordFilter(w, filter))
       .filter(
         (w) =>
@@ -96,7 +104,7 @@ function WordList({ lang }: { lang: Language }) {
           w.meaningEn.some((m) => m.toLowerCase().includes(q)),
       )
       .sort((a, b) => (a.frequencyRank ?? 1e9) - (b.frequencyRank ?? 1e9))
-  }, [words, query, level, filter])
+  }, [words, query, level, filter, hskSystem]) // eslint-disable-line react-hooks/exhaustive-deps
 
   if (words && words.length === 0) return <NoData what="từ vựng" />
 
@@ -142,7 +150,7 @@ function WordList({ lang }: { lang: Language }) {
               </span>
               <span className="min-w-0 flex-1">
                 <span className="flex items-baseline gap-2">
-                  <span className={cx('truncate font-semibold', lang === 'zh' && 'font-zh text-lg')}>{w.word}</span>
+                  <span className={cx('truncate font-semibold', lang === 'zh' && 'text-lg')}>{lang === 'zh' ? <ChineseText text={w.word} ruby={false} /> : w.word}</span>
                   {w.pinyin && <span className="truncate text-sm text-slate-500">{w.pinyin}</span>}
                 </span>
                 <span className="block truncate text-sm text-slate-500">
@@ -150,7 +158,7 @@ function WordList({ lang }: { lang: Language }) {
                   {!w.meaningVi && !w.meaningEn.length && <em>chưa có nghĩa</em>}
                 </span>
               </span>
-              <Badge tone="slate">{w.level}</Badge>
+              <Badge tone="slate">{levelLabel(w)}</Badge>
             </Link>
           </li>
         ))}
@@ -210,9 +218,10 @@ function SentenceList({ lang }: { lang: Language }) {
             {dialogue.lines.map((l, i) => (
               <li key={i} className={cx('flex flex-col', i % 2 === 1 && 'items-end text-right')}>
                 <span className="text-xs font-medium text-slate-500">{l.speaker}</span>
-                <span className={cx('rounded-2xl px-3 py-2', i % 2 === 1 ? 'bg-indigo-500 text-white' : 'bg-white dark:bg-slate-800')}>
-                  <span className={cx('block', lang === 'zh' && 'font-zh text-lg')}>{l.text}</span>
-                  {l.pinyin && <span className="block text-xs opacity-75">{l.pinyin}</span>}
+                <span className={cx('rounded-2xl px-3 py-2', i % 2 === 1 ? 'bg-indigo-50 dark:bg-indigo-500/15' : 'bg-white dark:bg-slate-800')}>
+                  <span className={cx('block leading-loose', lang === 'zh' && 'text-lg')}>
+                    <InteractiveText text={l.text} language={lang} />
+                  </span>
                 </span>
                 <span className="mt-1 text-sm text-slate-500">{l.vi}</span>
               </li>
@@ -234,12 +243,19 @@ const REGISTER_LABEL = { casual: 'Thân mật', neutral: 'Trung tính', formal: 
 
 export function SentenceItem({ s }: { s: SentenceCard }) {
   const status = sentenceStatus(s)
+  const settings = useSettings()
+  const [editing, setEditing] = useStateAlias(false)
   return (
     <li className="rounded-2xl bg-white p-4 ring-1 ring-slate-200/80 dark:bg-slate-900 dark:ring-slate-800">
-      <p className={cx('text-lg', s.language === 'zh' && 'font-zh')}>
-        <Highlighted text={s.text} keywords={s.keywords} />
-      </p>
-      {s.pinyin && <p className="text-sm text-slate-500">{s.pinyin}</p>}
+      <div className="flex items-start gap-2">
+        <p className="flex-1 text-lg leading-loose">
+          <InteractiveText text={s.text} language={s.language} keywords={s.keywords} />
+        </p>
+        <button onClick={() => setEditing((e) => !e)} className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Sửa câu">
+          <Pencil className="size-4" />
+        </button>
+      </div>
+      {s.pinyin && !settings.showPinyin && <p className="text-sm text-slate-500">{s.pinyin}</p>}
       <p className="mt-1 text-slate-600 dark:text-slate-300">{s.translationVi}</p>
       {s.usageNote && <p className="mt-1 text-sm text-slate-500">💡 {s.usageNote}</p>}
       <div className="mt-2 flex flex-wrap gap-1.5">
@@ -247,7 +263,10 @@ export function SentenceItem({ s }: { s: SentenceCard }) {
         {s.level && <Badge tone="slate">{s.level}</Badge>}
         {s.situation && <Badge tone="indigo">{SITUATION_TITLES[s.situation]?.title ?? s.situation}</Badge>}
         {status !== 'new' && <Badge tone="emerald">{STATUS_LABEL[status]}</Badge>}
+        {s.suspended && <Badge tone="amber">Tạm dừng</Badge>}
+        {s.source?.timestamp && <Badge tone="slate">⏱ {s.source.timestamp}</Badge>}
       </div>
+      {editing && <SentenceEditor card={s} onClose={() => setEditing(false)} />}
     </li>
   )
 }

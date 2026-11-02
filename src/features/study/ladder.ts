@@ -50,6 +50,7 @@ export type ExerciseKind =
   | 'listen-choose-translation'
   | 'type-sentence'
   | 'speak-self'
+  | 'write-hanzi'
 
 export const EXERCISE_LABEL: Record<ExerciseKind, string> = {
   intro: 'Làm quen',
@@ -66,6 +67,7 @@ export const EXERCISE_LABEL: Record<ExerciseKind, string> = {
   'listen-choose-translation': 'Nghe và chọn nghĩa',
   'type-sentence': 'Gõ cả câu',
   'speak-self': 'Nói cả câu',
+  'write-hanzi': 'Viết chữ Hán',
 }
 
 /** Những gì một thẻ có, quyết định dạng bài nào làm được. */
@@ -81,6 +83,8 @@ export interface CardCapabilities {
   hasKeyword: boolean
   /** Câu có bản dịch tiếng Việt */
   hasTranslation: boolean
+  /** Từ tiếng Trung đủ ngắn để luyện viết (≤ 4 chữ Hán) */
+  canWrite?: boolean
 }
 
 const WORD_KINDS: Record<LadderLevel, [ExerciseKind, (c: CardCapabilities) => boolean][]> = {
@@ -99,6 +103,7 @@ const WORD_KINDS: Record<LadderLevel, [ExerciseKind, (c: CardCapabilities) => bo
   3: [
     ['type-word', (c) => c.hasMeaning],
     ['dictation', (c) => c.hasExample],
+    ['write-hanzi', (c) => !!c.canWrite && c.hasMeaning],
   ],
   4: [['speak-self', (c) => c.hasExample && c.hasTranslation]],
 }

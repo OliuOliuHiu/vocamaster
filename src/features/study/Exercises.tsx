@@ -7,10 +7,12 @@ import { Check, Lightbulb, Volume2, X } from 'lucide-react'
 import type { Language } from '@/lib/data-schema'
 import type { SentenceCard, WordCard } from '@/db/types'
 import { Badge, Button, cx, inputClass } from '@/components/ui'
-import { Highlighted } from '@/components/Highlighted'
+import { InteractiveText } from '@/components/InteractiveText'
+import { ChineseText, HanVietLine, RadicalChips } from '@/components/ChineseText'
 import { checkSentence, checkWord, type AlignOp } from './answers'
 import type { Rating } from './ladder'
-import { meaningOf, type ChoiceSpec, type ExampleRef, type IntroSpec, type Prompt, type ReorderSpec, type SpeakSelfSpec, type TypeSpec } from './spec'
+import { meaningOf, type ChoiceSpec, type ExampleRef, type IntroSpec, type Prompt, type ReorderSpec, type SpeakSelfSpec, type TypeSpec, type WriteSpec } from './spec'
+import { WritingQuiz } from '@/features/chinese/HanziWriterViews'
 import type { StudyCard } from './spec'
 
 export interface ExerciseResult {
@@ -347,23 +349,55 @@ export function SpeakExercise({ spec, language, answered, onAnswer, say }: BaseP
   )
 }
 
+// ───────────────────────────── Viết chữ Hán (bậc 3) ─────────────────────────────
+
+export function WriteHanziExercise({ spec, answered, onAnswer, say }: BaseProps & { spec: WriteSpec }) {
+  const [result, setResult] = useState<{ mistakes: number } | null>(null)
+  useKeys(!answered, (e) => {
+    if (e.key.toLowerCase() === 'r') say(spec.audio)
+  })
+  return (
+    <div className="flex flex-col items-center gap-4">
+      <PromptView prompt={spec.prompt} answered={answered} />
+      <AudioButton onClick={() => say(spec.audio)} />
+      {!answered ? (
+        <WritingQuiz
+          word={spec.word}
+          onDone={(r) => {
+            setResult({ mistakes: r.mistakes })
+            // Sai trung bình ≤ 2 nét mỗi chữ vẫn tính là nhớ được
+            onAnswer({ correct: r.mistakes <= r.chars * 2, near: r.mistakes > 0, hintUsed: r.hintsUsed })
+          }}
+        />
+      ) : (
+        <p className="text-center">
+          <span className="font-zh text-5xl font-semibold">{spec.word}</span>
+          {result && <span className="mt-1 block text-sm text-slate-500">Sai {result.mistakes} nét</span>}
+        </p>
+      )}
+    </div>
+  )
+}
+
 // ───────────────────────────── Làm quen ─────────────────────────────
 
 export function WordFace({ word, example, onSay }: { word: WordCard; example?: ExampleRef; onSay: (t: string) => void }) {
+  const settings = useSettings()
   const zh = word.language === 'zh'
   const meaning = meaningOf(word)
   return (
     <div className="flex flex-col items-center gap-3 text-center">
       {word.emoji && <span className="text-6xl leading-none">{word.emoji}</span>}
-      <div className="flex items-center gap-3">
-        <p className={cx('text-5xl font-bold', zhFont(word.language))}>{word.word}</p>
+      <div className="flex items-end gap-3">
+        <p className={cx('font-bold', zh ? 'text-6xl leading-snug' : 'text-5xl')}>{zh ? <ChineseText text={word.word} /> : word.word}</p>
         <AudioButton onClick={() => onSay(word.word)} />
       </div>
       <p className="text-lg text-slate-500">
-        {zh ? word.pinyin : word.ipa}
+        {zh ? (settings.showPinyin ? '' : word.pinyin) : word.ipa}
         {word.pos.length > 0 && <span className="ml-2 text-sm">({word.pos.join(', ')})</span>}
       </p>
-      {word.hanViet && <p className="font-medium tracking-wide text-amber-700 uppercase dark:text-amber-400">{word.hanViet}</p>}
+      {zh && <HanVietLine word={word.word} hanViet={word.hanViet} radicals={word.radicals} />}
+      {zh && <RadicalChips radicals={word.radicals} />}
       <p className="text-2xl">{meaning ?? <span className="text-slate-400">(chưa có nghĩa — xem câu ví dụ)</span>}</p>
       {!word.meaningVi && meaning && <Badge tone="slate">Nghĩa tiếng Anh</Badge>}
       {word.usageNote && <p className="max-w-lg rounded-2xl bg-amber-50 px-4 py-2 text-sm dark:bg-amber-500/10">💡 {word.usageNote}</p>}
@@ -372,11 +406,11 @@ export function WordFace({ word, example, onSay }: { word: WordCard; example?: E
           onClick={() => onSay(example.text)}
           className="mt-2 w-full max-w-lg rounded-2xl bg-slate-50 px-4 py-3 text-left transition hover:bg-slate-100 dark:bg-slate-800/60 dark:hover:bg-slate-800"
         >
-          <p className={cx('text-lg', zhFont(word.language))}>
+          <p className="text-lg leading-loose">
             <Volume2 className="mr-2 inline size-4 text-indigo-500" />
-            {example.text}
+            <InteractiveText text={example.text} language={word.language} tappable={false} />
           </p>
-          {example.pinyin && <p className="text-sm text-slate-500">{example.pinyin}</p>}
+          {example.pinyin && !settings.showPinyin && <p className="text-sm text-slate-500">{example.pinyin}</p>}
           <p className="text-slate-600 dark:text-slate-300">{example.vi}</p>
         </button>
       )}
@@ -387,15 +421,16 @@ export function WordFace({ word, example, onSay }: { word: WordCard; example?: E
 const REGISTER = { casual: 'Thân mật', neutral: 'Trung tính', formal: 'Trang trọng' } as const
 
 export function SentenceFace({ sentence, onSay }: { sentence: SentenceCard; onSay: (t: string) => void }) {
+  const settings = useSettings()
   return (
     <div className="flex flex-col items-center gap-3 text-center">
       <div className="flex items-center gap-3">
-        <p className={cx('text-3xl leading-snug font-semibold', zhFont(sentence.language))}>
-          <Highlighted text={sentence.text} keywords={sentence.keywords} />
+        <p className="text-3xl leading-loose font-semibold">
+          <InteractiveText text={sentence.text} language={sentence.language} keywords={sentence.keywords} tappable={false} />
         </p>
         <AudioButton onClick={() => onSay(sentence.text)} />
       </div>
-      {sentence.pinyin && <p className="text-lg text-slate-500">{sentence.pinyin}</p>}
+      {sentence.pinyin && !settings.showPinyin && <p className="text-lg text-slate-500">{sentence.pinyin}</p>}
       <p className="text-xl">{sentence.translationVi}</p>
       {sentence.usageNote && <p className="max-w-lg rounded-2xl bg-amber-50 px-4 py-2 text-sm dark:bg-amber-500/10">💡 {sentence.usageNote}</p>}
       <div className="flex flex-wrap justify-center gap-1.5">
