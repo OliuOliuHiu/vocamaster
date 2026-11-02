@@ -207,7 +207,7 @@ export async function recordAnswer(rec: AnswerRecord, settings?: AppSettings): P
     const ok = rec.rating > 1 && rec.correct
     const mastery = {
       meaning: w.mastery.meaning || (ok && MEANING_KINDS.includes(rec.kind)),
-      typed: w.mastery.typed || (ok && rec.kind === 'type-word'),
+      typed: w.mastery.typed || (ok && (rec.kind === 'type-word' || rec.kind === 'write-hanzi')),
       spoken: w.mastery.spoken || (ok && rec.kind === 'speak-self'),
     }
     await db.transaction('rw', db.words, db.reviews, async () => {

@@ -33,7 +33,10 @@ export function buildWordCard(entry: WordEntry, deckId: string, existing: WordCa
   for (const f of USER_FIELDS) if (existing[f] !== undefined) kept[f] = existing[f]
   // Không ghi đè nội dung làm giàu đã có bằng dữ liệu chưa làm giàu
   const keepEnrichment = existing.enriched && !entry.enriched
-  return { ...card, ...(keepEnrichment ? existing : {}), ...kept, deckId, updatedAt: now } as WordCard
+  // Trường người dùng tự sửa (nghĩa, ghi chú…) luôn thắng dữ liệu mới
+  for (const f of existing.userEdited ?? []) kept[f] = (existing as unknown as Record<string, unknown>)[f]
+  if (existing.userEdited?.length) kept.userEdited = existing.userEdited
+  return { ...card, ...(keepEnrichment ? existing : {}), ...kept, deckId: existing.origin === 'user' ? existing.deckId : deckId, updatedAt: now } as WordCard
 }
 
 // ───────────────────────────── Bộ câu tình huống ─────────────────────────────

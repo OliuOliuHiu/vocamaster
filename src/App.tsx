@@ -14,6 +14,7 @@ import HandsFreePage from '@/pages/HandsFreePage'
 import AddPage from '@/pages/AddPage'
 import ApiKeysPage from '@/pages/ApiKeysPage'
 import ShareReceiverPage from '@/pages/ShareReceiverPage'
+import BackupPage from '@/pages/BackupPage'
 
 const router = createBrowserRouter([
   // Phiên học toàn màn hình (không có thanh điều hướng)
@@ -35,6 +36,7 @@ const router = createBrowserRouter([
       { path: '/cai-dat', element: <SettingsPage /> },
       { path: '/cai-dat/du-lieu', element: <DataDecksPage /> },
       { path: '/cai-dat/api', element: <ApiKeysPage /> },
+      { path: '/cai-dat/sao-luu', element: <BackupPage /> },
       { path: '*', element: <ComingSoonPage title="Không tìm thấy trang" stage={0} /> },
     ],
   },

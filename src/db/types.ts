@@ -32,6 +32,8 @@ export interface WordCard extends WordEntry, StudyState {
   deckId: string
   /** Từ thêm hàng loạt, chờ duyệt trong Inbox — chưa vào lịch học */
   inbox?: boolean
+  /** Trường người dùng đã tự sửa — giữ nguyên khi cập nhật bộ dữ liệu */
+  userEdited?: string[]
   image?: ImageRef
   mnemonic?: string
   tags: string[]

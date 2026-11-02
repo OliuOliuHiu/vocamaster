@@ -1,6 +1,7 @@
 import { NavLink, Outlet } from 'react-router'
 import { BarChart3, BookOpen, GraduationCap, Home, Library, Plus, Settings } from 'lucide-react'
 import { cx } from './ui'
+import { LookupProvider } from '@/features/lookup/LookupProvider'
 
 const NAV = [
   { to: '/', label: 'Trang chủ', icon: Home, end: true },
@@ -38,7 +39,9 @@ export function Layout() {
         </header>
 
         <main className="mx-auto w-full max-w-4xl flex-1 px-4 pt-6 pb-28 md:px-8 md:pt-10 md:pb-10">
-          <Outlet />
+          <LookupProvider>
+            <Outlet />
+          </LookupProvider>
         </main>
       </div>
 

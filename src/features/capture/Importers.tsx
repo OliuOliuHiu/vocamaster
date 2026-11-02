@@ -8,7 +8,7 @@ import { parseSubtitles, type SubtitleCue } from '@/lib/srt'
 import { aiWordInfo } from '@/lib/ai'
 import { useSettings } from '@/lib/settings'
 import { addInboxSentence, findExistingWord, saveUserWord } from '@/features/add/store'
-import { prefillWord } from '@/features/add/WordComposer'
+import { prefillWord } from '@/features/add/prefill'
 import { Button, Card, ProgressBar, cx, inputClass, selectClass } from '@/components/ui'
 
 // ───────────────────────────── Thêm hàng loạt từ ─────────────────────────────

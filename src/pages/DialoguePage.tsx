@@ -8,7 +8,7 @@ import { speakAndWait, stopSpeaking } from '@/lib/speech'
 import { useSettings } from '@/lib/settings'
 import { useSpeak } from '@/hooks/useSpeak'
 import { SpeechPractice, type SpeechOutcome } from '@/features/speaking/SpeechPractice'
-import { zhFont } from '@/components/DiffView'
+import { InteractiveText } from '@/components/InteractiveText'
 import { Badge, Button, Card, PageHeader, cx } from '@/components/ui'
 
 type Phase = 'listen' | 'roleplay' | 'done'
@@ -153,12 +153,13 @@ function DialoguePractice({ dialogue }: { dialogue: Dialogue }) {
                   onClick={() => say(l.text)}
                   className={cx(
                     'max-w-[85%] rounded-2xl px-4 py-2.5 text-left transition',
-                    right ? 'bg-indigo-500 text-white' : 'bg-white ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700',
+                    right ? 'bg-indigo-50 ring-1 ring-indigo-200 dark:bg-indigo-500/15 dark:ring-indigo-500/30' : 'bg-white ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700',
                     playingLine === i && 'ring-4 ring-amber-300',
                   )}
                 >
-                  <span className={cx('block text-lg', zhFont(lang))}>{l.text}</span>
-                  {l.pinyin && <span className="block text-xs opacity-75">{l.pinyin}</span>}
+                  <span className="block text-lg leading-loose">
+                    <InteractiveText text={l.text} language={lang} tappable={false} />
+                  </span>
                 </button>
               )}
               {showVi && !pending && <span className="mt-1 text-sm text-slate-500">{l.vi}</span>}

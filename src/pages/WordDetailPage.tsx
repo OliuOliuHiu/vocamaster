@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
-import { ArrowLeft, Flag, Loader2, MessagesSquare, Quote, Sparkles } from 'lucide-react'
+import { ArrowLeft, Flag, Loader2, MessagesSquare, PenLine, Pencil, Quote, Sparkles, Volume2 } from 'lucide-react'
 import { db } from '@/db/db'
 import { STATUS_LABEL, wordStatus } from '@/lib/status'
 import { Badge, Button, Card, EmptyState, cx } from '@/components/ui'
@@ -9,6 +9,11 @@ import { StoredImage } from '@/components/StoredImage'
 import { useSettings } from '@/lib/settings'
 import { enrichWordWithAi } from '@/features/add/enrich'
 import { SentenceItem } from './LibraryPage'
+import { ChineseText, HanVietLine, RadicalChips } from '@/components/ChineseText'
+import { InteractiveText } from '@/components/InteractiveText'
+import { StrokeOrder, WritingQuiz } from '@/features/chinese/HanziWriterViews'
+import { WordEditor } from '@/features/manage/WordEditor'
+import { useSpeak } from '@/hooks/useSpeak'
 
 const SOURCE_LABEL = { tatoeba: 'Tatoeba', ai: 'AI tạo', user: 'Của bạn' } as const
 
@@ -19,6 +24,10 @@ export default function WordDetailPage() {
   const settings = useSettings()
   const [enriching, setEnriching] = useState(false)
   const [enrichError, setEnrichError] = useState<string | null>(null)
+  const [editing, setEditing] = useState(false)
+  const [practice, setPractice] = useState<'idle' | 'guide' | 'memory'>('idle')
+  const [practiceResult, setPracticeResult] = useState<string | null>(null)
+  const { say } = useSpeak()
 
   if (word === undefined) return null
   if (!word) return <EmptyState icon={<Quote className="size-10" />} title="Không tìm thấy từ này" />
@@ -36,12 +45,15 @@ export default function WordDetailPage() {
             {word.emoji ?? '📘'}
           </span>
           <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <h1 className={cx('text-3xl font-bold', zh && 'font-zh text-4xl')}>{word.word}</h1>
-              {word.pinyin && <span className="text-xl text-slate-500">{word.pinyin}</span>}
-              {word.ipa && <span className="text-lg text-slate-500">{word.ipa}</span>}
+            <div className="flex flex-wrap items-end gap-x-3 gap-y-1">
+              <h1 className={cx('text-3xl font-bold', zh && 'text-5xl leading-snug')}>{zh ? <ChineseText text={word.word} /> : word.word}</h1>
+              {!zh && word.ipa && <span className="text-lg text-slate-500">{word.ipa}</span>}
+              {zh && !settings.showPinyin && word.pinyin && <span className="text-xl text-slate-500">{word.pinyin}</span>}
+              <button onClick={() => say(word.word, word.language)} className="mb-1 rounded-full bg-indigo-50 p-2 text-indigo-600 dark:bg-indigo-500/15" aria-label="Nghe phát âm">
+                <Volume2 className="size-5" />
+              </button>
             </div>
-            {word.hanViet && <p className="mt-1 font-medium tracking-wide text-amber-700 uppercase dark:text-amber-400">{word.hanViet}</p>}
+            {zh && <HanVietLine word={word.word} hanViet={word.hanViet} radicals={word.radicals} className="mt-1 !justify-start" />}
             <div className="mt-2 flex flex-wrap gap-1.5">
               <Badge>{word.level}</Badge>
               {word.oldHskLevel && <Badge tone="slate">HSK 2.0: cấp {word.oldHskLevel}</Badge>}
@@ -55,6 +67,19 @@ export default function WordDetailPage() {
             </div>
           </div>
         </div>
+
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Button variant="ghost" className="px-3 py-1.5 text-sm" onClick={() => setEditing((e) => !e)}>
+            <Pencil className="size-4" /> {editing ? 'Đóng' : 'Sửa thẻ'}
+          </Button>
+          {word.suspended && <Badge tone="amber">Đang tạm dừng học</Badge>}
+          {word.knownAt && <Badge tone="emerald">Đã đánh dấu “đã biết”</Badge>}
+        </div>
+        {word.flagged && word.flags.length > 0 && (
+          <p className="mt-2 rounded-xl bg-rose-50 px-3 py-2 text-sm text-rose-800 dark:bg-rose-500/10 dark:text-rose-200">
+            Kiểm tra tự động nghi ngờ: {word.flags.join(', ')}. Bấm “Sửa thẻ” để chỉnh hoặc đánh dấu đã kiểm tra.
+          </p>
+        )}
 
         {word.image && !word.isAbstract && (
           <div className="mt-4">
@@ -108,16 +133,7 @@ export default function WordDetailPage() {
           {word.usageNote && <p className="rounded-2xl bg-amber-50 px-4 py-3 text-sm dark:bg-amber-500/10">💡 {word.usageNote}</p>}
           {word.mnemonic && <p className="rounded-2xl bg-indigo-50 px-4 py-3 text-sm dark:bg-indigo-500/10">🧠 Mẹo nhớ: {word.mnemonic}</p>}
           {word.meaningVi && word.meaningViSource === 'cvdict' && <p className="text-xs text-slate-400">Nghĩa tiếng Việt từ từ điển CVDICT</p>}
-          {word.radicals && word.radicals.length > 0 && (
-            <ul className="flex flex-wrap gap-2 text-sm">
-              {word.radicals.map((r) => (
-                <li key={r.char} className="rounded-xl bg-slate-50 px-3 py-2 dark:bg-slate-800">
-                  <span className="font-zh text-lg">{r.char}</span> {r.hanViet} ({r.meaningVi}) ={' '}
-                  {r.parts.map((p) => `${p.part} ${p.meaningVi}`).join(' + ')}
-                </li>
-              ))}
-            </ul>
-          )}
+          {zh && <RadicalChips radicals={word.radicals} />}
           {word.altReadings && word.altReadings.length > 0 && (
             <p className="text-sm text-slate-500">
               Âm đọc khác: {word.altReadings.map((r) => `${r.pinyin} (${r.meaningEn.slice(0, 2).join('; ')})`).join(' · ')}
@@ -138,6 +154,44 @@ export default function WordDetailPage() {
         </div>
       </Card>
 
+      {editing && <WordEditor card={word} onClose={() => setEditing(false)} />}
+
+      {zh && (
+        <Card className="mb-5">
+          <h2 className="mb-3 flex items-center gap-2 text-lg font-semibold">
+            <PenLine className="size-5 text-indigo-500" /> Thứ tự nét và luyện viết
+          </h2>
+          {practice === 'idle' ? (
+            <>
+              <StrokeOrder word={word.word} />
+              <div className="mt-4 flex flex-wrap justify-center gap-2">
+                <Button variant="secondary" onClick={() => (setPractice('guide'), setPracticeResult(null))}>
+                  Tập tô theo chữ mờ
+                </Button>
+                <Button onClick={() => (setPractice('memory'), setPracticeResult(null))}>Viết từ trí nhớ</Button>
+              </div>
+              {practiceResult && <p className="mt-3 text-center text-sm text-emerald-700 dark:text-emerald-300">{practiceResult}</p>}
+            </>
+          ) : (
+            <>
+              <WritingQuiz
+                word={word.word}
+                guide={practice === 'guide'}
+                onDone={(r) => {
+                  setPractice('idle')
+                  setPracticeResult(r.mistakes === 0 ? 'Tuyệt vời — viết đúng hết các nét! 🎉' : `Xong! Sai ${r.mistakes} nét — viết lại vài lần nữa cho quen tay nhé.`)
+                }}
+              />
+              <div className="mt-2 text-center">
+                <Button variant="ghost" onClick={() => setPractice('idle')}>
+                  Thoát luyện viết
+                </Button>
+              </div>
+            </>
+          )}
+        </Card>
+      )}
+
       <h2 className="mb-3 flex items-center gap-2 text-lg font-semibold">
         <Quote className="size-5 text-indigo-500" /> Câu ví dụ
       </h2>
@@ -145,8 +199,13 @@ export default function WordDetailPage() {
         {word.examples.length === 0 && <li className="text-slate-500">Chưa có câu ví dụ.</li>}
         {word.examples.map((ex) => (
           <li key={ex.text} className="rounded-2xl bg-white p-4 ring-1 ring-slate-200/80 dark:bg-slate-900 dark:ring-slate-800">
-            <p className={cx('text-lg', zh && 'font-zh')}>{ex.text}</p>
-            {ex.pinyin && <p className="text-sm text-slate-500">{ex.pinyin}</p>}
+            <p className="text-lg leading-loose">
+              <InteractiveText text={ex.text} language={word.language} />
+              <button onClick={() => say(ex.text, word.language)} className="ml-2 align-middle text-indigo-500" aria-label="Nghe câu">
+                <Volume2 className="inline size-4" />
+              </button>
+            </p>
+            {ex.pinyin && !settings.showPinyin && <p className="text-sm text-slate-500">{ex.pinyin}</p>}
             <p className="mt-1 text-slate-600 dark:text-slate-300">{ex.vi || <span className="text-slate-400">{ex.en}</span>}</p>
             <p className="mt-1 text-xs text-slate-400">
               {SOURCE_LABEL[ex.source]}

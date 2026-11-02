@@ -71,12 +71,19 @@ export interface SpeakSelfSpec {
   audio: string
 }
 
+export interface WriteSpec {
+  kind: 'write-hanzi'
+  prompt: Prompt
+  word: string
+  audio: string
+}
+
 export interface IntroSpec {
   kind: 'intro'
   quiz: ChoiceSpec | null
 }
 
-export type ExerciseSpec = IntroSpec | ChoiceSpec | ReorderSpec | TypeSpec | SpeakSelfSpec
+export type ExerciseSpec = IntroSpec | ChoiceSpec | ReorderSpec | TypeSpec | SpeakSelfSpec | WriteSpec
 
 export interface ExampleRef {
   text: string
@@ -140,6 +147,7 @@ export function capabilities(sc: StudyCard, ctx: SpecContext): CardCapabilities 
       hasImage: !!(w.image || w.emoji) && !w.isAbstract,
       hasKeyword: false,
       hasTranslation: !!ex?.vi,
+      canWrite: w.language === 'zh' && [...w.word].filter((c) => /\p{Script=Han}/u.test(c)).length <= 4,
     }
   }
   const s = sc.card
@@ -246,6 +254,8 @@ function buildWordSpec(w: WordCard, kind: ExerciseKind, ctx: SpecContext): Exerc
       }
     case 'dictation':
       return { kind, prompt: { sub: 'Nghe và gõ lại cả câu' }, expected: ex!.text, audio: ex!.text, autoplay: true, reveal: ex!.vi }
+    case 'write-hanzi':
+      return { kind, prompt: { main: meaning, sub: w.pinyin, emoji: w.isAbstract ? undefined : w.emoji }, word: w.word, audio: w.word }
     case 'speak-self':
       return {
         kind,
