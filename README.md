@@ -63,6 +63,8 @@ make data-validate    # 4. Kiểm tra + đóng gói → data/report.md, data/sam
 | `--batch 25` `--concurrency 3` | Số từ mỗi lần gọi API, số lần gọi chạy song song |
 | `--effort low\|medium\|high` | Mức suy luận của model (mặc định `medium`) |
 | `--yes` | Không hỏi xác nhận |
+| `--batch-api` | Gửi qua Message Batches API: **rẻ 50%**, thường xong trong 1 giờ (tối đa 24 giờ); script tự chờ và lấy kết quả |
+| `--collect` | Lấy kết quả batch đã gửi (dùng khi lệnh `--batch-api` bị ngắt giữa chừng) |
 
 Chưa làm giàu thì app vẫn chạy được: mỗi từ có nghĩa tiếng Anh (CC-CEDICT với tiếng Trung) và câu ví dụ Tatoeba.
 

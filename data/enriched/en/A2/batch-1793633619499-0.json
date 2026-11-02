@@ -1,0 +1,1217 @@
+{
+  "model": "claude-sonnet-5-5",
+  "createdAt": "2026-11-02T15:33:39.499Z",
+  "usage": {
+    "input": 8113,
+    "output": 9597,
+    "cacheRead": 0,
+    "cacheWrite": 2265
+  },
+  "items": [
+    {
+      "id": "en-last-det",
+      "meaningVi": "cuối cùng; vừa rồi, trước",
+      "meaningEn": "coming at the end; most recent before now",
+      "ipa": "/læst/",
+      "usageNote": "Dùng 'last night/week/year' để nói về lúc vừa qua, không cần giới từ (không nói 'in last night'). 'The last' = cái cuối cùng.",
+      "emoji": "🔚",
+      "isAbstract": true,
+      "topic": "time",
+      "collocations": [
+        {
+          "text": "last night",
+          "vi": "tối qua"
+        },
+        {
+          "text": "last week",
+          "vi": "tuần trước"
+        },
+        {
+          "text": "the last day",
+          "vi": "ngày cuối cùng"
+        }
+      ],
+      "wordFamily": [
+        "lastly (adv)"
+      ],
+      "synonyms": [
+        "final"
+      ],
+      "antonyms": [
+        "first",
+        "next"
+      ],
+      "examples": [
+        {
+          "text": "This is our last day in Hanoi.",
+          "vi": "Đây là ngày cuối cùng của chúng tôi ở Hà Nội.",
+          "source": "tatoeba",
+          "tatoebaId": 6586572,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "I was awake most of last night.",
+          "vi": "Tôi gần như thức trắng cả đêm qua.",
+          "source": "tatoeba",
+          "tatoebaId": 2451999,
+          "viSource": "tatoeba"
+        }
+      ]
+    },
+    {
+      "id": "en-last-pron",
+      "meaningVi": "người/cái cuối cùng",
+      "meaningEn": "the final person or thing in a series",
+      "ipa": "/læst/",
+      "usageNote": "Thường đi với 'the': 'the last of them', 'the last to arrive'. Có thể dùng 'at last' = cuối cùng thì.",
+      "emoji": "🏁",
+      "isAbstract": true,
+      "topic": "function-words",
+      "collocations": [
+        {
+          "text": "the last to leave",
+          "vi": "người rời đi cuối cùng"
+        },
+        {
+          "text": "at last",
+          "vi": "cuối cùng thì"
+        },
+        {
+          "text": "the last of",
+          "vi": "phần cuối cùng của"
+        }
+      ],
+      "wordFamily": [
+        "lastly (adv)"
+      ],
+      "synonyms": [
+        "final one"
+      ],
+      "antonyms": [
+        "first"
+      ],
+      "examples": [
+        {
+          "text": "I was the last to arrive.",
+          "vi": "Mình là người đến cuối cùng.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "Who ate the last of the cake?",
+          "vi": "Ai ăn miếng bánh cuối cùng rồi vậy?",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-seem-v",
+      "meaningVi": "có vẻ, dường như",
+      "meaningEn": "to give the impression of being or doing something",
+      "ipa": "/siːm/",
+      "usageNote": "Không dùng thì tiếp diễn ('is seeming'). Cấu trúc: seem + adj, seem to + V, it seems that...",
+      "emoji": "🤔",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "seem to be",
+          "vi": "có vẻ là"
+        },
+        {
+          "text": "it seems that",
+          "vi": "có vẻ như là"
+        },
+        {
+          "text": "seem happy",
+          "vi": "trông có vẻ vui"
+        }
+      ],
+      "wordFamily": [
+        "seemingly (adv)"
+      ],
+      "synonyms": [
+        "appear",
+        "look"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "George seems to be a good boy.",
+          "vi": "George có vẻ là một cậu bé ngoan.",
+          "source": "tatoeba",
+          "tatoebaId": 423514,
+          "viSource": "ai"
+        },
+        {
+          "text": "Nobody seems to know who did that.",
+          "vi": "Hình như không ai biết ai đã làm chuyện đó.",
+          "source": "tatoeba",
+          "tatoebaId": 5909985,
+          "viSource": "tatoeba"
+        }
+      ]
+    },
+    {
+      "id": "en-ever-adv",
+      "meaningVi": "từng, bao giờ; (không) bao giờ",
+      "meaningEn": "at any time, in questions or negatives",
+      "ipa": "/ˈevər/",
+      "usageNote": "Hay dùng trong câu hỏi 'Have you ever...?' và câu phủ định. Trong câu khẳng định thường dùng 'always' hoặc 'never'.",
+      "emoji": "⏳",
+      "isAbstract": true,
+      "topic": "time",
+      "collocations": [
+        {
+          "text": "have you ever",
+          "vi": "bạn đã từng... chưa"
+        },
+        {
+          "text": "hardly ever",
+          "vi": "hầu như không bao giờ"
+        },
+        {
+          "text": "the best ever",
+          "vi": "tuyệt nhất từ trước đến nay"
+        }
+      ],
+      "wordFamily": [],
+      "synonyms": [
+        "at any time"
+      ],
+      "antonyms": [
+        "never"
+      ],
+      "examples": [
+        {
+          "text": "Have you ever eaten a banana pie?",
+          "vi": "Bạn đã từng ăn bánh chuối chưa?",
+          "source": "tatoeba",
+          "tatoebaId": 1834,
+          "viSource": "ai"
+        },
+        {
+          "text": "Has this ever happened to you before?",
+          "vi": "Chuyện này từng xảy ra với bạn trước đây chưa?",
+          "source": "tatoeba",
+          "tatoebaId": 3130911,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-next-adv",
+      "meaningVi": "tiếp theo, sau đó",
+      "meaningEn": "after this; at the following time",
+      "ipa": "/nekst/",
+      "usageNote": "Dùng để hỏi hoặc nói việc xảy ra sau: 'What's next?', 'What happened next?'. 'Next to' lại có nghĩa là 'kế bên'.",
+      "emoji": "⏭️",
+      "isAbstract": true,
+      "topic": "time",
+      "collocations": [
+        {
+          "text": "what happens next",
+          "vi": "chuyện gì xảy ra tiếp theo"
+        },
+        {
+          "text": "come next",
+          "vi": "đến tiếp theo"
+        },
+        {
+          "text": "next to",
+          "vi": "kế bên"
+        }
+      ],
+      "wordFamily": [],
+      "synonyms": [
+        "then",
+        "afterward"
+      ],
+      "antonyms": [
+        "previously"
+      ],
+      "examples": [
+        {
+          "text": "My house is next to his house.",
+          "vi": "Nhà tôi ở kế bên nhà anh ấy.",
+          "source": "tatoeba",
+          "tatoebaId": 11395302,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "What should we do next?",
+          "vi": "Tiếp theo mình nên làm gì nhỉ?",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-next-det",
+      "meaningVi": "tiếp theo; tới, sau",
+      "meaningEn": "coming straight after this one in order or time",
+      "ipa": "/nekst/",
+      "usageNote": "'Next week/year' không cần giới từ và không có 'the'. 'The next stop' = trạm kế tiếp.",
+      "emoji": "➡️",
+      "isAbstract": true,
+      "topic": "time",
+      "collocations": [
+        {
+          "text": "next week",
+          "vi": "tuần sau"
+        },
+        {
+          "text": "next year",
+          "vi": "năm sau"
+        },
+        {
+          "text": "the next stop",
+          "vi": "trạm tiếp theo"
+        }
+      ],
+      "wordFamily": [],
+      "synonyms": [
+        "following"
+      ],
+      "antonyms": [
+        "last",
+        "previous"
+      ],
+      "examples": [
+        {
+          "text": "How old will you be next year?",
+          "vi": "Sang năm bạn bao nhiêu tuổi?",
+          "source": "tatoeba",
+          "tatoebaId": 17630,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "Helen got off at the next stop.",
+          "vi": "Helen xuống ở trạm tiếp theo.",
+          "source": "tatoeba",
+          "tatoebaId": 33839,
+          "viSource": "tatoeba"
+        }
+      ]
+    },
+    {
+      "id": "en-even-adv",
+      "meaningVi": "thậm chí, ngay cả; còn (hơn)",
+      "meaningEn": "used to stress something surprising or extreme",
+      "ipa": "/ˈiːvən/",
+      "usageNote": "Đặt ngay trước từ muốn nhấn mạnh. 'Even' + so sánh hơn = 'còn... hơn nữa'. Đừng nhầm với 'evening' (buổi tối).",
+      "emoji": "😮",
+      "isAbstract": true,
+      "topic": "function-words",
+      "collocations": [
+        {
+          "text": "even if",
+          "vi": "dù cho, ngay cả khi"
+        },
+        {
+          "text": "even though",
+          "vi": "mặc dù"
+        },
+        {
+          "text": "even better",
+          "vi": "còn tốt hơn nữa"
+        }
+      ],
+      "wordFamily": [],
+      "synonyms": [
+        "still"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Even my grandma can send an SMS.",
+          "vi": "Ngay cả bà mình cũng gửi được tin nhắn nữa là.",
+          "source": "tatoeba",
+          "tatoebaId": 943807,
+          "viSource": "ai"
+        },
+        {
+          "text": "Even the richest man cannot buy everything.",
+          "vi": "Người giàu nhất cũng không thể mua được mọi thứ.",
+          "source": "tatoeba",
+          "tatoebaId": 243943,
+          "viSource": "tatoeba"
+        }
+      ]
+    },
+    {
+      "id": "en-himself-pron",
+      "meaningVi": "chính anh ấy; tự anh ấy",
+      "meaningEn": "used when 'he' is also the object, or for emphasis",
+      "ipa": "/hɪmˈself/",
+      "usageNote": "Dùng khi chủ ngữ và tân ngữ là cùng một người nam. 'By himself' = một mình / tự làm.",
+      "emoji": "🧍‍♂️",
+      "isAbstract": true,
+      "topic": "function-words",
+      "collocations": [
+        {
+          "text": "by himself",
+          "vi": "một mình, tự mình"
+        },
+        {
+          "text": "enjoy himself",
+          "vi": "vui chơi thoải mái"
+        },
+        {
+          "text": "hurt himself",
+          "vi": "tự làm mình đau"
+        }
+      ],
+      "wordFamily": [
+        "herself (pron)",
+        "themselves (pron)"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Tom lives by himself in the woods.",
+          "vi": "Tom sống một mình trong rừng.",
+          "source": "tatoeba",
+          "tatoebaId": 3470090,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "He played with matches and burned himself.",
+          "vi": "Anh ta nghịch diêm và tự làm mình bị bỏng.",
+          "source": "tatoeba",
+          "tatoebaId": 13895479,
+          "viSource": "tatoeba"
+        }
+      ]
+    },
+    {
+      "id": "en-lose-v",
+      "meaningVi": "làm mất, đánh mất; thua",
+      "meaningEn": "to no longer have something; to fail to win",
+      "ipa": "/luːz/",
+      "usageNote": "Chia: lose – lost – lost. Đừng nhầm với 'loose' (lỏng). 'Lose' cũng có nghĩa là thua trận.",
+      "emoji": "🔍",
+      "isAbstract": false,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "lose weight",
+          "vi": "giảm cân"
+        },
+        {
+          "text": "lose a game",
+          "vi": "thua trận"
+        },
+        {
+          "text": "lose your job",
+          "vi": "mất việc"
+        }
+      ],
+      "wordFamily": [
+        "loss (n)",
+        "lost (adj)",
+        "loser (n)"
+      ],
+      "synonyms": [
+        "misplace"
+      ],
+      "antonyms": [
+        "find",
+        "win"
+      ],
+      "examples": [
+        {
+          "text": "Where could I have lost my glasses?",
+          "vi": "Tôi đã để mất kính ở đâu nhỉ?",
+          "source": "tatoeba",
+          "tatoebaId": 13505663,
+          "viSource": "ai"
+        },
+        {
+          "text": "For that reason, she lost her job.",
+          "vi": "Vì lý do đó, cô ấy mất việc.",
+          "source": "tatoeba",
+          "tatoebaId": 14082571,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-understand-v",
+      "meaningVi": "hiểu; thông cảm",
+      "meaningEn": "to know the meaning of something or how someone feels",
+      "ipa": "/ˌʌndərˈstænd/",
+      "usageNote": "Chia: understand – understood – understood. Thường không dùng thì tiếp diễn. 'I understand' cũng là lời thông cảm.",
+      "emoji": "💡",
+      "isAbstract": true,
+      "topic": "communication",
+      "collocations": [
+        {
+          "text": "understand English",
+          "vi": "hiểu tiếng Anh"
+        },
+        {
+          "text": "hard to understand",
+          "vi": "khó hiểu"
+        },
+        {
+          "text": "I don't understand",
+          "vi": "tôi không hiểu"
+        }
+      ],
+      "wordFamily": [
+        "understanding (n)",
+        "understandable (adj)",
+        "misunderstand (v)"
+      ],
+      "synonyms": [
+        "get",
+        "follow"
+      ],
+      "antonyms": [
+        "misunderstand"
+      ],
+      "examples": [
+        {
+          "text": "You're the only one who understands me.",
+          "vi": "Bạn là người duy nhất hiểu mình.",
+          "source": "tatoeba",
+          "tatoebaId": 2955059,
+          "viSource": "ai"
+        },
+        {
+          "text": "I said that I didn't understand French.",
+          "vi": "Tôi nói là tôi không hiểu tiếng Pháp.",
+          "source": "tatoeba",
+          "tatoebaId": 6244743,
+          "viSource": "tatoeba"
+        }
+      ]
+    },
+    {
+      "id": "en-without-prep",
+      "meaningVi": "không có; mà không",
+      "meaningEn": "not having or doing something",
+      "ipa": "/wɪˈðaʊt/",
+      "usageNote": "Sau 'without' dùng danh từ hoặc V-ing: 'without asking', không dùng 'without to ask'.",
+      "emoji": "🚫",
+      "isAbstract": true,
+      "topic": "function-words",
+      "collocations": [
+        {
+          "text": "without a doubt",
+          "vi": "không còn nghi ngờ gì"
+        },
+        {
+          "text": "without saying a word",
+          "vi": "không nói một lời"
+        },
+        {
+          "text": "do without",
+          "vi": "xoay xở không cần"
+        }
+      ],
+      "wordFamily": [],
+      "synonyms": [
+        "lacking"
+      ],
+      "antonyms": [
+        "with"
+      ],
+      "examples": [
+        {
+          "text": "I can't see well without my glasses.",
+          "vi": "Mình nhìn không rõ nếu không có kính.",
+          "source": "tatoeba",
+          "tatoebaId": 11357036,
+          "viSource": "ai"
+        },
+        {
+          "text": "He was admitted without taking the exam.",
+          "vi": "Cậu ấy được nhận vào mà không cần thi.",
+          "source": "tatoeba",
+          "tatoebaId": 388907,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-probably-adv",
+      "meaningVi": "có lẽ, chắc là",
+      "meaningEn": "very likely; almost certainly",
+      "ipa": "/ˈprɑːbəbli/",
+      "usageNote": "Khả năng cao hơn 'maybe'. Vị trí: sau 'be', trước động từ thường: 'He will probably come'.",
+      "emoji": "🤷",
+      "isAbstract": true,
+      "topic": "function-words",
+      "collocations": [
+        {
+          "text": "will probably",
+          "vi": "có lẽ sẽ"
+        },
+        {
+          "text": "probably not",
+          "vi": "chắc là không"
+        },
+        {
+          "text": "most probably",
+          "vi": "rất có thể"
+        }
+      ],
+      "wordFamily": [
+        "probable (adj)",
+        "probability (n)"
+      ],
+      "synonyms": [
+        "likely",
+        "presumably"
+      ],
+      "antonyms": [
+        "unlikely"
+      ],
+      "examples": [
+        {
+          "text": "You probably just want to be alone.",
+          "vi": "Chắc bạn chỉ muốn ở một mình thôi.",
+          "source": "tatoeba",
+          "tatoebaId": 2017000,
+          "viSource": "ai"
+        },
+        {
+          "text": "I should probably help Tom do that.",
+          "vi": "Có lẽ mình nên giúp Tom làm việc đó.",
+          "source": "tatoeba",
+          "tatoebaId": 6246062,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-wonder-v",
+      "meaningVi": "tự hỏi, băn khoăn",
+      "meaningEn": "to want to know something; to be curious",
+      "ipa": "/ˈwʌndər/",
+      "usageNote": "'I wonder if/why...' dùng để tự hỏi hoặc hỏi lịch sự. Không đảo ngữ sau 'wonder'.",
+      "emoji": "🤔",
+      "isAbstract": true,
+      "topic": "communication",
+      "collocations": [
+        {
+          "text": "I wonder if",
+          "vi": "không biết liệu"
+        },
+        {
+          "text": "I wonder why",
+          "vi": "không biết tại sao"
+        },
+        {
+          "text": "no wonder",
+          "vi": "thảo nào"
+        }
+      ],
+      "wordFamily": [
+        "wonder (n)",
+        "wonderful (adj)"
+      ],
+      "synonyms": [
+        "ask oneself"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I wonder what I should do today.",
+          "vi": "Hôm nay mình nên làm gì đây ta?",
+          "source": "tatoeba",
+          "tatoebaId": 243030,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "I wonder if they will come back.",
+          "vi": "Không biết họ có quay lại không nhỉ.",
+          "source": "tatoeba",
+          "tatoebaId": 14025079,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-die-v",
+      "meaningVi": "chết, qua đời",
+      "meaningEn": "to stop living",
+      "ipa": "/daɪ/",
+      "usageNote": "Dùng 'die of/from' + bệnh/nguyên nhân. 'Be dying to' / 'dying of hunger' là cách nói nhấn mạnh thân mật. Dạng V-ing: dying.",
+      "emoji": "🥀",
+      "isAbstract": false,
+      "topic": "body-health",
+      "collocations": [
+        {
+          "text": "die of",
+          "vi": "chết vì"
+        },
+        {
+          "text": "die young",
+          "vi": "chết trẻ"
+        },
+        {
+          "text": "be dying to",
+          "vi": "rất muốn"
+        }
+      ],
+      "wordFamily": [
+        "death (n)",
+        "dead (adj)",
+        "dying (adj)"
+      ],
+      "synonyms": [
+        "pass away"
+      ],
+      "antonyms": [
+        "live"
+      ],
+      "examples": [
+        {
+          "text": "Let's eat now. I'm dying of hunger.",
+          "vi": "Ăn thôi. Mình đói muốn chết rồi.",
+          "source": "tatoeba",
+          "tatoebaId": 1344022,
+          "viSource": "ai"
+        },
+        {
+          "text": "My puppy died, and I'm terribly upset.",
+          "vi": "Chú cún của mình chết rồi, mình buồn lắm.",
+          "source": "tatoeba",
+          "tatoebaId": 460326,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-enough-adv",
+      "meaningVi": "đủ (đứng sau tính từ/trạng từ)",
+      "meaningEn": "to the necessary degree",
+      "ipa": "/ɪˈnʌf/",
+      "usageNote": "Khi là trạng từ, 'enough' đứng SAU tính từ: 'big enough', không phải 'enough big'.",
+      "emoji": "✅",
+      "isAbstract": true,
+      "topic": "function-words",
+      "collocations": [
+        {
+          "text": "good enough",
+          "vi": "đủ tốt"
+        },
+        {
+          "text": "old enough",
+          "vi": "đủ lớn"
+        },
+        {
+          "text": "strong enough to",
+          "vi": "đủ khỏe để"
+        }
+      ],
+      "wordFamily": [],
+      "synonyms": [
+        "sufficiently"
+      ],
+      "antonyms": [
+        "too"
+      ],
+      "examples": [
+        {
+          "text": "I'm strong enough to do that now.",
+          "vi": "Giờ mình đủ khỏe để làm việc đó rồi.",
+          "source": "tatoeba",
+          "tatoebaId": 2540887,
+          "viSource": "ai"
+        },
+        {
+          "text": "Is the room warm enough for you?",
+          "vi": "Phòng đủ ấm với bạn chưa?",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-enough-det",
+      "meaningVi": "đủ (đứng trước danh từ)",
+      "meaningEn": "as much or as many as needed",
+      "ipa": "/ɪˈnʌf/",
+      "usageNote": "Khi là từ hạn định, 'enough' đứng TRƯỚC danh từ: 'enough money', 'enough time'.",
+      "emoji": "👌",
+      "isAbstract": true,
+      "topic": "function-words",
+      "collocations": [
+        {
+          "text": "enough money",
+          "vi": "đủ tiền"
+        },
+        {
+          "text": "enough time",
+          "vi": "đủ thời gian"
+        },
+        {
+          "text": "enough food",
+          "vi": "đủ đồ ăn"
+        }
+      ],
+      "wordFamily": [],
+      "synonyms": [
+        "sufficient"
+      ],
+      "antonyms": [
+        "insufficient"
+      ],
+      "examples": [
+        {
+          "text": "I have enough money to buy it.",
+          "vi": "Mình có đủ tiền để mua nó.",
+          "source": "tatoeba",
+          "tatoebaId": 2080069,
+          "viSource": "ai"
+        },
+        {
+          "text": "We don't have enough time.",
+          "vi": "Tụi mình không có đủ thời gian.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-enough-pron",
+      "meaningVi": "đủ, đủ rồi",
+      "meaningEn": "as much or as many as needed",
+      "ipa": "/ɪˈnʌf/",
+      "usageNote": "Đứng một mình làm đại từ: 'I've had enough.' / 'That's enough!' (thế là đủ rồi, đôi khi hàm ý bực).",
+      "emoji": "🙅",
+      "isAbstract": true,
+      "topic": "function-words",
+      "collocations": [
+        {
+          "text": "that's enough",
+          "vi": "vậy là đủ rồi"
+        },
+        {
+          "text": "enough of",
+          "vi": "đủ rồi, chán rồi"
+        },
+        {
+          "text": "have had enough",
+          "vi": "chịu hết nổi rồi"
+        }
+      ],
+      "wordFamily": [],
+      "synonyms": [
+        "plenty"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "Thanks, I've had enough to eat.",
+          "vi": "Cảm ơn nhé, mình ăn đủ rồi.",
+          "source": "ai",
+          "viSource": "ai"
+        },
+        {
+          "text": "Enough is enough. Please stop.",
+          "vi": "Thôi đủ rồi đấy. Làm ơn dừng lại đi.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-country-n",
+      "meaningVi": "đất nước, quốc gia; miền quê",
+      "meaningEn": "a nation with its own government and land",
+      "ipa": "/ˈkʌntri/",
+      "usageNote": "'Country' là quốc gia; 'the country' (có 'the') còn nghĩa là miền quê, nông thôn.",
+      "emoji": "🌏",
+      "isAbstract": false,
+      "topic": "places",
+      "collocations": [
+        {
+          "text": "foreign country",
+          "vi": "nước ngoài"
+        },
+        {
+          "text": "home country",
+          "vi": "quê hương, quê nhà"
+        },
+        {
+          "text": "in the country",
+          "vi": "ở vùng quê"
+        }
+      ],
+      "wordFamily": [
+        "countryside (n)"
+      ],
+      "synonyms": [
+        "nation"
+      ],
+      "antonyms": [
+        "city"
+      ],
+      "examples": [
+        {
+          "text": "I left my country five years ago.",
+          "vi": "Mình rời đất nước năm năm trước rồi.",
+          "source": "tatoeba",
+          "tatoebaId": 13887503,
+          "viSource": "ai"
+        },
+        {
+          "text": "They say Australia is a beautiful country.",
+          "vi": "Nghe nói Úc là một đất nước rất đẹp.",
+          "source": "tatoeba",
+          "tatoebaId": 13862940,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-while-conj",
+      "meaningVi": "trong khi, trong lúc; còn (đối lập)",
+      "meaningEn": "during the time that; at the same time as",
+      "ipa": "/waɪl/",
+      "usageNote": "Sau 'while' thường dùng thì tiếp diễn hoặc V-ing: 'while eating'. Cũng dùng để so sánh đối lập: 'I like tea, while he likes coffee.'",
+      "emoji": "⏱️",
+      "isAbstract": true,
+      "topic": "function-words",
+      "collocations": [
+        {
+          "text": "while you're away",
+          "vi": "trong lúc bạn đi vắng"
+        },
+        {
+          "text": "while waiting",
+          "vi": "trong khi chờ"
+        },
+        {
+          "text": "a while ago",
+          "vi": "cách đây một lúc"
+        }
+      ],
+      "wordFamily": [],
+      "synonyms": [
+        "when",
+        "as"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "text": "I'll read a book while you're sleeping.",
+          "vi": "Mình sẽ đọc sách trong lúc bạn ngủ.",
+          "source": "tatoeba",
+          "tatoebaId": 139827,
+          "viSource": "ai"
+        },
+        {
+          "text": "We should leave while we still can.",
+          "vi": "Mình nên đi khi vẫn còn đi được.",
+          "source": "tatoeba",
+          "tatoebaId": 3313137,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-fall-v",
+      "meaningVi": "ngã, rơi; giảm; (fall in love) phải lòng",
+      "meaningEn": "to drop down from a higher place",
+      "ipa": "/fɔːl/",
+      "usageNote": "Chia: fall – fell – fallen. 'Fall in love with' = phải lòng; 'fall asleep' = ngủ thiếp đi.",
+      "emoji": "🍂",
+      "isAbstract": false,
+      "topic": "nature-weather",
+      "collocations": [
+        {
+          "text": "fall down",
+          "vi": "ngã xuống"
+        },
+        {
+          "text": "fall asleep",
+          "vi": "ngủ thiếp đi"
+        },
+        {
+          "text": "fall in love",
+          "vi": "phải lòng, yêu"
+        }
+      ],
+      "wordFamily": [
+        "fall (n)",
+        "fallen (adj)"
+      ],
+      "synonyms": [
+        "drop"
+      ],
+      "antonyms": [
+        "rise"
+      ],
+      "examples": [
+        {
+          "text": "He broke his arm when he fell.",
+          "vi": "Anh ấy bị gãy tay khi bị ngã.",
+          "source": "tatoeba",
+          "tatoebaId": 11295317,
+          "viSource": "ai"
+        },
+        {
+          "text": "Rain does not fall from the ground.",
+          "vi": "Mưa không rơi từ mặt đất lên.",
+          "source": "tatoeba",
+          "tatoebaId": 2575735,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-lie-v",
+      "meaningVi": "nói dối; nằm",
+      "meaningEn": "to say something untrue; to rest flat",
+      "ipa": "/laɪ/",
+      "usageNote": "Hai nghĩa: nói dối (lie – lied – lied) và nằm (lie – lay – lain). Đừng nhầm 'lie' (nằm) với 'lay' (đặt, đẻ trứng).",
+      "emoji": "🤥",
+      "isAbstract": false,
+      "topic": "communication",
+      "collocations": [
+        {
+          "text": "lie to someone",
+          "vi": "nói dối ai"
+        },
+        {
+          "text": "lie down",
+          "vi": "nằm xuống"
+        },
+        {
+          "text": "tell a lie",
+          "vi": "nói dối"
+        }
+      ],
+      "wordFamily": [
+        "lie (n)",
+        "liar (n)"
+      ],
+      "synonyms": [
+        "fib"
+      ],
+      "antonyms": [
+        "tell the truth"
+      ],
+      "examples": [
+        {
+          "text": "Do you often lie to your husband?",
+          "vi": "Chị có hay nói dối chồng không vậy?",
+          "source": "tatoeba",
+          "tatoebaId": 8035258,
+          "viSource": "tatoeba"
+        },
+        {
+          "text": "I like to lie on the sofa and rest.",
+          "vi": "Mình thích nằm trên ghế sofa nghỉ ngơi.",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-anymore-adv",
+      "meaningVi": "không còn nữa",
+      "meaningEn": "not any longer; no more",
+      "ipa": "/ˌenɪˈmɔːr/",
+      "usageNote": "Thường dùng trong câu phủ định hoặc nghi vấn, đứng cuối câu: 'I don't live there anymore.' Kiểu Anh hay dùng 'any more'.",
+      "emoji": "🛑",
+      "isAbstract": true,
+      "topic": "time",
+      "collocations": [
+        {
+          "text": "not anymore",
+          "vi": "không còn nữa"
+        },
+        {
+          "text": "don't... anymore",
+          "vi": "không... nữa"
+        },
+        {
+          "text": "can't anymore",
+          "vi": "không thể nữa"
+        }
+      ],
+      "wordFamily": [],
+      "synonyms": [
+        "no longer"
+      ],
+      "antonyms": [
+        "still"
+      ],
+      "examples": [
+        {
+          "text": "No one wants to stay here anymore.",
+          "vi": "Không ai muốn ở lại đây nữa.",
+          "source": "tatoeba",
+          "tatoebaId": 13495891,
+          "viSource": "ai"
+        },
+        {
+          "text": "I can't work anymore. I'm too tired.",
+          "vi": "Mình không làm nổi nữa. Mệt quá rồi.",
+          "source": "tatoeba",
+          "tatoebaId": 13594843,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-lost-adj",
+      "meaningVi": "bị lạc; bị mất",
+      "meaningEn": "not knowing the way; not able to be found",
+      "ipa": "/lɔːst/",
+      "usageNote": "'Get lost' / 'be lost' = bị lạc. 'Get lost!' nói với người khác là câu thô lỗ, nghĩa là 'biến đi'.",
+      "emoji": "🧭",
+      "isAbstract": false,
+      "topic": "travel-transport",
+      "collocations": [
+        {
+          "text": "get lost",
+          "vi": "bị lạc"
+        },
+        {
+          "text": "lost and found",
+          "vi": "nơi giữ đồ thất lạc"
+        },
+        {
+          "text": "feel lost",
+          "vi": "cảm thấy lạc lõng"
+        }
+      ],
+      "wordFamily": [
+        "lose (v)",
+        "loss (n)"
+      ],
+      "synonyms": [
+        "missing"
+      ],
+      "antonyms": [
+        "found"
+      ],
+      "examples": [
+        {
+          "text": "He got lost on his way here.",
+          "vi": "Trên đường đến đây, anh ấy bị lạc.",
+          "source": "tatoeba",
+          "tatoebaId": 778276,
+          "viSource": "ai"
+        },
+        {
+          "text": "Sorry, I'm lost. Can you help me?",
+          "vi": "Xin lỗi, mình bị lạc. Bạn giúp mình được không?",
+          "source": "ai",
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-marry-v",
+      "meaningVi": "cưới, lấy; kết hôn",
+      "meaningEn": "to become someone's husband or wife",
+      "ipa": "/ˈmeri/",
+      "usageNote": "'Marry' đi thẳng với tân ngữ, không có 'with': 'marry her'. Hoặc dùng 'get married (to)'.",
+      "emoji": "💍",
+      "isAbstract": false,
+      "topic": "family",
+      "collocations": [
+        {
+          "text": "get married",
+          "vi": "kết hôn"
+        },
+        {
+          "text": "marry someone",
+          "vi": "cưới/lấy ai"
+        },
+        {
+          "text": "marry young",
+          "vi": "cưới sớm"
+        }
+      ],
+      "wordFamily": [
+        "married (adj)",
+        "marriage (n)"
+      ],
+      "synonyms": [
+        "wed"
+      ],
+      "antonyms": [
+        "divorce"
+      ],
+      "examples": [
+        {
+          "text": "I don't want to marry too early.",
+          "vi": "Mình không muốn cưới quá sớm.",
+          "source": "tatoeba",
+          "tatoebaId": 13581714,
+          "viSource": "ai"
+        },
+        {
+          "text": "He married a girl from his village.",
+          "vi": "Anh ấy lấy một cô gái cùng làng.",
+          "source": "tatoeba",
+          "tatoebaId": 13779603,
+          "viSource": "ai"
+        }
+      ]
+    },
+    {
+      "id": "en-decide-v",
+      "meaningVi": "quyết định",
+      "meaningEn": "to choose after thinking about it",
+      "ipa": "/dɪˈsaɪd/",
+      "usageNote": "Cấu trúc: decide to + V, decide on + danh từ. Không nói 'decide for + V'.",
+      "emoji": "✅",
+      "isAbstract": true,
+      "topic": "abstract",
+      "collocations": [
+        {
+          "text": "decide to go",
+          "vi": "quyết định đi"
+        },
+        {
+          "text": "decide on",
+          "vi": "quyết định chọn"
+        },
+        {
+          "text": "hard to decide",
+          "vi": "khó quyết định"
+        }
+      ],
+      "wordFamily": [
+        "decision (n)",
+        "decisive (adj)",
+        "undecided (adj)"
+      ],
+      "synonyms": [
+        "choose"
+      ],
+      "antonyms": [
+        "hesitate"
+      ],
+      "examples": [
+        {
+          "text": "I decided not to go to Europe.",
+          "vi": "Mình quyết định không đi châu Âu.",
+          "source": "tatoeba",
+          "tatoebaId": 255859,
+          "viSource": "ai"
+        },
+        {
+          "text": "Why did you decide to study French?",
+          "vi": "Sao bạn lại quyết định học tiếng Pháp?",
+          "source": "tatoeba",
+          "tatoebaId": 2451366,
+          "viSource": "ai"
+        }
+      ]
+    }
+  ]
+}
