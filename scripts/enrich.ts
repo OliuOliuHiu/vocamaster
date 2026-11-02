@@ -39,8 +39,9 @@ const AiExample = z.object({
   vi: z.string(),
 })
 
-/** Chủ đề ngoài danh sách cho phép → 'abstract' thay vì làm hỏng cả lô. */
-const LooseTopic = z.string().transform((t) => (TOPICS as readonly string[]).includes(t) ? (t as z.infer<typeof TopicSchema>) : 'abstract')
+/** Chủ đề để dạng chuỗi tự do (AI đôi khi trả chủ đề ngoài danh sách); quy về danh sách khi lưu. */
+const LooseTopic = z.string()
+const toTopic = (t: string): z.infer<typeof TopicSchema> => ((TOPICS as readonly string[]).includes(t) ? (t as z.infer<typeof TopicSchema>) : 'abstract')
 
 const EnItem = z.object({
   id: z.string(),
@@ -77,8 +78,9 @@ const EnBatch = z.object({ items: z.array(EnItem) })
 const ZhBatch = z.object({ items: z.array(ZhItem) })
 
 /** Một mục đã làm giàu, lưu trong cache (ví dụ đã được đối chiếu với Tatoeba). */
-export type EnrichedItem = Omit<z.infer<typeof EnItem> & z.infer<typeof ZhItem>, 'examples' | 'id'> & {
+export type EnrichedItem = Omit<z.infer<typeof EnItem> & z.infer<typeof ZhItem>, 'examples' | 'id' | 'topic'> & {
   id: string
+  topic: z.infer<typeof TopicSchema>
   examples: Example[]
 }
 
@@ -259,7 +261,7 @@ function saveJobResult(
   for (const it of parsedItems) {
     if (!wanted.has(it.id)) continue
     wanted.delete(it.id)
-    items.push({ ...it, examples: resolveExamples(it.examples, candidates[it.id] ?? []) })
+    items.push({ ...it, topic: toTopic(it.topic), examples: resolveExamples(it.examples, candidates[it.id] ?? []) })
   }
   const file: EnrichCacheFile = { model, createdAt: new Date().toISOString(), usage, items }
   writeJson(join(ENRICHED_DIR, job.lang, job.level, `batch-${Date.now()}-${tag}.json`), file)

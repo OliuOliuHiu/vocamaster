@@ -1,19 +1,19 @@
 # Báo cáo dữ liệu VocaMaster
 
-_Tạo lúc 2026-11-02T15:54:53.415Z_
+_Tạo lúc 2026-11-02T15:59:47.033Z_
 
 ## Tổng quan
 
 | Bộ | Số mục | Đã làm giàu | Bị đánh dấu | Câu Tatoeba | Câu AI |
 |---|---:|---:|---:|---:|---:|
-| EN A2 | 1411 | 1386 | 83 | 1655 | 1117 |
+| EN A2 | 1411 | 1411 | 84 | 1677 | 1145 |
 | EN B1 | 2445 | 2445 | 23 | 1710 | 3180 |
-| EN B2 | 2778 | 2728 | 17 | 1011 | 4445 |
+| EN B2 | 2778 | 2778 | 17 | 1018 | 4538 |
 | EN C1 | 1064 | 1064 | 3 | 111 | 2017 |
-| ZH HSK1 | 508 | 483 | 69 | 834 | 130 |
+| ZH HSK1 | 508 | 508 | 69 | 883 | 131 |
 | ZH HSK2 | 752 | 752 | 159 | 1260 | 242 |
 | ZH HSK3 | 955 | 955 | 231 | 1447 | 461 |
-| ZH HSK4 | 977 | 954 | 230 | 1296 | 610 |
+| ZH HSK4 | 977 | 977 | 233 | 1339 | 613 |
 | ZH HSK 2.0 ngoài HSK 3.0 cấp 1–4 | 112 | 112 | 4 | 198 | 25 |
 
 ## Mục bị đánh dấu theo loại
@@ -23,7 +23,7 @@ _Tạo lúc 2026-11-02T15:54:53.415Z_
 | Thiếu trường bắt buộc (`missing-field`) | 16 |
 | Câu ví dụ không chứa từ khóa (`keyword-missing`) | 59 |
 | Câu ví dụ quá dài (`too-long`) | 0 |
-| Câu ví dụ dùng từ vượt cấp quá 1 bậc (`above-level`) | 719 |
+| Câu ví dụ dùng từ vượt cấp quá 1 bậc (`above-level`) | 723 |
 | Pinyin của từ trong câu khác pinyin nguồn (`pinyin-mismatch`) | 45 |
 | Có ký tự lạ (`odd-chars`) | 16 |
 | Hai câu ví dụ trùng nhau (`duplicate-example`) | 0 |
@@ -111,7 +111,7 @@ _Tạo lúc 2026-11-02T15:54:53.415Z_
 - `zh-中奖` 中奖: "听说他买彩票中了大奖。"
 - `zh-重-chong2` 重: 预定 trong "服务器重启预定在今晚9点。" · "我想重新写一遍。"
 
-### Câu ví dụ dùng từ vượt cấp quá 1 bậc (719)
+### Câu ví dụ dùng từ vượt cấp quá 1 bậc (723)
 
 - `en-ability-n` ability: overestimated trong "He overestimated his ability."
 - `en-adorn-v` adorn: ornate trong "The loaf of bread was adorned with ornate tiny squirrels."
@@ -119,6 +119,7 @@ _Tạo lúc 2026-11-02T15:54:53.415Z_
 - `en-advertising-n` advertising: campaign trong "The advertising campaign generated a lot of business for the company."
 - `en-affair-n` affair: interfere trong "Why did you interfere in an affair that did not concern you at all?"
 - `en-ancient-adj` ancient: monastery trong "I want to be a monk in an ancient monastery." · god trong "Some ancient peoples thought of the sun as their god."
+- `en-armed-adj` armed: territory trong "The armed forces occupied the entire territory."
 - `en-balloon-n` balloon: popped trong "The balloon popped."
 - `en-base-n` base: fundamental trong "The family is the fundamental base of society."
 - `en-basic-adj` basic: division trong "Division is one of the basic arithmetic operations."
@@ -172,8 +173,7 @@ _Tạo lúc 2026-11-02T15:54:53.415Z_
 - `en-low-adj` low: ceilings trong "In Japan the ceilings are quite low for foreigners."
 - `en-mass-adj` mass: transit trong "Mass transit is cheaper than driving."
 - `en-military-adj` military: parade trong "What a nice military parade!"
-- `en-moderate-adj` moderate: circulation trong "Moderate exercise stimulates the circulation of blood."
-- … và 659 mục khác
+- … và 663 mục khác
 
 ### Pinyin của từ trong câu khác pinyin nguồn (45)
 
