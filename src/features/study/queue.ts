@@ -5,6 +5,8 @@ export interface QueueItem {
   cardType: CardType
   id: string
   isNew: boolean
+  /** Thẻ được chèn thêm trong phiên: câu đi kèm từ mới, hoặc thẻ quay lại để ôn ngay */
+  added?: 'companion' | 'review'
 }
 
 /** Rải đều `inserts` vào giữa `base` (thẻ mới xen giữa thẻ ôn). */

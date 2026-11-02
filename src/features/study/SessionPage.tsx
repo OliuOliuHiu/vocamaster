@@ -50,6 +50,7 @@ export default function SessionPage() {
   const [saving, setSaving] = useState(false)
   const [summary, setSummary] = useState({ answered: 0, correct: 0, levelUps: 0, newCards: 0 })
   const [error, setError] = useState<string | null>(null)
+  const [notice, setNotice] = useState<string | null>(null)
   const recent = useRef<ExerciseKind[]>([])
   const pools = useRef(new Map<Language, Pools>())
   const reshown = useRef(new Map<string, number>())
@@ -95,6 +96,12 @@ export default function SessionPage() {
     }
   }, [queue, pos])
 
+  useEffect(() => {
+    if (!notice) return
+    const t = setTimeout(() => setNotice(null), 3500)
+    return () => clearTimeout(t)
+  }, [notice])
+
   const language = current?.sc.card.language ?? 'en'
   const say = useCallback((text: string, rate?: number) => speakRaw(text, language, rate), [speakRaw, language])
 
@@ -127,13 +134,15 @@ export default function SessionPage() {
       let insertAt = pos + 1
       // Từ mới → học ngay một câu chứa từ đó
       if (out.companionSentenceId && !next.slice(pos + 1).some((q) => q.id === out.companionSentenceId)) {
-        next.splice(insertAt++, 0, { cardType: 'sentence', id: out.companionSentenceId, isNew: true })
+        next.splice(insertAt++, 0, { cardType: 'sentence', id: out.companionSentenceId, isNew: true, added: 'companion' })
+        setNotice('+1 câu đi kèm từ mới')
       }
       // Đến hạn lại ngay trong phiên (bước học ngắn) → chèn lại vài thẻ sau
       const shown = reshown.current.get(current.item.id) ?? 0
       if (isShortTerm({ due: out.due } as never, new Date()) && shown < MAX_RESHOW) {
         reshown.current.set(current.item.id, shown + 1)
-        next.splice(insertAt + reinsertOffset(next.length - insertAt), 0, { ...current.item, isNew: false })
+        next.splice(insertAt + reinsertOffset(next.length - insertAt), 0, { ...current.item, isNew: false, added: 'review' })
+        if (rating === 1) setNotice('Thẻ này sẽ quay lại sau vài thẻ để ôn ngay')
       }
       setQueue(next)
       setPos(pos + 1)
@@ -190,15 +199,20 @@ export default function SessionPage() {
   const common = { language, answered: !!result, onAnswer, say, autoPlay }
 
   return (
-    <Shell onExit={() => navigate('/hoc')} progress={pos / queue.length} counter={`${pos + 1}/${queue.length}`}>
+    <Shell onExit={() => navigate('/hoc')} progress={pos / queue.length} counter={`Còn ${queue.length - pos} thẻ`}>
       <div className="mb-4 flex flex-wrap items-center justify-center gap-1.5">
-        {current.item.isNew && !sc.card.srs && <Badge tone="amber">Mới</Badge>}
+        {current.item.added === 'companion' && <Badge tone="emerald">Câu đi kèm từ mới</Badge>}
+        {current.item.added === 'review' && <Badge tone="rose">Ôn lại</Badge>}
+        {current.item.isNew && !sc.card.srs && !current.item.added && <Badge tone="amber">Mới</Badge>}
         <Badge tone="slate">{sc.cardType === 'word' ? 'Từ' : 'Câu'}</Badge>
         <Badge>
           Bậc {sc.card.srs ? sc.card.ladderLevel : 0} · {LADDER_LABEL[sc.card.srs ? sc.card.ladderLevel : 0]}
         </Badge>
         <Badge tone="slate">{EXERCISE_LABEL[kind]}</Badge>
       </div>
+      <p className="-mt-3 mb-3 text-center text-xs text-slate-500" aria-live="polite">
+        Đã làm {summary.answered} lượt{notice ? <span className="ml-2 font-medium text-indigo-600 dark:text-indigo-400">· {notice}</span> : null}
+      </p>
       {speechError && <p className="mb-3 rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-800 dark:bg-amber-500/10 dark:text-amber-200">🔇 {speechError}</p>}
 
       <div
