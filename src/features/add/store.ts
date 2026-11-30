@@ -1,5 +1,5 @@
 /** Ghi IndexedDB cho "Thêm từ của tôi" và "Bắt câu". */
-import { db } from '@/db/db'
+import { db, defaultDeckTitle } from '@/db/db'
 import { NEW_STUDY_STATE } from '@/db/cards'
 import { relinkSentences } from '@/db/importer'
 import type { ImageRef, Language, Register, SentenceKeyword, SentenceSource, WordCard } from '@/db/types'
@@ -18,7 +18,7 @@ async function ensureDeck(id: string, language: Language, kind: 'words' | 'sente
     language,
     kind,
     source: 'user',
-    title: `${kind === 'words' ? 'Từ' : 'Câu'} của tôi (${language === 'en' ? 'tiếng Anh' : 'tiếng Trung'})`,
+    title: defaultDeckTitle(language),
     enabled: true,
     count: 0,
   })
@@ -67,15 +67,23 @@ export interface WordDraft {
 }
 
 /**
- * Lưu từ của người dùng + câu ví dụ đã chọn (thành thẻ câu liên kết với từ).
- * Từ vào FSRS ở bậc 0 (thẻ mới); câu vào kho câu.
+ * Lưu từ của người dùng + câu ví dụ đã chọn.
+ * Câu ví dụ chỉ để minh họa → lưu ngay trong thẻ từ (đi theo bộ của từ), KHÔNG tạo thẻ câu riêng.
+ * Câu chọn từ kho câu của bạn (đã là thẻ câu) thì chỉ gắn liên kết với từ.
+ * Từ vào FSRS ở bậc 0 (thẻ mới).
  */
-export async function saveUserWord(draft: WordDraft, examples: ExampleOption[], opts: { inbox?: boolean; existingId?: string } = {}): Promise<string> {
+export async function saveUserWord(draft: WordDraft, examples: ExampleOption[], opts: { inbox?: boolean; existingId?: string; deckId?: string } = {}): Promise<string> {
   const now = new Date()
   const lang = draft.language
-  await ensureDeck(userWordDeck(lang), lang, 'words')
   const id = opts.existingId ?? draft.builtinId ?? uid(`u-${lang}`)
   const previous = await db.words.get(id)
+  // Tiếng Trung: câu ví dụ cần pinyin để hiện khi học
+  const exPinyin = await Promise.all(examples.map((e) => (lang === 'zh' ? (e.pinyin ? Promise.resolve(e.pinyin) : toPinyin(e.text)) : Promise.resolve(undefined))))
+  const deckId = opts.deckId ?? previous?.deckId ?? userWordDeck(lang)
+  // Người dùng chủ động chọn bộ → nhớ lựa chọn để cập nhật bộ dữ liệu không kéo thẻ về bộ cũ
+  const userEdited = opts.deckId && previous?.origin === 'builtin' ? [...new Set([...(previous.userEdited ?? []), 'deckId'])] : previous?.userEdited
+  // Bộ default chỉ tạo khi từ thực sự rơi vào đó (chọn bộ riêng thì không sinh bộ default rỗng)
+  if (deckId === userWordDeck(lang)) await ensureDeck(deckId, lang, 'words')
   const card: WordCard = {
     ...(previous ?? { ...NEW_STUDY_STATE, tags: [], mastery: { meaning: false, typed: false, spoken: false }, createdAt: now }),
     id,
@@ -93,11 +101,11 @@ export async function saveUserWord(draft: WordDraft, examples: ExampleOption[], 
     ...(draft.image ? { image: draft.image } : {}),
     ...(draft.mnemonic ? { mnemonic: draft.mnemonic } : {}),
     isAbstract: draft.isAbstract,
-    examples: examples.map((e) => ({
+    examples: examples.map((e, i) => ({
       text: e.text,
       vi: e.vi,
       ...(e.en ? { en: e.en } : {}),
-      ...(e.pinyin ? { pinyin: e.pinyin } : {}),
+      ...(exPinyin[i] ? { pinyin: exPinyin[i] } : {}),
       source: e.source,
       ...(e.tatoebaId ? { tatoebaId: e.tatoebaId } : {}),
     })),
@@ -105,48 +113,25 @@ export async function saveUserWord(draft: WordDraft, examples: ExampleOption[], 
     flagged: false,
     flags: [],
     origin: previous?.origin ?? 'user',
-    deckId: previous?.deckId ?? userWordDeck(lang),
+    deckId,
+    ...(userEdited?.length ? { userEdited } : {}),
     inbox: opts.inbox ?? false,
     updatedAt: now,
   }
   if (!opts.inbox && !card.inbox) delete card.inbox
   await db.words.put(card)
 
-  // Câu đã chọn → kho câu (câu có sẵn thì chỉ thêm liên kết)
-  if (examples.length) await ensureDeck(userSentenceDeck(lang), lang, 'sentences')
+  // Câu lấy từ kho câu của bạn (đã là thẻ câu) → chỉ gắn liên kết với từ
   for (const ex of examples) {
-    if (ex.sentenceId) {
-      const s = await db.sentences.get(ex.sentenceId)
-      if (s && !s.keywordIds.includes(id)) {
-        const span = findKeywordSpan(s.text, card.word, lang)
-        const keywords = span ? [...s.keywords.filter((k) => k.end <= span.start || k.start >= span.end), { text: s.text.slice(span.start, span.end), ...span, wordId: id }] : s.keywords
-        await db.sentences.update(s.id, { keywords, keywordIds: [...s.keywordIds, id], updatedAt: now })
-      }
-      continue
+    if (!ex.sentenceId) continue
+    const s = await db.sentences.get(ex.sentenceId)
+    if (s && !s.keywordIds.includes(id)) {
+      const span = findKeywordSpan(s.text, card.word, lang)
+      const keywords = span ? [...s.keywords.filter((k) => k.end <= span.start || k.start >= span.end), { text: s.text.slice(span.start, span.end), ...span, wordId: id }] : s.keywords
+      await db.sentences.update(s.id, { keywords, keywordIds: [...s.keywordIds, id], updatedAt: now })
     }
-    const span = findKeywordSpan(ex.text, card.word, lang)
-    await db.sentences.put({
-      id: uid(`us-${lang}`),
-      language: lang,
-      text: ex.text,
-      ...(lang === 'zh' ? { pinyin: ex.pinyin ?? (await toPinyin(ex.text)) } : {}),
-      translationVi: ex.vi || (ex.en ? `🇬🇧 ${ex.en}` : ''),
-      keywords: span ? [{ text: ex.text.slice(span.start, span.end), ...span, wordId: id }] : [],
-      keywordIds: [id],
-      source: ex.tatoebaId
-        ? { kind: 'url', title: 'Tatoeba', url: `https://tatoeba.org/sentences/show/${ex.tatoebaId}` }
-        : { kind: 'other', title: ex.source === 'ai' ? 'AI tạo' : 'Câu ví dụ' },
-      level: card.level,
-      deckId: userSentenceDeck(lang),
-      status: 'active',
-      origin: 'user',
-      ...NEW_STUDY_STATE,
-      createdAt: now,
-      updatedAt: now,
-    })
   }
-  await refreshCount(userWordDeck(lang), 'words')
-  if (examples.length) await refreshCount(userSentenceDeck(lang), 'sentences')
+  for (const d of new Set([deckId, previous?.deckId])) if (d) await refreshCount(d, 'words')
   await relinkSentences(lang)
   return id
 }

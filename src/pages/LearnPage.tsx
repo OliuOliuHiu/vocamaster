@@ -4,6 +4,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { LayoutGrid, Check, ChevronRight, ClipboardCheck, Flame, Headphones, Keyboard, MessagesSquare, Mic, Play, Puzzle, RotateCcw, Sparkles, Star } from 'lucide-react'
 import { leechCards, starredCards } from '@/features/study/store'
 import { db } from '@/db/db'
+import { isCompanionDeck } from '@/db/deckScope'
 import { getDailyCounts, type DailyCounts } from '@/features/study/store'
 import { useSettings } from '@/lib/settings'
 import { Kbd } from '@/features/study/Exercises'
@@ -50,7 +51,8 @@ export default function LearnPage() {
 
   const due = counts ? counts.dueWords + counts.dueSentences : 0
   const fresh = counts ? counts.newWordsLeft + counts.newSentencesLeft : 0
-  const enabled = (decks ?? []).filter((d) => d.enabled)
+  // Bộ hệ thống “Câu ví dụ của từ” không hiện: thẻ câu đi kèm học theo bộ của từ
+  const enabled = (decks ?? []).filter((d) => d.enabled && !isCompanionDeck(d.id))
   const goal = counts?.goal
   const studiedMin = goal ? Math.floor(goal.studiedSec / 60) : 0
 
@@ -66,7 +68,8 @@ export default function LearnPage() {
           <option value="">Tất cả bộ đang bật</option>
           {enabled.map((d) => (
             <option key={d.id} value={d.id}>
-              {d.title}
+              {/* Bộ người dùng (vd. hai bộ “default”) có thể trùng tên giữa bộ từ và bộ câu → ghi rõ loại */}
+              {d.source === 'user' ? `${d.title} · ${d.kind === 'words' ? 'từ' : 'câu'}` : d.title}
             </option>
           ))}
         </select>

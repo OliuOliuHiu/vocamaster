@@ -1,7 +1,8 @@
 /** Đọc/ghi IndexedDB cho phiên học. */
 import { db } from '@/db/db'
+import { deckScope, type DeckScope } from '@/db/deckScope'
 import { NEW_STUDY_STATE, companionContent } from '@/db/cards'
-import type { CardType, Language, ReviewLog, SentenceCard, WordCard } from '@/db/types'
+import type { CardType, Language, LadderLevel, ReviewLog, SentenceCard, WordCard } from '@/db/types'
 import { levelRank } from '@/lib/data-schema'
 import { getSettings, type AppSettings } from '@/lib/settings'
 import { applyLadder, type ExerciseKind, type LadderResult, type Rating } from './ladder'
@@ -47,10 +48,7 @@ export interface DailyCounts {
   plan: { due: number; newWords: number; newSentences: number; minutes: number }
 }
 
-async function enabledDeckIds(deckId?: string): Promise<Set<string>> {
-  const decks = await db.decks.toArray()
-  return new Set(decks.filter((d) => d.enabled && (!deckId || d.id === deckId)).map((d) => d.id))
-}
+const enabledDeckIds = (deckId?: string) => deckScope(deckId)
 
 async function introducedToday(now: Date) {
   const logs = await db.reviews.where('at').aboveOrEqual(startOfToday(now)).toArray()
@@ -62,13 +60,13 @@ async function introducedToday(now: Date) {
   }
 }
 
-async function dueCards(enabled: Set<string>, now: Date, language?: Language) {
+async function dueCards(enabled: DeckScope, now: Date, language?: Language) {
   const lang = (c: { language: Language }) => !language || c.language === language
-  const words = await db.words.where('due').belowOrEqual(now).filter((w) => enabled.has(w.deckId) && !w.suspended && lang(w)).toArray()
+  const words = await db.words.where('due').belowOrEqual(now).filter((w) => enabled.hasWord(w) && !w.suspended && lang(w)).toArray()
   const sentences = await db.sentences
     .where('due')
     .belowOrEqual(now)
-    .filter((s) => enabled.has(s.deckId) && s.status === 'active' && !s.suspended && lang(s))
+    .filter((s) => enabled.hasSentence(s) && s.status === 'active' && !s.suspended && lang(s))
     .toArray()
   const byDue = <T extends { due?: Date }>(a: T, b: T) => (a.due?.getTime() ?? 0) - (b.due?.getTime() ?? 0)
   return { words: words.sort(byDue), sentences: sentences.sort(byDue) }
@@ -93,7 +91,7 @@ function inScope(w: WordCard, scope?: TopicScope) {
 const byRoute = (a: WordCard, b: WordCard) =>
   levelRank(a.level) - levelRank(b.level) || starterRank(a) - starterRank(b) || (a.frequencyRank ?? 1e9) - (b.frequencyRank ?? 1e9)
 
-async function newCards(enabled: Set<string>, wordLimit: number, sentenceLimit: number, scope?: TopicScope, foundation = true) {
+async function newCards(enabled: DeckScope, wordLimit: number, sentenceLimit: number, scope?: TopicScope, foundation = true) {
   let words: WordCard[] = []
   /** Từ nền đề xuất: cùng ngôn ngữ, không vượt cấp đang học, chưa nằm trong chủ đề này */
   const isBase = (w: WordCard) => !!scope && foundation && w.language === scope.language && foundationFits(w, scope.level) && !inTheme(w, scope.theme)
@@ -101,7 +99,7 @@ async function newCards(enabled: Set<string>, wordLimit: number, sentenceLimit: 
   if (scope) sentenceLimit = 0
   // Luôn đếm đủ (kể cả khi đã hết giới hạn hôm nay) để phân biệt "hết từ mới" với "đã đủ số từ mới hôm nay"
   {
-    for (const id of enabled) {
+    for (const id of enabled.ids) {
       words.push(...(await db.words.where('deckId').equals(id).filter((w) => isNewWord(w) && (inScope(w, scope) || isBase(w))).toArray()))
     }
     // Lộ trình: cấp thấp trước; tiếng Trung đi theo bộ từ khởi đầu (cụ thể, dùng được ngay) rồi mới theo tần suất
@@ -116,8 +114,9 @@ async function newCards(enabled: Set<string>, wordLimit: number, sentenceLimit: 
   }
   const sentences: SentenceCard[] = []
   if (sentenceLimit > 0) {
-    for (const id of enabled) {
-      sentences.push(...(await db.sentences.where('deckId').equals(id).filter((s) => !s.srs && !s.knownAt && s.status === 'active').toArray()))
+    // Bộ đang học + thẻ câu đi kèm của các từ trong những bộ đó
+    for (const id of [...enabled.ids, ...enabled.companionDecks]) {
+      sentences.push(...(await db.sentences.where('deckId').equals(id).filter((s) => enabled.hasSentence(s) && !s.srs && !s.knownAt && s.status === 'active').toArray()))
     }
     sentences.sort((a, b) => a.id.localeCompare(b.id))
     // Tiếng Trung: chỉ đưa câu mà người học đọc hiểu được (tối đa 1 từ/cụm mới), để người mới bắt đầu không gặp câu toàn chữ lạ
@@ -221,20 +220,20 @@ const MAX_DUE = 200
 /** Thẻ hay quên (từ và câu, ở bộ đang bật), quên nhiều nhất trước. */
 export async function leechCards(limit = 30) {
   const enabled = await enabledDeckIds()
-  const pick = <T extends { srs: { lapses: number } | null; deckId: string; suspended?: boolean }>(list: T[]) =>
-    list.filter((c) => c.srs && c.srs.lapses >= 2 && enabled.has(c.deckId) && !c.suspended).sort((a, b) => b.srs!.lapses - a.srs!.lapses)
-  const words = pick(await db.words.toArray())
-  const sentences = pick(await db.sentences.filter((s) => s.status === 'active').toArray())
+  const pick = <T extends { srs: { lapses: number } | null; suspended?: boolean }>(list: T[], inScope: (c: T) => boolean) =>
+    list.filter((c) => c.srs && c.srs.lapses >= 2 && inScope(c) && !c.suspended).sort((a, b) => b.srs!.lapses - a.srs!.lapses)
+  const words = pick(await db.words.toArray(), enabled.hasWord)
+  const sentences = pick(await db.sentences.filter((s) => s.status === 'active').toArray(), enabled.hasSentence)
   return { words: words.slice(0, limit), sentences: sentences.slice(0, limit) }
 }
 
 /** Thẻ đã ghim ở bộ đang bật (từ và câu), thẻ đến hạn sớm nhất trước. */
 export async function starredCards() {
   const enabled = await enabledDeckIds()
-  const pick = <T extends { starred?: boolean; deckId: string; suspended?: boolean; due?: Date }>(list: T[]) =>
-    list.filter((c) => c.starred && enabled.has(c.deckId) && !c.suspended).sort((a, b) => (a.due?.getTime() ?? 0) - (b.due?.getTime() ?? 0))
-  const words = pick(await db.words.toArray())
-  const sentences = pick(await db.sentences.filter((s) => s.status === 'active').toArray())
+  const pick = <T extends { starred?: boolean; suspended?: boolean; due?: Date }>(list: T[], inScope: (c: T) => boolean) =>
+    list.filter((c) => c.starred && inScope(c) && !c.suspended).sort((a, b) => (a.due?.getTime() ?? 0) - (b.due?.getTime() ?? 0))
+  const words = pick(await db.words.toArray(), enabled.hasWord)
+  const sentences = pick(await db.sentences.filter((s) => s.status === 'active').toArray(), enabled.hasSentence)
   return { words, sentences }
 }
 
@@ -338,6 +337,18 @@ export interface AnswerRecord {
   holdLadder?: boolean
   /** Phiên hằng ngày đang ghi lượt này (để khôi phục phiên dở cho đúng) */
   sessionId?: string
+}
+
+/**
+ * Nâng thẻ lên một bậc khi người dùng tự xác nhận “đã nhớ” sau buổi Ôn ngay.
+ * Chỉ đổi bậc (dạng bài khó hơn), không đụng lịch ôn FSRS. Thẻ chưa học hoặc đã ở bậc cao nhất: bỏ qua.
+ */
+export async function promoteCard(cardType: CardType, id: string): Promise<boolean> {
+  const table = cardType === 'word' ? db.words : db.sentences
+  const card = await table.get(id)
+  if (!card?.srs || card.ladderLevel >= 4) return false
+  await table.update(id, { ladderLevel: (card.ladderLevel + 1) as LadderLevel, correctStreak: 0, updatedAt: new Date() })
+  return true
 }
 
 export interface AnswerOutcome {

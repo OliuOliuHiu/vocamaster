@@ -20,16 +20,15 @@ beforeEach(async () => {
 })
 
 describe('thêm từ của tôi', () => {
-  it('lưu từ + câu đã chọn, liên kết hai chiều, từ vào phiên học như thẻ mới', async () => {
+  it('lưu từ + câu ví dụ nằm trong thẻ từ (không tạo thẻ câu riêng), từ vào phiên học như thẻ mới', async () => {
     const id = await saveUserWord(draft(), [
       { key: 't:1', text: 'He tried to gaslight me.', vi: 'Anh ta cố thao túng tâm lý tôi.', source: 'tatoeba', tatoebaId: 1 },
     ])
     const w = await db.words.get(id)
     expect(w).toMatchObject({ origin: 'user', deckId: userWordDeck('en'), ladderLevel: 0, srs: null, meaningVi: 'thao túng tâm lý' })
-    const linked = await db.sentences.where('keywordIds').equals(id).toArray()
-    expect(linked).toHaveLength(1)
-    expect(linked[0]).toMatchObject({ status: 'active', deckId: userSentenceDeck('en'), text: 'He tried to gaslight me.' })
-    expect(linked[0].keywords[0]).toMatchObject({ text: 'gaslight', wordId: id })
+    expect(w?.examples).toEqual([expect.objectContaining({ text: 'He tried to gaslight me.', vi: 'Anh ta cố thao túng tâm lý tôi.' })])
+    expect(await db.sentences.count()).toBe(0)
+    expect(await db.decks.get(userSentenceDeck('en'))).toBeUndefined()
     expect((await db.decks.get(userWordDeck('en')))?.enabled).toBe(true)
     const q = await buildSessionQueue()
     expect(q.some((x) => x.id === id && x.isNew)).toBe(true)
