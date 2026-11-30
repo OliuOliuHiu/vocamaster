@@ -74,6 +74,8 @@ export default function HangmanPage() {
   const newGame = useCallback(async () => {
     if (!source) return
     const r = pickRound(await loadPool(source))
+    // Link "chơi với từ vừa học" khi hôm nay chưa đủ 3 từ: chuyển sang từ đang học thay vì trang trống
+    if (!r.length && source === 'today') return setSource('learning')
     setRound(r)
     setIdx(0)
     setWs(r.length ? newWordState(r[0].word) : null)
@@ -155,7 +157,10 @@ export default function HangmanPage() {
       </Link>
       <PageHeader title="Mèo leo thang" subtitle="Nhìn nghĩa, đánh vần từ tiếng Anh. Mỗi chữ sai là một bậc thang gãy, cứu mèo lên tới con cá nhé!" />
       <div className="mb-4 flex flex-wrap items-center gap-2">
-        <select className={selectClass} value={source ?? ''} onChange={(e) => setSource(e.target.value as Source)} aria-label="Nguồn từ">
+        <select className={selectClass} value={source ?? ''} onChange={(e) => {
+            setSource(e.target.value as Source)
+            e.currentTarget.blur() // ô chọn giữ focus thì gõ chữ sẽ nhảy nguồn và mất màn đang chơi
+          }} aria-label="Nguồn từ">
           <option value="today">Từ học hôm nay</option>
           <option value="learning">Từ đang học</option>
           <option value="leech">Từ hay quên</option>
@@ -205,7 +210,9 @@ export default function HangmanPage() {
                     {c || (ws.status !== 'playing' ? word.word[i] : '')}
                   </span>
                 ) : (
-                  <span key={i} className="w-3 shrink-0" />
+                  <span key={i} className="w-3 shrink-0 self-end text-center text-xl font-bold">
+                    {c === ' ' ? '' : c}
+                  </span>
                 ),
               )}
             </div>

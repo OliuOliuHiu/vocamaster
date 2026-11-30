@@ -42,6 +42,8 @@ describe('pickRound', () => {
 describe('đoán chữ', () => {
   it('khoảng trắng hiện sẵn, chữ cái che', () => {
     expect(masked(newWordState('ice cream'))).toEqual(['', '', '', ' ', '', '', '', '', ''])
+    expect(masked(newWordState('well-known'))[4]).toBe('-')
+    expect(masked(newWordState("don't"))[3]).toBe("'")
   })
   it('chữ hoa = chữ thường, sai mất mạng, đoán lại không mất thêm', () => {
     let s = guessLetter(newWordState('last'), 'A')
