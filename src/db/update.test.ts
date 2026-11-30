@@ -176,3 +176,11 @@ describe('thẻ câu tự sinh đi kèm từ', () => {
     expect(s.keywords[0]).toMatchObject({ text: '你', start: 2, end: 3 })
   })
 })
+
+describe('cấp HSK hiển thị', () => {
+  it('nhập bộ bổ sung: từ HSK 3.0 cấp 7–9 thuộc HSK 2.0 cấp 4 được lưu là HSK4', async () => {
+    const key = { ...apple([]), id: 'zh-钥匙', language: 'zh' as const, word: '钥匙', level: 'HSK7-9' as const, oldHskLevel: 4, meaningVi: 'chìa khóa' }
+    await importWordDeck({ file: 'zh/hsk-extra.json', language: 'zh', level: 'extra', count: 1, enriched: 1 }, 'v1', { fetcher: async () => [key] })
+    expect((await db.words.get('zh-钥匙'))?.level).toBe('HSK4')
+  })
+})

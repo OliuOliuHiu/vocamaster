@@ -1,6 +1,6 @@
 /** Dựng thẻ từ/thẻ câu từ dữ liệu đóng gói. Hàm thuần — không chạm IndexedDB. */
 import { z } from 'zod'
-import type { Language, WordEntry } from '@/lib/data-schema'
+import { appLevel, type Language, type WordEntry } from '@/lib/data-schema'
 import { findKeywordSpan } from '@/lib/keywords'
 import { englishLemmaCandidates } from '@/lib/english'
 import type { Dialogue, Register, SentenceCard, SentenceKeyword, StudyState, WordCard } from './types'
@@ -43,6 +43,7 @@ export function companionContent(w: Pick<WordCard, 'id' | 'word' | 'language' | 
 export function buildWordCard(entry: WordEntry, deckId: string, existing: WordCard | undefined, now: Date): WordCard {
   const card: WordCard = {
     ...entry,
+    level: appLevel(entry),
     ...NEW_STUDY_STATE,
     origin: 'builtin',
     deckId,

@@ -1,5 +1,5 @@
 /** Tra từ offline: tiếng Trung qua CVDICT (Việt) + CC-CEDICT (Anh); bộ từ có sẵn cho cả hai ngôn ngữ. */
-import type { Language, WordEntry } from './data-schema'
+import { appLevel, type Language, type WordEntry } from './data-schema'
 import { numericToMarks } from './chinese'
 
 type Row = [simplified: string, traditional: string, pinyinNumeric: string, defs: string]
@@ -82,5 +82,8 @@ const DECK_FILES: Record<Language, string[]> = {
 export async function findInBuiltinDecks(language: Language, word: string): Promise<WordEntry[]> {
   const lists = await Promise.all(DECK_FILES[language].map((f) => loadJson<WordEntry[]>(f).catch(() => [] as WordEntry[])))
   const q = word.trim().toLowerCase()
-  return lists.flat().filter((e) => e.word.toLowerCase() === q || e.variants?.some((v) => v.toLowerCase() === q))
+  return lists
+    .flat()
+    .filter((e) => e.word.toLowerCase() === q || e.variants?.some((v) => v.toLowerCase() === q))
+    .map((e) => ({ ...e, level: appLevel(e) }))
 }
