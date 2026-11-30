@@ -1,0 +1,14 @@
+# Chỉ gửi những gì cần để build web app; không bao giờ gửi key
+.env
+.env.*
+!.env.example
+/.claude
+/.devcontainer
+/data
+/dist
+/dev-dist
+/docker
+/graphify-out
+/node_modules
+/coverage
+*.log

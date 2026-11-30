@@ -16,3 +16,10 @@ data/raw/*
 !.vscode/extensions.json
 *.log
 data/normalized/
+.vercel
+
+# graphify: chỉ commit đồ thị; cache và file riêng của từng máy thì bỏ
+graphify-out/cache/
+graphify-out/20*/
+graphify-out/.graphify_*
+src/graphify-out/
