@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { db } from '@/db/db'
 import { buildWordCard } from '@/db/cards'
 import type { WordEntry } from '@/lib/data-schema'
-import { buildSessionQueue, getDailyCounts, leechCards, loadStudyCard, recordAnswer } from './store'
+import { buildSessionQueue, getDailyCounts, leechCards, loadStudyCard, promoteCard, recordAnswer } from './store'
 import { statsFor, topicOverview } from '@/features/topics/store'
 import { createEmptyCard } from 'ts-fsrs'
 import { saveSettings } from '@/lib/settings'
@@ -322,5 +322,19 @@ describe('học theo chủ đề', () => {
     await db.decks.update('zh-HSK1', { enabled: false })
     const ov = await topicOverview('en')
     expect(ov.languages).toEqual(['en'])
+  })
+})
+
+describe('Ôn ngay: nâng bậc khi người dùng xác nhận', () => {
+  it('nâng một bậc, giữ nguyên lịch ôn; thẻ chưa học hoặc bậc cao nhất thì không', async () => {
+    const due = new Date(Date.now() + 5 * 86400_000)
+    await db.words.update('en-w1-v', { srs: { ...createEmptyCard(), due }, due, ladderLevel: 2, correctStreak: 1 })
+    expect(await promoteCard('word', 'en-w1-v')).toBe(true)
+    const w = await db.words.get('en-w1-v')
+    expect(w).toMatchObject({ ladderLevel: 3, correctStreak: 0 })
+    expect(w?.due?.getTime()).toBe(due.getTime())
+    expect(await promoteCard('word', 'en-w2-v')).toBe(false)
+    await db.words.update('en-w3-v', { srs: { ...createEmptyCard(), due }, due, ladderLevel: 4 })
+    expect(await promoteCard('word', 'en-w3-v')).toBe(false)
   })
 })

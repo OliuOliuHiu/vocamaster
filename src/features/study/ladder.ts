@@ -149,6 +149,16 @@ export function availableExercises(level: LadderLevel, caps: CardCapabilities): 
 }
 
 /**
+ * Ôn ngay (luyện tự do): mọi dạng bài làm được ở các bậc 1–4, không phụ thuộc bậc hiện tại —
+ * vd. từ mới vẫn được gõ từ. Không có dạng nào thì làm quen.
+ */
+export function practiceExercises(caps: CardCapabilities): ExerciseKind[] {
+  const table = caps.cardType === 'word' ? WORD_KINDS : SENTENCE_KINDS
+  const kinds = ([1, 2, 3, 4] as LadderLevel[]).flatMap((l) => table[l].filter(([, ok]) => ok(caps)).map(([k]) => k))
+  return kinds.length ? [...new Set(kinds)] : ['intro']
+}
+
+/**
  * Chọn dạng bài, tránh lặp một dạng quá 3 lần liên tiếp và ưu tiên dạng khác lần trước.
  * `recent` là các dạng bài vừa làm, mới nhất ở cuối.
  */

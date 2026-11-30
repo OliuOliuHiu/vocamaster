@@ -1,5 +1,8 @@
 import Dexie, { type EntityTable } from 'dexie'
-import type { Deck, Dialogue, ReviewLog, SentenceCard, Setting, StoredImage, WordCard } from './types'
+import type { Deck, Dialogue, Language, ReviewLog, SentenceCard, Setting, StoredImage, WordCard } from './types'
+
+/** Tên bộ mặc định (cả bộ từ lẫn bộ câu) — nơi thẻ rơi vào khi không chọn bộ riêng. */
+export const defaultDeckTitle = (l: Language) => `default (${l === 'en' ? 'Tiếng Anh' : 'Tiếng Trung'})`
 
 export class VocaDB extends Dexie {
   words!: EntityTable<WordCard, 'id'>
@@ -22,6 +25,50 @@ export class VocaDB extends Dexie {
       images: 'id',
       settings: 'key',
     })
+    // v2: bộ từ mặc định đổi tên “Từ của tôi (…)” → “default (…)” (bỏ qua bộ người dùng đã tự đổi tên)
+    this.version(2)
+      .stores({})
+      .upgrade((tx) =>
+        tx
+          .table('decks')
+          .where('id')
+          .anyOf('my-words-en', 'my-words-zh')
+          .modify((d: Deck) => {
+            if (d.title === `Từ của tôi (${d.language === 'en' ? 'tiếng Anh' : 'tiếng Trung'})`) d.title = defaultDeckTitle(d.language)
+          }),
+      )
+    // v3: bộ câu mặc định “Câu của tôi (…)” → “default (…)” — câu từ OCR, phụ đề, tab Câu
+    this.version(3)
+      .stores({})
+      .upgrade((tx) =>
+        tx
+          .table('decks')
+          .where('id')
+          .anyOf('my-sentences-en', 'my-sentences-zh')
+          .modify((d: Deck) => {
+            if (d.title === `Câu của tôi (${d.language === 'en' ? 'tiếng Anh' : 'tiếng Trung'})`) d.title = defaultDeckTitle(d.language)
+          }),
+      )
+    // v4: câu ví dụ chọn khi “Thêm từ” trước đây bị tạo thành thẻ câu riêng trong bộ câu default.
+    // Câu đó đã được lưu sẵn trong thẻ từ → xóa thẻ câu thừa nếu chưa học, chưa ghim, chưa sửa.
+    this.version(4)
+      .stores({})
+      .upgrade(async (tx) => {
+        const words = new Map((await tx.table('words').toArray()).map((w: WordCard) => [w.id, w]))
+        const removed = new Map<string, number>()
+        await tx
+          .table('sentences')
+          .filter((s: SentenceCard) => {
+            const w = s.keywordIds.length === 1 ? words.get(s.keywordIds[0]) : undefined
+            const auto = s.origin === 'user' && !s.generatedFrom && ['AI tạo', 'Câu ví dụ', 'Tatoeba'].includes(s.source?.title ?? '')
+            const untouched = !s.srs && !s.knownAt && !s.starred && !s.userEdited?.length && !s.image && !s.mnemonic
+            const hit = auto && untouched && !!w?.examples.some((e) => e.text === s.text)
+            if (hit) removed.set(s.deckId, (removed.get(s.deckId) ?? 0) + 1)
+            return hit
+          })
+          .delete()
+        for (const [deckId, n] of removed) await tx.table('decks').where('id').equals(deckId).modify((d: Deck) => void (d.count = Math.max(0, d.count - n)))
+      })
   }
 }
 

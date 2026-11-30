@@ -9,6 +9,8 @@ import { aiWordInfo } from '@/lib/ai'
 import { useSettings } from '@/lib/settings'
 import { addInboxSentence, findExistingWord, saveUserWord } from '@/features/add/store'
 import { prefillWord } from '@/features/add/prefill'
+import { DeckSelect, useDeckChoice } from '@/features/add/DeckSelect'
+import { moveToDeck } from '@/features/manage/store'
 import { Button, Card, ProgressBar, cx, inputClass, selectClass } from '@/components/ui'
 
 // ───────────────────────────── Thêm hàng loạt từ ─────────────────────────────
@@ -18,6 +20,7 @@ export function BulkWords() {
   const [text, setText] = useState('')
   const [progress, setProgress] = useState<number | null>(null)
   const [log, setLog] = useState<{ word: string; status: 'added' | 'exists' | 'error'; note?: string }[]>([])
+  const { deckId, setDeckId, decks, target } = useDeckChoice()
 
   const run = async () => {
     const words = [...new Set(text.split(/\n|,|，|、/).map((w) => w.trim()).filter(Boolean))]
@@ -28,8 +31,13 @@ export function BulkWords() {
       const lang = detectLanguage(w)
       try {
         if (lang === 'unknown') throw new Error('không nhận diện được ngôn ngữ')
-        if (await findExistingWord(lang, w)) {
-          setLog((l) => [...l, { word: w, status: 'exists' }])
+        const found = await findExistingWord(lang, w)
+        if (found) {
+          // Đã chọn bộ riêng → chuyển cả từ đã có vào bộ đó
+          const to = target(lang)
+          const move = !!deckId && to === deckId && found.deckId !== to
+          if (move) await moveToDeck('words', found.id, found.deckId, to)
+          setLog((l) => [...l, { word: w, status: 'exists', note: move ? `đã có — chuyển vào “${decks?.find((d) => d.id === to)?.title}”` : undefined }])
         } else {
           const { draft } = await prefillWord(w, lang)
           if (!draft.meaningVi && settings.apiKeys.claude) {
@@ -46,7 +54,7 @@ export function BulkWords() {
               enriched: true,
             })
           }
-          await saveUserWord(draft, [], { inbox: true })
+          await saveUserWord(draft, [], { inbox: true, deckId: target(lang) })
           setLog((l) => [...l, { word: w, status: 'added', note: draft.meaningVi || 'chưa có nghĩa' }])
         }
       } catch (e) {
@@ -64,6 +72,7 @@ export function BulkWords() {
         <ListPlus className="size-5 text-brand-500" /> Thêm nhiều từ cùng lúc
       </h3>
       <p className="text-sm text-ink-500">Mỗi dòng một từ (tiếng Anh hoặc tiếng Trung). Từ sẽ vào Inbox để bạn duyệt, chọn câu ví dụ và ảnh sau.</p>
+      <DeckSelect decks={decks} value={deckId} onChange={setDeckId} />
       <textarea className={cx(inputClass, 'min-h-32 font-mono')} value={text} onChange={(e) => setText(e.target.value)} placeholder={'gaslight\nburnout\n内卷\n躺平'} aria-label="Danh sách từ" />
       <Button onClick={run} disabled={!text.trim() || (progress !== null && progress < 1)}>
         {progress !== null && progress < 1 ? <Loader2 className="size-4 animate-spin" /> : <ListPlus className="size-4" />} Xử lý và đưa vào Inbox
@@ -79,7 +88,7 @@ export function BulkWords() {
               <li key={l.word} className="flex gap-2">
                 <span>{l.status === 'added' ? '✅' : l.status === 'exists' ? '📗' : '⚠️'}</span>
                 <strong>{l.word}</strong>
-                <span className="text-ink-500">{l.status === 'exists' ? 'đã có trong kho' : l.note}</span>
+                <span className="text-ink-500">{l.status === 'exists' ? (l.note ?? 'đã có trong kho') : l.note}</span>
               </li>
             ))}
           </ul>

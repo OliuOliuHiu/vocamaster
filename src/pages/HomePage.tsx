@@ -2,6 +2,7 @@ import { Link } from 'react-router'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { ArrowRight, BookText, Check, ClipboardCheck, Database, Headphones, Inbox, MessagesSquare, Mic, Play, Puzzle, Trophy } from 'lucide-react'
 import { db } from '@/db/db'
+import { deckScope } from '@/db/deckScope'
 import { useSettings } from '@/lib/settings'
 import { dayKey, ladderDistribution } from '@/features/stats/stats'
 import { LADDER_LABEL } from '@/features/study/ladder'
@@ -14,17 +15,18 @@ import { useProgress } from '@/features/stats/useProgress'
 export default function HomePage() {
   const stats = useLiveQuery(async () => {
     const decks = await db.decks.toArray()
-    const enabled = new Set(decks.filter((d) => d.enabled).map((d) => d.id))
-    const words = await db.words.filter((w) => enabled.has(w.deckId)).count()
-    const sentences = await db.sentences.where('status').equals('active').filter((s) => enabled.has(s.deckId)).count()
+    // Thẻ câu đi kèm từ tính theo bộ của từ (xem deckScope)
+    const scope = await deckScope()
+    const words = await db.words.filter(scope.hasWord).count()
+    const sentences = await db.sentences.where('status').equals('active').filter(scope.hasSentence).count()
     const inbox = (await db.sentences.where('status').equals('inbox').count()) + (await db.words.filter((w) => !!w.inbox).count())
     const now = new Date()
     let due =
-      (await db.words.where('due').belowOrEqual(now).filter((w) => enabled.has(w.deckId) && !w.suspended).count()) +
-      (await db.sentences.where('due').belowOrEqual(now).filter((s) => enabled.has(s.deckId) && s.status === 'active').count())
+      (await db.words.where('due').belowOrEqual(now).filter((w) => scope.hasWord(w) && !w.suspended).count()) +
+      (await db.sentences.where('due').belowOrEqual(now).filter((s) => scope.hasSentence(s) && s.status === 'active').count())
     const studying = [
-      ...(await db.words.filter((w) => enabled.has(w.deckId) && !!w.srs).toArray()),
-      ...(await db.sentences.filter((x) => enabled.has(x.deckId) && !!x.srs).toArray()),
+      ...(await db.words.filter((w) => scope.hasWord(w) && !!w.srs).toArray()),
+      ...(await db.sentences.filter((x) => scope.hasSentence(x) && !!x.srs).toArray()),
     ]
     const ladder = ladderDistribution(studying)
     const daily = decks.length ? await getDailyCounts({ now }) : null

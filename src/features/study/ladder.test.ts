@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { applyLadder, availableExercises, pickExercise, suggestRating, type CardCapabilities, type ExerciseKind } from './ladder'
+import { applyLadder, availableExercises, pickExercise, practiceExercises, suggestRating, type CardCapabilities, type ExerciseKind } from './ladder'
 
 const caps = (over: Partial<CardCapabilities> = {}): CardCapabilities => ({
   cardType: 'word',
@@ -94,5 +94,17 @@ describe('luyện viết tay', () => {
   it('chữ chưa tự viết lần nào: bậc tái tạo luôn là bài viết', () => {
     expect(availableExercises(3, caps({ zh: true, canWrite: true, mustWrite: true }))).toEqual(['write-hanzi'])
     expect(availableExercises(3, caps({ zh: true, canWrite: true }))).toContain('type-word')
+  })
+})
+
+describe('practiceExercises (Ôn ngay)', () => {
+  it('có mọi dạng bài, kể cả gõ từ, không phụ thuộc bậc; không có làm quen', () => {
+    const k = practiceExercises(caps())
+    expect(k).toContain('type-word')
+    expect(k).toContain('choose-meaning')
+    expect(k).not.toContain('intro')
+  })
+  it('không có dạng nào làm được → làm quen', () => {
+    expect(practiceExercises(caps({ hasMeaning: false, hasExample: false, hasImage: false, hasTranslation: false, canListen: false }))).toEqual(['intro'])
   })
 })

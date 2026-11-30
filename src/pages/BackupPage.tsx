@@ -155,7 +155,7 @@ export default function BackupPage() {
                   const r = await importWordsCsv(csv, (d, t) => setProgress(d / t))
                   setProgress(null)
                   setCsv('')
-                  toast.show(`Đã thêm ${r.added} từ vào “Từ của tôi”${r.skipped ? ` · bỏ qua ${r.skipped} dòng` : ''}.`)
+                  toast.show(`Đã thêm ${r.added} từ vào bộ default${r.skipped ? ` · bỏ qua ${r.skipped} dòng` : ''}.`)
                 })
               }
             >

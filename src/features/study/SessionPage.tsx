@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router'
 import { ArrowUp, CheckCircle2, Database, Loader2, Play, RotateCcw, Star, X, XCircle } from 'lucide-react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from '@/db/db'
+import type { LadderLevel } from '@/db/types'
 import { RoboticVoiceNotice, SpeechNotice } from '@/components/SpeechNotice'
 import type { Language } from '@/lib/data-schema'
 import { useSettings } from '@/lib/settings'
@@ -16,10 +17,11 @@ import { LangMark } from '@/components/Notebook'
 import { RankSeal, StreakFlame, XpBar } from '@/components/Reward'
 import { useProgress } from '@/features/stats/useProgress'
 import { XP_CORRECT, XP_WRONG } from '@/features/stats/level'
-import { EXERCISE_LABEL, LADDER_LABEL, availableExercises, pickExercise, suggestRating, type ExerciseKind, type Rating } from './ladder'
+import { EXERCISE_LABEL, LADDER_LABEL, availableExercises, pickExercise, practiceExercises, suggestRating, type ExerciseKind, type Rating } from './ladder'
+import { decodeItems, encodeItems } from './items'
 import { buildSpec, capabilities, meaningOf, type ExampleRef, type ExerciseSpec, type SpecContext, type StudyCard } from './spec'
 import { clearActiveSession, dayOf, loadActiveSession, newSessionId, saveActiveSession, sessionScope, stillSuitable, type SavedSession, type SessionOutcome } from './resume'
-import { buildSessionQueue, exampleForWord, getDailyCounts, loadPools, loadStudyCard, recordAnswer, studyClock, type DailyCounts } from './store'
+import { buildSessionQueue, exampleForWord, getDailyCounts, loadPools, loadStudyCard, promoteCard, recordAnswer, studyClock, type AnswerOutcome, type DailyCounts } from './store'
 import { EXTRA_ROUND_SEC, countedMs, dailyGoal } from './time'
 import { useActiveClock } from './activeClock'
 import { parseTopicScope, topicSessionHref } from '@/features/topics/links'
@@ -73,7 +75,9 @@ export default function SessionPage() {
   const mode = params.get('mode')
   const leech = mode === 'leech'
   const starred = mode === 'starred'
-  const itemsParam = mode === 'review' ? params.get('cards') : null
+  /** Ôn ngay: luyện tự do — không ghi lịch ôn, không đổi bậc (cuối buổi hỏi người dùng có muốn nâng bậc) */
+  const practice = mode === 'practice'
+  const itemsParam = mode === 'review' || practice ? params.get('cards') : null
   const navigate = useNavigate()
   const settings = useSettings()
   const scope = useMemo(() => sessionScope({ deckId, topic, extra }), [deckId, topic, extra])
@@ -139,7 +143,12 @@ export default function SessionPage() {
     const items = itemsParam ? decodeItems(itemsParam) : undefined
     const resume = start === 'resume' ? saved : null
     // Tiếp tục: chỉ lấy lại danh sách ID; thời gian đã học đọc lại từ nhật ký ôn nên không bị cộng trùng
-    const build = resume ? Promise.resolve(resume.items) : buildSessionQueue({ deckId, extra, leech, starred, items, topic })
+    const build = resume
+      ? Promise.resolve(resume.items)
+      : buildSessionQueue({ deckId, extra, leech, starred, items, topic }).then((q) =>
+          // Ôn ngay: mỗi thẻ luyện vài lượt, mỗi lượt một dạng bài khác (pickExercise tránh lặp dạng vừa làm)
+          practice ? Array.from({ length: PRACTICE_ROUNDS }, () => q.map((x) => ({ ...x, isNew: false }))).flat() : q,
+        )
     Promise.all([build, studyClock(), getSettings()])
       .then(([q, { studiedSec: studied }, s]) => {
         const goal = dailyGoal(studied, s.dailyMinutes)
@@ -157,7 +166,7 @@ export default function SessionPage() {
         }
       })
       .catch((e: Error) => setError(`Không tạo được phiên học: ${e.message}`))
-  }, [deckId, extra, leech, starred, itemsParam, topic, start, saved])
+  }, [deckId, extra, leech, starred, itemsParam, topic, start, saved, practice])
 
   // Chuẩn bị thẻ hiện tại: chọn dạng bài theo bậc, dựng đề
   useEffect(() => {
@@ -167,7 +176,8 @@ export default function SessionPage() {
       const item = queue[pos]
       const sc = await loadStudyCard(item)
       // Thẻ đã xóa, tạm ngưng, về Inbox, bộ bị tắt, hoặc thẻ mới đã được đánh dấu biết: bỏ qua
-      if (!sc || !(await stillSuitable(sc, item))) return !cancelled && setPos((p) => p + 1)
+      // Ôn ngay: người dùng chủ động chọn thẻ này → không bỏ qua vì bộ đang tắt
+      if (!sc || (!practice && !(await stillSuitable(sc, item)))) return !cancelled && setPos((p) => p + 1)
       const lang = sc.card.language
       let pool = pools.current.get(lang)
       if (!pool) {
@@ -195,7 +205,7 @@ export default function SessionPage() {
         writing: (w) => (!handwritingOn(mode, w.level) ? 'off' : unwritten(w.word, progress).length ? 'required' : 'optional'),
       }
       const level = sc.card.srs ? sc.card.ladderLevel : 0
-      const kind = pickExercise(availableExercises(level, capabilities(sc, ctx)), recent.current)
+      const kind = pickExercise(practice ? practiceExercises(capabilities(sc, ctx)) : availableExercises(level, capabilities(sc, ctx)), recent.current)
       const spec = buildSpec(sc, kind, ctx)
       const example = sc.cardType === 'word' ? ctx.exampleFor(sc.card) : undefined
       // Từ tiếng Trung mới, có luyện viết: tập tô những chữ chưa gặp bao giờ
@@ -295,10 +305,13 @@ export default function SessionPage() {
     setSaving(true)
     const ms = clock.read()
     try {
-      const out = await recordAnswer(
-        { item: current.item, card: current.sc, kind: result.r.altKind ?? current.kind, rating, correct: result.r.correct, ms, speechScore: result.r.speechScore, holdLadder: result.r.holdLadder, ...(daily ? { sessionId } : {}) },
-        settings,
-      )
+      const out: AnswerOutcome = practice
+        ? // Không ghi gì vào thẻ; quên thì cho thẻ quay lại vài thẻ sau như phiên thường
+          { logId: lastLogId, ladder: { ladderLevel: current.sc.card.ladderLevel, correctStreak: current.sc.card.correctStreak, change: 'same' }, due: rating === 1 ? new Date() : new Date(Date.now() + 86400_000) }
+        : await recordAnswer(
+            { item: current.item, card: current.sc, kind: result.r.altKind ?? current.kind, rating, correct: result.r.correct, ms, speechScore: result.r.speechScore, holdLadder: result.r.holdLadder, ...(daily ? { sessionId } : {}) },
+            settings,
+          )
       setLastLogId(out.logId)
       if (out.ladder.change === 'up' && settings.soundEffects) playLevelUp()
       // Từ vừa học thành "đã biết": các câu sau trong phiên được phép chứa nó
@@ -442,6 +455,7 @@ export default function SessionPage() {
   }
   const doneProps = { summary, outcomes, total: queue.length, deckId, topic, mode, daily, remaining: queue.length - pos, ranOut: exhausted, onContinue: daily ? onContinue : undefined }
   if (paused) return <SessionDone {...doneProps} key={`pause-${baseDone}`} />
+  if (pos >= queue.length && practice) return <PracticeDone outcomes={outcomes} />
   if (pos >= queue.length) {
     if (needTopUp)
       return (
@@ -465,6 +479,11 @@ export default function SessionPage() {
   return (
     <Shell onExit={() => navigate('/learn')} progress={progress} counter={counter} combo={combo}>
       {topic && <TopicBanner topic={topic} />}
+      {practice && (
+        <p className="mb-3 rounded-2xl border-[1.5px] border-edge bg-white px-3 py-2 text-center text-sm dark:bg-ink-900">
+          <strong>Ôn ngay</strong> · luyện tự do, không đổi bậc và lịch ôn của thẻ
+        </p>
+      )}
       <p className="mb-4 flex flex-wrap justify-center gap-x-1.5 text-center text-xs text-ink-500" aria-live="polite">
         <span>Đã làm {summary.answered} lượt</span>
         {notice ? (
@@ -624,16 +643,9 @@ function Shell({ children, onExit, progress, counter, combo = 0 }: { children?: 
 
 type Outcome = SessionOutcome
 
+/** Ôn ngay: số lượt luyện mỗi thẻ */
+const PRACTICE_ROUNDS = 3
 
-function encodeItems(items: { cardType: 'word' | 'sentence'; id: string }[]) {
-  return items.map((i) => `${i.cardType === 'word' ? 'w' : 's'}:${encodeURIComponent(i.id)}`).join(',')
-}
-function decodeItems(raw: string) {
-  return raw
-    .split(',')
-    .filter(Boolean)
-    .map((t) => ({ cardType: (t.startsWith('s:') ? 'sentence' : 'word') as 'word' | 'sentence', id: decodeURIComponent(t.slice(2)) }))
-}
 
 /** Gộp kết quả theo thẻ: quên ít nhất một lần trong phiên → vào danh sách cần ôn lại. */
 function summarizeOutcomes(list: Outcome[]) {
@@ -958,6 +970,98 @@ function SessionDone({
           <RotateCcw className="mr-1 inline size-4" /> Ôn lại ngay {forgot.length} thẻ vừa sai
         </button>
       )}
+    </div>
+  )
+}
+
+/**
+ * Kết thúc Ôn ngay: thẻ làm đúng hết (không quên lần nào) và đang học → hỏi người dùng có muốn nâng bậc.
+ * Chỉ nâng khi người dùng bấm xác nhận; thẻ chưa học / bậc cao nhất thì không hỏi.
+ */
+function PracticeDone({ outcomes }: { outcomes: Outcome[] }) {
+  const navigate = useNavigate()
+  const cards = [...new Map(outcomes.map((o) => [o.id, o])).values()]
+  const cleanIds = new Set(cards.filter((c) => !outcomes.some((o) => o.id === c.id && o.forgot)).map((c) => c.id))
+  const eligible = useLiveQuery(async () => {
+    const out: { o: Outcome; level: number }[] = []
+    for (const c of cards.filter((x) => cleanIds.has(x.id))) {
+      const card = c.cardType === 'word' ? await db.words.get(c.id) : await db.sentences.get(c.id)
+      if (card?.srs && card.ladderLevel < 4) out.push({ o: c, level: card.ladderLevel })
+    }
+    return out
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [outcomes])
+  const [picked, setPicked] = useState<Set<string> | null>(null)
+  const [done, setDone] = useState<number | null>(null)
+  const chosen = picked ?? new Set((eligible ?? []).map((e) => e.o.id))
+  const correct = cards.filter((c) => cleanIds.has(c.id)).length
+  const promote = async () => {
+    let n = 0
+    for (const e of eligible ?? []) if (chosen.has(e.o.id) && (await promoteCard(e.o.cardType, e.o.id))) n++
+    setDone(n)
+  }
+  return (
+    <div className="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-4 px-4">
+      <h1 className="text-center text-4xl">Xong buổi ôn!</h1>
+      <p className="text-center text-ink-500">
+        Đúng hết {correct}/{cards.length} thẻ. Lịch ôn và bậc của thẻ chưa thay đổi.
+      </p>
+      {done !== null ? (
+        <p className="rounded-2xl bg-emerald-50 px-4 py-3 text-center font-medium text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-300">
+          {done ? `Đã nâng bậc ${done} thẻ.` : 'Không nâng bậc thẻ nào.'}
+        </p>
+      ) : eligible && eligible.length > 0 ? (
+        <Card className="space-y-3">
+          <p className="font-semibold">Bạn thấy đã nhớ rồi? Nâng bậc để lần sau gặp dạng bài khó hơn.</p>
+          <ul className="space-y-2">
+            {eligible.map(({ o, level }) => (
+              <li key={o.id}>
+                <label className="flex cursor-pointer items-start gap-3">
+                  <input
+                    type="checkbox"
+                    className="mt-1 size-4 accent-brand-500"
+                    checked={chosen.has(o.id)}
+                    onChange={() => {
+                      const n = new Set(chosen)
+                      if (n.has(o.id)) n.delete(o.id)
+                      else n.add(o.id)
+                      setPicked(n)
+                    }}
+                  />
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-medium">{o.label}</span>
+                    <span className="block text-sm text-ink-500">
+                      {LADDER_LABEL[level as LadderLevel]} → {LADDER_LABEL[(level + 1) as LadderLevel]}
+                    </span>
+                  </span>
+                </label>
+              </li>
+            ))}
+          </ul>
+          <div className="flex flex-wrap gap-2">
+            <Button onClick={promote} disabled={chosen.size === 0}>
+              Đồng ý nâng bậc
+            </Button>
+            <Button variant="ghost" onClick={() => setDone(0)}>
+              Giữ nguyên
+            </Button>
+          </div>
+        </Card>
+      ) : (
+        cards.length > 0 && (
+          <p className="text-center text-sm text-ink-500">
+            {correct < cards.length ? 'Thẻ còn sai thì giữ nguyên bậc — ôn thêm lần nữa nhé.' : 'Thẻ chưa vào lịch học hoặc đã ở bậc cao nhất nên không cần nâng bậc.'}
+          </p>
+        )
+      )}
+      <div className="flex flex-wrap justify-center gap-2">
+        <Button variant="secondary" onClick={() => navigate(-1)}>
+          Quay lại
+        </Button>
+        <Button onClick={() => window.location.reload()}>
+          <RotateCcw className="size-4" /> Ôn lại lần nữa
+        </Button>
+      </div>
     </div>
   )
 }

@@ -3,7 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { Link } from 'react-router'
 import { BookCheck, Check, Loader2, Search, Sparkles, Volume2 } from 'lucide-react'
 import { db } from '@/db/db'
-import type { WordCard } from '@/db/types'
+import type { Language, WordCard } from '@/db/types'
 import { detectLanguage } from '@/lib/detectLanguage'
 import { type ChineseLookup } from '@/lib/dictionary'
 import { shortViMeaning } from '@/lib/cvdict'
@@ -15,10 +15,13 @@ import { useSettings } from '@/lib/settings'
 import { useSpeak } from '@/hooks/useSpeak'
 import { zhFont } from '@/components/DiffView'
 import { Badge, Button, Card, cx, inputClass } from '@/components/ui'
+import { moveToDeck } from '@/features/manage/store'
 import { gatherExamples, type ExampleOption } from './examples'
 import { ImagePicker, type ImageChoice } from './ImagePicker'
 import { findExistingWord, loadTatoebaIndex, saveUserWord, toPinyin, type WordDraft } from './store'
+import { DeckSelect, deckTitleOf, ensureDefaultDeck, useDeckChoice } from './DeckSelect'
 import { emptyDraft, prefillWord } from './prefill'
+import { findKeywordSpan } from '@/lib/keywords'
 
 const SOURCE_LABEL: Record<ExampleOption['source'], string> = { user: 'Kho của bạn', tatoeba: 'Tatoeba', ai: 'AI tạo' }
 
@@ -47,6 +50,9 @@ export function WordComposer({
   const [ai, setAi] = useState<'idle' | 'running' | 'done'>('idle')
   const [error, setError] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
+  // Bộ sẽ lưu từ vào ('' = bộ default); duyệt từ Inbox thì bắt đầu từ bộ hiện tại của từ
+  const { deckId, setDeckId, decks, target: targetDeck } = useDeckChoice(editing?.deckId)
+  const [moved, setMoved] = useState<string | null>(null)
   const lang = draft.language
   const set = (patch: Partial<WordDraft>) => setDraft((d) => ({ ...d, ...patch }))
 
@@ -60,6 +66,7 @@ export function WordComposer({
     try {
       const found = await findExistingWord(detected, word)
       if (found && found.id !== editing?.id) {
+        setMoved(null)
         setExisting(found)
         setPhase('exists')
         return
@@ -138,7 +145,7 @@ export function WordComposer({
       const id = await saveUserWord(
         { ...draft, emoji: image.emoji, isAbstract: image.noImage, image: image.noImage ? undefined : imageRef },
         examples.filter((e) => selected.has(e.key)),
-        { existingId: editing?.id },
+        { existingId: editing?.id, deckId: targetDeck(draft.language) },
       )
       onSaved?.(id, draft.word)
       if (!editing) {
@@ -199,8 +206,32 @@ export function WordComposer({
               “{existing.word}” đã có trong kho ({existing.level}){existing.origin === 'user' ? ' — từ bạn tự thêm' : ''}
             </p>
             <p className="text-sm text-ink-500">{existing.meaningVi ?? existing.meaningEn.slice(0, 2).join('; ')}</p>
+            <p className="mt-1 text-sm text-ink-500">
+              Đang ở bộ: <strong>{decks?.find((d) => d.id === existing.deckId)?.title ?? existing.deckId}</strong>
+            </p>
+            {moved ? (
+              <p className="mt-2 text-sm font-medium text-emerald-700 dark:text-emerald-300">Đã chuyển vào “{moved}”</p>
+            ) : (
+              <div className="mt-2 flex flex-wrap items-center gap-2">
+                <DeckSelect language={existing.language} decks={decks} value={deckId} onChange={setDeckId} />
+                <Button
+                  variant="primary"
+                  className="px-3 py-1.5 text-sm"
+                  disabled={targetDeck(existing.language) === existing.deckId}
+                  onClick={async () => {
+                    const to = targetDeck(existing.language)
+                    await ensureDefaultDeck(existing.language, to)
+                    await moveToDeck('words', existing.id, existing.deckId, to)
+                    setMoved(deckTitleOf(decks, to, existing.language))
+                    setExisting({ ...existing, deckId: to })
+                  }}
+                >
+                  Thêm vào bộ này
+                </Button>
+              </div>
+            )}
           </div>
-          <Link to={`/library/words/${encodeURIComponent(existing.id)}`}>
+          <Link to={`/library/words/${encodeURIComponent(existing.id)}`} className="self-start">
             <Button variant="secondary">Mở thẻ</Button>
           </Link>
         </Card>
@@ -222,6 +253,10 @@ export function WordComposer({
                   {ai === 'done' ? 'AI điền lại' : 'AI điền giúp'}
                 </Button>
               )}
+            </div>
+
+            <div className="rounded-xl bg-brand-50/60 px-3 py-2 dark:bg-brand-500/10">
+              <DeckSelect language={lang} decks={decks} value={deckId} onChange={setDeckId} />
             </div>
 
             {readings.length > 1 && (
@@ -263,7 +298,7 @@ export function WordComposer({
 
           <Card>
             <h3 className="mb-1 font-semibold">Câu ví dụ</h3>
-            <p className="mb-3 text-sm text-ink-500">Chọn 1–2 câu — câu được chọn sẽ vào kho câu và được học cùng từ.</p>
+            <p className="mb-3 text-sm text-ink-500">Chọn 1–2 câu — câu được chọn lưu kèm trong thẻ từ để minh họa khi học, không thành thẻ câu riêng.</p>
             {examples.length === 0 && (
               <p className="text-sm text-ink-500">
                 Chưa tìm thấy câu nào chứa từ này.{' '}
@@ -300,13 +335,21 @@ export function WordComposer({
                         <span className="block text-ink-600 dark:text-ink-300">{ex.vi || (ex.en ? `🇬🇧 ${ex.en}` : '')}</span>
                       </span>
                       <span className="shrink-0 self-start">
-                        <Badge tone={ex.source === 'ai' ? 'amber' : ex.source === 'user' ? 'emerald' : 'slate'}>{SOURCE_LABEL[ex.source]}</Badge>
+                        <Badge tone={ex.source === 'ai' ? 'amber' : ex.source === 'user' ? 'emerald' : 'slate'}>{ex.source === 'user' && !ex.sentenceId ? 'Bạn tự viết' : SOURCE_LABEL[ex.source]}</Badge>
                       </span>
                     </label>
                   </li>
                 )
               })}
             </ul>
+            <CustomExample
+              word={draft.word}
+              language={lang}
+              onAdd={(ex) => {
+                setExamples((list) => [ex, ...list])
+                setSelected((sel) => new Set([...sel, ex.key]))
+              }}
+            />
           </Card>
 
           <Card>
@@ -321,6 +364,46 @@ export function WordComposer({
           </div>
         </>
       )}
+    </div>
+  )
+}
+
+/** Người dùng tự viết câu ví dụ (câu gặp ngoài đời, câu tự đặt) — thêm vào đầu danh sách và chọn sẵn. */
+function CustomExample({ word, language, onAdd }: { word: string; language: Language; onAdd: (ex: ExampleOption) => void }) {
+  const [text, setText] = useState('')
+  const [vi, setVi] = useState('')
+  const sentence = text.trim()
+  // Câu không chứa từ thì bài “điền vào chỗ trống” không dùng được câu này — chỉ nhắc, vẫn cho thêm
+  const missing = !!sentence && !findKeywordSpan(sentence, word, language)
+  const add = () => {
+    if (!sentence) return
+    onAdd({ key: `c:${Date.now()}`, text: sentence, vi: vi.trim(), source: 'user' })
+    setText('')
+    setVi('')
+  }
+  return (
+    <div className="mt-3 space-y-2 rounded-2xl border-2 border-dashed border-ink-200 p-3 dark:border-ink-700">
+      <p className="text-sm font-medium text-ink-600 dark:text-ink-300">Tự thêm câu của bạn</p>
+      <input
+        className={cx(inputClass, zhFont(language))}
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), add())}
+        placeholder={language === 'zh' ? `Câu có chứa “${word}”` : `vd. This view is ${word}!`}
+        aria-label="Câu ví dụ của bạn"
+      />
+      <input
+        className={inputClass}
+        value={vi}
+        onChange={(e) => setVi(e.target.value)}
+        onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), add())}
+        placeholder="Nghĩa tiếng Việt (nên có, để luyện dịch và nói)"
+        aria-label="Nghĩa tiếng Việt của câu"
+      />
+      {missing && <p className="text-xs text-amber-700 dark:text-amber-300">Câu chưa chứa “{word}” — vẫn thêm được, nhưng bài điền vào chỗ trống sẽ không dùng câu này.</p>}
+      <Button type="button" variant="secondary" className="px-3 py-1.5 text-sm" onClick={add} disabled={!sentence}>
+        Thêm câu
+      </Button>
     </div>
   )
 }
