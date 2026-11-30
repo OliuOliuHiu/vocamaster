@@ -62,7 +62,7 @@ export function WordEditor({ card, onClose }: { card: WordCard; onClose: () => v
       <div className="grid gap-3 sm:grid-cols-2">
         <Field label="Tag (phân cách bằng dấu phẩy)" value={tags} onChange={setTags} />
         <label className="block text-sm">
-          <span className="mb-1 block font-medium text-slate-500">Deck</span>
+          <span className="mb-1 block font-medium text-ink-500">Deck</span>
           <select className={cx(selectClass, 'w-full py-2.5')} value={deckId} onChange={(e) => setDeckId(e.target.value)}>
             {(decks ?? []).map((d) => (
               <option key={d.id} value={d.id}>
@@ -73,11 +73,11 @@ export function WordEditor({ card, onClose }: { card: WordCard; onClose: () => v
         </label>
       </div>
       <div>
-        <p className="mb-2 text-sm font-medium text-slate-500">Hình ảnh</p>
+        <p className="mb-2 text-sm font-medium text-ink-500">Hình ảnh</p>
         <ImagePicker query={card.language === 'en' ? card.word : (card.meaningEn[0]?.split(/[;,(]/)[0] ?? card.word)} keywords={emojiKeywords(card.language === 'en' ? card.word : '', ...card.meaningEn.slice(0, 2))} value={image} onChange={setImage} />
       </div>
 
-      <div className="flex flex-wrap gap-2 border-t border-slate-100 pt-4 dark:border-slate-800">
+      <div className="flex flex-wrap gap-2 border-t border-ink-100 pt-4 dark:border-ink-800">
         <Button onClick={save} disabled={saving}>
           {saving ? <Loader2 className="size-4 animate-spin" /> : <Check className="size-4" />} Lưu
         </Button>
@@ -86,7 +86,7 @@ export function WordEditor({ card, onClose }: { card: WordCard; onClose: () => v
         </Button>
       </div>
 
-      <div className="flex flex-wrap gap-2 border-t border-slate-100 pt-4 text-sm dark:border-slate-800">
+      <div className="flex flex-wrap gap-2 border-t border-ink-100 pt-4 text-sm dark:border-ink-800">
         <Button variant="ghost" className="px-3 py-1.5 text-sm" onClick={() => updateWord(card, { suspended: !card.suspended })}>
           <PauseCircle className="size-4" /> {card.suspended ? 'Học lại thẻ này' : 'Tạm dừng học thẻ này'}
         </Button>
@@ -111,7 +111,7 @@ export function WordEditor({ card, onClose }: { card: WordCard; onClose: () => v
             className="px-3 py-1.5 text-sm"
             onClick={async () => {
               await deleteWord(card.id)
-              navigate(`/kho?lang=${card.language}`)
+              navigate(`/library?lang=${card.language}`)
             }}
           >
             <Trash2 className="size-4" /> Bấm lần nữa để xóa hẳn
@@ -125,7 +125,7 @@ export function WordEditor({ card, onClose }: { card: WordCard; onClose: () => v
 function Field({ label, value, onChange, placeholder }: { label: string; value: string; onChange: (v: string) => void; placeholder?: string }) {
   return (
     <label className="block text-sm">
-      <span className="mb-1 block font-medium text-slate-500">{label}</span>
+      <span className="mb-1 block font-medium text-ink-500">{label}</span>
       <input className={inputClass} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} />
     </label>
   )

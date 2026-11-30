@@ -31,13 +31,13 @@ export function SentenceEditor({ card, onClose }: { card: SentenceCard; onClose:
 
   const field = (label: string, value: string, set: (v: string) => void, placeholder?: string) => (
     <label className="block text-sm">
-      <span className="mb-1 block text-slate-500">{label}</span>
+      <span className="mb-1 block text-ink-500">{label}</span>
       <input className={cx(inputClass, 'py-2')} value={value} onChange={(e) => set(e.target.value)} placeholder={placeholder} />
     </label>
   )
 
   return (
-    <div className="mt-3 space-y-3 border-t border-slate-100 pt-3 dark:border-slate-800">
+    <div className="mt-3 space-y-3 border-t border-ink-100 pt-3 dark:border-ink-800">
       {field('Nghĩa tiếng Việt', translation, setTranslation)}
       {field('Ghi chú cách dùng', note, setNote)}
       {field('Mẹo nhớ', mnemonic, setMnemonic)}

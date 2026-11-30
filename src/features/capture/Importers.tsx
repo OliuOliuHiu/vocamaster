@@ -61,9 +61,9 @@ export function BulkWords() {
   return (
     <Card className="space-y-3">
       <h3 className="flex items-center gap-2 font-semibold">
-        <ListPlus className="size-5 text-indigo-500" /> Thêm nhiều từ cùng lúc
+        <ListPlus className="size-5 text-brand-500" /> Thêm nhiều từ cùng lúc
       </h3>
-      <p className="text-sm text-slate-500">Mỗi dòng một từ (tiếng Anh hoặc tiếng Trung). Từ sẽ vào Inbox để bạn duyệt, chọn câu ví dụ và ảnh sau.</p>
+      <p className="text-sm text-ink-500">Mỗi dòng một từ (tiếng Anh hoặc tiếng Trung). Từ sẽ vào Inbox để bạn duyệt, chọn câu ví dụ và ảnh sau.</p>
       <textarea className={cx(inputClass, 'min-h-32 font-mono')} value={text} onChange={(e) => setText(e.target.value)} placeholder={'gaslight\nburnout\n内卷\n躺平'} aria-label="Danh sách từ" />
       <Button onClick={run} disabled={!text.trim() || (progress !== null && progress < 1)}>
         {progress !== null && progress < 1 ? <Loader2 className="size-4 animate-spin" /> : <ListPlus className="size-4" />} Xử lý và đưa vào Inbox
@@ -71,7 +71,7 @@ export function BulkWords() {
       {progress !== null && <ProgressBar value={progress} label="Tiến độ" />}
       {log.length > 0 && (
         <>
-          <p className="text-sm text-slate-500" role="status">
+          <p className="text-sm text-ink-500" role="status">
             Đã thêm {added} từ vào Inbox · {log.filter((l) => l.status === 'exists').length} từ đã có · {log.filter((l) => l.status === 'error').length} lỗi
           </p>
           <ul className="max-h-60 space-y-1 overflow-auto text-sm">
@@ -79,7 +79,7 @@ export function BulkWords() {
               <li key={l.word} className="flex gap-2">
                 <span>{l.status === 'added' ? '✅' : l.status === 'exists' ? '📗' : '⚠️'}</span>
                 <strong>{l.word}</strong>
-                <span className="text-slate-500">{l.status === 'exists' ? 'đã có trong kho' : l.note}</span>
+                <span className="text-ink-500">{l.status === 'exists' ? 'đã có trong kho' : l.note}</span>
               </li>
             ))}
           </ul>
@@ -112,7 +112,7 @@ function CandidateList({
     <div className="space-y-2">
       <div className="flex flex-wrap items-center gap-2">
         <input className={cx(inputClass, 'max-w-xs py-2 text-sm')} placeholder="Lọc câu…" value={filter} onChange={(e) => setFilter(e.target.value)} aria-label="Lọc câu" />
-        <span className="text-sm text-slate-500">
+        <span className="text-sm text-ink-500">
           Đã chọn {picked.size}/{items.length}
         </span>
         <Button
@@ -128,13 +128,13 @@ function CandidateList({
           {busy && <Loader2 className="size-4 animate-spin" />} Thêm {picked.size || ''} câu vào Inbox
         </Button>
       </div>
-      <ul className="max-h-[28rem] space-y-1 overflow-auto rounded-2xl border border-slate-200 p-2 dark:border-slate-700">
+      <ul className="max-h-[28rem] space-y-1 overflow-auto rounded-2xl border border-ink-200 p-2 dark:border-ink-700">
         {shown.map((c) => (
           <li key={c.key}>
-            <label className={cx('flex cursor-pointer items-start gap-3 rounded-xl px-2 py-1.5', picked.has(c.key) ? 'bg-indigo-50 dark:bg-indigo-500/10' : 'hover:bg-slate-50 dark:hover:bg-slate-800')}>
+            <label className={cx('flex cursor-pointer items-start gap-3 rounded-xl px-2 py-1.5', picked.has(c.key) ? 'bg-brand-50 dark:bg-brand-500/10' : 'hover:bg-ink-50 dark:hover:bg-ink-800')}>
               <input
                 type="checkbox"
-                className="mt-1 size-4 accent-indigo-500"
+                className="mt-1 size-4 accent-brand-500"
                 checked={picked.has(c.key)}
                 onChange={() =>
                   setPicked((s) => {
@@ -145,7 +145,7 @@ function CandidateList({
                   })
                 }
               />
-              {c.timestamp && <span className="shrink-0 font-mono text-xs text-slate-400 tabular-nums">{c.timestamp}</span>}
+              {c.timestamp && <span className="shrink-0 font-mono text-xs text-ink-400 tabular-nums">{c.timestamp}</span>}
               <span className={cx(detectLanguage(c.text) === 'zh' && 'font-zh')}>{c.text}</span>
             </label>
           </li>
@@ -174,13 +174,13 @@ export function SubtitleImport() {
   return (
     <Card className="space-y-3">
       <h3 className="flex items-center gap-2 font-semibold">
-        <FileText className="size-5 text-indigo-500" /> Nhập phụ đề phim (.srt, .vtt)
+        <FileText className="size-5 text-brand-500" /> Nhập phụ đề phim (.srt, .vtt)
       </h3>
       <input type="file" accept=".srt,.vtt,text/plain" onChange={(e) => load(e.target.files?.[0])} className="text-sm" aria-label="Chọn file phụ đề" />
       {cues && cues.length > 0 && (
         <>
           <label className="block text-sm">
-            <span className="text-slate-500">Tên phim / tập (ghi vào nguồn của câu)</span>
+            <span className="text-ink-500">Tên phim / tập (ghi vào nguồn của câu)</span>
             <input className={cx(inputClass, 'mt-1 py-2')} value={title} onChange={(e) => setTitle(e.target.value)} />
           </label>
           <CandidateList
@@ -192,7 +192,7 @@ export function SubtitleImport() {
           />
         </>
       )}
-      {msg && <p className="text-sm text-slate-500" role="status">{msg}</p>}
+      {msg && <p className="text-sm text-ink-500" role="status">{msg}</p>}
     </Card>
   )
 }
@@ -243,9 +243,9 @@ export function OcrImport() {
   return (
     <Card className="space-y-3">
       <h3 className="flex items-center gap-2 font-semibold">
-        <ImageUp className="size-5 text-indigo-500" /> Đọc chữ từ ảnh chụp màn hình (OCR)
+        <ImageUp className="size-5 text-brand-500" /> Đọc chữ từ ảnh chụp màn hình (OCR)
       </h3>
-      <p className="text-sm text-slate-500">Lần đầu cần mạng để tải dữ liệu nhận dạng (khoảng 10–20 MB), sau đó trình duyệt sẽ lưu lại.</p>
+      <p className="text-sm text-ink-500">Lần đầu cần mạng để tải dữ liệu nhận dạng (khoảng 10–20 MB), sau đó trình duyệt sẽ lưu lại.</p>
       <div className="flex flex-wrap gap-2">
         <select className={selectClass} value={mode} onChange={(e) => setMode(e.target.value as keyof typeof OCR_LANGS)} aria-label="Ngôn ngữ trong ảnh">
           {Object.entries(OCR_LANGS).map(([k, v]) => (
@@ -261,7 +261,7 @@ export function OcrImport() {
       </div>
       {progress && (
         <div className="space-y-1">
-          <p className="text-sm text-slate-500">{progress.status}</p>
+          <p className="text-sm text-ink-500">{progress.status}</p>
           <ProgressBar value={progress.value} label="Tiến độ OCR" />
         </div>
       )}
@@ -269,7 +269,7 @@ export function OcrImport() {
       {text && (
         <>
           <label className="block text-sm">
-            <span className="text-slate-500">Kết quả (sửa lại nếu máy đọc sai)</span>
+            <span className="text-ink-500">Kết quả (sửa lại nếu máy đọc sai)</span>
             <textarea className={cx(inputClass, 'mt-1 min-h-28', lang === 'zh' && 'font-zh')} value={text} onChange={(e) => setText(e.target.value)} />
           </label>
           <CandidateList
@@ -282,7 +282,7 @@ export function OcrImport() {
           />
         </>
       )}
-      {msg && <p className="text-sm text-slate-500" role="status">{msg}</p>}
+      {msg && <p className="text-sm text-ink-500" role="status">{msg}</p>}
     </Card>
   )
 }

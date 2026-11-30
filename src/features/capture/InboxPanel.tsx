@@ -173,10 +173,10 @@ function InboxSentence({ sentence, defaultOpen, onToast }: { sentence: SentenceC
         <div className="flex items-start gap-2">
           <button onClick={() => setOpen((o) => !o)} className="min-w-0 flex-1 text-left" aria-expanded={open}>
             <p className={cx('text-lg', zhFont(lang))}>{text}</p>
-            {!open && <p className="text-sm text-slate-500">{translation || 'Chưa có bản dịch'}</p>}
+            {!open && <p className="text-sm text-ink-500">{translation || 'Chưa có bản dịch'}</p>}
           </button>
           <Badge tone="slate">{lang === 'en' ? 'EN' : '中文'}</Badge>
-          <button onClick={() => setOpen((o) => !o)} className="p-1 text-slate-400" aria-label={open ? 'Thu gọn' : 'Mở rộng'}>
+          <button onClick={() => setOpen((o) => !o)} className="p-1 text-ink-400" aria-label={open ? 'Thu gọn' : 'Mở rộng'}>
             {open ? <ChevronUp className="size-5" /> : <ChevronDown className="size-5" />}
           </button>
         </div>
@@ -184,7 +184,7 @@ function InboxSentence({ sentence, defaultOpen, onToast }: { sentence: SentenceC
         {open && (
           <div className="mt-4 space-y-3">
             <div>
-              <p className="mb-1 text-sm text-slate-500">
+              <p className="mb-1 text-sm text-ink-500">
                 Chạm vào từ để chọn làm <strong>từ khóa</strong> (từ đã có trong kho được gạch chân xanh). Muốn chọn cả cụm: bôi đen rồi bấm “Chọn cụm đang bôi đen”.
               </p>
               <p ref={sentenceRef} className={cx('flex flex-wrap items-baseline text-xl leading-loose', zhFont(lang))}>
@@ -197,7 +197,7 @@ function InboxSentence({ sentence, defaultOpen, onToast }: { sentence: SentenceC
                       onClick={() => toggleKeyword(t.text)}
                       className={cx(
                         'rounded px-0.5 transition',
-                        selected ? 'bg-amber-200 font-semibold text-amber-950 dark:bg-amber-500/40 dark:text-amber-50' : 'hover:bg-slate-100 dark:hover:bg-slate-800',
+                        selected ? 'bg-amber-200 font-semibold text-amber-950 dark:bg-amber-500/40 dark:text-amber-50' : 'hover:bg-ink-100 dark:hover:bg-ink-800',
                         isKnown(t) && 'underline decoration-emerald-500 decoration-2 underline-offset-4',
                       )}
                     >
@@ -209,11 +209,11 @@ function InboxSentence({ sentence, defaultOpen, onToast }: { sentence: SentenceC
                     </span>
                   )
                 })}
-                <button type="button" onClick={() => say(text, lang)} className="ml-2 self-center rounded-full bg-indigo-50 p-1.5 text-indigo-600 dark:bg-indigo-500/15" aria-label="Nghe câu">
+                <button type="button" onClick={() => say(text, lang)} className="ml-2 self-center rounded-full bg-brand-50 p-1.5 text-brand-600 dark:bg-brand-500/15" aria-label="Nghe câu">
                   <Volume2 className="size-4" />
                 </button>
               </p>
-              {sentence.pinyin && <p className="text-sm text-slate-500">{sentence.pinyin}</p>}
+              {sentence.pinyin && <p className="text-sm text-ink-500">{sentence.pinyin}</p>}
               <div className="mt-2 flex flex-wrap items-center gap-1.5">
                 <Button variant="ghost" className="px-2 py-1 text-sm" onClick={addSelection}>
                   Chọn cụm đang bôi đen
@@ -227,12 +227,12 @@ function InboxSentence({ sentence, defaultOpen, onToast }: { sentence: SentenceC
             </div>
 
             <label className="block text-sm">
-              <span className="text-slate-500">Câu (sửa nếu bắt sai)</span>
+              <span className="text-ink-500">Câu (sửa nếu bắt sai)</span>
               <input className={cx(inputClass, 'mt-1', zhFont(lang))} value={text} onChange={(e) => setText(e.target.value)} />
             </label>
             <div className="flex items-end gap-2">
               <label className="block flex-1 text-sm">
-                <span className="text-slate-500">Nghĩa tiếng Việt</span>
+                <span className="text-ink-500">Nghĩa tiếng Việt</span>
                 <input className={cx(inputClass, 'mt-1')} value={translation} onChange={(e) => setTranslation(e.target.value)} placeholder={settings.apiKeys.claude ? 'AI đang điền…' : 'Gõ bản dịch tự nhiên…'} />
               </label>
               {settings.apiKeys.claude && (
@@ -242,25 +242,25 @@ function InboxSentence({ sentence, defaultOpen, onToast }: { sentence: SentenceC
               )}
             </div>
             <label className="block text-sm">
-              <span className="text-slate-500">Ghi chú cách dùng</span>
+              <span className="text-ink-500">Ghi chú cách dùng</span>
               <input className={cx(inputClass, 'mt-1')} value={note} onChange={(e) => setNote(e.target.value)} />
             </label>
             <div className="grid gap-2 sm:grid-cols-4">
               <label className="text-sm sm:col-span-2">
-                <span className="text-slate-500">Gặp ở đâu (phim, bài báo…)</span>
+                <span className="text-ink-500">Gặp ở đâu (phim, bài báo…)</span>
                 <input className={cx(inputClass, 'mt-1 py-2')} value={sourceTitle} onChange={(e) => setSourceTitle(e.target.value)} placeholder="Friends S01E03" />
               </label>
               <label className="text-sm">
-                <span className="text-slate-500">Ai nói</span>
+                <span className="text-ink-500">Ai nói</span>
                 <input className={cx(inputClass, 'mt-1 py-2')} value={speaker} onChange={(e) => setSpeaker(e.target.value)} />
               </label>
               <label className="text-sm">
-                <span className="text-slate-500">Mốc thời gian</span>
+                <span className="text-ink-500">Mốc thời gian</span>
                 <input className={cx(inputClass, 'mt-1 py-2')} value={timestamp} onChange={(e) => setTimestamp(e.target.value)} placeholder="00:12:31" />
               </label>
             </div>
             <label className="flex items-center gap-2 text-sm">
-              <span className="text-slate-500">Sắc thái:</span>
+              <span className="text-ink-500">Sắc thái:</span>
               <select className={selectClass} value={register} onChange={(e) => setRegister(e.target.value as Register | '')}>
                 <option value="">—</option>
                 <option value="casual">Thân mật</option>
@@ -318,9 +318,9 @@ function InboxWord({ word, onToast }: { word: WordCard; onToast: (t: string, ton
         <span className="text-2xl">{word.emoji ?? '📝'}</span>
         <div className="min-w-0 flex-1">
           <p className={cx('font-semibold', zhFont(word.language))}>
-            {word.word} {word.pinyin && <span className="text-sm font-normal text-slate-500">{word.pinyin}</span>}
+            {word.word} {word.pinyin && <span className="text-sm font-normal text-ink-500">{word.pinyin}</span>}
           </p>
-          <p className="truncate text-sm text-slate-500">{word.meaningVi ?? (word.meaningEn.slice(0, 2).join('; ') || 'chưa có nghĩa')}</p>
+          <p className="truncate text-sm text-ink-500">{word.meaningVi ?? (word.meaningEn.slice(0, 2).join('; ') || 'chưa có nghĩa')}</p>
         </div>
         <Button variant="secondary" className="px-3 py-1.5 text-sm" onClick={() => setOpen(true)}>
           Duyệt kỹ

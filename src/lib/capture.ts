@@ -40,6 +40,6 @@ export function captureLanguage(text: string, fallback: Language = 'en'): Langua
 
 /** Mã bookmarklet: mở trang /chia-se với đoạn bôi đen + URL nguồn. */
 export function bookmarkletCode(origin: string): string {
-  const js = `(()=>{const t=String(getSelection()||'').trim();if(!t){alert('VocaMaster: hãy bôi đen một câu trước');return}window.open('${origin}/chia-se?text='+encodeURIComponent(t)+'&url='+encodeURIComponent(location.href)+'&title='+encodeURIComponent(document.title),'vocamaster','width=480,height=640')})()`
+  const js = `(()=>{const t=String(getSelection()||'').trim();if(!t){alert('VocaMaster: hãy bôi đen một câu trước');return}window.open('${origin}/share?text='+encodeURIComponent(t)+'&url='+encodeURIComponent(location.href)+'&title='+encodeURIComponent(document.title),'vocamaster','width=480,height=640')})()`
   return `javascript:${js}`
 }

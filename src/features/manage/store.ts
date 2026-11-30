@@ -10,8 +10,11 @@ export async function updateWord(card: WordCard, patch: Partial<WordCard>) {
   await db.words.update(card.id, { ...patch, userEdited, updatedAt: new Date() })
 }
 
+/** Cập nhật thẻ câu và ghi nhớ trường nội dung người dùng đã sửa (cập nhật dữ liệu sẽ không ghi đè). */
 export async function updateSentence(card: SentenceCard, patch: Partial<SentenceCard>) {
-  await db.sentences.update(card.id, { ...patch, updatedAt: new Date() })
+  const contentFields = Object.keys(patch).filter((k) => !['suspended', 'knownAt', 'deckId', 'starred', 'status', 'image', 'mnemonic'].includes(k))
+  const userEdited = [...new Set([...(card.userEdited ?? []), ...contentFields])]
+  await db.sentences.update(card.id, { ...patch, ...(userEdited.length ? { userEdited } : {}), updatedAt: new Date() })
 }
 
 /** Học lại từ đầu: xóa lịch FSRS, về bậc 0. */

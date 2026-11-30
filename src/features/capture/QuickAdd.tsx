@@ -58,8 +58,8 @@ export function QuickAdd({ compact, onAdded }: { compact?: boolean; onAdded?: (n
       {!compact && (
         <div className="flex flex-wrap items-center gap-3">
           <input className={cx(inputClass, 'max-w-sm py-2 text-sm')} value={source} onChange={(e) => setSource(e.target.value)} placeholder="Nguồn (tên phim, link…) — không bắt buộc" aria-label="Nguồn" />
-          <label className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
-            <input type="checkbox" className="size-4 accent-indigo-500" checked={split} onChange={(e) => setSplit(e.target.checked)} /> Tách đoạn thành nhiều câu
+          <label className="flex items-center gap-2 text-sm text-ink-600 dark:text-ink-300">
+            <input type="checkbox" className="size-4 accent-brand-500" checked={split} onChange={(e) => setSplit(e.target.checked)} /> Tách đoạn thành nhiều câu
           </label>
         </div>
       )}
@@ -70,7 +70,7 @@ export function QuickAdd({ compact, onAdded }: { compact?: boolean; onAdded?: (n
         <Button variant="ghost" onClick={paste}>
           <ClipboardPaste className="size-4" /> Dán từ clipboard
         </Button>
-        {msg && <span className="text-sm text-slate-500" role="status">{msg}</span>}
+        {msg && <span className="text-sm text-ink-500" role="status">{msg}</span>}
       </div>
     </div>
   )
