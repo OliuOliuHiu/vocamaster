@@ -30,6 +30,13 @@ describe('pickRound', () => {
     expect(pickRound(eligible(4))).toHaveLength(4)
     expect(pickRound([...eligible(2), word('ox'), word('a1'), word('b2'), word('c3'), word('d4')])).toEqual([])
   })
+  it('không lặp cùng một chữ (vd. across giới từ và across trạng từ)', () => {
+    const across = (id: string) => ({ ...word('across'), id })
+    const round = pickRound([across('en-across-prep'), across('en-across-adv'), word('Across'), ...eligible(2)])
+    const spellings = round.map((w) => w.word.toLowerCase())
+    expect(new Set(spellings).size).toBe(spellings.length)
+    expect(round).toHaveLength(3)
+  })
 })
 
 describe('đoán chữ', () => {
