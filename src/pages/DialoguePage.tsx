@@ -17,7 +17,7 @@ export default function DialoguePage() {
   const id = useParams().id ?? ''
   const dialogue = useLiveQuery(() => db.dialogues.get(id), [id])
   if (dialogue === undefined) return null
-  if (!dialogue) return <p className="text-slate-500">Không tìm thấy hội thoại.</p>
+  if (!dialogue) return <p className="text-ink-500">Không tìm thấy hội thoại.</p>
   return <DialoguePractice key={dialogue.id} dialogue={dialogue} />
 }
 
@@ -86,6 +86,8 @@ function DialoguePractice({ dialogue }: { dialogue: Dialogue }) {
   }, [phase, turn, role])
 
   const onSpoken = async (i: number, r: SpeechOutcome) => {
+    // Không tiện nói: sang lượt sau, không ghi kết quả nói nào
+    if (r.unavailable) return setTurn((t) => t + 1)
     setScores((s) => ({ ...s, [i]: r }))
     // Lưu điểm nói để thống kê (không ảnh hưởng lịch ôn)
     await db.reviews.add({
@@ -108,7 +110,7 @@ function DialoguePractice({ dialogue }: { dialogue: Dialogue }) {
 
   return (
     <>
-      <Link to="/hoc/hoi-thoai" className="mb-4 inline-flex items-center gap-1 text-sm text-slate-500 hover:text-indigo-600">
+      <Link to="/learn/dialogues" className="mb-4 inline-flex items-center gap-1 text-sm text-ink-500 hover:text-brand-600">
         <ArrowLeft className="size-4" /> Hội thoại mini
       </Link>
       <PageHeader
@@ -129,11 +131,11 @@ function DialoguePractice({ dialogue }: { dialogue: Dialogue }) {
           const score = scores[i]
           return (
             <li key={i} className={cx('flex flex-col', right && 'items-end text-right')}>
-              <span className="mb-0.5 flex items-center gap-1 text-xs font-medium text-slate-500">
+              <span className="mb-0.5 flex items-center gap-1 text-xs font-medium text-ink-500">
                 {l.speaker} {mine && <Badge tone="amber">Bạn</Badge>}
               </span>
               {pending ? (
-                <div className="w-full rounded-2xl border-2 border-dashed border-indigo-300 bg-indigo-50/50 p-4 dark:border-indigo-500/40 dark:bg-indigo-500/5">
+                <div className="w-full rounded-2xl border-2 border-dashed border-brand-300 bg-brand-50/50 p-4 dark:border-brand-500/40 dark:bg-brand-500/5">
                   <SpeechPractice
                     key={`${role}-${i}`}
                     language={lang}
@@ -153,7 +155,7 @@ function DialoguePractice({ dialogue }: { dialogue: Dialogue }) {
                   onClick={() => say(l.text)}
                   className={cx(
                     'max-w-[85%] rounded-2xl px-4 py-2.5 text-left transition',
-                    right ? 'bg-indigo-50 ring-1 ring-indigo-200 dark:bg-indigo-500/15 dark:ring-indigo-500/30' : 'bg-white ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700',
+                    right ? 'bg-brand-50 ring-1 ring-brand-200 dark:bg-brand-500/15 dark:ring-brand-500/30' : 'bg-white ring-1 ring-ink-200 dark:bg-ink-800 dark:ring-ink-700',
                     playingLine === i && 'ring-4 ring-amber-300',
                   )}
                 >
@@ -162,7 +164,7 @@ function DialoguePractice({ dialogue }: { dialogue: Dialogue }) {
                   </span>
                 </button>
               )}
-              {showVi && !pending && <span className="mt-1 text-sm text-slate-500">{l.vi}</span>}
+              {showVi && !pending && <span className="mt-1 text-sm text-ink-500">{l.vi}</span>}
               {score?.score !== undefined && (
                 <span className={cx('mt-1 text-xs font-semibold', score.passed ? 'text-emerald-600' : 'text-rose-600')}>
                   🎙 {Math.round(score.score * 100)}%{score.attempts > 1 ? ` (${score.attempts} lần)` : ''}
@@ -186,7 +188,7 @@ function DialoguePractice({ dialogue }: { dialogue: Dialogue }) {
               </Button>
             )}
           </div>
-          <p className="flex items-center gap-1.5 text-sm text-slate-500">
+          <p className="flex items-center gap-1.5 text-sm text-ink-500">
             <Users className="size-4" /> Nghe xong, chọn vai để luyện nói:
           </p>
           <div className="flex flex-wrap justify-center gap-2">
@@ -200,7 +202,7 @@ function DialoguePractice({ dialogue }: { dialogue: Dialogue }) {
       )}
 
       {phase === 'roleplay' && playingLine !== null && (
-        <p className="flex items-center justify-center gap-2 text-sm text-slate-500">
+        <p className="flex items-center justify-center gap-2 text-sm text-ink-500">
           <Volume2 className="size-4 animate-pulse" /> {dialogue.lines[playingLine]?.speaker} đang nói…
         </p>
       )}
@@ -209,7 +211,7 @@ function DialoguePractice({ dialogue }: { dialogue: Dialogue }) {
         <Card className="flex flex-col items-center gap-3 text-center">
           <p className="text-4xl">🎉</p>
           <p className="text-lg font-semibold">Xong vai {role}!</p>
-          {avg !== null && <p className="text-slate-500">Điểm nói trung bình: <strong>{Math.round(avg * 100)}%</strong></p>}
+          {avg !== null && <p className="text-ink-500">Điểm nói trung bình: <strong>{Math.round(avg * 100)}%</strong></p>}
           <div className="flex flex-wrap justify-center gap-2">
             <Button variant="secondary" onClick={() => startRole(role!)}>
               <RotateCcw className="size-4" /> Làm lại

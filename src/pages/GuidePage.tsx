@@ -18,19 +18,19 @@ export default function GuidePage() {
         {STEPS.map(({ icon: Icon, title, text }, i) => (
           <li key={title}>
             <Card className="flex gap-4 p-4">
-              <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-indigo-100 font-bold text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300">{i + 1}</span>
+              <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-brand-100 font-bold text-brand-700 dark:bg-brand-500/20 dark:text-brand-300">{i + 1}</span>
               <div>
                 <p className="flex items-center gap-2 font-semibold">
-                  <Icon className="size-4 text-indigo-500" /> {title}
+                  <Icon className="size-4 text-brand-500" /> {title}
                 </p>
-                <p className="mt-1 text-slate-600 dark:text-slate-300">{text}</p>
+                <p className="mt-1 text-ink-600 dark:text-ink-300">{text}</p>
               </div>
             </Card>
           </li>
         ))}
       </ol>
-      <Card className="mt-5 space-y-2 text-sm text-slate-600 dark:text-slate-300">
-        <p className="flex items-center gap-2 font-semibold text-slate-900 dark:text-slate-100">
+      <Card className="mt-5 space-y-2 text-sm text-ink-600 dark:text-ink-300">
+        <p className="flex items-center gap-2 font-semibold text-ink-900 dark:text-ink-100">
           <Sparkles className="size-4 text-amber-500" /> Mẹo nhỏ
         </p>
         <p>• Chạm vào bất kỳ từ nào trong câu để xem nghĩa ngay.</p>
@@ -39,10 +39,10 @@ export default function GuidePage() {
         <p>• Dữ liệu chỉ lưu trên máy này — thỉnh thoảng vào Cài đặt → Sao lưu để tải bản sao lưu.</p>
       </Card>
       <div className="mt-5 flex flex-wrap gap-2">
-        <Link to="/cai-dat/du-lieu">
+        <Link to="/settings/decks">
           <Button variant="secondary">Chọn bộ từ</Button>
         </Link>
-        <Link to="/hoc/phien">
+        <Link to="/learn/session">
           <Button>Bắt đầu học</Button>
         </Link>
       </div>

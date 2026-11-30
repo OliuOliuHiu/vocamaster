@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { BookText, MessagesSquare, Pencil, Search } from 'lucide-react'
+import { BookText, MessagesSquare, Pencil, Search, Star } from 'lucide-react'
 import { db } from '@/db/db'
 import { SITUATION_TITLES } from '@/db/cards'
 import type { Language, SentenceCard, WordCard } from '@/db/types'
@@ -11,15 +11,19 @@ import { ChineseText } from '@/components/ChineseText'
 import { SentenceEditor } from '@/features/manage/SentenceEditor'
 import { useSettings } from '@/lib/settings'
 import { useState as useStateAlias } from 'react'
+import { posLabel } from '@/lib/pos'
+import { THEMES, isThemeId, themesOf } from '@/features/topics/themes'
 import { Badge, Button, Card, EmptyState, PageHeader, cx, inputClass, selectClass } from '@/components/ui'
+import { useDefaultLanguage } from '@/hooks/useDefaultLanguage'
 
 const PAGE = 60
-type WordFilter = 'all' | CardStatus | 'leech' | 'flagged' | 'user'
+type WordFilter = 'all' | CardStatus | 'leech' | 'flagged' | 'user' | 'starred'
 const WORD_FILTERS: { value: WordFilter; label: string }[] = [
-  { value: 'all', label: 'Tất cả' },
+  { value: 'all', label: 'Mọi trạng thái' },
   { value: 'new', label: STATUS_LABEL.new },
   { value: 'learning', label: STATUS_LABEL.learning },
   { value: 'mastered', label: STATUS_LABEL.mastered },
+  { value: 'starred', label: '★ Đã ghim' },
   { value: 'leech', label: 'Hay quên' },
   { value: 'flagged', label: 'Bị đánh dấu' },
   { value: 'user', label: 'Tự thêm' },
@@ -27,23 +31,25 @@ const WORD_FILTERS: { value: WordFilter; label: string }[] = [
 
 export default function LibraryPage() {
   const [params, setParams] = useSearchParams()
-  const tab = params.get('tab') === 'cau' ? 'sentences' : 'words'
-  const lang = (params.get('lang') === 'zh' ? 'zh' : 'en') as Language
+  const tab = params.get('tab') === 'sentences' ? 'sentences' : 'words'
+  const fallbackLang = useDefaultLanguage()
+  const param = params.get('lang')
+  const lang: Language = param === 'zh' || param === 'en' ? param : fallbackLang
   const set = (k: string, v: string) => setParams((p) => (p.set(k, v), p), { replace: true })
 
   return (
     <>
       <PageHeader title="Kho" subtitle="Toàn bộ từ vựng và câu của bạn" />
-      <div className="mb-5 flex flex-wrap items-center gap-3">
-        <div className="inline-flex rounded-2xl bg-slate-100 p-1 dark:bg-slate-800" role="tablist">
-          <TabButton active={tab === 'words'} onClick={() => set('tab', 'tu')} icon={<BookText className="size-4" />}>
+      <div className="mb-5 flex items-center justify-between gap-3">
+        <div className="inline-flex min-w-0 rounded-2xl bg-ink-100 p-1 dark:bg-ink-800" role="tablist">
+          <TabButton active={tab === 'words'} onClick={() => set('tab', 'words')} icon={<BookText className="size-4" />}>
             Từ vựng
           </TabButton>
-          <TabButton active={tab === 'sentences'} onClick={() => set('tab', 'cau')} icon={<MessagesSquare className="size-4" />}>
-            Kho câu
+          <TabButton active={tab === 'sentences'} onClick={() => set('tab', 'sentences')} icon={<MessagesSquare className="size-4" />}>
+            Câu
           </TabButton>
         </div>
-        <select className={selectClass} value={lang} onChange={(e) => set('lang', e.target.value)} aria-label="Ngôn ngữ">
+        <select className={cx(selectClass, 'shrink-0')} value={lang} onChange={(e) => set('lang', e.target.value)} aria-label="Ngôn ngữ">
           <option value="en">Tiếng Anh</option>
           <option value="zh">Tiếng Trung</option>
         </select>
@@ -60,8 +66,8 @@ function TabButton({ active, onClick, icon, children }: { active: boolean; onCli
       aria-selected={active}
       onClick={onClick}
       className={cx(
-        'flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition-colors',
-        active ? 'bg-white text-indigo-700 shadow-sm dark:bg-slate-900 dark:text-indigo-300' : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200',
+        'flex items-center gap-2 whitespace-nowrap rounded-xl px-3.5 py-2 text-sm font-medium transition-colors',
+        active ? 'bg-white text-brand-700 shadow-sm dark:bg-ink-900 dark:text-brand-300' : 'text-ink-500 hover:text-ink-800 dark:hover:text-ink-200',
       )}
     >
       {icon}
@@ -72,6 +78,7 @@ function TabButton({ active, onClick, icon, children }: { active: boolean; onCli
 
 function matchesWordFilter(w: WordCard, f: WordFilter) {
   if (f === 'all') return true
+  if (f === 'starred') return !!w.starred
   if (f === 'leech') return isLeech(w)
   if (f === 'flagged') return w.flagged
   if (f === 'user') return w.origin === 'user'
@@ -82,10 +89,13 @@ function WordList({ lang }: { lang: Language }) {
   const [query, setQuery] = useState('')
   const [level, setLevel] = useState('all')
   const [filter, setFilter] = useState<WordFilter>('all')
+  /** Lọc theo 12 chủ đề; 'none' = chưa thuộc chủ đề nào */
+  const [theme, setTheme] = useState('all')
   const [limit, setLimit] = useState(PAGE)
   const words = useLiveQuery(() => db.words.where('language').equals(lang).toArray(), [lang])
 
-  const { hskSystem } = useSettings()
+  const settings = useSettings()
+  const { hskSystem } = settings
   // Hệ HSK 2.0: phân loại theo cấp cũ (từ không có trong HSK 2.0 gom vào một nhóm)
   const levelLabel = (w: WordCard) =>
     lang === 'zh' && hskSystem === '2.0' && w.origin === 'builtin' ? (w.oldHskLevel ? `HSK ${w.oldHskLevel} (2.0)` : 'Ngoài HSK 2.0') : w.level
@@ -95,6 +105,7 @@ function WordList({ lang }: { lang: Language }) {
     return (words ?? [])
       .filter((w) => level === 'all' || levelLabel(w) === level)
       .filter((w) => matchesWordFilter(w, filter))
+      .filter((w) => theme === 'all' || (theme === 'none' ? themesOf(w).length === 0 : isThemeId(theme) && themesOf(w).includes(theme)))
       .filter(
         (w) =>
           !q ||
@@ -104,15 +115,22 @@ function WordList({ lang }: { lang: Language }) {
           w.meaningEn.some((m) => m.toLowerCase().includes(q)),
       )
       .sort((a, b) => (a.frequencyRank ?? 1e9) - (b.frequencyRank ?? 1e9))
-  }, [words, query, level, filter, hskSystem]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [words, query, level, filter, theme, hskSystem]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Cùng mặt chữ nhưng khác nghĩa (vd. "last" hạn định từ / danh từ) → hiện từ loại để phân biệt
+  const duplicated = useMemo(() => {
+    const seen = new Map<string, number>()
+    for (const w of words ?? []) seen.set(w.word, (seen.get(w.word) ?? 0) + 1)
+    return new Set([...seen].filter(([, n]) => n > 1).map(([k]) => k))
+  }, [words])
 
   if (words && words.length === 0) return <NoData what="từ vựng" />
 
   return (
     <>
-      <div className="mb-4 flex flex-wrap gap-2">
-        <div className="relative min-w-56 flex-1">
-          <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-slate-400" />
+      <div className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-[minmax(0,1fr)_auto_auto_auto]">
+        <div className="relative col-span-2 sm:col-span-1">
+          <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-400" />
           <input
             className={cx(inputClass, 'pl-9')}
             placeholder={lang === 'en' ? 'Tìm từ hoặc nghĩa…' : 'Tìm chữ Hán, pinyin hoặc nghĩa…'}
@@ -121,13 +139,22 @@ function WordList({ lang }: { lang: Language }) {
             aria-label="Tìm kiếm từ"
           />
         </div>
-        <select className={selectClass} value={level} onChange={(e) => setLevel(e.target.value)} aria-label="Cấp độ">
+        <select className={cx(selectClass, 'w-full min-w-0')} value={level} onChange={(e) => setLevel(e.target.value)} aria-label="Cấp độ">
           <option value="all">Mọi cấp</option>
           {levels.map((l) => (
             <option key={l}>{l}</option>
           ))}
         </select>
-        <select className={selectClass} value={filter} onChange={(e) => setFilter(e.target.value as WordFilter)} aria-label="Trạng thái">
+        <select className={cx(selectClass, 'col-span-2 w-full min-w-0 sm:col-span-1')} value={theme} onChange={(e) => (setTheme(e.target.value), setLimit(PAGE))} aria-label="Chủ đề">
+          <option value="all">Mọi chủ đề</option>
+          {THEMES.map((t) => (
+            <option key={t.id} value={t.id}>
+              {t.title}
+            </option>
+          ))}
+          <option value="none">Chưa thuộc chủ đề nào</option>
+        </select>
+        <select className={cx(selectClass, 'w-full min-w-0')} value={filter} onChange={(e) => setFilter(e.target.value as WordFilter)} aria-label="Trạng thái">
           {WORD_FILTERS.map((f) => (
             <option key={f.value} value={f.value}>
               {f.label}
@@ -135,30 +162,32 @@ function WordList({ lang }: { lang: Language }) {
           ))}
         </select>
       </div>
-      <p className="mb-3 text-sm text-slate-500" aria-live="polite">
+      <p className="mb-3 text-sm text-ink-500" aria-live="polite">
         {words ? `${filtered.length.toLocaleString('vi-VN')} từ` : 'Đang tải…'}
       </p>
-      <ul className="grid gap-2 sm:grid-cols-2">
+      <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         {filtered.slice(0, limit).map((w) => (
-          <li key={w.id}>
+          <li key={w.id} className="min-w-0">
             <Link
-              to={`/kho/tu/${encodeURIComponent(w.id)}`}
-              className="flex items-center gap-3 rounded-2xl bg-white p-3 ring-1 ring-slate-200/80 transition hover:ring-indigo-300 dark:bg-slate-900 dark:ring-slate-800 dark:hover:ring-indigo-500/50"
+              to={`/library/words/${encodeURIComponent(w.id)}`}
+              className="flex items-center gap-3 rounded-2xl bg-white p-3 ring-1 ring-ink-200/70 transition duration-150 hover:-translate-y-px hover:shadow-card hover:ring-ink-300 dark:bg-ink-900 dark:ring-ink-800 dark:hover:ring-ink-700"
             >
-              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-slate-50 text-xl dark:bg-slate-800">
-                {w.emoji ?? (lang === 'zh' ? w.word[0] : w.word[0].toUpperCase())}
+              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-ink-50 text-xl dark:bg-ink-800">
+                {(settings.showEmoji && w.emoji) || (lang === 'zh' ? w.word[0] : w.word[0].toUpperCase())}
               </span>
               <span className="min-w-0 flex-1">
                 <span className="flex items-baseline gap-2">
                   <span className={cx('truncate font-semibold', lang === 'zh' && 'text-lg')}>{lang === 'zh' ? <ChineseText text={w.word} ruby={false} /> : w.word}</span>
-                  {w.pinyin && <span className="truncate text-sm text-slate-500">{w.pinyin}</span>}
+                  {w.pinyin && <span className="truncate text-sm text-ink-500">{w.pinyin}</span>}
+                  {duplicated.has(w.word) && w.pos.length > 0 && <span className="shrink-0 text-xs text-ink-400 italic">{posLabel(w.pos.slice(0, 1), w.language)}</span>}
+                  {w.starred && <Star className="size-3.5 shrink-0 fill-amber-400 text-amber-400" aria-label="Đã ghim" />}
                 </span>
-                <span className="block truncate text-sm text-slate-500">
+                <span className="block truncate text-sm text-ink-500">
                   {w.meaningVi ?? w.meaningEn.slice(0, 2).join('; ') ?? ''}
                   {!w.meaningVi && !w.meaningEn.length && <em>chưa có nghĩa</em>}
                 </span>
               </span>
-              <Badge tone="slate">{levelLabel(w)}</Badge>
+              <span className={cx('shrink-0 rounded-md px-1.5 py-0.5 text-[0.7rem] font-semibold tabular-nums ring-1 ring-inset', lang === 'zh' ? 'bg-seal-500/10 text-seal-600 ring-seal-500/20 dark:text-seal-400' : 'bg-brand-500/10 text-brand-700 ring-brand-500/20 dark:text-brand-300')}>{levelLabel(w)}</span>
             </Link>
           </li>
         ))}
@@ -195,8 +224,8 @@ function SentenceList({ lang }: { lang: Language }) {
   return (
     <>
       <div className="mb-4 flex flex-wrap gap-2">
-        <div className="relative min-w-56 flex-1">
-          <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-slate-400" />
+        <div className="relative min-w-0 flex-1 basis-56">
+          <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-400" />
           <input className={cx(inputClass, 'pl-9')} placeholder="Tìm câu hoặc nghĩa…" value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Tìm câu" />
         </div>
         <select className={selectClass} value={situation} onChange={(e) => setSituation(e.target.value)} aria-label="Tình huống">
@@ -210,20 +239,20 @@ function SentenceList({ lang }: { lang: Language }) {
       </div>
 
       {dialogue && (
-        <Card className="mb-5 bg-indigo-50/60 dark:bg-indigo-500/5">
+        <Card className="mb-5 bg-brand-50/60 dark:bg-brand-500/5">
           <h3 className="mb-3 flex items-center gap-2 font-semibold">
-            <MessagesSquare className="size-4 text-indigo-500" /> Hội thoại mini: {dialogue.title}
+            <MessagesSquare className="size-4 text-brand-500" /> Hội thoại mini: {dialogue.title}
           </h3>
           <ol className="space-y-3">
             {dialogue.lines.map((l, i) => (
               <li key={i} className={cx('flex flex-col', i % 2 === 1 && 'items-end text-right')}>
-                <span className="text-xs font-medium text-slate-500">{l.speaker}</span>
-                <span className={cx('rounded-2xl px-3 py-2', i % 2 === 1 ? 'bg-indigo-50 dark:bg-indigo-500/15' : 'bg-white dark:bg-slate-800')}>
+                <span className="text-xs font-medium text-ink-500">{l.speaker}</span>
+                <span className={cx('rounded-2xl px-3 py-2', i % 2 === 1 ? 'bg-brand-50 dark:bg-brand-500/15' : 'bg-white dark:bg-ink-800')}>
                   <span className={cx('block leading-loose', lang === 'zh' && 'text-lg')}>
                     <InteractiveText text={l.text} language={lang} />
                   </span>
                 </span>
-                <span className="mt-1 text-sm text-slate-500">{l.vi}</span>
+                <span className="mt-1 text-sm text-ink-500">{l.vi}</span>
               </li>
             ))}
           </ol>
@@ -246,18 +275,18 @@ export function SentenceItem({ s }: { s: SentenceCard }) {
   const settings = useSettings()
   const [editing, setEditing] = useStateAlias(false)
   return (
-    <li className="rounded-2xl bg-white p-4 ring-1 ring-slate-200/80 dark:bg-slate-900 dark:ring-slate-800">
+    <li className="rounded-2xl bg-white p-4 ring-1 ring-ink-200/80 dark:bg-ink-900 dark:ring-ink-800">
       <div className="flex items-start gap-2">
         <p className="flex-1 text-lg leading-loose">
           <InteractiveText text={s.text} language={s.language} keywords={s.keywords} />
         </p>
-        <button onClick={() => setEditing((e) => !e)} className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Sửa câu">
+        <button onClick={() => setEditing((e) => !e)} className="rounded-lg p-1.5 text-ink-400 hover:bg-ink-100 dark:hover:bg-ink-800" aria-label="Sửa câu">
           <Pencil className="size-4" />
         </button>
       </div>
-      {s.pinyin && !settings.showPinyin && <p className="text-sm text-slate-500">{s.pinyin}</p>}
-      <p className="mt-1 text-slate-600 dark:text-slate-300">{s.translationVi}</p>
-      {s.usageNote && <p className="mt-1 text-sm text-slate-500">💡 {s.usageNote}</p>}
+      {s.pinyin && !settings.showPinyin && <p className="text-sm text-ink-500">{s.pinyin}</p>}
+      <p className="mt-1 text-ink-600 dark:text-ink-300">{s.translationVi}</p>
+      {s.usageNote && <p className="mt-1 text-sm text-ink-500">💡 {s.usageNote}</p>}
       <div className="mt-2 flex flex-wrap gap-1.5">
         {s.register && <Badge tone="slate">{REGISTER_LABEL[s.register]}</Badge>}
         {s.level && <Badge tone="slate">{s.level}</Badge>}
@@ -275,7 +304,7 @@ function NoData({ what }: { what: string }) {
   return (
     <EmptyState icon={<BookText className="size-10" />} title={`Chưa có ${what} nào`}>
       Hãy bật bộ dữ liệu trong{' '}
-      <Link to="/cai-dat/du-lieu" className="font-medium text-indigo-600 hover:underline">
+      <Link to="/settings/decks" className="font-medium text-brand-600 hover:underline">
         Cài đặt → Bộ dữ liệu
       </Link>
       .

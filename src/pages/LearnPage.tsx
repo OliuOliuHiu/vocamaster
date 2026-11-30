@@ -1,19 +1,28 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { ClipboardCheck, Flame, Headphones, Keyboard, MessagesSquare, Play, Puzzle, RotateCcw, Sparkles } from 'lucide-react'
-import { leechCards } from '@/features/study/store'
+import { LayoutGrid, Check, ChevronRight, ClipboardCheck, Flame, Headphones, Keyboard, MessagesSquare, Mic, Play, Puzzle, RotateCcw, Sparkles, Star } from 'lucide-react'
+import { leechCards, starredCards } from '@/features/study/store'
 import { db } from '@/db/db'
 import { getDailyCounts, type DailyCounts } from '@/features/study/store'
-import { saveSettings, useSettings } from '@/lib/settings'
+import { useSettings } from '@/lib/settings'
 import { Kbd } from '@/features/study/Exercises'
-import { Button, Card, EmptyState, PageHeader, cx, inputClass, selectClass } from '@/components/ui'
+import { Button, Card, EmptyState, PageHeader, cx, selectClass } from '@/components/ui'
+import { themeById } from '@/features/topics/themes'
+import { topicDetailHref } from '@/features/topics/links'
+import { ThemeIcon } from '@/features/topics/ThemeIcon'
 
 export default function LearnPage() {
   const settings = useSettings()
   const decks = useLiveQuery(() => db.decks.toArray(), [])
   const [deckId, setDeckId] = useState('')
   const [counts, setCounts] = useState<DailyCounts | null>(null)
+  /** Thẻ mới còn lấy được khi học thêm ngoài mức tối đa hôm nay */
+  const [extraLeft, setExtraLeft] = useState<number | null>(null)
+  const starred = useLiveQuery(async () => {
+    const s = await starredCards()
+    return s.words.length + s.sentences.length
+  }, [])
   const leech = useLiveQuery(async () => {
     const l = await leechCards()
     return l.words.length + l.sentences.length
@@ -21,7 +30,8 @@ export default function LearnPage() {
 
   useEffect(() => {
     getDailyCounts({ deckId: deckId || undefined }).then(setCounts)
-  }, [deckId, decks, settings.newWordsPerDay, settings.newSentencesPerDay])
+    getDailyCounts({ deckId: deckId || undefined, extra: true }).then((c) => setExtraLeft(c.newWordsLeft + c.newSentencesLeft))
+  }, [deckId, decks, settings.newWordsPerDay, settings.newSentencesPerDay, settings.dailyMinutes])
 
   if (decks && decks.length === 0) {
     return (
@@ -29,7 +39,7 @@ export default function LearnPage() {
         <PageHeader title="Học" />
         <EmptyState icon={<Sparkles className="size-10" />} title="Chưa có bộ dữ liệu nào">
           Bật một bộ trong{' '}
-          <Link className="font-medium text-indigo-600 hover:underline" to="/cai-dat/du-lieu">
+          <Link className="font-medium text-brand-600 hover:underline" to="/settings/decks">
             Cài đặt → Bộ dữ liệu
           </Link>{' '}
           để bắt đầu.
@@ -41,17 +51,19 @@ export default function LearnPage() {
   const due = counts ? counts.dueWords + counts.dueSentences : 0
   const fresh = counts ? counts.newWordsLeft + counts.newSentencesLeft : 0
   const enabled = (decks ?? []).filter((d) => d.enabled)
+  const goal = counts?.goal
+  const studiedMin = goal ? Math.floor(goal.studiedSec / 60) : 0
 
   return (
     <>
       <PageHeader title="Học" subtitle="Phiên học hằng ngày trộn thẻ cần ôn và thẻ mới, mỗi thẻ một dạng bài theo bậc của nó." />
 
       <Card className="mb-5">
-        <label className="mb-1 block text-sm font-medium text-slate-500" htmlFor="deck">
+        <label className="mb-1 block text-sm font-medium text-ink-500" htmlFor="deck">
           Học từ
         </label>
-        <select id="deck" className={selectClass} value={deckId} onChange={(e) => setDeckId(e.target.value)}>
-          <option value="">Tất cả bộ đang bật (phiên học hằng ngày)</option>
+        <select id="deck" className={cx(selectClass, 'w-full')} value={deckId} onChange={(e) => setDeckId(e.target.value)}>
+          <option value="">Tất cả bộ đang bật</option>
           {enabled.map((d) => (
             <option key={d.id} value={d.id}>
               {d.title}
@@ -59,143 +71,172 @@ export default function LearnPage() {
           ))}
         </select>
 
+        {goal && (
+          <p className={cx('mt-4 flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold', goal.reached ? 'border-[1.5px] border-edge bg-jade-300 text-ink-950' : 'bg-ink-100 text-ink-700 dark:bg-ink-800 dark:text-ink-200')}>
+            {goal.reached && <Check className="size-4 shrink-0" strokeWidth={3} aria-hidden />}
+            {goal.reached
+              ? `Đã đạt mục tiêu hôm nay: ${studiedMin}/${settings.dailyMinutes} phút`
+              : `Hôm nay: ${studiedMin}/${settings.dailyMinutes} phút, còn khoảng ${Math.ceil(goal.remainingSec / 60)} phút`}
+          </p>
+        )}
+
         <div className="mt-5 grid grid-cols-2 gap-3">
-          <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/60">
-            <p className="flex items-center gap-1.5 text-sm text-slate-500">
+          <div className="rounded-2xl border-[1.5px] border-edge bg-brand-100 p-4 dark:bg-brand-500/15">
+            <p className="flex items-center gap-1.5 text-sm font-semibold text-ink-700 dark:text-ink-300">
               <RotateCcw className="size-4" /> Cần ôn
             </p>
-            <p className="text-3xl font-bold">{due}</p>
-            {counts && <p className="text-xs text-slate-500">{counts.dueWords} từ · {counts.dueSentences} câu</p>}
+            <p className="mt-1 font-display text-6xl leading-none tabular-nums">{due}</p>
+            {counts && <p className="mt-2 text-xs font-medium text-ink-600 dark:text-ink-400">{counts.dueWords} từ · {counts.dueSentences} câu</p>}
           </div>
-          <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/60">
-            <p className="flex items-center gap-1.5 text-sm text-slate-500">
-              <Sparkles className="size-4" /> Mới hôm nay
+          <div className="rounded-2xl border-[1.5px] border-edge bg-sun-200 p-4 dark:bg-sun-500/15">
+            <p className="flex items-center gap-1.5 text-sm font-semibold text-ink-700 dark:text-ink-300">
+              <Sparkles className="size-4" /> Mới (tối đa)
             </p>
-            <p className="text-3xl font-bold">{fresh}</p>
+            <p className="mt-1 font-display text-6xl leading-none tabular-nums">{fresh}</p>
             {counts && (
-              <p className="text-xs text-slate-500">
-                {counts.newWordsLeft} từ · {counts.newSentencesLeft} câu (đã học {counts.newWordsToday}/{settings.newWordsPerDay} từ)
+              <p className="mt-2 text-xs font-medium text-ink-600 dark:text-ink-400">
+                {counts.newWordsLeft} từ · {counts.newSentencesLeft} câu
+                <span className="block">đã học {counts.newWordsToday}/{settings.newWordsPerDay} từ hôm nay</span>
               </p>
             )}
           </div>
         </div>
 
         {counts && due + fresh === 0 ? (
-          <div className="mt-5 rounded-2xl bg-emerald-50 p-4 text-center dark:bg-emerald-500/10">
-            <p className="font-semibold text-emerald-800 dark:text-emerald-200">🎉 Bạn đã xong mục tiêu hôm nay</p>
-            <p className="mt-1 text-sm text-emerald-700 dark:text-emerald-300">
-              Đã học {counts.newWordsToday} từ và {counts.newSentencesToday} câu mới, không còn thẻ cần ôn.
+          <div className="mt-5 rounded-2xl border-[1.5px] border-edge bg-jade-300 p-4 text-center text-ink-950 dark:bg-jade-500/20 dark:text-jade-100">
+            <p className="font-display text-xl">Đã ôn hết thẻ đến hạn</p>
+            <p className="mt-1 text-sm font-medium">
+              Hôm nay đã học {counts.newWordsToday} từ và {counts.newSentencesToday} câu mới, đủ mức tối đa mỗi ngày.
             </p>
-            <Link to={`/hoc/phien?them=1${deckId ? `&bo=${encodeURIComponent(deckId)}` : ''}`}>
-              <Button className="mt-3">
-                <Sparkles className="size-4" /> Học thêm {settings.newWordsPerDay} từ, {settings.newSentencesPerDay} câu
-              </Button>
-            </Link>
+            {extraLeft ? (
+              <Link to={`/learn/session?extra=1${deckId ? `&deck=${encodeURIComponent(deckId)}` : ''}`}>
+                <Button className="mt-3">
+                  <Sparkles className="size-4" /> Học thêm thẻ mới
+                </Button>
+              </Link>
+            ) : (
+              extraLeft === 0 && <p className="mt-2 text-sm">Đã hết bài phù hợp: {deckId ? 'bộ này' : 'các bộ đang bật'} không còn từ mới.</p>
+            )}
           </div>
         ) : (
-          <Link to={`/hoc/phien${deckId ? `?bo=${encodeURIComponent(deckId)}` : ''}`}>
-            <Button className="mt-5 w-full py-4 text-lg" disabled={!counts}>
-              <Play className="size-5" /> Bắt đầu học
+          <Link to={`/learn/session${deckId ? `?deck=${encodeURIComponent(deckId)}` : ''}`}>
+            <Button className="mt-5 w-full rounded-[1.25rem] py-4 text-xl [--press:5px]" disabled={!counts}>
+              <Play className="size-5 fill-current" /> {goal?.reached ? 'Học tiếp' : 'Bắt đầu học'}
             </Button>
+            {counts && counts.plan.minutes > 0 && (
+              <span className="mt-2 block text-center text-xs text-ink-500">
+                Khoảng {counts.plan.minutes} phút
+                {goal?.reached ? ' học thêm' : ''}
+                {counts.plan.due + counts.plan.newWords + counts.plan.newSentences < due + fresh &&
+                  ` · ${counts.plan.due + counts.plan.newWords + counts.plan.newSentences} thẻ phiên này, phần còn lại để sau`}
+              </span>
+            )}
           </Link>
         )}
         {deckId && (
-          <p className="mt-2 text-center text-xs text-slate-500">
+          <p className="mt-2 text-center text-xs text-ink-500">
             Học theo bộ: lấy tối đa {settings.newWordsPerDay} từ và {settings.newSentencesPerDay} câu mới của riêng bộ này, theo tần suất từ cao xuống thấp.
           </p>
         )}
       </Card>
 
-      <div className="mb-5 grid gap-3 sm:grid-cols-2">
-        <Link to="/hoc/hoi-thoai">
-          <Card className="flex h-full items-center gap-4 transition hover:ring-indigo-300">
-            <MessagesSquare className="size-8 shrink-0 text-indigo-500" />
-            <div>
-              <p className="font-semibold">Hội thoại mini</p>
-              <p className="text-sm text-slate-500">Nghe cả đoạn rồi đóng vai, nói và được chấm điểm</p>
-            </div>
-          </Card>
-        </Link>
-        <Link to="/hoc/ghep-cap">
-          <Card className="flex h-full items-center gap-4 transition hover:ring-indigo-300">
-            <Puzzle className="size-8 shrink-0 text-indigo-500" />
-            <div>
-              <p className="font-semibold">Ghép cặp</p>
-              <p className="text-sm text-slate-500">Ghép từ với nghĩa, đếm giờ, phá kỷ lục</p>
-            </div>
-          </Card>
-        </Link>
-        <Link to={leech ? '/hoc/phien?che-do=hay-quen' : '#'} aria-disabled={!leech}>
-          <Card className={cx('flex h-full items-center gap-4 transition hover:ring-indigo-300', !leech && 'opacity-60')}>
-            <Flame className="size-8 shrink-0 text-orange-500" />
-            <div>
-              <p className="font-semibold">Ôn thẻ hay quên {leech ? `(${leech})` : ''}</p>
-              <p className="text-sm text-slate-500">{leech ? 'Luyện riêng những thẻ bạn quên từ 2 lần trở lên' : 'Chưa có thẻ nào bạn hay quên 👍'}</p>
-            </div>
-          </Card>
-        </Link>
-        <Link to="/hoc/kiem-tra">
-          <Card className="flex h-full items-center gap-4 transition hover:ring-indigo-300">
-            <ClipboardCheck className="size-8 shrink-0 text-indigo-500" />
-            <div>
-              <p className="font-semibold">Kiểm tra trình độ đầu vào</p>
-              <p className="text-sm text-slate-500">30 câu nhanh để bỏ qua những từ bạn đã biết</p>
-            </div>
-          </Card>
-        </Link>
-        <Link to="/hoc/ranh-tay">
-          <Card className="flex h-full items-center gap-4 transition hover:ring-indigo-300">
-            <Headphones className="size-8 shrink-0 text-indigo-500" />
-            <div>
-              <p className="font-semibold">Nghe rảnh tay</p>
-              <p className="text-sm text-slate-500">Câu → dừng tự dịch → nghĩa → câu chậm</p>
-            </div>
-          </Card>
-        </Link>
-      </div>
-
-      <Card className="mb-5">
-        <h2 className="mb-3 font-semibold">Mục tiêu mỗi ngày</h2>
-        <div className="grid grid-cols-2 gap-3">
-          <label className="text-sm text-slate-500">
-            Từ mới
-            <input
-              type="number"
-              min={0}
-              max={100}
-              className={inputClass + ' mt-1'}
-              value={settings.newWordsPerDay}
-              onChange={(e) => saveSettings({ newWordsPerDay: Math.max(0, Math.min(100, Number(e.target.value) || 0)) })}
-            />
-          </label>
-          <label className="text-sm text-slate-500">
-            Câu mới
-            <input
-              type="number"
-              min={0}
-              max={100}
-              className={inputClass + ' mt-1'}
-              value={settings.newSentencesPerDay}
-              onChange={(e) => saveSettings({ newSentencesPerDay: Math.max(0, Math.min(100, Number(e.target.value) || 0)) })}
-            />
-          </label>
+      {/* Học theo chủ đề: mở lại đúng lựa chọn gần nhất */}
+      <section className="mb-5">
+        <h2 className="mb-2.5 font-display text-xl">Học theo chủ đề</h2>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <ModeRow to="/learn/topics" icon={<LayoutGrid className="size-5" />} tone="amber" title="Khám phá 12 chủ đề" sub="Chọn ngôn ngữ, cấp độ và chủ đề để học từ mới" />
+          {settings.topicChoice?.theme && (
+            <Link
+              to={topicDetailHref({ theme: settings.topicChoice.theme, language: settings.topicChoice.language, level: settings.topicChoice.level })}
+              className="pressable flex items-center gap-3.5 rounded-[1.25rem] bg-white px-4 py-3.5 hover:-translate-y-0.5 dark:bg-ink-900"
+            >
+              <ThemeIcon theme={settings.topicChoice.theme} />
+              <span className="min-w-0 flex-1">
+                <span className="block text-xs font-semibold text-ink-500">Tiếp tục chủ đề</span>
+                <span className="block truncate font-bold">{themeById(settings.topicChoice.theme).title}</span>
+                <span className="block text-sm text-ink-600 dark:text-ink-400">
+                  {settings.topicChoice.language === 'zh' ? 'Tiếng Trung' : 'Tiếng Anh'}
+                  {settings.topicChoice.level && ` · ${settings.topicChoice.level}`}
+                </span>
+              </span>
+              <ChevronRight className="size-5 shrink-0 text-ink-500" aria-hidden />
+            </Link>
+          )}
         </div>
-        <p className="mt-2 text-xs text-slate-500">Giới hạn tính chung cho mọi bộ đang bật. Các tùy chọn khác sẽ có ở trang Cài đặt (giai đoạn 8).</p>
-      </Card>
+      </section>
 
-      <Card>
+      {(leech || starred) ? (
+        <ModeGroup title="Ôn có chủ đích">
+          {!!leech && (
+            <ModeRow to="/learn/session?mode=leech" icon={<Flame className="size-5" />} tone="seal" title={`Ôn thẻ hay quên (${leech})`} sub="Luyện riêng những thẻ bạn quên từ 2 lần trở lên" />
+          )}
+          {!!starred && (
+            <ModeRow to="/learn/session?mode=starred" icon={<Star className="size-5" />} tone="amber" title={`Ôn từ đã ghim (${starred})`} sub="Ôn riêng những từ bạn tự chọn, vd. trước khi đi thi" />
+          )}
+        </ModeGroup>
+      ) : null}
+
+      <ModeGroup title="Luyện thêm">
+        <ModeRow to="/learn/dialogues" icon={<MessagesSquare className="size-5" />} title="Hội thoại mini" sub="Nghe cả đoạn rồi đóng vai, nói và được chấm điểm" />
+        <ModeRow to="/learn/match" icon={<Puzzle className="size-5" />} tone="jade" title="Ghép cặp" sub="Ghép từ với nghĩa, đếm giờ, phá kỷ lục" />
+        <ModeRow to="/learn/hands-free" icon={<Headphones className="size-5" />} tone="amber" title="Nghe rảnh tay" sub="Câu → dừng tự dịch → nghĩa → câu chậm" />
+        <ModeRow to="/learn/free-speaking" icon={<Mic className="size-5" />} tone="seal" title="Nói tự do với AI" sub="Tự đặt câu với từ vừa học, AI sửa ngữ pháp" />
+      </ModeGroup>
+
+      <p className="mb-5 text-sm text-ink-500">
+        Mục tiêu mỗi ngày: {settings.dailyMinutes} phút, tối đa {settings.newWordsPerDay} từ và {settings.newSentencesPerDay} câu mới.{' '}
+        <Link to="/settings#study" className="font-medium text-brand-700 hover:underline dark:text-brand-300">
+          Đổi mục tiêu
+        </Link>
+        {' · '}
+        <Link to="/learn/placement" className="inline-flex items-center gap-1 font-medium text-brand-700 hover:underline dark:text-brand-300">
+          <ClipboardCheck className="size-3.5" aria-hidden />
+          {settings.placementAt ? 'Làm lại kiểm tra trình độ' : 'Kiểm tra trình độ'}
+        </Link>
+      </p>
+
+      {/* Phím tắt chỉ có ích khi có bàn phím */}
+      <Card className="hidden md:block">
         <h2 className="mb-3 flex items-center gap-2 font-semibold">
-          <Keyboard className="size-5 text-indigo-500" /> Phím tắt
+          <Keyboard className="size-5 text-brand-500" /> Phím tắt
         </h2>
-        <ul className="grid gap-2 text-sm text-slate-600 sm:grid-cols-2 dark:text-slate-300">
+        <ul className="grid gap-2 text-sm text-ink-600 sm:grid-cols-2 dark:text-ink-300">
           <li><Kbd>1</Kbd>–<Kbd>4</Kbd> chọn đáp án / chấm Quên–Khó–Được–Dễ</li>
           <li><Kbd>Space</Kbd> lật thẻ, tiếp tục, chấp nhận mức gợi ý</li>
           <li><Kbd>R</Kbd> nghe lại</li>
           <li><Kbd>Enter</Kbd> kiểm tra câu trả lời đã gõ</li>
           <li><Kbd>M</Kbd> bật/tắt micro · <Kbd>H</Kbd> gợi ý khi nói</li>
-          <li>Điện thoại: vuốt phải = chấp nhận, vuốt trái = Quên</li>
         </ul>
       </Card>
     </>
+  )
+}
+
+function ModeGroup({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="mb-5">
+      <h2 className="mb-2.5 font-display text-xl">{title}</h2>
+      <div className="grid gap-3 sm:grid-cols-2">{children}</div>
+    </section>
+  )
+}
+
+const TONE = {
+  brand: 'bg-brand-200',
+  seal: 'bg-seal-200',
+  amber: 'bg-sun-300',
+  jade: 'bg-jade-300',
+}
+
+function ModeRow({ to, icon, title, sub, tone = 'brand' }: { to: string; icon: React.ReactNode; title: string; sub: string; tone?: keyof typeof TONE }) {
+  return (
+    <Link to={to} className="pressable flex items-center gap-3.5 rounded-[1.25rem] bg-white px-4 py-3.5 hover:-translate-y-0.5 dark:bg-ink-900">
+      <span className={cx('grid size-11 shrink-0 -rotate-3 place-items-center rounded-xl border-[1.5px] border-edge text-ink-950', TONE[tone])}>{icon}</span>
+      <span className="min-w-0 flex-1">
+        <span className="block font-bold">{title}</span>
+        <span className="block text-sm text-ink-600 dark:text-ink-400">{sub}</span>
+      </span>
+      <ChevronRight className="size-5 shrink-0 text-ink-500" aria-hidden />
+    </Link>
   )
 }

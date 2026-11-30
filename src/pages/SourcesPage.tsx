@@ -22,18 +22,18 @@ const IMAGES = [
 export default function SourcesPage() {
   return (
     <>
-      <Link to="/cai-dat" className="mb-4 inline-flex items-center gap-1 text-sm text-slate-500 hover:text-indigo-600">
+      <Link to="/settings" className="mb-4 inline-flex items-center gap-1 text-sm text-ink-500 hover:text-brand-600">
         <ArrowLeft className="size-4" /> Cài đặt
       </Link>
       <PageHeader title="Nguồn dữ liệu và giấy phép" subtitle="VocaMaster được xây dựng trên các bộ dữ liệu mở dưới đây. Cảm ơn các tác giả và cộng đồng!" />
       <div className="space-y-3">
         {SOURCES.map((s) => (
           <Card key={s.name} className="p-4">
-            <a href={s.url} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 font-semibold text-indigo-700 hover:underline dark:text-indigo-300">
+            <a href={s.url} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 font-semibold text-brand-700 hover:underline dark:text-brand-300">
               {s.name} <ExternalLink className="size-3.5" />
             </a>
             <p className="text-sm">{s.use}</p>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-ink-500">
               {s.author} · Giấy phép: {s.license}
             </p>
           </Card>
@@ -43,7 +43,7 @@ export default function SourcesPage() {
           <ul className="space-y-1 text-sm">
             {IMAGES.map((i) => (
               <li key={i.name}>
-                <a href={i.url} target="_blank" rel="noreferrer" className="font-medium text-indigo-700 hover:underline dark:text-indigo-300">
+                <a href={i.url} target="_blank" rel="noreferrer" className="font-medium text-brand-700 hover:underline dark:text-brand-300">
                   {i.name}
                 </a>{' '}
                 — {i.note}
@@ -51,7 +51,7 @@ export default function SourcesPage() {
             ))}
           </ul>
         </Card>
-        <Card className="p-4 text-sm text-slate-600 dark:text-slate-300">
+        <Card className="p-4 text-sm text-ink-600 dark:text-ink-300">
           Nghĩa tiếng Việt, ghi chú, câu ví dụ “AI tạo” và bản dịch “dịch: AI” được tạo bằng Claude (Anthropic) và kiểm tra tự động; có thể còn sai sót — bạn có thể sửa
           trực tiếp trên thẻ. Dữ liệu phái sinh từ nguồn CC BY-SA được chia sẻ theo cùng giấy phép.
         </Card>
