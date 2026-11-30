@@ -20,7 +20,7 @@ export function StoredImage({ image, className, caption = true }: { image: Image
     <figure className="flex flex-col items-center gap-1">
       <img src={url} alt="" className={cx('rounded-2xl object-cover', className)} />
       {caption && (
-        <figcaption className="text-[11px] text-slate-400">
+        <figcaption className="text-[11px] text-ink-400">
           {image.authorUrl ? (
             <a href={image.authorUrl} target="_blank" rel="noreferrer" className="hover:underline">
               {attribution(image)}

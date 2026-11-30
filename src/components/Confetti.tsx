@@ -1,5 +1,5 @@
 /** Hiệu ứng chúc mừng nhẹ (CSS thuần, tự tắt khi người dùng chọn giảm chuyển động). */
-const COLORS = ['#6366f1', '#f59e0b', '#10b981', '#ec4899', '#38bdf8']
+const COLORS = ['#2f4fb5', '#d14a2e', '#e0a43a', '#2f9e74', '#8fa8e8']
 
 export function Confetti({ pieces = 36 }: { pieces?: number }) {
   return (

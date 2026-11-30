@@ -20,8 +20,8 @@ export function useToast() {
     <div
       role={msg.tone === 'error' ? 'alert' : 'status'}
       className={cx(
-        'fixed inset-x-4 bottom-24 z-40 mx-auto flex max-w-md items-start gap-2 rounded-2xl px-4 py-3 shadow-lg md:bottom-8',
-        msg.tone === 'ok' ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white',
+        'fixed inset-x-4 bottom-28 z-40 mx-auto flex max-w-md animate-[rise_.3s_var(--ease-out-soft)] items-start gap-2 rounded-2xl px-4 py-3 shadow-lift md:bottom-8',
+        msg.tone === 'ok' ? 'bg-ink-900 text-white ring-1 ring-white/10 [&_svg]:text-emerald-400' : 'bg-rose-600 text-white',
       )}
     >
       {msg.tone === 'ok' ? <CheckCircle2 className="mt-0.5 size-5 shrink-0" /> : <XCircle className="mt-0.5 size-5 shrink-0" />}

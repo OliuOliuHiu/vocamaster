@@ -10,7 +10,7 @@ export const TONE_CLASS: Record<number, string> = {
   2: 'text-orange-500 dark:text-orange-400',
   3: 'text-green-600 dark:text-green-400',
   4: 'text-blue-600 dark:text-blue-400',
-  5: 'text-slate-400 dark:text-slate-500',
+  5: 'text-ink-500 dark:text-ink-400',
 }
 
 export interface CharReading {
@@ -104,13 +104,13 @@ export function RadicalChips({ radicals }: { radicals?: RadicalBreakdown[] }) {
   return (
     <ul className="flex flex-wrap justify-center gap-2 text-sm">
       {radicals.map((r) => (
-        <li key={r.char} className="rounded-xl bg-slate-50 px-3 py-1.5 dark:bg-slate-800" title={r.meaningVi}>
+        <li key={r.char} className="rounded-xl bg-ink-50 px-3 py-1.5 dark:bg-ink-800" title={r.meaningVi}>
           <span className="font-zh text-lg">{r.char}</span>
-          <span className="text-slate-500"> = </span>
+          <span className="text-ink-500"> = </span>
           {r.parts.map((p, i) => (
             <span key={i}>
-              {i > 0 && <span className="text-slate-400"> + </span>}
-              <span className="font-zh">{p.part}</span> <span className="text-slate-500">({p.meaningVi})</span>
+              {i > 0 && <span className="text-ink-400"> + </span>}
+              <span className="font-zh">{p.part}</span> <span className="text-ink-500">({p.meaningVi})</span>
             </span>
           ))}
         </li>

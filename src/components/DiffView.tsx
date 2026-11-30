@@ -26,13 +26,13 @@ export function DiffView({ ops, language }: { ops: AlignOp[]; language: Language
           )
         if (o.type === 'missing')
           return (
-            <span key={i} className="text-slate-500 underline decoration-rose-500 decoration-2 underline-offset-4" title="Bạn bỏ sót">
+            <span key={i} className="text-ink-500 underline decoration-rose-500 decoration-2 underline-offset-4" title="Bạn bỏ sót">
               {o.expected}
               {sep}
             </span>
           )
         return (
-          <span key={i} className="text-slate-400 line-through" title="Từ thừa">
+          <span key={i} className="text-ink-400 line-through" title="Từ thừa">
             {o.actual}
             {sep}
           </span>
