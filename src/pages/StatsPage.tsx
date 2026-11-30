@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Bar, BarChart, CartesianGrid, LabelList, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { BarChart3, Flame, Mic, Target, Trophy } from 'lucide-react'
@@ -6,48 +6,66 @@ import { db } from '@/db/db'
 import { useSettings } from '@/lib/settings'
 import { LADDER_LABEL } from '@/features/study/ladder'
 import { startOfToday } from '@/features/study/store'
-import { dayKey, forecast, heatmap, ladderDistribution, levelProgress, retentionRate, reviewsPerDay, speakingTrend, streaks } from '@/features/stats/stats'
+import { dailyGoal, secondsStudied } from '@/features/study/time'
+import { dayKey, forecast, heatmap, ladderDistribution, levelProgress, retentionRate, speakingTrend } from '@/features/stats/stats'
+import { useProgress } from '@/features/stats/useProgress'
+
+/** Số tuần lịch học hiển thị; nhật ký ôn chỉ đọc trong khoảng này (chuỗi ngày, tổng lượt lấy từ useProgress) */
+const WEEKS = 20
+import { getCharProgress, hanChars } from '@/features/chinese/charProgress'
 import { Card, EmptyState, PageHeader, ProgressBar, cx } from '@/components/ui'
 
 // Thang tuần tự một tông (indigo), nhạt → đậm; chế độ tối có bước riêng
 const HEAT = [
-  'bg-slate-100 dark:bg-slate-800',
-  'bg-indigo-200 dark:bg-indigo-900',
-  'bg-indigo-300 dark:bg-indigo-700',
-  'bg-indigo-500 dark:bg-indigo-500',
-  'bg-indigo-700 dark:bg-indigo-300',
+  'bg-ink-100 dark:bg-ink-800',
+  'bg-brand-200 dark:bg-brand-900',
+  'bg-brand-300 dark:bg-brand-700',
+  'bg-brand-500 dark:bg-brand-500',
+  'bg-brand-700 dark:bg-brand-300',
 ]
 const LEVEL_ORDER = ['A2', 'B1', 'B2', 'C1', 'HSK1', 'HSK2', 'HSK3', 'HSK4', 'HSK5', 'HSK6', 'HSK7-9']
 
 function useChartColors() {
   const dark = typeof document !== 'undefined' && document.documentElement.classList.contains('dark')
-  return { mark: dark ? '#818cf8' : '#6366f1', grid: dark ? '#1e293b' : '#e2e8f0', ink: dark ? '#94a3b8' : '#64748b', surface: dark ? '#0f172a' : '#ffffff' }
+  return { mark: dark ? '#8fa8e8' : '#2f4fb5', grid: dark ? '#2b2724' : '#e7e3dc', ink: dark ? '#a8a29a' : '#7a746c', surface: dark ? '#1c1916' : '#ffffff' }
 }
 
 export default function StatsPage() {
   const settings = useSettings()
   const colors = useChartColors()
+  const progress = useProgress()
   const data = useLiveQuery(async () => {
-    const [reviews, words, sentences] = await Promise.all([db.reviews.toArray(), db.words.toArray(), db.sentences.toArray()])
-    return { reviews, words, sentences }
+    const since = startOfToday()
+    since.setDate(since.getDate() - WEEKS * 7)
+    const [reviews, spoken, words, sentences, chars] = await Promise.all([
+      // Chỉ nhật ký gần đây: tỉ lệ nhớ 30 ngày, thời gian hôm nay, xu hướng nói theo tuần
+      db.reviews.where('at').aboveOrEqual(since).toArray(),
+      // Câu đã nói được (mọi lúc): đếm trên chỉ mục cardType, không đọc cả nhật ký
+      db.reviews.where('cardType').equals('sentence').filter((r) => r.exercise === 'speak-self' && r.correct).toArray(),
+      db.words.toArray(),
+      db.sentences.toArray(),
+      getCharProgress(),
+    ])
+    return { reviews, spoken, words, sentences, chars }
   }, [])
 
   const stats = useMemo(() => {
-    if (!data) return null
+    if (!data || !progress) return null
     const now = new Date()
-    const perDay = reviewsPerDay(data.reviews)
+    const perDay = progress.perDay
     const today = startOfToday(now)
     const todayLogs = data.reviews.filter((r) => r.at >= today && !r.viaSentenceId)
     const introToday = (type: 'word' | 'sentence') => new Set(todayLogs.filter((r) => r.exercise === 'intro' && r.cardType === type).map((r) => r.cardId)).size
-    const spoken = new Set(data.reviews.filter((r) => r.cardType === 'sentence' && r.exercise === 'speak-self' && r.correct).map((r) => r.cardId))
+    const spoken = new Set(data.spoken.map((r) => r.cardId))
     const last30 = data.reviews.filter((r) => r.at.getTime() > now.getTime() - 30 * 86400_000)
     const dues = [...data.words, ...data.sentences].filter((c) => c.due && !c.suspended).map((c) => c.due!)
     const levels = levelProgress(data.words)
     return {
-      streak: streaks(new Set(perDay.keys()), now),
-      heat: heatmap(perDay, now),
+      streak: { current: progress.streak, longest: progress.longest },
+      heat: heatmap(perDay, now, WEEKS),
       todayCount: perDay.get(dayKey(now)) ?? 0,
       totalReviews: [...perDay.values()].reduce((a, b) => a + b, 0),
+      studiedSec: secondsStudied(data.reviews, today),
       newWordsToday: introToday('word'),
       newSentencesToday: introToday('sentence'),
       retention: retentionRate(last30),
@@ -60,20 +78,28 @@ export default function StatsPage() {
       })),
       speaking: speakingTrend(data.reviews),
       levels: [...levels.entries()].sort(([a], [b]) => LEVEL_ORDER.indexOf(a) - LEVEL_ORDER.indexOf(b)),
+      hanzi: {
+        known: knownChars(data.words).size,
+        list: [...knownChars(data.words)].map(([ch, words]) => ({ ch, words, written: !!data.chars[ch]?.writtenAt })),
+        written: Object.values(data.chars).filter((c) => c.writtenAt).length,
+        traced: Object.values(data.chars).filter((c) => c.tracedAt || c.writtenAt).length,
+      },
     }
-  }, [data])
+  }, [data, progress])
 
   if (!stats) return null
   if (stats.totalReviews === 0)
     return (
       <>
         <PageHeader title="Thống kê" />
-        <EmptyState icon={<BarChart3 className="size-10" />} title="Chưa có dữ liệu học">
-          Học vài phiên đầu tiên, số liệu về chuỗi ngày học, tiến độ từng cấp và dự báo ôn tập sẽ hiện ở đây.
+        <LevelProgress levels={stats.levels} />
+        <EmptyState icon={<BarChart3 className="size-10" />} title="Chưa có lượt ôn nào">
+          Học vài phiên đầu tiên, số liệu về chuỗi ngày học, tỉ lệ nhớ và dự báo ôn tập sẽ hiện ở đây.
         </EmptyState>
       </>
     )
 
+  const goal = dailyGoal(stats.studiedSec, settings.dailyMinutes)
   const goalWords = Math.min(1, stats.newWordsToday / Math.max(1, settings.newWordsPerDay))
   const goalSentences = Math.min(1, stats.newSentencesToday / Math.max(1, settings.newSentencesPerDay))
   const tooltipStyle = { background: colors.surface, border: `1px solid ${colors.grid}`, borderRadius: 12, fontSize: 13 }
@@ -84,17 +110,39 @@ export default function StatsPage() {
 
       {/* Ô số liệu */}
       <div className="mb-5 grid grid-cols-2 gap-3 md:grid-cols-4">
-        <Tile icon={<Flame className="size-5 text-orange-500" />} value={`${stats.streak.current} ngày`} label={`Chuỗi học · dài nhất ${stats.streak.longest}`} />
-        <Tile icon={<Target className="size-5 text-indigo-500" />} value={stats.retention === null ? '—' : `${Math.round(stats.retention * 100)}%`} label="Nhớ đúng (30 ngày)" />
-        <Tile icon={<Mic className="size-5 text-indigo-500" />} value={String(stats.spokenSentences)} label="Câu đã nói được" />
-        <Tile icon={<BarChart3 className="size-5 text-indigo-500" />} value={String(stats.todayCount)} label={`Lượt ôn hôm nay · tổng ${stats.totalReviews}`} />
+        <Tile icon={<Flame className="size-5 text-seal-500" />} value={`${stats.streak.current} ngày`} label={`Chuỗi học · dài nhất ${stats.streak.longest}`} />
+        <Tile icon={<Target className="size-5 text-brand-500" />} value={stats.retention === null ? '—' : `${Math.round(stats.retention * 100)}%`} label="Nhớ đúng (30 ngày)" />
+        <Tile icon={<Mic className="size-5 text-brand-500" />} value={String(stats.spokenSentences)} label="Câu đã nói được" />
+        <Tile icon={<BarChart3 className="size-5 text-brand-500" />} value={String(stats.todayCount)} label={`Lượt ôn hôm nay · tổng ${stats.totalReviews}`} />
       </div>
 
       <Card className="mb-5 space-y-3">
-        <h2 className="font-semibold">Mục tiêu hôm nay {goalWords >= 1 && goalSentences >= 1 && '🎉'}</h2>
-        <Goal label="Từ mới" done={stats.newWordsToday} goal={settings.newWordsPerDay} value={goalWords} />
-        <Goal label="Câu mới" done={stats.newSentencesToday} goal={settings.newSentencesPerDay} value={goalSentences} />
+        <h2 className="font-semibold">{goal.reached ? 'Đã đạt mục tiêu hôm nay 🎉' : 'Mục tiêu hôm nay'}</h2>
+        <Goal label="Thời gian học (phút)" done={Math.floor(goal.studiedSec / 60)} goal={settings.dailyMinutes} value={Math.min(1, goal.studiedSec / goal.goalSec)} />
+        <Goal label="Từ mới (tối đa)" done={stats.newWordsToday} goal={settings.newWordsPerDay} value={goalWords} />
+        <Goal label="Câu mới (tối đa)" done={stats.newSentencesToday} goal={settings.newSentencesPerDay} value={goalSentences} />
       </Card>
+
+      {stats.hanzi.known > 0 && (
+        <Card className="mb-5">
+          <h2 className="mb-3 font-semibold">Chữ Hán</h2>
+          <div className="grid grid-cols-3 divide-x divide-ink-200 text-center dark:divide-ink-800">
+            <div>
+              <p className="font-display text-3xl leading-none font-medium tabular-nums">{stats.hanzi.known}</p>
+              <p className="mt-1 text-xs text-ink-500">chữ đã biết</p>
+            </div>
+            <div>
+              <p className="font-display text-3xl leading-none font-medium tabular-nums">{stats.hanzi.traced}</p>
+              <p className="mt-1 text-xs text-ink-500">chữ đã tập viết</p>
+            </div>
+            <div>
+              <p className="font-display text-3xl leading-none font-medium tabular-nums">{stats.hanzi.written}</p>
+              <p className="mt-1 text-xs text-ink-500">chữ tự viết được</p>
+            </div>
+          </div>
+          <KnownChars list={stats.hanzi.list} />
+        </Card>
+      )}
 
       {/* Lịch học kiểu GitHub */}
       <Card className="mb-5">
@@ -108,7 +156,7 @@ export default function StatsPage() {
             </div>
           ))}
         </div>
-        <p className="mt-2 flex items-center gap-1.5 text-xs text-slate-500">
+        <p className="mt-2 flex items-center gap-1.5 text-xs text-ink-500">
           Ít
           {HEAT.map((h, i) => (
             <span key={i} className={cx('size-3 rounded-[3px]', h)} />
@@ -118,27 +166,7 @@ export default function StatsPage() {
       </Card>
 
       {/* Tiến độ từng cấp */}
-      {stats.levels.length > 0 && (
-        <Card className="mb-5 space-y-3">
-          <h2 className="font-semibold">Tiến độ từng cấp</h2>
-          {stats.levels.map(([level, v]) => {
-            const pct = v.total ? v.known / v.total : 0
-            return (
-              <div key={level}>
-                <p className="mb-1 flex justify-between text-sm">
-                  <span>
-                    {pct >= 1 && <Trophy className="mr-1 inline size-4 text-amber-500" />}
-                    Đã biết <strong>{v.known.toLocaleString('vi-VN')}</strong>/{v.total.toLocaleString('vi-VN')} từ {level.replace('HSK', 'HSK ')}
-                  </span>
-                  <span className="text-slate-500 tabular-nums">{Math.round(pct * 100)}%</span>
-                </p>
-                <ProgressBar value={pct} label={`Tiến độ ${level}`} />
-              </div>
-            )
-          })}
-          <p className="text-xs text-slate-500">“Đã biết” = đã lên bậc Tái tạo, đủ 3 kỹ năng (nhớ nghĩa, gõ đúng, nói được) hoặc bạn đánh dấu đã biết.</p>
-        </Card>
-      )}
+      <LevelProgress levels={stats.levels} />
 
       <div className="grid gap-5 md:grid-cols-2">
         <Card>
@@ -173,7 +201,7 @@ export default function StatsPage() {
               </BarChart>
             </ResponsiveContainer>
           </div>
-          <p className="mt-2 text-xs text-slate-500">
+          <p className="mt-2 text-xs text-ink-500">
             Thẻ câu: {stats.ladder.map((l) => `${l.name} ${l.sentences}`).join(' · ')}
           </p>
         </Card>
@@ -181,7 +209,8 @@ export default function StatsPage() {
 
       {stats.speaking.length > 0 && (
         <Card className="mt-5">
-          <h2 className="mb-3 font-semibold">Điểm nói trung bình theo tuần</h2>
+          <h2 className="mb-1 font-semibold">Độ khớp nhận dạng giọng nói, trung bình theo tuần</h2>
+          <p className="mb-3 text-xs text-ink-500">{WEEKS} tuần gần nhất. Đây là độ khớp chữ máy nghe được với câu đúng, không phải điểm phát âm/thanh điệu.</p>
           <div className="h-52">
             <ResponsiveContainer>
               <LineChart data={stats.speaking} margin={{ top: 10, right: 12, left: -6, bottom: 0 }}>
@@ -203,8 +232,8 @@ function Tile({ icon, value, label }: { icon: React.ReactNode; value: string; la
   return (
     <Card className="p-4">
       {icon}
-      <p className="mt-1 text-2xl font-bold tabular-nums">{value}</p>
-      <p className="text-xs text-slate-500">{label}</p>
+      <p className="mt-3 font-display text-[2.1rem] leading-none font-medium tabular-nums">{value}</p>
+      <p className="mt-1.5 text-xs text-ink-500">{label}</p>
     </Card>
   )
 }
@@ -214,11 +243,86 @@ function Goal({ label, done, goal, value }: { label: string; done: number; goal:
     <div>
       <p className="mb-1 flex justify-between text-sm">
         <span>{label}</span>
-        <span className="text-slate-500 tabular-nums">
+        <span className="text-ink-500 tabular-nums">
           {done}/{goal} {value >= 1 && '✓'}
         </span>
       </p>
       <ProgressBar value={value} label={`Mục tiêu ${label}`} />
     </div>
+  )
+}
+
+/** Chữ Hán có trong các từ đã học/đã biết, kèm những từ chứa chữ đó (một từ có thể gồm nhiều chữ: 现在 = 现 + 在). */
+function knownChars(words: readonly { language: string; word: string; srs: unknown; knownAt?: Date }[]): Map<string, string[]> {
+  const map = new Map<string, string[]>()
+  for (const w of words) {
+    if (w.language !== 'zh' || !(w.srs || w.knownAt)) continue
+    for (const ch of new Set(hanChars(w.word))) map.set(ch, [...(map.get(ch) ?? []), w.word])
+  }
+  return map
+}
+
+function KnownChars({ list }: { list: { ch: string; words: string[]; written: boolean }[] }) {
+  const [open, setOpen] = useState(false)
+  return (
+    <div className="mt-4 border-t border-ink-100 pt-3 dark:border-ink-800">
+      <button className="text-sm font-semibold text-brand-700 hover:underline dark:text-brand-300" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
+        {open ? 'Thu gọn' : `Xem ${list.length} chữ đã biết`}
+      </button>
+      {open && (
+        <>
+          <p className="mt-2 text-xs text-pretty text-ink-500">
+            “Chữ” là từng chữ Hán; “từ” có thể gồm nhiều chữ (现在 là 1 từ gồm 2 chữ 现 + 在). Bên dưới mỗi chữ là các từ bạn đã học có chứa chữ đó. Viền xanh: đã tự viết được.
+          </p>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {list.map(({ ch, words, written }) => (
+              <li key={ch} className={cx('min-w-14 rounded-xl border-[1.5px] px-2 py-1.5 text-center', written ? 'border-jade-500 bg-jade-100 dark:bg-jade-500/15' : 'border-ink-200 dark:border-ink-700')}>
+                <span className="block font-zh-display text-2xl leading-tight">{ch}</span>
+                <span className="block max-w-24 truncate text-[0.7rem] text-ink-500" title={words.join(', ')}>
+                  {words.join(', ')}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </div>
+  )
+}
+
+/** Tiến độ theo cấp CEFR/HSK: đã biết bao nhiêu, còn bao nhiêu từ nữa là xong cấp. */
+function LevelProgress({ levels }: { levels: [string, { known: number; total: number }][] }) {
+  if (!levels.length) return null
+  // Cấp đang học: cấp thấp nhất chưa xong (ưu tiên cấp đã bắt đầu)
+  const current = levels.find(([, v]) => v.known > 0 && v.known < v.total) ?? levels.find(([, v]) => v.known < v.total)
+  const name = (l: string) => l.replace('HSK', 'HSK ')
+  return (
+    <Card className="mb-5 space-y-3">
+      <div>
+        <h2 className="font-semibold">Tiến độ từng cấp</h2>
+        {current && (
+          <p className="mt-1 text-sm text-ink-600 dark:text-ink-300">
+            <Target className="mr-1 inline size-4 align-[-0.15em] text-brand-500" />
+            Còn <strong className="tabular-nums">{(current[1].total - current[1].known).toLocaleString('vi-VN')}</strong> từ nữa là xong {name(current[0])}.
+          </p>
+        )}
+      </div>
+      {levels.map(([level, v]) => {
+        const pct = v.total ? v.known / v.total : 0
+        return (
+          <div key={level}>
+            <p className="mb-1 flex justify-between gap-2 text-sm">
+              <span>
+                {pct >= 1 && <Trophy className="mr-1 inline size-4 text-amber-500" />}
+                <strong>{name(level)}</strong>: đã biết {v.known.toLocaleString('vi-VN')}/{v.total.toLocaleString('vi-VN')} từ
+              </span>
+              <span className="shrink-0 text-ink-500 tabular-nums">{pct >= 1 ? 'Xong' : `còn ${(v.total - v.known).toLocaleString('vi-VN')}`}</span>
+            </p>
+            <ProgressBar value={pct} label={`Tiến độ ${level}`} />
+          </div>
+        )
+      })}
+      <p className="text-xs text-ink-500">“Đã biết” = đã lên bậc Tái tạo, đủ 3 kỹ năng (nhớ nghĩa, gõ đúng, nói được) hoặc được đánh dấu đã biết qua bài kiểm tra trình độ.</p>
+    </Card>
   )
 }
