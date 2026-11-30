@@ -1,0 +1,39 @@
+import 'fake-indexeddb/auto'
+import Dexie from 'dexie'
+import { describe, expect, it } from 'vitest'
+import { VocaDB } from './db'
+
+describe('nâng cấp DB v2', () => {
+  it('đổi tên bộ mặc định “Từ/Câu của tôi” → “default”, giữ tên người dùng tự đặt', async () => {
+    const old = new Dexie('upgrade-test')
+    old.version(1).stores({ words: 'id', sentences: 'id', decks: 'id, language, kind', reviews: '++id', dialogues: 'id', images: 'id', settings: 'key' })
+    await old.table('decks').bulkPut([
+      { id: 'my-words-en', language: 'en', kind: 'words', source: 'user', title: 'Từ của tôi (tiếng Anh)', enabled: true, count: 3 },
+      { id: 'my-words-zh', language: 'zh', kind: 'words', source: 'user', title: 'Hán tự yêu thích', enabled: true, count: 1 },
+      { id: 'my-sentences-en', language: 'en', kind: 'sentences', source: 'user', title: 'Câu của tôi (tiếng Anh)', enabled: true, count: 0 },
+    ])
+    old.close()
+    const db = new VocaDB('upgrade-test')
+    expect((await db.decks.get('my-words-en'))?.title).toBe('default (Tiếng Anh)')
+    expect((await db.decks.get('my-words-zh'))?.title).toBe('Hán tự yêu thích')
+    expect((await db.decks.get('my-sentences-en'))?.title).toBe('default (Tiếng Anh)')
+    db.close()
+  })
+  it('v4: xóa thẻ câu tự tạo từ câu ví dụ khi chưa học; giữ thẻ đã học và câu bạn tự bắt', async () => {
+    const old = new Dexie('upgrade-test-4')
+    old.version(3).stores({ words: 'id', sentences: 'id, deckId', decks: 'id, language, kind', reviews: '++id', dialogues: 'id', images: 'id', settings: 'key' })
+    await old.table('words').put({ id: 'u-en-1', language: 'en', word: 'incredible', deckId: 'my-words-en-sasuke', examples: [{ text: 'It was incredible.', vi: 'Thật khó tin.' }, { text: 'An incredible view.', vi: 'Cảnh tuyệt vời.' }] })
+    const base = { language: 'en', keywordIds: ['u-en-1'], keywords: [], deckId: 'my-sentences-en', status: 'active', origin: 'user', srs: null }
+    await old.table('sentences').bulkPut([
+      { ...base, id: 's1', text: 'It was incredible.', source: { kind: 'other', title: 'AI tạo' } },
+      { ...base, id: 's2', text: 'An incredible view.', source: { kind: 'url', title: 'Tatoeba' }, srs: { lapses: 0 } },
+      { ...base, id: 's3', text: 'It was incredible.', source: { kind: 'other', title: 'Netflix' } },
+    ])
+    await old.table('decks').put({ id: 'my-sentences-en', language: 'en', kind: 'sentences', source: 'user', title: 'default (Tiếng Anh)', enabled: true, count: 3 })
+    old.close()
+    const db = new VocaDB('upgrade-test-4')
+    expect((await db.sentences.toArray()).map((x) => x.id).sort()).toEqual(['s2', 's3'])
+    expect((await db.decks.get('my-sentences-en'))?.count).toBe(2)
+    db.close()
+  })
+})

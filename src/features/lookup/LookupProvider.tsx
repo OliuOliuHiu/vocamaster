@@ -7,6 +7,8 @@ import { aiWordInfo } from '@/lib/ai'
 import { useSpeak } from '@/hooks/useSpeak'
 import { saveUserWord } from '@/features/add/store'
 import { prefillWord } from '@/features/add/prefill'
+import { DeckSelect, ensureDefaultDeck, useDeckChoice } from '@/features/add/DeckSelect'
+import { moveToDeck } from '@/features/manage/store'
 import { ChineseText } from '@/components/ChineseText'
 import { Badge, Button } from '@/components/ui'
 import { lookupWord, type LookupResult } from './lookup'
@@ -23,8 +25,11 @@ export function LookupProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<{ loading: boolean; result?: LookupResult; added?: string; error?: string } | null>(null)
   const settings = useSettings()
   const { say } = useSpeak()
+  const { deckId, setDeckId, decks, target } = useDeckChoice()
+  const [movedTo, setMovedTo] = useState<string | null>(null)
 
   const open = useCallback<Open>((text, language) => {
+    setMovedTo(null)
     setState({ loading: true })
     lookupWord(text, language)
       .then((result) => setState({ loading: false, result }))
@@ -41,7 +46,7 @@ export function LookupProvider({ children }: { children: ReactNode }) {
         const info = await aiWordInfo(settings.apiKeys.claude, settings.aiModel, { word: r.word, language: r.language, pinyin: draft.pinyin })
         Object.assign(draft, { meaningVi: info.meaningVi, ipa: draft.ipa || info.ipa || undefined, usageNote: info.usageNote, emoji: info.emoji, isAbstract: info.isAbstract, pos: draft.pos.length ? draft.pos : [info.pos], enriched: true })
       }
-      const id = await saveUserWord(draft, [])
+      const id = await saveUserWord(draft, [], { deckId: target(r.language) })
       setState((s) => s && { ...s, loading: false, added: id })
     } catch (e) {
       setState((s) => s && { ...s, loading: false, error: (e as Error).message })
@@ -83,6 +88,23 @@ export function LookupProvider({ children }: { children: ReactNode }) {
                 <Button variant="ghost" className="px-3 py-1.5 text-sm" onClick={() => say(r.word, r.language)}>
                   <Volume2 className="size-4" /> Nghe
                 </Button>
+                {!state.added && (!r.card || r.card.deckId !== target(r.language)) && (
+                  <DeckSelect language={r.language} decks={decks} value={deckId} onChange={setDeckId} className="w-full" />
+                )}
+                {r.card && !state.added && r.card.deckId !== target(r.language) && movedTo !== r.card.id && (
+                  <Button
+                    className="px-3 py-1.5 text-sm"
+                    onClick={async () => {
+                      const to = target(r.language)
+                      await ensureDefaultDeck(r.language, to)
+                      await moveToDeck('words', r.card!.id, r.card!.deckId, to)
+                      setMovedTo(r.card!.id)
+                    }}
+                  >
+                    <BookPlus className="size-4" /> Thêm vào bộ này
+                  </Button>
+                )}
+                {movedTo && movedTo === r.card?.id && <span className="flex items-center gap-1 text-sm text-emerald-700 dark:text-emerald-300"><Check className="size-4" /> Đã thêm vào bộ</span>}
                 {r.card || state.added ? (
                   <Link to={`/library/words/${encodeURIComponent(r.card?.id ?? state.added!)}`} onClick={() => setState(null)}>
                     <Button variant="secondary" className="px-3 py-1.5 text-sm">
