@@ -22,16 +22,26 @@ export function pickPlacementQuestions<T extends PlacementWord>(words: readonly 
 }
 
 /**
- * Nhóm tần suất cao nhất (dễ nhất) liên tiếp mà người học đúng ≥ 80% → mọi từ trong các nhóm đó
+ * Nhóm tần suất cao nhất (dễ nhất) liên tiếp mà người học đạt ngưỡng → mọi từ trong các nhóm đó
  * được đánh dấu "đã biết". Dừng ở nhóm đầu tiên không đạt (từ khó hơn để học dần).
+ *
+ * Điểm có trừ đoán mò (4 lựa chọn): mỗi câu chọn sai trừ 1/3 câu đúng; bấm "Không biết" thì không trừ.
+ * Vd. 5 câu: 5 đúng = 1; 4 đúng + 1 "Không biết" = 0,8; 4 đúng + 1 sai ≈ 0,73; 3 đúng + 2 sai ≈ 0,47.
  */
-export function knownBands(answers: readonly { band: number; correct: boolean }[], bands = 6, threshold = 0.8): number {
+export function knownBands(
+  answers: readonly { band: number; correct: boolean; skipped?: boolean }[],
+  bands = 6,
+  threshold = 0.7,
+  options = 4,
+): number {
   let passed = 0
   for (let b = 0; b < bands; b++) {
     const inBand = answers.filter((a) => a.band === b)
     if (!inBand.length) break
-    const rate = inBand.filter((a) => a.correct).length / inBand.length
-    if (rate < threshold) break
+    const right = inBand.filter((a) => a.correct).length
+    const wrong = inBand.filter((a) => !a.correct && !a.skipped).length
+    const score = (right - wrong / (options - 1)) / inBand.length
+    if (score < threshold) break
     passed = b + 1
   }
   return passed

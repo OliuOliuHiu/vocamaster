@@ -15,6 +15,14 @@ describe('kiểm tra đầu vào', () => {
     expect(knownBands([...ans(0, 5), ...ans(1, 4), ...ans(2, 2), ...ans(3, 5)])).toBe(2)
     expect(knownBands([...ans(0, 3), ...ans(1, 5)])).toBe(0)
   })
+  it('đoán mò bị trừ điểm, bấm "Không biết" thì không', () => {
+    const mix = (band: number, right: number, wrong: number) =>
+      Array.from({ length: 5 }, (_, i) => ({ band, correct: i < right, skipped: i >= right + wrong }))
+    // 4 đúng + 1 "Không biết" vẫn qua
+    expect(knownBands([...mix(0, 4, 0)])).toBe(1)
+    // 3 đúng (có thể nhờ đoán) + 2 sai thì không qua
+    expect(knownBands([...mix(0, 3, 2)])).toBe(0)
+  })
   it('từ trong các nhóm đã qua', () => {
     expect(wordsInBands(words, 2).map((w) => w.id)).toEqual(words.slice(0, 20).map((w) => w.id))
   })
