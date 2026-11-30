@@ -18,6 +18,9 @@ interface BackupFile {
 }
 
 const TABLES = ['words', 'sentences', 'decks', 'reviews', 'dialogues', 'images', 'settings'] as const
+/** Dòng settings không xuất/nhập (xem autoBackup.ts) */
+// Phiên đang dở chỉ có nghĩa trên máy này, trong hôm nay
+const LOCAL_ONLY_SETTINGS = new Set(['backup-dir', 'active-session'])
 
 function blobToDataUrl(blob: Blob): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -39,8 +42,10 @@ export async function exportBackup(opts: { includeApiKeys: boolean }): Promise<B
     const rows = (await db.table(t).toArray()) as unknown[]
     if (t === 'images') {
       tables[t] = await Promise.all((rows as StoredImage[]).map(async (img) => ({ ...img, blob: await blobToDataUrl(img.blob) })))
-    } else if (t === 'settings' && !opts.includeApiKeys) {
-      tables[t] = (rows as { key: string; value: AppSettings }[]).map((r) => (r.key === 'app' ? { ...r, value: { ...r.value, apiKeys: {} } } : r))
+    } else if (t === 'settings') {
+      // Bỏ dòng chỉ có nghĩa trên máy này (quyền thư mục sao lưu không chuyển sang máy khác được)
+      const local = (rows as { key: string; value: AppSettings }[]).filter((r) => !LOCAL_ONLY_SETTINGS.has(r.key))
+      tables[t] = opts.includeApiKeys ? local : local.map((r) => (r.key === 'app' ? { ...r, value: { ...r.value, apiKeys: {} } } : r))
     } else tables[t] = rows
   }
   const file: BackupFile = { format: BACKUP_FORMAT, version: BACKUP_VERSION, exportedAt: new Date().toISOString(), tables }
@@ -74,6 +79,7 @@ export async function importBackup(file: File, mode: 'merge' | 'replace'): Promi
   for (const t of TABLES) {
     let rows = reviveDates(backup.tables[t] ?? []) as unknown[]
     if (t === 'images') rows = await Promise.all((rows as (StoredImage & { blob: string })[]).map(async (r) => ({ ...r, blob: await dataUrlToBlob(r.blob) })))
+    if (t === 'settings') rows = (rows as { key: string }[]).filter((r) => !LOCAL_ONLY_SETTINGS.has(r.key))
     if (t === 'settings' && mode === 'merge') {
       // Giữ API key hiện có nếu bản sao lưu không có
       const current = (await db.settings.get('app'))?.value as AppSettings | undefined

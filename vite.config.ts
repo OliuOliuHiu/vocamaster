@@ -28,8 +28,8 @@ export default defineConfig({
         scope: '/',
         display: 'standalone',
         orientation: 'portrait',
-        background_color: '#f8fafc',
-        theme_color: '#6366f1',
+        background_color: '#fbf6ea',
+        theme_color: '#fbf6ea',
         categories: ['education'],
         icons: [
           { src: '/pwa-192.png', sizes: '192x192', type: 'image/png' },
@@ -37,10 +37,10 @@ export default defineConfig({
           { src: '/pwa-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
         // Android: bôi đen câu → Chia sẻ → VocaMaster
-        share_target: { action: '/chia-se', method: 'GET', params: { title: 'title', text: 'text', url: 'url' } },
+        share_target: { action: '/share', method: 'GET', params: { title: 'title', text: 'text', url: 'url' } },
         shortcuts: [
-          { name: 'Bắt đầu học', url: '/hoc/phien', icons: [{ src: '/pwa-192.png', sizes: '192x192' }] },
-          { name: 'Thêm từ', url: '/them', icons: [{ src: '/pwa-192.png', sizes: '192x192' }] },
+          { name: 'Bắt đầu học', url: '/learn/session', icons: [{ src: '/pwa-192.png', sizes: '192x192' }] },
+          { name: 'Thêm từ', url: '/add', icons: [{ src: '/pwa-192.png', sizes: '192x192' }] },
         ],
       },
       workbox: {
@@ -48,6 +48,8 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
         globIgnores: ['data/**'],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
+        // Nhắc học: periodicsync + bấm vào thông báo (xem public/reminder-sw.js)
+        importScripts: ['/reminder-sw.js'],
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/data\//],
         runtimeCaching: [
