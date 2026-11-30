@@ -1,6 +1,9 @@
 import { useRef, useState } from 'react'
 import { Link } from 'react-router'
-import { ArrowLeft, Download, FileUp, Loader2, Upload } from 'lucide-react'
+import { useLiveQuery } from 'dexie-react-hooks'
+import { ArrowLeft, Download, FileUp, FolderOpen, HardDriveDownload, Loader2, Upload } from 'lucide-react'
+import { saveSettings, useSettings } from '@/lib/settings'
+import { backupWithGesture, chooseBackupDir, folderBackupSupported, forgetBackupDir, getBackupDir, markBackupDone, type BackupFrequency } from '@/features/backup/autoBackup'
 import { exportAnki, exportBackup, importBackup, importWordsCsv } from '@/features/backup/backup'
 import { useToast } from '@/components/Toast'
 import { Button, Card, PageHeader, ProgressBar, cx, inputClass, selectClass } from '@/components/ui'
@@ -41,21 +44,31 @@ export default function BackupPage() {
 
   return (
     <>
-      <Link to="/cai-dat" className="mb-4 inline-flex items-center gap-1 text-sm text-slate-500 hover:text-indigo-600">
+      <Link to="/settings" className="mb-4 inline-flex items-center gap-1 text-sm text-ink-500 hover:text-brand-600">
         <ArrowLeft className="size-4" /> Cài đặt
       </Link>
-      <PageHeader title="Sao lưu và nhập/xuất" subtitle="Dữ liệu học chỉ nằm trong trình duyệt này — hãy sao lưu định kỳ, nhất là trước khi xóa dữ liệu trình duyệt hoặc đổi máy." />
+      <PageHeader
+        title="Sao lưu và nhập/xuất"
+        subtitle="Dữ liệu học chỉ nằm trong trình duyệt này — hãy sao lưu định kỳ, nhất là trước khi xóa dữ liệu trình duyệt hoặc đổi máy. Sao lưu là tạo file, không tự đồng bộ tiến độ giữa các thiết bị: muốn học trên máy khác, hãy khôi phục từ file."
+      />
 
       <div className="space-y-4">
+        <AutoBackupCard />
+
         <Card className="space-y-3">
           <h2 className="font-semibold">Sao lưu toàn bộ (JSON)</h2>
-          <p className="text-sm text-slate-500">Gồm từ, câu, deck, tiến độ học, lịch sử ôn, ảnh và cài đặt.</p>
+          <p className="text-sm text-ink-500">Gồm từ, câu, deck, tiến độ học, lịch sử ôn, ảnh và cài đặt.</p>
           <label className="flex items-center gap-2 text-sm">
-            <input type="checkbox" className="size-4 accent-indigo-500" checked={withKeys} onChange={(e) => setWithKeys(e.target.checked)} />
+            <input type="checkbox" className="size-4 accent-brand-500" checked={withKeys} onChange={(e) => setWithKeys(e.target.checked)} />
             Kèm API key (chỉ chọn nếu file được cất ở nơi an toàn)
           </label>
           <Button
-            onClick={() => run('export', async () => download(await exportBackup({ includeApiKeys: withKeys }), `vocamaster-sao-luu-${today()}.json`))}
+            onClick={() =>
+              run('export', async () => {
+                download(await exportBackup({ includeApiKeys: withKeys }), `vocamaster-sao-luu-${today()}.json`)
+                await markBackupDone('download')
+              })
+            }
             disabled={!!busy}
           >
             {busy === 'export' ? <Loader2 className="size-4 animate-spin" /> : <Download className="size-4" />} Tải bản sao lưu
@@ -66,10 +79,10 @@ export default function BackupPage() {
           <h2 className="font-semibold">Khôi phục từ bản sao lưu</h2>
           <div className="flex flex-wrap gap-3 text-sm">
             <label className="flex items-center gap-2">
-              <input type="radio" name="mode" checked={mode === 'merge'} onChange={() => setMode('merge')} className="accent-indigo-500" /> Gộp với dữ liệu hiện có
+              <input type="radio" name="mode" checked={mode === 'merge'} onChange={() => setMode('merge')} className="accent-brand-500" /> Gộp với dữ liệu hiện có
             </label>
             <label className="flex items-center gap-2">
-              <input type="radio" name="mode" checked={mode === 'replace'} onChange={() => setMode('replace')} className="accent-indigo-500" /> Thay thế toàn bộ
+              <input type="radio" name="mode" checked={mode === 'replace'} onChange={() => setMode('replace')} className="accent-brand-500" /> Thay thế toàn bộ
             </label>
           </div>
           {mode === 'replace' && (
@@ -122,14 +135,14 @@ export default function BackupPage() {
               <Download className="size-4" /> Xuất
             </Button>
           </div>
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-ink-500">
             Trong Anki: File → Import → chọn file .txt. Các cột: mặt trước, mặt sau, phiên âm, câu ví dụ, nghĩa câu, tag — Anki tự nhận nhờ dòng tiêu đề.
           </p>
         </Card>
 
         <Card className="space-y-3">
           <h2 className="font-semibold">Nhập danh sách từ (CSV/TSV, Anki, Excel)</h2>
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-ink-500">
             Mỗi dòng: <code>từ, nghĩa tiếng Việt, câu ví dụ, nghĩa câu</code> (chỉ cột đầu là bắt buộc; phân cách bằng tab, phẩy hoặc chấm phẩy). Thiếu nghĩa thì app tự tra từ điển/bộ dữ liệu.
           </p>
           <textarea className={cx(inputClass, 'min-h-28 font-mono text-sm')} value={csv} onChange={(e) => setCsv(e.target.value)} placeholder={'gaslight\tthao túng tâm lý\n躺平,nằm yên, buông xuôi'} aria-label="Nội dung CSV" />
@@ -158,5 +171,96 @@ export default function BackupPage() {
       </div>
       {toast.node}
     </>
+  )
+}
+
+function AutoBackupCard() {
+  const settings = useSettings()
+  const toast = useToast()
+  const dir = useLiveQuery(() => getBackupDir(), [])
+  const [busy, setBusy] = useState(false)
+  const folder = folderBackupSupported()
+  const last = settings.lastBackupAt ? new Date(settings.lastBackupAt) : null
+
+  return (
+    <Card className="space-y-3">
+      <h2 className="flex items-center gap-2 font-semibold">
+        <HardDriveDownload className="size-5 text-brand-500" /> Sao lưu tự động
+      </h2>
+      <label className="flex flex-wrap items-center gap-2 text-sm">
+        Tần suất
+        <select className={selectClass} value={settings.autoBackup} onChange={(e) => saveSettings({ autoBackup: e.target.value as BackupFrequency })}>
+          <option value="off">Tắt</option>
+          <option value="daily">Mỗi ngày</option>
+          <option value="weekly">Mỗi tuần</option>
+        </select>
+      </label>
+      {folder ? (
+        <div className="space-y-2 text-sm">
+          <p className="text-ink-500">
+            Chọn một thư mục, app sẽ tự ghi file sao lưu vào đó khi mở app (giữ 7 bản gần nhất). Nếu thư mục đó được Google Drive, OneDrive hoặc Dropbox tải lên
+            mây, bạn có thêm một bản trên mây (vẫn là file sao lưu, không phải đồng bộ tiến độ).
+          </p>
+          <div className="flex flex-wrap items-center gap-2">
+            {dir ? (
+              <span className="rounded-lg bg-ink-50 px-2.5 py-1 font-medium dark:bg-ink-800">
+                <FolderOpen className="mr-1 inline size-4 align-[-0.15em]" /> {dir.name}
+              </span>
+            ) : (
+              <span className="text-ink-500">Chưa chọn thư mục.</span>
+            )}
+            <Button
+              variant="secondary"
+              className="px-3 py-1.5 text-sm"
+              onClick={async () => {
+                try {
+                  await chooseBackupDir()
+                } catch {
+                  /* người dùng bấm hủy */
+                }
+              }}
+            >
+              {dir ? 'Đổi thư mục' : 'Chọn thư mục'}
+            </Button>
+            {dir && (
+              <Button variant="ghost" className="px-3 py-1.5 text-sm" onClick={forgetBackupDir}>
+                Bỏ chọn
+              </Button>
+            )}
+          </div>
+        </div>
+      ) : (
+        <p className="text-sm text-ink-500">
+          Trình duyệt này không cho web app tự ghi file. Khi đến hạn, app sẽ hiện nhắc kèm nút tải bản sao lưu. Trên điện thoại, chọn lưu file vào Google Drive hoặc
+          iCloud Drive để có bản trên mây.
+        </p>
+      )}
+      <div className="flex flex-wrap items-center gap-3 border-t border-ink-100 pt-3 text-sm dark:border-ink-800">
+        <span className="text-ink-500">
+          {!last
+            ? 'Chưa sao lưu lần nào.'
+            : settings.lastBackupKind === 'folder'
+              ? `Lần sao lưu thành công gần nhất: ${last.toLocaleString('vi-VN')} (đã ghi vào thư mục)`
+              : `Lần gần nhất: ${last.toLocaleString('vi-VN')}, đã tạo file tải về. Hãy kiểm tra file đã nằm trong thư mục Tải về.`}
+        </span>
+        <Button
+          className="ml-auto px-3 py-1.5 text-sm"
+          disabled={busy}
+          onClick={async () => {
+            setBusy(true)
+            try {
+              const r = await backupWithGesture()
+              toast.show(r === 'done' ? 'Đã ghi bản sao lưu vào thư mục.' : 'Đã tải bản sao lưu.')
+            } catch (e) {
+              toast.show((e as Error).message, 'error')
+            } finally {
+              setBusy(false)
+            }
+          }}
+        >
+          {busy ? <Loader2 className="size-4 animate-spin" /> : <Download className="size-4" />} Sao lưu ngay
+        </Button>
+      </div>
+    </Card>
   )
 }
