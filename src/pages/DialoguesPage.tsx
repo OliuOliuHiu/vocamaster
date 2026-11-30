@@ -10,14 +10,14 @@ export default function DialoguesPage() {
   if (!dialogues) return null
   return (
     <>
-      <Link to="/hoc" className="mb-4 inline-flex items-center gap-1 text-sm text-slate-500 hover:text-indigo-600">
+      <Link to="/learn" className="mb-4 inline-flex items-center gap-1 text-sm text-ink-500 hover:text-brand-600">
         <ArrowLeft className="size-4" /> Học
       </Link>
       <PageHeader title="Hội thoại mini" subtitle="Nghe cả đoạn, rồi đóng vai một bên: app đọc lời bên kia, bạn nói phần của mình." />
       {dialogues.length === 0 && (
         <EmptyState icon={<MessagesSquare className="size-10" />} title="Chưa có hội thoại">
           Bật bộ “Câu tình huống” trong{' '}
-          <Link to="/cai-dat/du-lieu" className="font-medium text-indigo-600 hover:underline">
+          <Link to="/settings/decks" className="font-medium text-brand-600 hover:underline">
             Cài đặt → Bộ dữ liệu
           </Link>
           .
@@ -31,12 +31,12 @@ export default function DialoguesPage() {
             <h2 className="mb-3 text-lg font-semibold">{lang === 'en' ? '🇬🇧 Tiếng Anh' : '🇨🇳 Tiếng Trung'}</h2>
             <div className="grid gap-3 sm:grid-cols-2">
               {list.map((d) => (
-                <Link key={d.id} to={`/hoc/hoi-thoai/${d.id}`}>
-                  <Card className="flex items-center gap-4 transition hover:ring-indigo-300">
+                <Link key={d.id} to={`/learn/dialogues/${d.id}`}>
+                  <Card className="flex items-center gap-4 transition hover:ring-brand-300">
                     <span className="text-3xl">{SITUATION_TITLES[d.situation]?.emoji ?? '💬'}</span>
                     <div>
                       <p className="font-semibold">{d.title}</p>
-                      <p className="text-sm text-slate-500">
+                      <p className="text-sm text-ink-500">
                         {SITUATION_TITLES[d.situation]?.title} · {d.lines.length} lượt lời
                       </p>
                     </div>

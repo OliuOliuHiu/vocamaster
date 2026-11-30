@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { ArrowLeft, Headphones, Pause, Play, SkipBack, SkipForward } from 'lucide-react'
 import { db } from '@/db/db'
-import type { Language, SentenceCard } from '@/db/types'
+import type { Language, SentenceCard, StudyState } from '@/db/types'
+import { isLeech } from '@/lib/status'
 import { hasVoice, sleep, speakAndWait, stopSpeaking } from '@/lib/speech'
 import { useSettings } from '@/lib/settings'
 import { shuffle } from '@/features/study/distractors'
@@ -10,8 +11,11 @@ import { FlipCard } from '@/components/FlipCard'
 import { zhFont } from '@/components/DiffView'
 import { InteractiveText } from '@/components/InteractiveText'
 import { Button, Card, EmptyState, PageHeader, cx, selectClass } from '@/components/ui'
+import { useDefaultLanguage } from '@/hooks/useDefaultLanguage'
 
-type Source = 'learning' | 'situation' | 'all'
+type Source = 'learning' | 'situation' | 'all' | 'leech' | 'starred'
+/** Một mục để nghe: câu trong kho, hoặc câu ví dụ của một từ (nguồn hay quên / đã ghim). */
+type Item = Pick<SentenceCard, 'id' | 'text' | 'translationVi' | 'pinyin'>
 type Step = 'sentence' | 'pause' | 'meaning' | 'slow'
 
 const STEP_LABEL: Record<Step, string> = {
@@ -38,10 +42,12 @@ function useWakeLock(active: boolean) {
 
 export default function HandsFreePage() {
   const settings = useSettings()
-  const [lang, setLang] = useState<Language>('en')
+  const fallbackLang = useDefaultLanguage()
+  const [pickedLang, setLang] = useState<Language | null>(null)
+  const lang = pickedLang ?? fallbackLang
   const [source, setSource] = useState<Source>('learning')
   const [pauseSec, setPauseSec] = useState(3)
-  const [list, setList] = useState<SentenceCard[] | null>(null)
+  const [list, setList] = useState<Item[] | null>(null)
   const [index, setIndex] = useState(0)
   const [playing, setPlaying] = useState(false)
   const [step, setStep] = useState<Step>('sentence')
@@ -55,15 +61,10 @@ export default function HandsFreePage() {
 
   useEffect(() => {
     stop()
-    db.sentences
-      .where('language')
-      .equals(lang)
-      .filter((s) => s.status === 'active' && (source === 'all' || (source === 'learning' ? !!s.srs : s.origin === 'builtin' && !!s.situation)))
-      .toArray()
-      .then((l) => {
-        setList(shuffle(l))
-        setIndex(0)
-      })
+    loadItems(lang, source).then((l) => {
+      setList(shuffle(l))
+      setIndex(0)
+    })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lang, source])
 
@@ -119,7 +120,7 @@ export default function HandsFreePage() {
 
   return (
     <>
-      <Link to="/hoc" className="mb-4 inline-flex items-center gap-1 text-sm text-slate-500 hover:text-indigo-600">
+      <Link to="/learn" className="mb-4 inline-flex items-center gap-1 text-sm text-ink-500 hover:text-brand-600">
         <ArrowLeft className="size-4" /> Học
       </Link>
       <PageHeader title="Nghe rảnh tay" subtitle={`Đọc câu → dừng ${pauseSec} giây để bạn tự dịch → đọc nghĩa → đọc lại câu chậm. Hợp để nghe khi đi đường.`} />
@@ -133,6 +134,8 @@ export default function HandsFreePage() {
           <option value="learning">Câu đang học</option>
           <option value="situation">Câu tình huống</option>
           <option value="all">Mọi câu trong kho</option>
+          <option value="leech">Thẻ hay quên</option>
+          <option value="starred">Thẻ đã ghim</option>
         </select>
         <select className={selectClass} value={pauseSec} onChange={(e) => setPauseSec(Number(e.target.value))} aria-label="Thời gian dừng">
           {[2, 3, 5, 8].map((s) => (
@@ -161,20 +164,20 @@ export default function HandsFreePage() {
             flipped={flipped}
             className="mb-4"
             front={
-              <div className={cx(face, 'bg-white ring-slate-200 dark:bg-slate-900 dark:ring-slate-800')}>
+              <div className={cx(face, 'bg-white ring-ink-200 dark:bg-ink-900 dark:ring-ink-800')}>
                 <p className="text-3xl leading-loose font-semibold">
                   <InteractiveText text={current.text} language={lang} tappable={false} />
                 </p>
               </div>
             }
             back={
-              <div className={cx(face, 'bg-indigo-50 ring-indigo-200 dark:bg-indigo-500/10 dark:ring-indigo-500/30')}>
+              <div className={cx(face, 'bg-brand-50 ring-brand-200 dark:bg-brand-500/10 dark:ring-brand-500/30')}>
                 <p className="text-2xl">{current.translationVi}</p>
-                <p className={cx('text-lg text-slate-500', zhFont(lang))}>{current.text}</p>
+                <p className={cx('text-lg text-ink-500', zhFont(lang))}>{current.text}</p>
               </div>
             }
           />
-          <p className="mb-4 text-center text-sm font-medium text-indigo-600 dark:text-indigo-400" aria-live="polite">
+          <p className="mb-4 text-center text-sm font-medium text-brand-600 dark:text-brand-400" aria-live="polite">
             {playing ? STEP_LABEL[step] : 'Đã dừng'} · {index + 1}/{list!.length}
           </p>
           <div className="flex items-center justify-center gap-3">
@@ -194,11 +197,26 @@ export default function HandsFreePage() {
               <SkipForward className="size-5" />
             </Button>
           </div>
-          <p className="mt-4 text-center text-xs text-slate-400">
+          <p className="mt-4 text-center text-xs text-ink-400">
             Mẹo: tai nghe Bluetooth có nút phát/dừng/chuyển bài cũng điều khiển được. Một số điện thoại dừng đọc khi tắt màn hình.
           </p>
         </>
       )}
     </>
   )
+}
+
+/** Lấy danh sách để nghe theo nguồn. Nguồn hay quên / đã ghim gồm cả câu lẫn câu ví dụ của từ. */
+async function loadItems(lang: Language, source: Source): Promise<Item[]> {
+  const sentences = await db.sentences.where('language').equals(lang).filter((s) => s.status === 'active').toArray()
+  if (source === 'all') return sentences
+  if (source === 'learning') return sentences.filter((s) => !!s.srs)
+  if (source === 'situation') return sentences.filter((s) => s.origin === 'builtin' && !!s.situation)
+  const want = (c: StudyState) => (source === 'leech' ? isLeech(c) : !!c.starred)
+  const words = await db.words.where('language').equals(lang).filter(want).toArray()
+  const fromWords: Item[] = words.flatMap((w) => {
+    const ex = w.examples.find((e) => e.vi)
+    return ex ? [{ id: `w:${w.id}`, text: ex.text, translationVi: ex.vi!, pinyin: ex.pinyin }] : []
+  })
+  return [...sentences.filter(want), ...fromWords]
 }

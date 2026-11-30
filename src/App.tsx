@@ -1,4 +1,6 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
+import { useSettings } from '@/lib/settings'
+import { setSpeechPrefs } from '@/lib/speech'
 import { createBrowserRouter, RouterProvider } from 'react-router'
 import { Layout } from '@/components/Layout'
 import HomePage from '@/pages/HomePage'
@@ -6,7 +8,7 @@ const LibraryPage = lazy(() => import('@/pages/LibraryPage'))
 const WordDetailPage = lazy(() => import('@/pages/WordDetailPage'))
 const SettingsPage = lazy(() => import('@/pages/SettingsPage'))
 const DataDecksPage = lazy(() => import('@/pages/DataDecksPage'))
-const ComingSoonPage = lazy(() => import('@/pages/ComingSoonPage'))
+const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'))
 const LearnPage = lazy(() => import('@/pages/LearnPage'))
 const SessionPage = lazy(() => import('@/features/study/SessionPage'))
 const DialoguesPage = lazy(() => import('@/pages/DialoguesPage'))
@@ -21,41 +23,59 @@ const SourcesPage = lazy(() => import('@/pages/SourcesPage'))
 const GuidePage = lazy(() => import('@/pages/GuidePage'))
 const MatchGamePage = lazy(() => import('@/pages/MatchGamePage'))
 const PlacementPage = lazy(() => import('@/pages/PlacementPage'))
+const FreeSpeakingPage = lazy(() => import('@/pages/FreeSpeakingPage'))
+const OnboardingPage = lazy(() => import('@/pages/OnboardingPage'))
+const TopicsPage = lazy(() => import('@/pages/TopicsPage'))
+const TopicDetailPage = lazy(() => import('@/pages/TopicDetailPage'))
 
 const router = createBrowserRouter([
   // Phiên học toàn màn hình (không có thanh điều hướng)
-  { path: '/hoc/phien', element: <SessionPage /> },
+  { path: '/learn/session', element: <SessionPage /> },
   // Nhận câu chia sẻ (bookmarklet, Web Share Target, Shortcuts)
-  { path: '/chia-se', element: <ShareReceiverPage /> },
+  { path: '/share', element: <ShareReceiverPage /> },
   {
     element: <Layout />,
     children: [
       { path: '/', element: <HomePage /> },
-      { path: '/hoc', element: <LearnPage /> },
-      { path: '/hoc/hoi-thoai', element: <DialoguesPage /> },
-      { path: '/hoc/hoi-thoai/:id', element: <DialoguePage /> },
-      { path: '/hoc/ranh-tay', element: <HandsFreePage /> },
-      { path: '/hoc/ghep-cap', element: <MatchGamePage /> },
-      { path: '/hoc/kiem-tra', element: <PlacementPage /> },
-      { path: '/them', element: <AddPage /> },
-      { path: '/kho', element: <LibraryPage /> },
-      { path: '/kho/tu/:id', element: <WordDetailPage /> },
-      { path: '/thong-ke', element: <StatsPage /> },
-      { path: '/cai-dat', element: <SettingsPage /> },
-      { path: '/cai-dat/du-lieu', element: <DataDecksPage /> },
-      { path: '/cai-dat/api', element: <ApiKeysPage /> },
-      { path: '/cai-dat/sao-luu', element: <BackupPage /> },
-      { path: '/cai-dat/nguon', element: <SourcesPage /> },
-      { path: '/huong-dan', element: <GuidePage /> },
-      { path: '*', element: <ComingSoonPage title="Không tìm thấy trang" stage={0} /> },
+      { path: '/learn', element: <LearnPage /> },
+      { path: '/learn/topics', element: <TopicsPage /> },
+      { path: '/learn/topics/:theme', element: <TopicDetailPage /> },
+      { path: '/learn/dialogues', element: <DialoguesPage /> },
+      { path: '/learn/dialogues/:id', element: <DialoguePage /> },
+      { path: '/learn/hands-free', element: <HandsFreePage /> },
+      { path: '/learn/match', element: <MatchGamePage /> },
+      { path: '/learn/placement', element: <PlacementPage /> },
+      { path: '/learn/free-speaking', element: <FreeSpeakingPage /> },
+      { path: '/onboarding', element: <OnboardingPage /> },
+      { path: '/add', element: <AddPage /> },
+      { path: '/library', element: <LibraryPage /> },
+      { path: '/library/words/:id', element: <WordDetailPage /> },
+      { path: '/stats', element: <StatsPage /> },
+      { path: '/settings', element: <SettingsPage /> },
+      { path: '/settings/decks', element: <DataDecksPage /> },
+      { path: '/settings/api-keys', element: <ApiKeysPage /> },
+      { path: '/settings/backup', element: <BackupPage /> },
+      { path: '/settings/sources', element: <SourcesPage /> },
+      { path: '/guide', element: <GuidePage /> },
+      { path: '*', element: <NotFoundPage /> },
     ],
   },
 ])
 
+/** Đưa lựa chọn giọng đọc trong Cài đặt vào bộ phát âm, dùng chung cho mọi trang. */
+function SpeechPrefsSync() {
+  const { voiceNames, zhSpeechRate } = useSettings()
+  useEffect(() => setSpeechPrefs({ voiceNames, zhRate: zhSpeechRate }), [voiceNames, zhSpeechRate])
+  return null
+}
+
 export default function App() {
   return (
-    <Suspense fallback={<p className="p-8 text-center text-slate-400">Đang tải…</p>}>
+    <>
+    <SpeechPrefsSync />
+    <Suspense fallback={<p className="p-8 text-center text-ink-400">Đang tải…</p>}>
       <RouterProvider router={router} />
     </Suspense>
+    </>
   )
 }

@@ -17,9 +17,15 @@ import {
   type ManifestDeck,
 } from '@/db/importer'
 import type { Deck, Language } from '@/db/types'
+import { LangMark } from '@/components/Notebook'
 import { Badge, Button, Card, PageHeader, ProgressBar, cx } from '@/components/ui'
 
-const LANG_TITLE: Record<Language, string> = { en: '🇬🇧 Tiếng Anh', zh: '🇨🇳 Tiếng Trung' }
+const LANG_TITLE: Record<Language, string> = { en: 'Tiếng Anh', zh: 'Tiếng Trung' }
+const ZH_NUM: Record<string, string> = { '1': '一', '2': '二', '3': '三', '4': '四', '5': '五', '6': '六' }
+const LEVEL_ORDER = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2', 'HSK1', 'HSK2', 'HSK3', 'HSK4', 'HSK5', 'HSK6']
+const levelRank = (l: string) => (LEVEL_ORDER.includes(l) ? LEVEL_ORDER.indexOf(l) : 99)
+/** Chữ trên "bìa" bộ: A2, B1… cho tiếng Anh; 一 二 三 四 cho HSK. */
+const coverOf = (level: string) => (level.startsWith('HSK') ? (ZH_NUM[level.slice(3)] ?? '+') : level.length > 3 ? '+' : level)
 
 export default function DataDecksPage() {
   const [manifest, setManifest] = useState<Manifest | null>(null)
@@ -52,7 +58,7 @@ export default function DataDecksPage() {
 
   return (
     <>
-      <Link to="/cai-dat" className="mb-4 inline-flex items-center gap-1 text-sm text-slate-500 hover:text-indigo-600">
+      <Link to="/settings" className="mb-4 inline-flex items-center gap-1 text-sm text-ink-500 hover:text-brand-600">
         <ArrowLeft className="size-4" /> Cài đặt
       </Link>
       <PageHeader
@@ -65,21 +71,25 @@ export default function DataDecksPage() {
         </div>
       )}
       {!manifest && !error && (
-        <p className="flex items-center gap-2 text-slate-500">
+        <p className="flex items-center gap-2 text-ink-500">
           <Loader2 className="size-4 animate-spin" /> Đang tải danh sách bộ dữ liệu…
         </p>
       )}
-      <MyDecks decks={(decks ?? []).filter((d) => d.source === 'user')} />
       {manifest &&
         (['en', 'zh'] as const).map((lang) => (
           <section key={lang} className="mb-8">
-            <h2 className="mb-3 text-lg font-semibold">{LANG_TITLE[lang]}</h2>
+            <h2 className="mb-3 flex items-center gap-2.5 text-lg font-semibold">
+              <LangMark lang={lang} /> {LANG_TITLE[lang]}
+            </h2>
             <div className="grid gap-3 sm:grid-cols-2">
               {manifest.decks
                 .filter((d) => d.language === lang)
-                .map((meta) => (
+                .sort((a, b) => levelRank(a.level) - levelRank(b.level))
+                .map((meta, i, list) => (
                   <DeckRow
                     key={meta.file}
+                    recommended={i === 0 && !list.some((m) => byId.has(wordDeckId(m)))}
+                    cover={<LangMark lang={lang} size="lg" label={coverOf(meta.level)} />}
                     title={deckTitle(meta)}
                     detail={`${meta.count.toLocaleString('vi-VN')} từ · ${
                       meta.meaningVi ? `${Math.round((meta.meaningVi / meta.count) * 100)}% có nghĩa tiếng Việt` : 'chưa có nghĩa tiếng Việt (cần làm giàu bằng AI)'
@@ -91,7 +101,7 @@ export default function DataDecksPage() {
                   />
                 ))}
               <DeckRow
-                title="Câu tình huống + hội thoại mini"
+                title={`Câu tình huống + hội thoại (${LANG_TITLE[lang]})`}
                 detail="6 tình huống × 15 câu đời thường"
                 icon={<MessagesSquare className="size-4" />}
                 deck={byId.get(situationDeckId(lang))}
@@ -102,6 +112,7 @@ export default function DataDecksPage() {
             </div>
           </section>
         ))}
+      {manifest && <MyDecks decks={(decks ?? []).filter((d) => d.source === 'user')} />}
     </>
   )
 }
@@ -110,29 +121,35 @@ function DeckRow({
   title,
   detail,
   icon,
+  cover,
   deck,
   progress,
   hasUpdate,
   onImport,
+  recommended,
 }: {
   title: string
   detail: string
   icon?: React.ReactNode
+  cover?: React.ReactNode
   deck: Deck | undefined
   progress: number | undefined
   hasUpdate: boolean
   onImport: () => void
+  recommended?: boolean
 }) {
   const loading = progress !== undefined
   return (
-    <Card className={cx('flex flex-col gap-3', deck?.enabled && 'ring-indigo-200 dark:ring-indigo-500/30')}>
+    <Card className={cx('flex flex-col gap-3', deck?.enabled && 'ring-brand-200 dark:ring-brand-500/30')}>
       <div className="flex items-start justify-between gap-3">
-        <div>
-          <p className="flex items-center gap-1.5 font-semibold">
+        {cover}
+        <div className="min-w-0 flex-1">
+          <p className="flex flex-wrap items-center gap-1.5 font-semibold">
             {icon}
             {title}
+            {recommended && <Badge tone="amber">Gợi ý bắt đầu</Badge>}
           </p>
-          <p className="text-sm text-slate-500">{detail}</p>
+          <p className="text-sm text-ink-500">{detail}</p>
         </div>
         {deck && (
           <label className="relative inline-flex cursor-pointer items-center" title={deck.enabled ? 'Đang bật' : 'Đang tắt'}>
@@ -143,7 +160,7 @@ function DeckRow({
               onChange={(e) => setDeckEnabled(deck.id, e.target.checked)}
               aria-label={`Bật bộ ${title}`}
             />
-            <span className="h-6 w-11 rounded-full bg-slate-200 transition-colors peer-checked:bg-indigo-500 peer-focus-visible:ring-2 peer-focus-visible:ring-indigo-500 dark:bg-slate-700" />
+            <span className="h-6 w-11 rounded-full bg-ink-200 transition-colors peer-checked:bg-brand-500 peer-focus-visible:ring-2 peer-focus-visible:ring-brand-500 dark:bg-ink-700" />
             <span className="absolute left-0.5 size-5 rounded-full bg-white shadow transition-transform peer-checked:translate-x-5" />
           </label>
         )}
@@ -151,7 +168,7 @@ function DeckRow({
       {loading ? (
         <ProgressBar value={progress} label={`Đang nhập ${title}`} />
       ) : !deck ? (
-        <Button variant="secondary" onClick={onImport} className="self-start">
+        <Button variant={recommended ? 'primary' : 'secondary'} onClick={onImport} className="self-start">
           <Download className="size-4" /> Tải về và bật
         </Button>
       ) : (
@@ -179,7 +196,8 @@ function MyDecks({ decks }: { decks: Deck[] }) {
   const [deleting, setDeleting] = useState<string | null>(null)
   return (
     <section className="mb-8">
-      <h2 className="mb-3 text-lg font-semibold">📁 Bộ của tôi</h2>
+      <h2 className="mb-1 text-lg font-semibold">📁 Bộ của tôi</h2>
+      <p className="mb-3 text-sm text-ink-500">Tự tạo bộ để gom những từ, câu bạn thêm vào (vd. Từ lóng, Tiếng Anh công sở).</p>
       <div className="space-y-2">
         {decks.map((d) => (
           <Card key={d.id} className="flex flex-wrap items-center gap-3 p-4">
@@ -200,14 +218,14 @@ function MyDecks({ decks }: { decks: Deck[] }) {
             ) : (
               <div className="min-w-0 flex-1">
                 <p className="font-semibold">{d.title}</p>
-                <p className="text-sm text-slate-500">
+                <p className="text-sm text-ink-500">
                   {d.language === 'en' ? 'Tiếng Anh' : 'Tiếng Trung'} · {d.kind === 'words' ? 'từ' : 'câu'} · {d.count} thẻ
                 </p>
               </div>
             )}
             <label className="relative inline-flex cursor-pointer items-center" title={d.enabled ? 'Đang bật' : 'Đang tắt'}>
               <input type="checkbox" className="peer sr-only" checked={d.enabled} onChange={(e) => setDeckEnabled(d.id, e.target.checked)} aria-label={`Bật bộ ${d.title}`} />
-              <span className="h-6 w-11 rounded-full bg-slate-200 transition-colors peer-checked:bg-indigo-500 dark:bg-slate-700" />
+              <span className="h-6 w-11 rounded-full bg-ink-200 transition-colors peer-checked:bg-brand-500 dark:bg-ink-700" />
               <span className="absolute left-0.5 size-5 rounded-full bg-white shadow transition-transform peer-checked:translate-x-5" />
             </label>
             <Button variant="ghost" className="px-2 py-1.5" onClick={() => (setRenaming(d.id), setNewName(d.title))} aria-label="Đổi tên">
