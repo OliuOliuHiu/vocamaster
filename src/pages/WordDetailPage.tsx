@@ -1,7 +1,7 @@
-import { Link, useParams } from 'react-router'
+import { Link, useNavigate, useParams } from 'react-router'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
-import { ArrowLeft, Flag, Loader2, MessagesSquare, PenLine, Pencil, Quote, Sparkles, Star, Volume2 } from 'lucide-react'
+import { ArrowLeft, Dumbbell, Flag, Loader2, MessagesSquare, PenLine, Pencil, Quote, Sparkles, Star, Volume2 } from 'lucide-react'
 import { db } from '@/db/db'
 import { STATUS_LABEL, wordStatus } from '@/lib/status'
 import { Badge, Button, Card, EmptyState, cx } from '@/components/ui'
@@ -16,6 +16,7 @@ import { StrokeOrder, WritingQuiz } from '@/features/chinese/HanziWriterViews'
 import { WordEditor } from '@/features/manage/WordEditor'
 import { posLabel } from '@/lib/pos'
 import { useSpeak } from '@/hooks/useSpeak'
+import { practiceHref } from '@/features/study/items'
 
 const SOURCE_LABEL = { tatoeba: 'Tatoeba', ai: 'AI tạo', user: 'Của bạn' } as const
 
@@ -30,6 +31,7 @@ export default function WordDetailPage() {
   const [practice, setPractice] = useState<'idle' | 'guide' | 'memory'>('idle')
   const [practiceResult, setPracticeResult] = useState<string | null>(null)
   const { say } = useSpeak()
+  const navigate = useNavigate()
 
   if (word === undefined) return null
   if (!word) return <EmptyState icon={<Quote className="size-10" />} title="Không tìm thấy từ này" />
@@ -41,7 +43,17 @@ export default function WordDetailPage() {
         <Link to={`/library?lang=${word.language}`} className="inline-flex items-center gap-1 text-sm text-ink-500 hover:text-brand-600">
           <ArrowLeft className="size-4" /> Kho từ vựng
         </Link>
-        <div className="flex items-center gap-1">
+        <div className="flex flex-wrap items-center justify-end gap-1">
+          {/* Ôn ngay: luyện từ này + các câu của nó, không đổi bậc / lịch ôn */}
+          <Button
+            className="px-3 py-1.5 text-sm"
+            onClick={() =>
+              navigate(practiceHref([{ cardType: 'word', id: word.id }, ...(sentences ?? []).filter((s) => s.status === 'active').map((s) => ({ cardType: 'sentence' as const, id: s.id }))]))
+            }
+            title="Luyện ngay từ này và câu của nó — không đổi bậc, không đổi lịch ôn"
+          >
+            <Dumbbell className="size-4" /> Ôn ngay
+          </Button>
           <Button
             variant="ghost"
             className={cx('px-3 py-1.5 text-sm', word.starred && 'text-amber-600 dark:text-amber-400')}

@@ -1,5 +1,5 @@
 /** Sửa / xóa thẻ và deck. */
-import { db } from '@/db/db'
+import { db, defaultDeckTitle } from '@/db/db'
 import { NEW_STUDY_STATE } from '@/db/cards'
 import type { Deck, Language, SentenceCard, WordCard } from '@/db/types'
 
@@ -56,7 +56,7 @@ export async function renameDeck(id: string, title: string) {
   await db.decks.update(id, { title: title.trim() })
 }
 
-/** Xóa deck của người dùng. withCards=false → chuyển thẻ về deck mặc định “… của tôi”. */
+/** Xóa deck của người dùng. withCards=false → chuyển thẻ về deck mặc định “default (…)”. */
 export async function deleteDeck(deck: Deck, withCards: boolean) {
   const table = deck.kind === 'words' ? db.words : db.sentences
   const ids = (await table.where('deckId').equals(deck.id).primaryKeys()) as string[]
@@ -68,7 +68,7 @@ export async function deleteDeck(deck: Deck, withCards: boolean) {
   } else {
     const fallback = `my-${deck.kind === 'words' ? 'words' : 'sentences'}-${deck.language}`
     if (!(await db.decks.get(fallback)))
-      await db.decks.put({ id: fallback, language: deck.language, kind: deck.kind, source: 'user', enabled: true, count: 0, title: `${deck.kind === 'words' ? 'Từ' : 'Câu'} của tôi (${deck.language === 'en' ? 'tiếng Anh' : 'tiếng Trung'})` })
+      await db.decks.put({ id: fallback, language: deck.language, kind: deck.kind, source: 'user', enabled: true, count: 0, title: defaultDeckTitle(deck.language) })
     if (deck.kind === 'words') await db.words.where('deckId').equals(deck.id).modify({ deckId: fallback })
     else await db.sentences.where('deckId').equals(deck.id).modify({ deckId: fallback })
     await db.decks.update(fallback, { count: await table.where('deckId').equals(fallback).count() })
@@ -76,7 +76,11 @@ export async function deleteDeck(deck: Deck, withCards: boolean) {
   await db.decks.delete(deck.id)
 }
 
+/** Chuyển thẻ sang deck khác. Ghi 'deckId' vào userEdited để cập nhật bộ dữ liệu không kéo thẻ về bộ cũ. */
 export async function moveToDeck(table: 'words' | 'sentences', id: string, from: string, to: string) {
-  await db[table].update(id, { deckId: to })
+  const card = await db[table].get(id)
+  if (!card) return
+  const userEdited = [...new Set([...(card.userEdited ?? []), 'deckId'])]
+  await db[table].update(id, { deckId: to, userEdited })
   for (const d of [from, to]) await db.decks.update(d, { count: await db[table].where('deckId').equals(d).count() })
 }
