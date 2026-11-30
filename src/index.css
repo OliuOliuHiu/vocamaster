@@ -3,23 +3,163 @@
 /* Chế độ tối bật bằng class "dark" trên <html> */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+ * Hệ thiết kế "Bảng vàng"
+ * Giấy kem, viền mực đậm, bóng cứng như bản in lụa; màu tươi dùng có chủ đích:
+ * - ink:   mực trên giấy ấm: nền, chữ, viền
+ * - brand: xanh cô-ban: hành động chính, trạng thái chọn
+ * - seal:  đỏ son con dấu: chuỗi ngày, phần thưởng
+ * - sun:   vàng nghệ: điểm kinh nghiệm, nút nổi bật trên nền đậm
+ * - jade:  xanh ngọc: đúng, hoàn thành
+ */
 @theme {
-  --font-sans: 'Inter', 'Noto Sans SC', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Be Vietnam Pro', 'Noto Sans SC', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Be Vietnam Pro', 'Noto Sans SC', ui-sans-serif, system-ui, sans-serif;
   --font-zh: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-zh-display: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+
+  --color-ink-50: oklch(0.982 0.014 88);
+  --color-ink-100: oklch(0.958 0.017 86);
+  --color-ink-200: oklch(0.91 0.02 84);
+  --color-ink-300: oklch(0.85 0.022 82);
+  --color-ink-400: oklch(0.69 0.02 75);
+  --color-ink-500: oklch(0.55 0.018 70);
+  --color-ink-600: oklch(0.45 0.016 65);
+  --color-ink-700: oklch(0.36 0.014 62);
+  --color-ink-800: oklch(0.275 0.012 60);
+  --color-ink-900: oklch(0.205 0.01 60);
+  --color-ink-950: oklch(0.16 0.008 60);
+
+  --color-brand-50: oklch(0.966 0.02 262);
+  --color-brand-100: oklch(0.928 0.042 262);
+  --color-brand-200: oklch(0.862 0.08 262);
+  --color-brand-300: oklch(0.775 0.125 263);
+  --color-brand-400: oklch(0.675 0.17 264);
+  --color-brand-500: oklch(0.565 0.215 265);
+  --color-brand-600: oklch(0.495 0.225 266);
+  --color-brand-700: oklch(0.425 0.195 267);
+  --color-brand-800: oklch(0.35 0.15 268);
+  --color-brand-900: oklch(0.285 0.105 268);
+  --color-brand-950: oklch(0.21 0.07 269);
+
+  --color-seal-50: oklch(0.965 0.025 40);
+  --color-seal-100: oklch(0.925 0.055 40);
+  --color-seal-200: oklch(0.86 0.1 38);
+  --color-seal-300: oklch(0.78 0.15 36);
+  --color-seal-400: oklch(0.7 0.19 34);
+  --color-seal-500: oklch(0.63 0.215 32);
+  --color-seal-600: oklch(0.55 0.2 30);
+  --color-seal-700: oklch(0.46 0.17 29);
+
+  --color-sun-100: oklch(0.96 0.07 96);
+  --color-sun-200: oklch(0.93 0.12 95);
+  --color-sun-300: oklch(0.89 0.16 93);
+  --color-sun-400: oklch(0.85 0.175 88);
+  --color-sun-500: oklch(0.79 0.17 80);
+  --color-sun-600: oklch(0.68 0.155 70);
+
+  --color-jade-100: oklch(0.94 0.06 165);
+  --color-jade-300: oklch(0.84 0.13 163);
+  --color-jade-400: oklch(0.76 0.16 162);
+  --color-jade-500: oklch(0.68 0.165 160);
+  --color-jade-600: oklch(0.58 0.15 160);
+  --color-jade-700: oklch(0.47 0.12 160);
+
+  --color-edge: var(--edge);
+
+  /* Bóng cứng: khối nổi lên khỏi trang giấy, không mờ */
+  --shadow-card: 0 3px 0 0 var(--color-edge);
+  --shadow-lift: 0 5px 0 0 var(--color-edge);
+  --shadow-brand: 0 3px 0 0 var(--color-edge);
+  --shadow-press: 0 4px 0 0 var(--color-edge);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-html {
-  font-size: 17px;
+:root {
+  /* Màu viền và bóng cứng: mực đậm trên giấy, xám ấm trong chế độ tối */
+  --edge: oklch(0.205 0.01 60);
+}
+.dark {
+  --edge: oklch(0.47 0.016 65);
 }
 
-body {
-  @apply bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
+@layer base {
+  html {
+    font-size: 17px;
+  }
+
+  body {
+    @apply bg-ink-50 text-ink-900 antialiased dark:bg-ink-950 dark:text-ink-100;
+    text-rendering: optimizeLegibility;
+    /* Giấy chấm: rất nhạt, chỉ đủ để mặt nền có chất liệu */
+    background-image: radial-gradient(circle at 1px 1px, oklch(0.5 0.03 75 / 0.13) 1px, transparent 0);
+    background-size: 22px 22px;
+    background-attachment: fixed;
+  }
+  .dark body {
+    background-image: radial-gradient(circle at 1px 1px, oklch(0.9 0.01 70 / 0.06) 1px, transparent 0);
+  }
+
+  ::selection {
+    @apply bg-sun-300 text-ink-950;
+  }
+}
+
+/* Không nằm trong layer nào để thắng các lớp tiện ích cũ (font-medium…) đặt trên tiêu đề và con số lớn */
+h1,
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-optical-sizing: auto;
+  letter-spacing: -0.03em;
+}
+
+/* Thanh cuộn mảnh */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-ink-300) transparent;
+}
+.dark * {
+  scrollbar-color: var(--color-ink-700) transparent;
+}
+
+/* Khối bấm được: viền mực, bóng cứng, nhấn xuống thì lún */
+@utility pressable {
+  border: 1.5px solid var(--color-edge);
+  box-shadow: 0 var(--press, 3px) 0 0 var(--color-edge);
+  transition:
+    transform 0.12s var(--ease-out-soft),
+    box-shadow 0.12s var(--ease-out-soft),
+    background-color 0.15s;
+  &:active:not(:disabled) {
+    transform: translateY(var(--press, 3px));
+    box-shadow: 0 0 0 0 var(--color-edge);
+  }
+}
+
+/* Con dấu son: viền kép, hơi lệch, mực không đều */
+@utility stamp {
+  display: inline-grid;
+  place-items: center;
+  border: 2px solid currentColor;
+  outline: 1px solid currentColor;
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+  color: var(--color-seal-500);
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1;
+  mask-image: radial-gradient(circle at 30% 20%, #000 55%, rgb(0 0 0 / 0.72) 100%);
 }
 
 @keyframes fade-in {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -27,9 +167,90 @@ body {
   }
 }
 
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Đóng dấu: rơi từ trên xuống, to rồi dập mạnh, nảy nhẹ */
+@keyframes stamp-in {
+  0% {
+    opacity: 0;
+    transform: scale(2.6) rotate(-18deg);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(0.9) rotate(var(--stamp-rot, -8deg));
+  }
+  75% {
+    transform: scale(1.06) rotate(var(--stamp-rot, -8deg));
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(var(--stamp-rot, -8deg));
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes flicker {
+  0%,
+  100% {
+    transform: scale(1) rotate(-2deg);
+  }
+  50% {
+    transform: scale(1.08) rotate(3deg);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 oklch(0.85 0.175 88 / 0.7);
+  }
+  100% {
+    box-shadow: 0 0 0 10px oklch(0.85 0.175 88 / 0);
+  }
+}
+
+@keyframes shine {
+  from {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  to {
+    transform: translateX(320%) skewX(-20deg);
+  }
+}
+
 @keyframes confetti-fall {
   to {
     transform: translateY(105vh) rotate(720deg);
     opacity: 0.2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
   }
 }

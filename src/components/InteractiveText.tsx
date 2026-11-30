@@ -66,13 +66,13 @@ export function InteractiveText({
         const zhChars = language === 'zh' ? charAt(t.start, t.end) : null
         const content = zhChars ? <ChineseChars readings={zhChars} ruby={settings.showPinyin} colors={settings.toneColors} /> : t.text
         const style = cx(
-          kw && (kw.wordId ? 'rounded bg-indigo-100/70 font-semibold dark:bg-indigo-500/20' : 'rounded bg-amber-100 font-semibold dark:bg-amber-500/20'),
-          kw && !zhChars && (kw.wordId ? 'text-indigo-700 dark:text-indigo-300' : 'text-amber-900 dark:text-amber-200'),
+          kw && (kw.wordId ? 'rounded bg-brand-100/70 font-semibold dark:bg-brand-500/20' : 'rounded bg-amber-100 font-semibold dark:bg-amber-500/20'),
+          kw && !zhChars && (kw.wordId ? 'text-brand-700 dark:text-brand-300' : 'text-amber-900 dark:text-amber-200'),
         )
         if (!t.word) return <span key={i} className="whitespace-pre-wrap">{content}</span>
         if (kw?.wordId && !canTap)
           return (
-            <Link key={i} to={`/kho/tu/${encodeURIComponent(kw.wordId)}`} className={cx(style, 'hover:underline')}>
+            <Link key={i} to={`/library/words/${encodeURIComponent(kw.wordId)}`} className={cx(style, 'hover:underline')}>
               {content}
             </Link>
           )
@@ -85,7 +85,7 @@ export function InteractiveText({
               e.stopPropagation()
               lookup!(kw?.text ?? t.text, language)
             }}
-            className={cx(style, 'cursor-pointer rounded px-px transition hover:bg-slate-200/70 dark:hover:bg-slate-700/70')}
+            className={cx(style, 'cursor-pointer rounded px-px transition hover:bg-ink-200/70 dark:hover:bg-ink-700/70')}
           >
             {content}
           </button>
