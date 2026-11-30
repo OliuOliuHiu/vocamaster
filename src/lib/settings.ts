@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from '@/db/db'
+import type { TopicChoice } from '@/features/topics/themes'
 
 export interface AppSettings {
   newWordsPerDay: number
@@ -11,6 +12,10 @@ export interface AppSettings {
   autoPlayAudio: boolean
   speechRate: number
   enVoice: 'en-US' | 'en-GB'
+  /** Giọng người học tự chọn theo tên (để trống = tự chọn giọng tốt nhất) */
+  voiceNames: { en?: string; zh?: string }
+  /** Hệ số tốc độ riêng cho tiếng Trung (chậm hơn để nghe rõ thanh điệu) */
+  zhSpeechRate: number
   speakingThreshold: number
   forceRetry: boolean
   soundEffects: boolean
@@ -21,18 +26,42 @@ export interface AppSettings {
   showPinyin: boolean
   toneColors: boolean
   showHanViet: boolean
+  /** Luyện viết tay chữ Hán: tô nét khi gặp chữ mới, rồi tự viết lại. Mặc định chỉ HSK 1–2 */
+  handwriting: 'hsk12' | 'all' | 'off'
   /** Hệ cấp HSK dùng để phân loại trong Kho */
   hskSystem: '3.0' | '2.0'
+  /** Hiện emoji minh họa cạnh từ (emoji tự gán đôi khi lạc nghĩa) */
+  showEmoji: boolean
+  /** Mục tiêu thời gian học mỗi ngày (phút) */
+  dailyMinutes: number
+  /** Nhắc học mỗi ngày lúc `time` (giờ:phút địa phương) nếu hôm đó chưa học */
+  reminder: { enabled: boolean; time: string }
+  /** Sao lưu tự động: tần suất và lần gần nhất */
+  autoBackup: 'off' | 'daily' | 'weekly'
+  lastBackupAt?: string
+  /** Lần làm bài kiểm tra trình độ gần nhất (ISO) — có rồi thì không mời làm lại */
+  placementAt?: string
+  /** Lựa chọn gần nhất ở màn hình học theo chủ đề (ngôn ngữ, cấp, chủ đề) */
+  topicChoice?: TopicChoice
+  /** Bỏ qua gợi ý "Nền tảng đề xuất": phiên chủ đề không xen từ nền */
+  skipFoundation?: boolean
+  /** Cách sao lưu của lần gần nhất: ghi vào thư mục đã chọn, hay tạo file tải về */
+  lastBackupKind?: 'folder' | 'download'
+  /** Người dùng đã bỏ qua lời nhắc thiết lập sao lưu */
+  backupNudgeDismissed?: boolean
 }
 
 export const DEFAULT_SETTINGS: AppSettings = {
-  newWordsPerDay: 10,
-  newSentencesPerDay: 5,
+  // Khớp với 10 phút mỗi ngày (xem newCardsForMinutes)
+  newWordsPerDay: 5,
+  newSentencesPerDay: 3,
   wordRatio: 0.5,
   desiredRetention: 0.9,
   autoPlayAudio: true,
   speechRate: 1,
   enVoice: 'en-US',
+  voiceNames: {},
+  zhSpeechRate: 0.85,
   speakingThreshold: 0.8,
   forceRetry: true,
   soundEffects: true,
@@ -42,6 +71,12 @@ export const DEFAULT_SETTINGS: AppSettings = {
   toneColors: true,
   showHanViet: true,
   hskSystem: '3.0',
+  handwriting: 'hsk12',
+  // Emoji tự gán đôi khi lạc nghĩa (vd. "last" → 🔚) nên mặc định tắt; ai thích thì bật trong Cài đặt
+  showEmoji: false,
+  dailyMinutes: 10,
+  reminder: { enabled: false, time: '20:00' },
+  autoBackup: 'off',
 }
 
 const KEY = 'app'

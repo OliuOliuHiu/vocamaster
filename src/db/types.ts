@@ -16,6 +16,8 @@ export interface StudyState {
   /** Đánh dấu "đã biết" qua bài kiểm tra đầu vào — bỏ qua khi chọn thẻ mới */
   knownAt?: Date
   suspended?: boolean
+  /** Người học tự ghim (gắn sao) để ôn riêng, vd. trước khi đi thi */
+  starred?: boolean
 }
 
 export interface ImageRef {
@@ -82,6 +84,12 @@ export interface SentenceCard extends StudyState {
   /** inbox = chờ duyệt, chưa vào lịch ôn */
   status: 'inbox' | 'active'
   origin: 'builtin' | 'user'
+  /** Trường nội dung người dùng đã tự sửa — cập nhật dữ liệu không ghi đè */
+  userEdited?: string[]
+  /** Thẻ câu tự sinh từ câu ví dụ của một từ (câu đi kèm): sinh từ câu nào */
+  generatedFrom?: { wordId: string; text: string }
+  /** Lần cuối nội dung câu bị thay bằng câu khác khi cập nhật dữ liệu (học lại từ bậc Làm quen) */
+  contentChangedAt?: Date
   createdAt: Date
   updatedAt: Date
 }
@@ -135,6 +143,8 @@ export interface ReviewLog {
   durationMs?: number
   /** Ghi lượt cho từ khóa khi ôn câu chứa nó (không đổi lịch FSRS của từ) */
   viaSentenceId?: string
+  /** Phiên học hằng ngày ghi lượt này (để khôi phục phiên đang dở cho đúng) */
+  sessionId?: string
 }
 
 export interface StoredImage {

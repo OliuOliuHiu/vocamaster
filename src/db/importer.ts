@@ -3,14 +3,17 @@ import type { Language, WordEntry } from '@/lib/data-schema'
 import { englishLemmaCandidates } from '@/lib/english'
 import { db as defaultDb, type VocaDB } from './db'
 import {
+  SENTENCE_PERSONAL_FIELDS,
   SituationFileSchema,
   buildSituationCards,
   buildWordCard,
+  companionContent,
   linkKeywords,
   situationDeckId,
   type LinkableWord,
 } from './cards'
-import type { Deck } from './types'
+import type { Deck, SentenceCard, WordCard } from './types'
+import { easiest, isComprehensible } from '@/features/study/comprehensible'
 
 export interface ManifestDeck {
   file: string
@@ -65,14 +68,22 @@ export async function importWordDeck(
   const entries = (await (opts.fetcher ?? defaultFetcher)(meta.file)) as WordEntry[]
   const deckId = wordDeckId(meta)
   const now = new Date()
+  /** Từ đã có mà câu ví dụ thay đổi: (bản cũ, bản mới) để cập nhật thẻ câu đi kèm */
+  const changed: [WordCard, WordCard][] = []
   for (let i = 0; i < entries.length; i += CHUNK) {
     const chunk = entries.slice(i, i + CHUNK)
     await db.transaction('rw', db.words, async () => {
       const existing = await db.words.bulkGet(chunk.map((e) => e.id))
-      await db.words.bulkPut(chunk.map((e, j) => buildWordCard(e, deckId, existing[j], now)))
+      const built = chunk.map((e, j) => buildWordCard(e, deckId, existing[j], now))
+      built.forEach((w, j) => {
+        const old = existing[j]
+        if (old && JSON.stringify(old.examples) !== JSON.stringify(w.examples)) changed.push([old, w])
+      })
+      await db.words.bulkPut(built)
     })
     opts.onProgress?.(Math.min(1, (i + CHUNK) / entries.length))
   }
+  await refreshCompanions(changed, db, now)
   const deck: Deck = {
     id: deckId,
     language: meta.language,
@@ -111,8 +122,10 @@ export async function importSituations(
       sentences.map((s, i) => {
         const old = existing[i]
         if (!old) return s
-        const { ladderLevel, correctStreak, srs, due, knownAt, suspended, image, mnemonic, createdAt } = old
-        return { ...s, ladderLevel, correctStreak, srs, due, knownAt, suspended, image, mnemonic, createdAt }
+        // Giữ trạng thái học, dấu ghim, ảnh, mẹo nhớ và mọi trường người dùng đã tự sửa
+        const kept: Record<string, unknown> = {}
+        for (const f of [...SENTENCE_PERSONAL_FIELDS, ...(old.userEdited ?? [])]) if ((old as unknown as Record<string, unknown>)[f] !== undefined) kept[f] = (old as unknown as Record<string, unknown>)[f]
+        return { ...s, ...kept } as SentenceCard
       }),
     )
     await db.dialogues.bulkPut(dialogues)
@@ -129,6 +142,59 @@ export async function importSituations(
   })
   await relinkSentences(language, db)
   return (await db.decks.get(situationDeckId(language)))!
+}
+
+/**
+ * Thẻ câu tự sinh đi kèm từ (x-<id từ>) theo câu ví dụ mới của từ.
+ *
+ * Chỉ đụng tới thẻ chắc chắn do app sinh và người dùng chưa sửa: thuộc bộ examples-<ngôn ngữ>,
+ * không có userEdited, và nội dung còn đúng câu nguồn (theo generatedFrom; thẻ tạo trước khi có
+ * generatedFrom thì phải trùng cả chữ lẫn bản dịch với một câu ví dụ cũ của từ).
+ *  - Câu nguồn vẫn còn: chỉ đồng bộ bản dịch, pinyin, nguồn, từ khóa; giữ nguyên tiến độ.
+ *  - Câu nguồn bị thay: đổi sang câu mới; câu khác hẳn nên học lại từ bậc Làm quen, đến hạn ngay,
+ *    bỏ "đã biết"; giữ lịch FSRS (độ ổn định), lịch sử ôn, ghim, tạm ngưng. Ghi contentChangedAt.
+ *  - Từ không còn câu ví dụ: giữ nguyên thẻ (không thay bằng nội dung rỗng).
+ * Không tạo thẻ mới cho từ chưa từng có thẻ đi kèm.
+ */
+export async function refreshCompanions(changed: readonly [WordCard, WordCard][], db: VocaDB = defaultDb, now = new Date()): Promise<number> {
+  if (!changed.length) return 0
+  const cards = await db.sentences.bulkGet(changed.map(([, w]) => `x-${w.id}`))
+  const known = new Map<string, Set<string>>()
+  const knownOf = async (lang: Language) => {
+    if (!known.has(lang)) known.set(lang, new Set((await db.words.where('language').equals(lang).filter((w) => !!w.srs || !!w.knownAt).toArray()).map((w) => w.word)))
+    return known.get(lang)!
+  }
+  const updates: SentenceCard[] = []
+  for (let i = 0; i < changed.length; i++) {
+    const [old, w] = changed[i]
+    const s = cards[i]
+    if (!s || s.origin !== 'builtin' || s.deckId !== `examples-${w.language}` || !s.keywordIds.includes(w.id) || s.userEdited?.length) continue
+    const viOf = (e: WordCard['examples'][number]) => e.vi || (e.en ? `🇬🇧 ${e.en}` : '')
+    const sourceText = s.generatedFrom
+      ? s.generatedFrom.wordId === w.id && s.generatedFrom.text === s.text ? s.text : undefined
+      : old.examples.find((e) => e.text === s.text && viOf(e) === s.translationVi)?.text
+    if (sourceText === undefined) continue // không chắc thẻ còn nguyên bản app sinh ra: không ghi đè
+    const candidates = w.examples.filter((e) => e.text.trim())
+    let target = candidates.find((e) => e.text === sourceText)
+    if (!target) {
+      if (!candidates.length) continue
+      const set = w.language === 'zh' ? await knownOf('zh') : undefined
+      const readable = set ? candidates.filter((e) => isComprehensible(e.text, 'zh', set, w.word)) : candidates
+      target = set ? easiest(readable.length ? readable : candidates, 'zh', set, w.word) : (candidates.find((e) => e.vi) ?? candidates[0])
+      if (!target) continue
+    }
+    const { pinyin, ...content } = companionContent(w, target)
+    const next: SentenceCard = { ...s, ...content, ...(pinyin ? { pinyin } : {}) }
+    if (!pinyin) delete next.pinyin
+    if (target.text !== s.text) {
+      Object.assign(next, { ladderLevel: 0, correctStreak: 0, contentChangedAt: now, ...(s.srs ? { srs: { ...s.srs, due: now }, due: now } : {}) })
+      delete next.knownAt
+    }
+    const same = (a: SentenceCard, b: SentenceCard) => JSON.stringify({ ...a, updatedAt: 0 }) === JSON.stringify({ ...b, updatedAt: 0 })
+    if (!same(next, s)) updates.push({ ...next, updatedAt: now })
+  }
+  if (updates.length) await db.sentences.bulkPut(updates)
+  return updates.length
 }
 
 /** Liên kết lại từ khóa của mọi câu cùng ngôn ngữ với thẻ từ hiện có. */
