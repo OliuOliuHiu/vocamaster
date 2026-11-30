@@ -965,6 +965,11 @@ function SessionDone({
         )}
       </div>
       )}
+      {outcomes.some((o) => o.cardType === 'word' && o.language === 'en') && (
+        <Link to="/learn/hangman?source=today" className="text-sm font-semibold text-brand-700 hover:underline dark:text-brand-300">
+          🐱 Chơi Mèo leo thang với từ vừa học
+        </Link>
+      )}
       {daily && forgot.length > 0 && (
         <button className="text-sm font-semibold text-brand-700 hover:underline dark:text-brand-300" onClick={() => (window.location.href = `/learn/session?mode=review&cards=${encodeItems(forgot)}`)}>
           <RotateCcw className="mr-1 inline size-4" /> Ôn lại ngay {forgot.length} thẻ vừa sai
