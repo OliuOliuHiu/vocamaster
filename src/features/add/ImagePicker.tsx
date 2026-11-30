@@ -103,7 +103,7 @@ export function ImagePicker({
     <div className="space-y-4">
       {/* Emoji */}
       <div>
-        <p className="mb-2 text-sm font-medium text-slate-500">Emoji</p>
+        <p className="mb-2 text-sm font-medium text-ink-500">Emoji</p>
         <div className="flex flex-wrap items-center gap-1.5">
           {[...new Set([...(value.emoji ? [value.emoji] : []), ...emojis])].map((e) => (
             <button
@@ -112,7 +112,7 @@ export function ImagePicker({
               onClick={() => onChange({ ...value, emoji: value.emoji === e ? undefined : e })}
               className={cx(
                 'grid size-11 place-items-center rounded-xl text-2xl transition',
-                value.emoji === e ? 'bg-indigo-100 ring-2 ring-indigo-500 dark:bg-indigo-500/20' : 'bg-slate-50 hover:bg-slate-100 dark:bg-slate-800',
+                value.emoji === e ? 'bg-brand-100 ring-2 ring-brand-500 dark:bg-brand-500/20' : 'bg-ink-50 hover:bg-ink-100 dark:bg-ink-800',
               )}
               aria-pressed={value.emoji === e}
               aria-label={`Chọn emoji ${e}`}
@@ -131,8 +131,8 @@ export function ImagePicker({
       </div>
 
       <label className="flex items-center gap-2 text-sm">
-        <input type="checkbox" checked={value.noImage} onChange={(e) => onChange({ ...value, noImage: e.target.checked })} className="size-4 accent-indigo-500" />
-        <ImageOff className="size-4 text-slate-400" /> Không cần ảnh (từ trừu tượng — câu ví dụ là trọng tâm)
+        <input type="checkbox" checked={value.noImage} onChange={(e) => onChange({ ...value, noImage: e.target.checked })} className="size-4 accent-brand-500" />
+        <ImageOff className="size-4 text-ink-400" /> Không cần ảnh (từ trừu tượng — câu ví dụ là trọng tâm)
       </label>
 
       {!value.noImage && (
@@ -143,7 +143,7 @@ export function ImagePicker({
                 <figure className="flex flex-col items-center gap-1">
                   <img src={value.pending.url} alt="" className="h-40 rounded-2xl object-cover" />
                   {value.pending.meta.author && (
-                    <figcaption className="text-[11px] text-slate-400">
+                    <figcaption className="text-[11px] text-ink-400">
                       Ảnh: {value.pending.meta.author} / {PROVIDER_LABEL[value.pending.meta.provider as ImageProvider]}
                     </figcaption>
                   )}
@@ -186,13 +186,13 @@ export function ImagePicker({
               </div>
               {results && (
                 <div className="mt-3 grid grid-cols-3 gap-2">
-                  {results.length === 0 && <p className="col-span-3 text-sm text-slate-500">Không tìm thấy ảnh. Thử từ khóa khác.</p>}
+                  {results.length === 0 && <p className="col-span-3 text-sm text-ink-500">Không tìm thấy ảnh. Thử từ khóa khác.</p>}
                   {results.map((r) => (
                     <button
                       key={r.id}
                       type="button"
                       onClick={() => choose(r)}
-                      className="group relative aspect-square overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-800"
+                      className="group relative aspect-square overflow-hidden rounded-xl bg-ink-100 dark:bg-ink-800"
                       aria-label={`Chọn ảnh của ${r.author}`}
                     >
                       <img src={r.thumb} alt="" loading="lazy" className="size-full object-cover transition group-hover:scale-105" />
@@ -208,8 +208,8 @@ export function ImagePicker({
               )}
             </div>
           ) : (
-            <p className="text-sm text-slate-500">
-              Muốn tìm ảnh online? Thêm API key miễn phí của Unsplash, Pexels hoặc Pixabay trong <a href="/cai-dat/api" className="text-indigo-600 hover:underline">Cài đặt → API key</a>.
+            <p className="text-sm text-ink-500">
+              Muốn tìm ảnh online? Thêm API key miễn phí của Unsplash, Pexels hoặc Pixabay trong <a href="/settings/api-keys" className="text-brand-600 hover:underline">Cài đặt → API key</a>.
             </p>
           )}
 

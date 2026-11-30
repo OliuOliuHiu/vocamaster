@@ -8,7 +8,7 @@ import { Button, Card } from '@/components/ui'
 
 /**
  * Nhận câu từ bookmarklet, Web Share Target (Android) hoặc Shortcuts (iPhone):
- *   /chia-se?text=…&url=…&title=…
+ *   /share?text=…&url=…&title=…
  */
 export default function ShareReceiverPage() {
   const [params] = useSearchParams()
@@ -38,7 +38,7 @@ export default function ShareReceiverPage() {
     <div className="mx-auto flex min-h-dvh max-w-md items-center px-4">
       <Card className="w-full space-y-4 text-center">
         {state === 'saving' && (
-          <p className="flex items-center justify-center gap-2 text-slate-500">
+          <p className="flex items-center justify-center gap-2 text-ink-500">
             <Loader2 className="size-5 animate-spin" /> Đang lưu…
           </p>
         )}
@@ -46,7 +46,7 @@ export default function ShareReceiverPage() {
           <>
             <CheckCircle2 className="mx-auto size-12 text-emerald-500" />
             <p className="text-lg font-semibold">Đã lưu vào Inbox</p>
-            <p className="rounded-xl bg-slate-50 px-3 py-2 dark:bg-slate-800">{saved}</p>
+            <p className="rounded-xl bg-ink-50 px-3 py-2 dark:bg-ink-800">{saved}</p>
           </>
         )}
         {state === 'empty' && (
@@ -62,7 +62,7 @@ export default function ShareReceiverPage() {
           </>
         )}
         <div className="flex justify-center gap-2">
-          <Link to="/them?tab=inbox">
+          <Link to="/add?tab=inbox">
             <Button variant="secondary">Mở Inbox</Button>
           </Link>
           {window.opener && <Button onClick={() => window.close()}>Đóng cửa sổ</Button>}

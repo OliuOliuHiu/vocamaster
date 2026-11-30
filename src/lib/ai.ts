@@ -83,3 +83,33 @@ export function aiSentenceInfo(apiKey: string, model: string, input: { text: str
 For the given sentence a learner captured from real life, return: translationVi (natural Vietnamese a native speaker would say), usageNote (1–2 short Vietnamese sentences: when/how natives use it, any slang or structure worth noticing), register, keywords (1–3 words or set phrases from the sentence worth learning, copied exactly as they appear in the sentence), emoji (one).`
   return parse(apiKey, model, system, input.text, AiSentenceInfo)
 }
+
+export const AiSpeakingFeedback = z.object({
+  usesWord: z.boolean(),
+  isCorrect: z.boolean(),
+  score: z.number(),
+  corrected: z.string(),
+  natural: z.string(),
+  feedbackVi: z.string(),
+  meaningVi: z.string(),
+})
+export type AiSpeakingFeedback = z.infer<typeof AiSpeakingFeedback>
+
+/**
+ * Luyện nói tự do: người học tự đặt một câu có dùng từ đích, AI chấm ngữ pháp, cách dùng từ,
+ * độ tự nhiên và gợi ý câu hay hơn. `spoken`: câu đến từ nhận dạng giọng nói (có thể sai chính tả, thiếu dấu câu).
+ */
+export function aiSpeakingFeedback(apiKey: string, model: string, input: { language: Language; word: string; meaningVi?: string; sentence: string; spoken: boolean }) {
+  const system = `You are a warm, precise ${langName(input.language)} speaking coach for Vietnamese adults. The learner made up their own sentence using a target word.
+${input.spoken ? 'The sentence came from speech recognition: ignore capitalization, punctuation and obvious recognition slips; judge what they meant to say.' : 'The sentence was typed.'}
+Return:
+- usesWord: whether the sentence uses the target word (any inflected form counts; for Chinese, the exact word).
+- isCorrect: true only if the sentence is grammatical and uses the word with a fitting meaning.
+- score: 0–100 for grammar + word usage + naturalness together. 90+ means a native speaker would say it as is.
+- corrected: the learner's sentence with the minimum changes needed to be correct (identical if already correct).
+- natural: how a native speaker would most naturally say the same idea in everyday speech (${maxLen(input.language)}).
+- feedbackVi: 1–3 short, encouraging sentences in natural Vietnamese: what was good, the main mistake and why, one tip. No markdown.
+- meaningVi: natural Vietnamese translation of the corrected sentence.`
+  const user = JSON.stringify({ targetWord: input.word, ...(input.meaningVi ? { targetMeaningVi: input.meaningVi } : {}), learnerSentence: input.sentence })
+  return parse(apiKey, model, system, user, AiSpeakingFeedback)
+}

@@ -28,6 +28,6 @@ describe('captureLanguage / bookmarklet', () => {
   it('bookmarklet trỏ về trang chia sẻ', () => {
     const code = bookmarkletCode('https://example.app')
     expect(code.startsWith('javascript:')).toBe(true)
-    expect(code).toContain('https://example.app/chia-se?text=')
+    expect(code).toContain('https://example.app/share?text=')
   })
 })

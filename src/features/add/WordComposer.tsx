@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { useLiveQuery } from 'dexie-react-hooks'
 import { Link } from 'react-router'
 import { BookCheck, Check, Loader2, Search, Sparkles, Volume2 } from 'lucide-react'
 import { db } from '@/db/db'
@@ -175,7 +176,7 @@ export function WordComposer({
             className={cx(inputClass, 'py-3 text-lg', zhFont(detected === 'zh' ? 'zh' : undefined))}
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="Gõ từ tiếng Anh hoặc tiếng Trung…"
+            placeholder="vd. afford, 经验…"
             aria-label="Từ cần thêm"
             autoFocus
           />
@@ -185,7 +186,8 @@ export function WordComposer({
           </Button>
         </form>
       )}
-      {!editing && input && <p className="-mt-3 text-sm text-slate-500">Ngôn ngữ: {detected === 'zh' ? 'Tiếng Trung' : detected === 'en' ? 'Tiếng Anh' : '—'}</p>}
+      {!editing && input && <p className="-mt-3 text-sm text-ink-500">Ngôn ngữ: {detected === 'zh' ? 'Tiếng Trung' : detected === 'en' ? 'Tiếng Anh' : '—'}</p>}
+      {!editing && !input && phase === 'input' && <RecentWords onPick={(w) => (setInput(w), lookup(w))} />}
 
       {error && <p className="rounded-xl bg-rose-50 px-3 py-2 text-sm text-rose-700 dark:bg-rose-500/10 dark:text-rose-300">{error}</p>}
 
@@ -196,9 +198,9 @@ export function WordComposer({
             <p className="font-semibold">
               “{existing.word}” đã có trong kho ({existing.level}){existing.origin === 'user' ? ' — từ bạn tự thêm' : ''}
             </p>
-            <p className="text-sm text-slate-500">{existing.meaningVi ?? existing.meaningEn.slice(0, 2).join('; ')}</p>
+            <p className="text-sm text-ink-500">{existing.meaningVi ?? existing.meaningEn.slice(0, 2).join('; ')}</p>
           </div>
-          <Link to={`/kho/tu/${encodeURIComponent(existing.id)}`}>
+          <Link to={`/library/words/${encodeURIComponent(existing.id)}`}>
             <Button variant="secondary">Mở thẻ</Button>
           </Link>
         </Card>
@@ -209,7 +211,7 @@ export function WordComposer({
           <Card className="space-y-4">
             <div className="flex flex-wrap items-center gap-3">
               <p className={cx('text-3xl font-bold', zhFont(lang))}>{draft.word}</p>
-              <button type="button" onClick={() => say(draft.word, lang)} className="rounded-full bg-indigo-50 p-2 text-indigo-600 dark:bg-indigo-500/15" aria-label="Nghe phát âm">
+              <button type="button" onClick={() => say(draft.word, lang)} className="rounded-full bg-brand-50 p-2 text-brand-600 dark:bg-brand-500/15" aria-label="Nghe phát âm">
                 <Volume2 className="size-5" />
               </button>
               {draft.level && <Badge tone="slate">{draft.level}</Badge>}
@@ -224,13 +226,13 @@ export function WordComposer({
 
             {readings.length > 1 && (
               <div className="flex flex-wrap gap-1.5">
-                <span className="text-sm text-slate-500">Âm đọc:</span>
+                <span className="text-sm text-ink-500">Âm đọc:</span>
                 {readings.map((r) => (
                   <button
                     key={r.pinyin}
                     type="button"
                     onClick={() => set({ pinyin: r.pinyin, meaningVi: shortViMeaning(r.meaningVi) ?? '', meaningEn: r.meaningEn.slice(0, 4) })}
-                    className={cx('rounded-lg px-2 py-1 text-sm', draft.pinyin === r.pinyin ? 'bg-indigo-500 text-white' : 'bg-slate-100 dark:bg-slate-800')}
+                    className={cx('rounded-lg px-2 py-1 text-sm', draft.pinyin === r.pinyin ? 'bg-brand-500 text-white' : 'bg-ink-100 dark:bg-ink-800')}
                   >
                     {r.pinyin}
                   </button>
@@ -261,9 +263,9 @@ export function WordComposer({
 
           <Card>
             <h3 className="mb-1 font-semibold">Câu ví dụ</h3>
-            <p className="mb-3 text-sm text-slate-500">Chọn 1–2 câu — câu được chọn sẽ vào kho câu và được học cùng từ.</p>
+            <p className="mb-3 text-sm text-ink-500">Chọn 1–2 câu — câu được chọn sẽ vào kho câu và được học cùng từ.</p>
             {examples.length === 0 && (
-              <p className="text-sm text-slate-500">
+              <p className="text-sm text-ink-500">
                 Chưa tìm thấy câu nào chứa từ này.{' '}
                 {claudeKey ? 'Bấm “AI điền giúp” để AI tạo câu.' : 'Thêm Claude API key để AI tạo câu, hoặc bắt câu khi gặp ngoài đời.'}
               </p>
@@ -276,12 +278,12 @@ export function WordComposer({
                     <label
                       className={cx(
                         'flex cursor-pointer gap-3 rounded-2xl border-2 p-3 transition',
-                        on ? 'border-indigo-500 bg-indigo-50/60 dark:bg-indigo-500/10' : 'border-slate-200 dark:border-slate-700',
+                        on ? 'border-brand-500 bg-brand-50/60 dark:bg-brand-500/10' : 'border-ink-200 dark:border-ink-700',
                       )}
                     >
                       <input
                         type="checkbox"
-                        className="mt-1 size-4 accent-indigo-500"
+                        className="mt-1 size-4 accent-brand-500"
                         checked={on}
                         onChange={() =>
                           setSelected((s) => {
@@ -294,8 +296,8 @@ export function WordComposer({
                       />
                       <span className="min-w-0 flex-1">
                         <span className={cx('block text-lg', zhFont(lang))}>{ex.text}</span>
-                        {ex.pinyin && <span className="block text-sm text-slate-500">{ex.pinyin}</span>}
-                        <span className="block text-slate-600 dark:text-slate-300">{ex.vi || (ex.en ? `🇬🇧 ${ex.en}` : '')}</span>
+                        {ex.pinyin && <span className="block text-sm text-ink-500">{ex.pinyin}</span>}
+                        <span className="block text-ink-600 dark:text-ink-300">{ex.vi || (ex.en ? `🇬🇧 ${ex.en}` : '')}</span>
                       </span>
                       <span className="shrink-0 self-start">
                         <Badge tone={ex.source === 'ai' ? 'amber' : ex.source === 'user' ? 'emerald' : 'slate'}>{SOURCE_LABEL[ex.source]}</Badge>
@@ -340,9 +342,45 @@ function Field({
 }) {
   return (
     <label className="block">
-      <span className="mb-1 block text-sm font-medium text-slate-500">{label}</span>
+      <span className="mb-1 block text-sm font-medium text-ink-500">{label}</span>
       <input className={cx(inputClass, big && 'py-3 text-lg')} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} />
-      {hint && <span className="mt-1 block text-xs text-slate-500">{hint}</span>}
+      {hint && <span className="mt-1 block text-xs text-ink-500">{hint}</span>}
     </label>
+  )
+}
+
+/** Khi ô tra còn trống: gợi ý cách dùng và các từ tự thêm gần đây, để trang không trống trơn. */
+function RecentWords({ onPick }: { onPick: (word: string) => void }) {
+  const recent = useLiveQuery(async () => (await db.words.filter((w) => w.origin === 'user').toArray()).sort((a, b) => +b.createdAt - +a.createdAt).slice(0, 8), [])
+  return (
+    <Card className="space-y-3">
+      <p className="text-sm text-ink-500">
+        Gõ một từ tiếng Anh hoặc tiếng Trung rồi bấm <Search className="inline size-4 align-[-2px]" aria-label="Tra" />. App tự tìm nghĩa, phiên âm, câu ví dụ và hình minh họa; bạn chỉ cần xem lại rồi lưu.
+      </p>
+      {recent && recent.length > 0 && (
+        <div>
+          <p className="mb-2 text-xs font-semibold tracking-[0.12em] text-ink-400 uppercase">Bạn vừa thêm</p>
+          <ul className="flex flex-wrap gap-2">
+            {recent.map((w) => (
+              <li key={w.id}>
+                <Link to={`/library/words/${encodeURIComponent(w.id)}`} className={cx('inline-block rounded-full bg-ink-100 px-3 py-1 text-sm hover:bg-brand-50 hover:text-brand-700 dark:bg-ink-800', zhFont(w.language))}>
+                  {w.word}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {recent && recent.length === 0 && (
+        <p className="flex flex-wrap gap-2 text-sm">
+          <span className="text-ink-500">Thử:</span>
+          {['afford', 'commute', '经验'].map((w) => (
+            <button key={w} type="button" onClick={() => onPick(w)} className={cx('rounded-full bg-brand-50 px-3 py-0.5 font-medium text-brand-700 hover:bg-brand-100 dark:bg-brand-500/10 dark:text-brand-300', zhFont(w === '经验' ? 'zh' : undefined))}>
+              {w}
+            </button>
+          ))}
+        </p>
+      )}
+    </Card>
   )
 }
