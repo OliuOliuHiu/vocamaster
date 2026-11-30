@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { SentenceCard, WordCard } from '@/db/types'
-import { buildSpec, capabilities, reorderTokens, type ChoiceSpec, type SpecContext } from './spec'
+import { buildSpec, capabilities, hanVietGuessable, reorderTokens, type ChoiceSpec, type IntroSpec, type SpecContext } from './spec'
 
 const now = new Date()
 const word = (id: string, w: string, meaningVi: string | undefined, over: Partial<WordCard> = {}): WordCard => ({
@@ -100,5 +100,30 @@ describe('reorderTokens', () => {
   it('tiếng Trung tách từ; câu quá ngắn thì tách theo chữ', () => {
     expect(reorderTokens('zh', '我觉得还可以。').tokens.join('')).toBe('我觉得还可以')
     expect(reorderTokens('zh', '好久不见！').tokens.length).toBeGreaterThanOrEqual(3)
+  })
+})
+
+describe('đoán nghĩa qua Hán Việt', () => {
+  const zh = (w: string, hanViet: string, meaningVi: string) => word(`zh-${w}`, w, meaningVi, { language: 'zh', level: 'HSK3', pinyin: 'x', hanViet })
+  const zhPool = [zh('经济', 'kinh tế', 'kinh tế; nền kinh tế'), zh('减', 'giảm', 'giảm; bớt'), zh('散', 'tán', 'tản ra; giải tán'), zh('喜欢', 'hỉ hoan', 'thích'), zh('医院', 'y viện', 'bệnh viện')]
+
+  it('chỉ nhận âm Hán Việt nằm nguyên trong nghĩa', () => {
+    expect(zhPool.map(hanVietGuessable)).toEqual([true, true, false, false, false])
+    expect(hanVietGuessable(pool[0])).toBe(false)
+  })
+  it('từ đoán được: có bước đoán, bỏ câu hỏi ngay sau thẻ; tắt Hán Việt thì như cũ', () => {
+    const on = buildSpec({ cardType: 'word', card: zhPool[0] }, 'intro', ctx({ wordPool: zhPool, hanViet: true })) as IntroSpec
+    // Mọi nghĩa đều chứa âm Hán Việt → giữ nguyên
+    expect(on.guess?.options[on.guess.answer].label).toBe('kinh tế; nền kinh tế')
+    expect(on.guess?.prompt.note).toContain('kinh tế')
+    expect(on.quiz).toBeNull()
+    const off = buildSpec({ cardType: 'word', card: zhPool[0] }, 'intro', ctx({ wordPool: zhPool })) as IntroSpec
+    expect(off.guess).toBeNull()
+    expect(off.quiz).not.toBeNull()
+  })
+  it('đáp án bỏ phần lặp nguyên âm Hán Việt khi còn nghĩa khác', () => {
+    const qg = zh('国家', 'quốc gia', 'quốc gia; đất nước; nhà nước')
+    const spec = buildSpec({ cardType: 'word', card: qg }, 'intro', ctx({ wordPool: [qg, ...zhPool], hanViet: true })) as IntroSpec
+    expect(spec.guess?.options[spec.guess.answer].label).toBe('đất nước; nhà nước')
   })
 })

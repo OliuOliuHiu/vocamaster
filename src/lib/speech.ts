@@ -26,19 +26,74 @@ function loadVoices(): Promise<SpeechSynthesisVoice[]> {
   return voicesReady
 }
 
-export function pickVoice(voices: SpeechSynthesisVoice[], language: Language, enVariant: 'en-US' | 'en-GB' = 'en-US') {
-  const norm = (l: string) => l.replace('_', '-').toLowerCase()
-  if (language === 'zh') {
-    return (
-      voices.find((v) => norm(v.lang) === 'zh-cn') ??
-      voices.find((v) => norm(v.lang).startsWith('cmn')) ??
-      voices.find((v) => norm(v.lang).startsWith('zh') && !/hk|yue/.test(norm(v.lang)))
-    )
-  }
-  const want = enVariant.toLowerCase()
-  const exact = voices.filter((v) => norm(v.lang) === want)
-  return exact.find((v) => /google|natural|premium|enhanced/i.test(v.name)) ?? exact[0] ?? voices.find((v) => norm(v.lang).startsWith('en'))
+/** Giọng tổng hợp kiểu cũ (espeak qua speech-dispatcher trên Linux…): nghe rè, méo thanh điệu tiếng Trung. */
+export function isRoboticVoice(v: Pick<SpeechSynthesisVoice, 'name' | 'voiceURI'>): boolean {
+  return /espeak|speechd|speech-dispatcher|festival|pico|mbrola/i.test(`${v.name} ${v.voiceURI}`)
 }
+
+const norm = (l: string) => l.replace('_', '-').toLowerCase()
+
+function matchesLanguage(v: SpeechSynthesisVoice, language: Language, enVariant: string): number {
+  const l = norm(v.lang)
+  if (language === 'zh') {
+    if (l === 'zh-cn' || l.startsWith('cmn')) return 3
+    if (l.startsWith('zh') && !/hk|yue|tw/.test(l)) return 2
+    if (l === 'zh-tw') return 1
+    return 0
+  }
+  if (l === enVariant.toLowerCase()) return 3
+  return l.startsWith('en') ? 2 : 0
+}
+
+/** Điểm chất lượng: giọng neural/online của Microsoft, Google, Apple trước; giọng máy móc xuống cuối. */
+export function voiceScore(v: SpeechSynthesisVoice, language: Language, enVariant = 'en-US'): number {
+  const lang = matchesLanguage(v, language, enVariant)
+  if (!lang) return -Infinity
+  let score = lang * 10
+  if (/natural|neural|online|premium|enhanced|wavenet/i.test(v.name)) score += 50
+  if (/google|microsoft|apple|siri/i.test(v.name)) score += 20
+  if (isRoboticVoice(v)) score -= 100
+  return score
+}
+
+/** Giọng phù hợp nhất cho ngôn ngữ (ưu tiên giọng người học tự chọn trong Cài đặt). */
+export function pickVoice(voices: SpeechSynthesisVoice[], language: Language, enVariant: 'en-US' | 'en-GB' = 'en-US') {
+  const chosen = prefs.voiceNames[language]
+  if (chosen) {
+    const v = voices.find((x) => x.name === chosen)
+    if (v) return v
+  }
+  return voicesFor(voices, language, enVariant)[0]
+}
+
+/** Các giọng đọc được ngôn ngữ này, tốt nhất trước. */
+export function voicesFor(voices: SpeechSynthesisVoice[], language: Language, enVariant = 'en-US') {
+  return voices
+    .map((v) => ({ v, score: voiceScore(v, language, enVariant) }))
+    .filter((x) => x.score > -Infinity)
+    .sort((a, b) => b.score - a.score)
+    .map((x) => x.v)
+}
+
+/** Danh sách giọng của máy cho một ngôn ngữ (cho phần chọn giọng trong Cài đặt). */
+export async function listVoices(language: Language, enVariant: 'en-US' | 'en-GB' = 'en-US') {
+  return voicesFor(await loadVoices(), language, enVariant)
+}
+
+/** Giọng sẽ dùng có phải loại máy móc không (để khuyên người học đổi trình duyệt). */
+export async function usesRoboticVoice(language: Language, enVariant: 'en-US' | 'en-GB' = 'en-US'): Promise<boolean> {
+  if (!speechSupported()) return false
+  const v = pickVoice(await loadVoices(), language, enVariant)
+  return !!v && isRoboticVoice(v)
+}
+
+/** Tùy chọn giọng từ Cài đặt, đặt một lần cho mọi chỗ phát âm trong app. */
+let prefs: { voiceNames: Partial<Record<Language, string>>; zhRate: number } = { voiceNames: {}, zhRate: 1 }
+export function setSpeechPrefs(p: Partial<typeof prefs>) {
+  prefs = { ...prefs, ...p }
+}
+/** Tiếng Trung đọc chậm hơn một chút để người mới nghe rõ thanh điệu. */
+const effectiveRate = (rate: number, lang: 'vi' | Language) => (lang === 'zh' ? rate * prefs.zhRate : rate)
 
 /** Đọc một đoạn. Trả về thông báo lỗi tiếng Việt nếu không đọc được, ngược lại null. */
 export async function speak(
@@ -52,7 +107,7 @@ export async function speak(
   const u = new SpeechSynthesisUtterance(text)
   u.lang = language === 'zh' ? 'zh-CN' : (opts.enVoice ?? 'en-US')
   if (voice) u.voice = voice
-  u.rate = opts.rate ?? 1
+  u.rate = effectiveRate(opts.rate ?? 1, language)
   speechSynthesis.speak(u)
   if (!voice) return language === 'zh' ? SPEECH_ERRORS.noZhVoice : SPEECH_ERRORS.noEnVoice
   return null
@@ -60,6 +115,12 @@ export async function speak(
 
 export function stopSpeaking() {
   if (speechSupported()) speechSynthesis.cancel()
+}
+
+/** Máy đọc được ngôn ngữ học không (dùng để bỏ các dạng bài phải nghe khi không có giọng). */
+export async function canSpeak(language: Language, enVariant: 'en-US' | 'en-GB' = 'en-US'): Promise<boolean> {
+  if (!speechSupported()) return false
+  return !!pickVoice(await loadVoices(), language, enVariant)
 }
 
 /** Có giọng đọc tiếng Việt không (dùng cho nghe rảnh tay: đọc nghĩa). */
@@ -77,7 +138,7 @@ export async function speakAndWait(
   lang: 'vi' | Language,
   opts: { rate?: number; enVoice?: 'en-US' | 'en-GB'; signal?: AbortSignal } = {},
 ): Promise<void> {
-  const rate = opts.rate ?? 1
+  const rate = effectiveRate(opts.rate ?? 1, lang)
   const estimate = Math.max(1200, ((lang === 'zh' ? [...text].length * 260 : text.length * 70) / rate) + 600)
   if (!speechSupported()) return sleep(estimate, opts.signal)
   const voices = await loadVoices()

@@ -85,13 +85,20 @@ export interface CardCapabilities {
   hasTranslation: boolean
   /** Từ tiếng Trung đủ ngắn để luyện viết (≤ 4 chữ Hán) */
   canWrite?: boolean
+  /** Từ có chữ chưa từng tự viết → ở bậc tái tạo bắt buộc viết chữ Hán */
+  mustWrite?: boolean
+  /** Máy có giọng đọc ngôn ngữ này (false → bỏ các dạng bài chỉ nghe) */
+  canListen?: boolean
 }
+
+/** Mặc định coi như nghe được; chỉ chặn khi biết chắc máy không có giọng. */
+const listen = (c: CardCapabilities) => c.canListen !== false
 
 const WORD_KINDS: Record<LadderLevel, [ExerciseKind, (c: CardCapabilities) => boolean][]> = {
   0: [['intro', () => true]],
   1: [
     ['choose-meaning', (c) => c.hasMeaning],
-    ['listen-choose-meaning', (c) => c.hasMeaning],
+    ['listen-choose-meaning', (c) => c.hasMeaning && listen(c)],
     ['image-choose-word', (c) => c.hasImage],
   ],
   2: [
@@ -102,7 +109,7 @@ const WORD_KINDS: Record<LadderLevel, [ExerciseKind, (c: CardCapabilities) => bo
   ],
   3: [
     ['type-word', (c) => c.hasMeaning],
-    ['dictation', (c) => c.hasExample],
+    ['dictation', (c) => c.hasExample && listen(c)],
     ['write-hanzi', (c) => !!c.canWrite && c.hasMeaning],
   ],
   4: [['speak-self', (c) => c.hasExample && c.hasTranslation]],
@@ -112,14 +119,14 @@ const SENTENCE_KINDS: Record<LadderLevel, [ExerciseKind, (c: CardCapabilities) =
   0: [['intro', () => true]],
   1: [
     ['choose-translation', (c) => c.hasTranslation],
-    ['listen-choose-translation', (c) => c.hasTranslation],
+    ['listen-choose-translation', (c) => c.hasTranslation && listen(c)],
   ],
   2: [
     ['reorder', (c) => c.hasExample],
     ['cloze', (c) => c.hasKeyword],
   ],
   3: [
-    ['dictation', () => true],
+    ['dictation', (c) => listen(c)],
     ['type-sentence', (c) => c.hasTranslation],
   ],
   4: [['speak-self', (c) => c.hasTranslation]],
@@ -134,6 +141,8 @@ export function availableExercises(level: LadderLevel, caps: CardCapabilities): 
   const order = [level, ...[3, 2, 1, 4].filter((l) => l !== level && l !== 0)] as LadderLevel[]
   for (const l of order) {
     const kinds = table[l].filter(([, ok]) => ok(caps)).map(([k]) => k)
+    // Chữ mới chưa tự viết lần nào: bậc tái tạo luôn là bài viết, để chắc chắn mỗi chữ được viết ít nhất một lần
+    if (l === 3 && caps.mustWrite && kinds.includes('write-hanzi')) return ['write-hanzi']
     if (kinds.length) return kinds
   }
   return ['intro']

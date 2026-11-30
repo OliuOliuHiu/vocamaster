@@ -9,9 +9,32 @@ export const NEW_STUDY_STATE: StudyState = { ladderLevel: 0, correctStreak: 0, s
 
 /** Trường người dùng có thể đã sửa — giữ nguyên khi cập nhật bộ dữ liệu. */
 const USER_FIELDS = [
-  'ladderLevel', 'correctStreak', 'srs', 'due', 'knownAt', 'suspended',
+  'ladderLevel', 'correctStreak', 'srs', 'due', 'knownAt', 'suspended', 'starred',
   'origin', 'image', 'mnemonic', 'tags', 'mastery', 'createdAt',
 ] as const
+
+/** Trạng thái học/cá nhân của thẻ câu: giữ nguyên khi cập nhật nội dung câu từ dữ liệu. */
+export const SENTENCE_PERSONAL_FIELDS = [
+  'ladderLevel', 'correctStreak', 'srs', 'due', 'knownAt', 'suspended', 'starred', 'image', 'mnemonic', 'createdAt', 'userEdited',
+] as const
+
+/**
+ * Nội dung thẻ câu đi kèm từ, dựng từ một câu ví dụ của từ (khi tạo mới và khi bộ từ đổi câu ví dụ).
+ * `generatedFrom` ghi lại thẻ được sinh từ câu nào, để lần cập nhật sau biết chắc thẻ chưa bị sửa.
+ */
+export function companionContent(w: Pick<WordCard, 'id' | 'word' | 'language' | 'level'>, ex: WordEntry['examples'][number]) {
+  const span = findKeywordSpan(ex.text, w.word, w.language)
+  return {
+    text: ex.text,
+    pinyin: ex.pinyin,
+    translationVi: ex.vi || (ex.en ? `🇬🇧 ${ex.en}` : ''),
+    keywords: span ? [{ text: ex.text.slice(span.start, span.end), ...span, wordId: w.id }] : [],
+    keywordIds: [w.id],
+    source: ex.tatoebaId ? { kind: 'other' as const, title: 'Tatoeba', url: `https://tatoeba.org/sentences/show/${ex.tatoebaId}` } : { kind: 'other' as const, title: 'Câu ví dụ' },
+    level: w.level,
+    generatedFrom: { wordId: w.id, text: ex.text },
+  } satisfies Partial<SentenceCard>
+}
 
 /**
  * Thẻ từ từ một mục dữ liệu. Nếu thẻ đã tồn tại: cập nhật nội dung từ dữ liệu mới

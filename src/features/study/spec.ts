@@ -81,7 +81,24 @@ export interface WriteSpec {
 export interface IntroSpec {
   kind: 'intro'
   quiz: ChoiceSpec | null
+  /** Từ tiếng Trung có âm Hán Việt trùng nghĩa tiếng Việt: cho đoán nghĩa trước khi xem thẻ */
+  guess: ChoiceSpec | null
 }
+
+/**
+ * Âm Hán Việt tự nói lên nghĩa: là một từ nằm nguyên trong nghĩa tiếng Việt
+ * (经济 kinh tế → "kinh tế"). Âm một tiếng phải đứng đầu nghĩa (减 giảm → "giảm; bớt"),
+ * để không bắt đoán những chữ chỉ trùng tình cờ (散 tán → "… giải tán").
+ */
+export function hanVietGuessable(w: WordCard): boolean {
+  const hv = w.hanViet?.trim().toLowerCase()
+  const m = w.meaningVi?.toLowerCase()
+  if (w.language !== 'zh' || !hv || !m) return false
+  if (!hv.includes(' ')) return new RegExp(`^${escapeRe(hv)}(?![\\p{L}])`, 'u').test(m)
+  return new RegExp(`(?<![\\p{L}])${escapeRe(hv)}(?![\\p{L}])`, 'u').test(m)
+}
+
+const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 export type ExerciseSpec = IntroSpec | ChoiceSpec | ReorderSpec | TypeSpec | SpeakSelfSpec | WriteSpec
 
@@ -99,6 +116,14 @@ export interface SpecContext {
   sentencePool: readonly SentenceCard[]
   /** Câu ví dụ dùng để luyện một từ */
   exampleFor: (word: WordCard) => ExampleRef | undefined
+  /** Máy có giọng đọc ngôn ngữ của thẻ (false → không ra bài chỉ nghe) */
+  canListen?: boolean
+  /** Người học bật emoji minh họa (tắt → emoji không dùng làm đề bài) */
+  showEmoji?: boolean
+  /** Luyện viết tay cho từ này: tắt, tùy chọn, hay bắt buộc (còn chữ chưa tự viết lần nào) */
+  writing?: (w: WordCard) => 'off' | 'optional' | 'required'
+  /** Người học bật hiện Hán Việt → từ mới đoán được nghĩa qua Hán Việt thì cho đoán trước */
+  hanViet?: boolean
 }
 
 export type StudyCard = { cardType: 'word'; card: WordCard } | { cardType: 'sentence'; card: SentenceCard }
@@ -144,10 +169,13 @@ export function capabilities(sc: StudyCard, ctx: SpecContext): CardCapabilities 
       zh: w.language === 'zh' && !!w.pinyin,
       hasMeaning: !!meaningOf(w),
       hasExample: !!ex && !!exampleSpan(w, ex) && reorderTokens(w.language, ex.text).tokens.length >= 3,
-      hasImage: !!(w.image || w.emoji) && !w.isAbstract,
+      // Emoji tự gán đôi khi lạc nghĩa: chỉ dùng làm đề khi người học bật emoji
+      hasImage: !!(w.image || (w.emoji && ctx.showEmoji !== false)) && !w.isAbstract,
       hasKeyword: false,
       hasTranslation: !!ex?.vi,
-      canWrite: w.language === 'zh' && [...w.word].filter((c) => /\p{Script=Han}/u.test(c)).length <= 4,
+      canWrite: w.language === 'zh' && [...w.word].filter((c) => /\p{Script=Han}/u.test(c)).length <= 4 && ctx.writing?.(w) !== 'off',
+      mustWrite: ctx.writing?.(w) === 'required',
+      canListen: ctx.canListen,
     }
   }
   const s = sc.card
@@ -159,6 +187,7 @@ export function capabilities(sc: StudyCard, ctx: SpecContext): CardCapabilities 
     hasImage: false,
     hasKeyword: s.keywords.length > 0,
     hasTranslation: !!s.translationVi.trim(),
+    canListen: ctx.canListen,
   }
 }
 
@@ -187,8 +216,17 @@ function buildWordSpec(w: WordCard, kind: ExerciseKind, ctx: SpecContext): Exerc
   switch (kind) {
     case 'intro': {
       const caps = capabilities({ cardType: 'word', card: w }, ctx)
+      if (ctx.hanViet && caps.hasMeaning && hanVietGuessable(w)) {
+        const g = buildWordSpec(w, 'choose-meaning', ctx) as ChoiceSpec
+        // Bỏ phần nghĩa lặp lại nguyên âm Hán Việt (quốc gia → "đất nước; nhà nước") để phải suy ra, không chỉ dò chữ
+        const hv = w.hanViet!.trim().toLowerCase()
+        const rest = g.options[g.answer].label.split(/;\s*/).filter((m) => !m.toLowerCase().includes(hv))
+        const options = rest.length ? g.options.map((o, i) => (i === g.answer ? { ...o, label: rest.join('; ') } : o)) : g.options
+        // Đã tự đoán ra nghĩa thì không hỏi lại ngay sau khi xem thẻ
+        return { kind: 'intro', quiz: null, guess: { ...g, options, autoplay: false, prompt: { ...g.prompt, note: `Hán Việt: ${w.hanViet} — đoán thử nghĩa?` } } }
+      }
       const quizKind = caps.hasMeaning ? 'choose-meaning' : caps.hasExample ? 'cloze' : null
-      return { kind: 'intro', quiz: quizKind ? (buildWordSpec(w, quizKind, ctx) as ChoiceSpec) : null }
+      return { kind: 'intro', quiz: quizKind ? (buildWordSpec(w, quizKind, ctx) as ChoiceSpec) : null, guess: null }
     }
     case 'choose-meaning':
     case 'listen-choose-meaning': {
@@ -273,7 +311,7 @@ function buildSentenceSpec(s: SentenceCard, kind: ExerciseKind, ctx: SpecContext
   const lang = s.language
   switch (kind) {
     case 'intro':
-      return { kind: 'intro', quiz: buildSentenceSpec(s, 'choose-translation', ctx) as ChoiceSpec }
+      return { kind: 'intro', quiz: buildSentenceSpec(s, 'choose-translation', ctx) as ChoiceSpec, guess: null }
     case 'choose-translation':
     case 'listen-choose-translation': {
       const listen = kind === 'listen-choose-translation'

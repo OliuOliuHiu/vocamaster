@@ -4,7 +4,9 @@ import { db } from '@/db/db'
 import { buildWordCard } from '@/db/cards'
 import type { WordEntry } from '@/lib/data-schema'
 import { buildSessionQueue, getDailyCounts, leechCards, loadStudyCard, recordAnswer } from './store'
+import { statsFor, topicOverview } from '@/features/topics/store'
 import { createEmptyCard } from 'ts-fsrs'
+import { saveSettings } from '@/lib/settings'
 
 const entry = (i: number, over: Partial<WordEntry> = {}): WordEntry => ({
   id: `en-w${i}-v`,
@@ -28,6 +30,8 @@ beforeEach(async () => {
   const now = new Date()
   await db.words.bulkPut(Array.from({ length: 15 }, (_, i) => buildWordCard(entry(i + 1), 'en-A2', undefined, now)))
   await db.decks.put({ id: 'en-A2', language: 'en', kind: 'words', source: 'builtin', title: 'A2', enabled: true, count: 15 })
+  // Các phép thử dưới đây giả định giới hạn 10 từ mới mỗi ngày, và đủ thời gian để học hết số đó
+  await saveSettings({ newWordsPerDay: 10, dailyMinutes: 30 })
 })
 
 describe('phiên học', () => {
@@ -99,5 +103,224 @@ describe('phiên học', () => {
     await recordAnswer({ item, card: (await loadStudyCard(item))!, kind: 'choose-meaning', rating: 3, correct: true, ms: 1 })
     await recordAnswer({ item, card: (await loadStudyCard(item))!, kind: 'type-word', rating: 1, correct: false, ms: 1 })
     expect((await db.words.get('en-w3-v'))?.mastery).toEqual({ meaning: true, typed: false, spoken: false })
+  })
+})
+
+describe('người mới học tiếng Trung', () => {
+  const zh = (word: string, rank: number, examples: { text: string; vi: string }[]): WordEntry => ({
+    id: `zh-${word}`,
+    language: 'zh',
+    word,
+    level: 'HSK1',
+    pos: ['n'],
+    meaningEn: [],
+    meaningVi: word,
+    frequencyRank: rank,
+    examples: examples.map((e) => ({ ...e, source: 'tatoeba' as const })),
+    enriched: true,
+    flagged: false,
+    flags: [],
+  })
+
+  beforeEach(async () => {
+    const now = new Date()
+    await db.decks.put({ id: 'zh-HSK1', language: 'zh', kind: 'words', source: 'builtin', title: 'HSK1', enabled: true, count: 3 })
+    await db.words.bulkPut([
+      buildWordCard(zh('的', 1, [{ text: '汤姆是我朋友的朋友。', vi: 'Tom là bạn của bạn tôi.' }]), 'zh-HSK1', undefined, now),
+      buildWordCard(zh('你', 5, [{ text: '你在哪个学校上学？', vi: 'Bạn học trường nào?' }]), 'zh-HSK1', undefined, now),
+      buildWordCard(zh('好', 9, [{ text: '你好！', vi: 'Xin chào!' }]), 'zh-HSK1', undefined, now),
+    ])
+    await db.decks.update('en-A2', { enabled: false })
+  })
+
+  it('học 你 trước 的 dù 的 phổ biến hơn', async () => {
+    const q = await buildSessionQueue()
+    expect(q.map((i) => i.id).indexOf('zh-你')).toBeLessThan(q.map((i) => i.id).indexOf('zh-的'))
+  })
+
+  it('không kèm câu toàn chữ lạ; câu dễ (你好) thì kèm khi đã biết 你', async () => {
+    const intro = async (id: string) => {
+      const item = { cardType: 'word' as const, id, isNew: true }
+      return recordAnswer({ item, card: (await loadStudyCard(item))!, kind: 'intro', rating: 3, correct: true, ms: 1 })
+    }
+    expect((await intro('zh-你')).companionSentenceId).toBeUndefined()
+    expect((await intro('zh-好')).companionSentenceId).toBe('x-zh-好')
+  })
+})
+
+describe('chia phiên theo thời gian', () => {
+  const past = new Date(Date.now() - 86400_000)
+  const makeDue = async (from: number, to: number) => {
+    for (let i = from; i <= to; i++) {
+      await db.words.update(`en-w${i}-v`, { srs: { ...createEmptyCard(past), reps: 3, state: 2, due: past }, due: past, ladderLevel: 2 })
+    }
+  }
+  const addWords = async (from: number, to: number) => {
+    const now = new Date()
+    await db.words.bulkPut(Array.from({ length: to - from + 1 }, (_, k) => buildWordCard(entry(from + k), 'en-A2', undefined, now)))
+  }
+  const ids = (q: { id: string }[]) => q.map((i) => i.id)
+
+  it('số từ mới mỗi ngày chỉ là mức tối đa: 5 phút thì ít từ mới hơn', async () => {
+    await saveSettings({ dailyMinutes: 5 })
+    // Mỗi từ mới ≈ 86 giây (làm quen, 2 lượt ôn ngắn, câu đi kèm) → 3 từ vừa 5 phút
+    expect(await buildSessionQueue()).toHaveLength(3)
+    const counts = await getDailyCounts()
+    expect(counts.newWordsLeft).toBe(10)
+    expect(counts.plan).toMatchObject({ due: 0, newWords: 3 })
+  })
+
+  it('ưu tiên thẻ đến hạn; còn thời gian mới thêm thẻ mới', async () => {
+    await addWords(16, 20)
+    await makeDue(1, 15)
+    await saveSettings({ dailyMinutes: 5 })
+    // 15 thẻ ôn ≈ 207 giây, còn ≈ 93 giây: vừa 1 từ mới
+    const q = await buildSessionQueue()
+    expect(q.filter((i) => !i.isNew)).toHaveLength(15)
+    expect(q.filter((i) => i.isNew)).toHaveLength(1)
+  })
+
+  it('bài ôn chiếm hết thời gian thì không có từ mới, và thẻ chưa làm giữ nguyên lịch', async () => {
+    await makeDue(1, 15)
+    await saveSettings({ dailyMinutes: 1 })
+    const q = await buildSessionQueue()
+    expect(q.every((i) => !i.isNew)).toBe(true)
+    expect(q.length).toBeLessThan(15)
+    // Làm một thẻ rồi dừng: các thẻ còn lại vẫn đến hạn như cũ, vẫn vào phiên sau
+    const first = q[0]
+    await recordAnswer({ item: first, card: (await loadStudyCard(first))!, kind: 'choose-meaning', rating: 3, correct: true, ms: 8000 })
+    const rest = await db.words.bulkGet(ids(q.slice(1)))
+    expect(rest.every((w) => w!.due!.getTime() === past.getTime() && w!.srs!.reps === 3)).toBe(true)
+    const counts = await getDailyCounts()
+    expect(counts.dueWords).toBe(14)
+    expect(ids(await buildSessionQueue())).not.toContain(first.id)
+  })
+
+  it('đạt mục tiêu phút được ghi nhận, và "học tiếp" vẫn có bài', async () => {
+    await saveSettings({ dailyMinutes: 1 })
+    expect((await getDailyCounts()).goal.reached).toBe(false)
+    const [first] = await buildSessionQueue()
+    await recordAnswer({ item: first, card: (await loadStudyCard(first))!, kind: 'intro', rating: 3, correct: true, ms: 61_000 })
+    const counts = await getDailyCounts()
+    expect(counts.goal).toMatchObject({ reached: true, remainingSec: 0 })
+    // Đã đạt: phiên kế tiếp là một lượt học thêm ngắn, không rỗng
+    expect((await buildSessionQueue()).length).toBeGreaterThan(0)
+  })
+
+  it('nhận ngân sách thời gian riêng cho phiên (lấy thêm bài giữa chừng)', async () => {
+    await saveSettings({ dailyMinutes: 30 })
+    expect(await buildSessionQueue({ budgetSec: 100 })).toHaveLength(1)
+    expect(await buildSessionQueue({ budgetSec: 1 })).toHaveLength(1)
+  })
+
+  it('các chế độ ôn riêng không bị giới hạn thời gian', async () => {
+    await saveSettings({ dailyMinutes: 1 })
+    const items = Array.from({ length: 12 }, (_, i) => ({ cardType: 'word' as const, id: `en-w${i + 1}-v` }))
+    expect(await buildSessionQueue({ items })).toHaveLength(12)
+  })
+})
+
+describe('học theo chủ đề', () => {
+  const past = new Date(Date.now() - 86400_000)
+  const put = async (e: WordEntry, deckId: string) => db.words.put(buildWordCard(e, deckId, undefined, new Date()))
+  const food = { theme: 'food' as const, language: 'en' as const, level: 'A2' }
+
+  beforeEach(async () => {
+    // en-w1..3: Ăn uống A2; en-w4: Ăn uống B1; en-w5: Gia đình A2; en-w6..15: không nhãn
+    for (const i of [1, 2, 3]) await put(entry(i, { topic: 'food-drink' }), 'en-A2')
+    await put(entry(4, { topic: 'food-drink', level: 'B1' }), 'en-A2')
+    await put(entry(5, { topic: 'family' }), 'en-A2')
+    await db.decks.put({ id: 'zh-HSK1', language: 'zh', kind: 'words', source: 'builtin', title: 'HSK1', enabled: true, count: 1 })
+    await put({ ...entry(99, { topic: 'food-drink' }), id: 'zh-吃', language: 'zh', word: '吃', level: 'HSK1' }, 'zh-HSK1')
+  })
+
+  const ids = (q: { id: string }[]) => q.map((i) => i.id)
+  const makeDue = (id: string) => db.words.update(id, { srs: { ...createEmptyCard(past), reps: 2, state: 2, due: past }, due: past, ladderLevel: 2 })
+
+  it('từ mới chỉ lấy đúng chủ đề, ngôn ngữ và cấp', async () => {
+    const q = await buildSessionQueue({ topic: food })
+    expect(ids(q).sort()).toEqual(['en-w1-v', 'en-w2-v', 'en-w3-v'])
+    expect(q.every((i) => i.isNew && i.cardType === 'word')).toBe(true)
+    // Bỏ cấp thì lấy cả B1
+    expect(ids(await buildSessionQueue({ topic: { theme: 'food', language: 'en' } }))).toContain('en-w4-v')
+  })
+
+  it('thẻ ôn lấy mọi thẻ đến hạn cùng ngôn ngữ (cả chủ đề khác), không lấy ngôn ngữ khác', async () => {
+    await makeDue('en-w5-v') // Gia đình
+    await makeDue('en-w9-v') // không chủ đề
+    await makeDue('zh-吃')
+    const q = await buildSessionQueue({ topic: food })
+    expect(ids(q.filter((i) => !i.isNew)).sort()).toEqual(['en-w5-v', 'en-w9-v'])
+    expect(ids(q)).not.toContain('zh-吃')
+  })
+
+  it('không đưa lại từ đã học hoặc đã đánh dấu biết', async () => {
+    await db.words.update('en-w1-v', { knownAt: new Date() })
+    await makeDue('en-w2-v')
+    await db.words.update('en-w2-v', { due: new Date(Date.now() + 86400_000) })
+    expect(ids(await buildSessionQueue({ topic: food }))).toEqual(['en-w3-v'])
+  })
+
+  it('tuân theo giới hạn từ mới và ngân sách thời gian', async () => {
+    await saveSettings({ newWordsPerDay: 2 })
+    expect(await buildSessionQueue({ topic: food })).toHaveLength(2)
+    await saveSettings({ newWordsPerDay: 10, dailyMinutes: 1 })
+    // 1 phút chỉ vừa một từ mới
+    expect(await buildSessionQueue({ topic: food })).toHaveLength(1)
+  })
+
+  it('phân biệt "hết từ mới trong chủ đề" với "đủ từ mới tối đa hôm nay"', async () => {
+    await saveSettings({ newWordsPerDay: 1 })
+    const [first] = await buildSessionQueue({ topic: food })
+    await recordAnswer({ item: first, card: (await loadStudyCard(first))!, kind: 'intro', rating: 3, correct: true, ms: 5000 })
+    const limit = await getDailyCounts({ topic: food })
+    expect(limit.newWordsLeft).toBe(0)
+    expect(limit.newWordsAvailable).toBe(2)
+    // Học thêm vẫn chỉ lấy trong chủ đề
+    const extra = await buildSessionQueue({ topic: food, extra: true })
+    expect(extra.filter((i) => i.isNew).every((i) => ['en-w2-v', 'en-w3-v'].includes(i.id))).toBe(true)
+
+    for (const id of ['en-w2-v', 'en-w3-v']) await db.words.update(id, { knownAt: new Date() })
+    const done = await getDailyCounts({ topic: food, extra: true })
+    expect(done.newWordsAvailable).toBe(0)
+  })
+
+  it('chủ đề rỗng ở cấp đang chọn: không có từ mới, không lấy từ ngoài chủ đề', async () => {
+    const q = await buildSessionQueue({ topic: { theme: 'tech', language: 'en', level: 'A2' } })
+    expect(q).toHaveLength(0)
+    expect((await getDailyCounts({ topic: { theme: 'tech', language: 'en', level: 'A2' } })).newWordsAvailable).toBe(0)
+  })
+
+  it('từ thuộc nhiều chủ đề dùng chung một trạng thái ghi nhớ', async () => {
+    // zh-食堂 (override: Ăn uống + Học tập) — học ở một chủ đề thì chủ đề kia cũng thấy đang học
+    await put({ ...entry(50), id: 'zh-食堂', language: 'zh', word: '食堂', level: 'HSK1', topic: 'places' }, 'zh-HSK1')
+    const item = { cardType: 'word' as const, id: 'zh-食堂', isNew: true }
+    await recordAnswer({ item, card: (await loadStudyCard(item))!, kind: 'intro', rating: 3, correct: true, ms: 1 })
+    const words = await db.words.where('language').equals('zh').toArray()
+    expect(statsFor(words, 'food')).toMatchObject({ learning: 1, fresh: 1 })
+    expect(statsFor(words, 'study')).toMatchObject({ learning: 1, fresh: 0 })
+    expect(await db.words.where('word').equals('食堂').count()).toBe(1)
+    expect(ids(await buildSessionQueue({ topic: { theme: 'study', language: 'zh' } }))).not.toContain('zh-食堂')
+  })
+
+  it('xem chủ đề không ghi gì vào thẻ; chỉ hiện cấp có dữ liệu', async () => {
+    await makeDue('en-w5-v')
+    await db.words.update('en-w5-v', { starred: true, knownAt: undefined })
+    const before = await db.words.toArray()
+    const logs = await db.reviews.count()
+    const ov = await topicOverview('en', 'A2')
+    expect(ov.levels).toEqual(['A2', 'B1'])
+    expect(ov.languages).toEqual(['en', 'zh'])
+    expect(ov.themes.find((t) => t.theme === 'food')).toMatchObject({ total: 3, fresh: 3 })
+    expect(ov.themes.find((t) => t.theme === 'family')).toMatchObject({ total: 1, learning: 1, due: 1 })
+    expect(ov.unclassified).toBe(10)
+    expect(await db.words.toArray()).toEqual(before)
+    expect(await db.reviews.count()).toBe(logs)
+  })
+
+  it('bộ đang tắt không xuất hiện trong chủ đề', async () => {
+    await db.decks.update('zh-HSK1', { enabled: false })
+    const ov = await topicOverview('en')
+    expect(ov.languages).toEqual(['en'])
   })
 })

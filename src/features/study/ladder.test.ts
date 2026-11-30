@@ -81,3 +81,18 @@ describe('suggestRating', () => {
     expect(suggestRating({ correct: true, ms: 1200, kind: 'dictation' })).toBe(3)
   })
 })
+
+describe('máy không có giọng đọc', () => {
+  it('bỏ các dạng bài phải nghe (nghe chọn nghĩa, chép chính tả)', () => {
+    expect(availableExercises(1, caps({ canListen: false }))).toEqual(['choose-meaning', 'image-choose-word'])
+    expect(availableExercises(3, caps({ canListen: false }))).not.toContain('dictation')
+    expect(availableExercises(1, caps({ cardType: 'sentence', canListen: false }))).toEqual(['choose-translation'])
+  })
+})
+
+describe('luyện viết tay', () => {
+  it('chữ chưa tự viết lần nào: bậc tái tạo luôn là bài viết', () => {
+    expect(availableExercises(3, caps({ zh: true, canWrite: true, mustWrite: true }))).toEqual(['write-hanzi'])
+    expect(availableExercises(3, caps({ zh: true, canWrite: true }))).toContain('type-word')
+  })
+})

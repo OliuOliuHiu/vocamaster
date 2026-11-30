@@ -28,10 +28,10 @@ function charDataLoader(onError: (msg: string) => void) {
 const strokeColors = () => {
   const dark = document.documentElement.classList.contains('dark')
   return {
-    strokeColor: dark ? '#e2e8f0' : '#0f172a',
-    radicalColor: '#6366f1',
-    outlineColor: dark ? '#334155' : '#e2e8f0',
-    drawingColor: '#6366f1',
+    strokeColor: dark ? '#ece8e1' : '#1c1916',
+    radicalColor: '#d14a2e',
+    outlineColor: dark ? '#3a3531' : '#e7e3dc',
+    drawingColor: '#2f4fb5',
     highlightColor: '#f59e0b',
   }
 }
@@ -80,7 +80,7 @@ export function StrokeOrder({ word, size = 120 }: { word: string; size?: number 
             ref={(el) => {
               refs.current[i] = el
             }}
-            className="rounded-2xl bg-white ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-700"
+            className="rounded-2xl bg-white ring-1 ring-ink-200 dark:bg-ink-900 dark:ring-ink-700"
             style={{ width: size, height: size }}
             aria-label={`Thứ tự nét chữ ${c}`}
           />
@@ -176,14 +176,14 @@ export function WritingQuiz({
     <div className="flex flex-col items-center gap-3">
       <div className="flex gap-1.5" aria-label="Tiến độ viết">
         {chars.map((c, i) => (
-          <span key={i} className={cx('grid size-8 place-items-center rounded-lg font-zh', i < index ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20' : i === index ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20' : 'bg-slate-100 text-slate-400 dark:bg-slate-800')}>
+          <span key={i} className={cx('grid size-8 place-items-center rounded-lg font-zh', i < index ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20' : i === index ? 'bg-brand-100 text-brand-700 dark:bg-brand-500/20' : 'bg-ink-100 text-ink-400 dark:bg-ink-800')}>
             {i < index ? c : '?'}
           </span>
         ))}
       </div>
       <div
         ref={ref}
-        className="touch-none rounded-3xl bg-white ring-2 ring-slate-200 dark:bg-slate-900 dark:ring-slate-700"
+        className="touch-none rounded-3xl bg-white ring-2 ring-ink-200 dark:bg-ink-900 dark:ring-ink-700"
         style={{ width: size, height: size, backgroundImage: 'linear-gradient(to right, transparent 49.5%, rgba(148,163,184,.25) 50%, transparent 50.5%), linear-gradient(to bottom, transparent 49.5%, rgba(148,163,184,.25) 50%, transparent 50.5%)' }}
         aria-label={`Ô viết chữ thứ ${index + 1}`}
       />
@@ -202,8 +202,71 @@ export function WritingQuiz({
           <Eraser className="size-4" /> Viết lại
         </Button>
       </div>
-      <p className="text-xs text-slate-500">Viết từng nét theo đúng thứ tự bằng ngón tay hoặc chuột.</p>
+      <p className="text-xs text-ink-500">Viết từng nét theo đúng thứ tự bằng ngón tay hoặc chuột.</p>
       {error && <p className="text-sm text-amber-700 dark:text-amber-300">{error}</p>}
+    </div>
+  )
+}
+
+/**
+ * Luyện viết tự do: viết đi viết lại bao nhiêu lần tùy ý, đổi giữa tô theo mẫu và viết không nhìn mẫu,
+ * thấy đủ thì bấm tiếp tục. Không chấm điểm — người học tự quyết khi nào nhớ mặt chữ.
+ */
+export function HandwritingPractice({
+  chars,
+  title,
+  startWithGuide = true,
+  onFinish,
+}: {
+  chars: string
+  title: string
+  startWithGuide?: boolean
+  /** rounds = số lần đã viết xong trọn chữ */
+  onFinish: (rounds: number) => void
+}) {
+  const [guide, setGuide] = useState(startWithGuide)
+  const [round, setRound] = useState(0)
+  const [writing, setWriting] = useState(true)
+  return (
+    <div className="flex flex-col items-center gap-3">
+      <p className="text-center text-xs font-semibold tracking-[0.14em] text-brand-600 uppercase dark:text-brand-400">{title}</p>
+      <p className="text-center text-sm text-ink-500">
+        {guide ? 'Tô theo nét mờ, đúng thứ tự nét.' : 'Viết không nhìn mẫu — sai 3 lần một nét sẽ có gợi ý.'}
+        {round > 0 && <span className="ml-1 font-medium text-emerald-700 dark:text-emerald-300">Đã viết {round} lần.</span>}
+      </p>
+      {writing ? (
+        <WritingQuiz
+          key={`${round}-${guide}`}
+          word={chars}
+          guide={guide}
+          onDone={() => {
+            setRound((r) => r + 1)
+            setWriting(false)
+          }}
+        />
+      ) : (
+        <div className="flex flex-col items-center gap-2 py-2">
+          <p className="font-zh text-6xl">{chars}</p>
+          <div className="flex flex-wrap justify-center gap-2">
+            <Button variant="secondary" className="px-3 py-1.5 text-sm" onClick={() => setWriting(true)}>
+              Viết lại
+            </Button>
+            <Button
+              variant="secondary"
+              className="px-3 py-1.5 text-sm"
+              onClick={() => {
+                setGuide((g) => !g)
+                setWriting(true)
+              }}
+            >
+              {guide ? 'Thử viết không nhìn mẫu' : 'Tô theo mẫu'}
+            </Button>
+          </div>
+        </div>
+      )}
+      <Button onClick={() => onFinish(round)} variant={round > 0 ? 'primary' : 'ghost'} className="w-full sm:w-auto">
+        {round > 0 ? 'Đủ rồi, tiếp tục' : 'Bỏ qua phần viết'}
+      </Button>
     </div>
   )
 }

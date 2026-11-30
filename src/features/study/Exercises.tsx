@@ -6,13 +6,16 @@ import { SpeechPractice } from '@/features/speaking/SpeechPractice'
 import { Check, Lightbulb, Volume2, X } from 'lucide-react'
 import type { Language } from '@/lib/data-schema'
 import type { SentenceCard, WordCard } from '@/db/types'
-import { Badge, Button, cx, inputClass } from '@/components/ui'
+import { Badge, Button, StickyActions, cx, inputClass } from '@/components/ui'
 import { InteractiveText } from '@/components/InteractiveText'
 import { ChineseText, HanVietLine, RadicalChips } from '@/components/ChineseText'
+import { WordGloss } from '@/components/WordGloss'
+import { posLabel } from '@/lib/pos'
+import { CopybookWord, HanziGrid } from '@/components/Notebook'
 import { checkSentence, checkWord, type AlignOp } from './answers'
-import type { Rating } from './ladder'
+import type { ExerciseKind, Rating } from './ladder'
 import { meaningOf, type ChoiceSpec, type ExampleRef, type IntroSpec, type Prompt, type ReorderSpec, type SpeakSelfSpec, type TypeSpec, type WriteSpec } from './spec'
-import { WritingQuiz } from '@/features/chinese/HanziWriterViews'
+import { HandwritingPractice, WritingQuiz } from '@/features/chinese/HanziWriterViews'
 import type { StudyCard } from './spec'
 
 export interface ExerciseResult {
@@ -23,6 +26,10 @@ export interface ExerciseResult {
   /** Bài nói: điểm 0..1 và mức FSRS gợi ý theo điểm */
   speechScore?: number
   suggested?: Rating
+  /** Làm dạng bài thay thế (vd. gõ câu khi không tiện nói): ghi theo dạng này, không phải dạng gốc */
+  altKind?: ExerciseKind
+  /** Bài thay thế: không tính là tiến bộ ở bậc của dạng gốc */
+  holdLadder?: boolean
 }
 
 export { useKeys, DiffView, zhFont }
@@ -42,7 +49,7 @@ export function AudioButton({ onClick, label = 'Nghe', size = 'md' }: { onClick:
       type="button"
       onClick={onClick}
       className={cx(
-        'inline-grid place-items-center rounded-full bg-indigo-50 text-indigo-600 transition hover:bg-indigo-100 dark:bg-indigo-500/15 dark:text-indigo-300',
+        'pressable inline-grid shrink-0 place-items-center rounded-full bg-sun-300 text-ink-950 [--press:2px] hover:bg-sun-200',
         size === 'lg' ? 'size-16' : 'size-10',
       )}
       aria-label={label}
@@ -55,14 +62,23 @@ export function AudioButton({ onClick, label = 'Nghe', size = 'md' }: { onClick:
 
 function PromptView({ prompt, answered, filled, say }: { prompt: Prompt; answered: boolean; filled?: string; say?: () => void }) {
   const lang = prompt.mainLang
+  const settings = useSettings()
+  // Bài "nhìn hình chọn từ" không có chữ đề bài: emoji chính là đề nên luôn hiện.
+  const showEmoji = !!prompt.emoji && (settings.showEmoji || prompt.main === undefined)
   return (
     <div className="flex flex-col items-center gap-3 text-center">
-      {prompt.emoji && <span className="text-7xl leading-none">{prompt.emoji}</span>}
+      {showEmoji && <span className="text-6xl leading-none sm:text-7xl">{prompt.emoji}</span>}
       {prompt.main !== undefined &&
         (prompt.hidden && !answered ? (
           say && <AudioButton onClick={say} size="lg" label="Nghe lại" />
         ) : (
-          <p className={cx('font-semibold', zhFont(lang), prompt.main.length > 30 ? 'text-2xl' : 'text-4xl')}>{prompt.main}</p>
+          lang === 'zh' && prompt.main.length <= 4 && !/\s/.test(prompt.main) ? (
+            <HanziGrid text={prompt.main} className="text-6xl" plain />
+          ) : lang !== 'zh' && prompt.main.length <= 22 && !prompt.main.includes(' ') ? (
+            <CopybookWord className="text-5xl">{prompt.main}</CopybookWord>
+          ) : (
+            <p className={cx('font-medium text-balance', lang === 'zh' ? 'font-zh text-3xl' : prompt.main.length > 30 ? 'text-2xl' : 'font-display text-4xl tracking-tight')}>{prompt.main}</p>
+          )
         ))}
       {prompt.cloze && (
         <p className={cx('text-2xl leading-relaxed', zhFont(lang))}>
@@ -70,7 +86,7 @@ function PromptView({ prompt, answered, filled, say }: { prompt: Prompt; answere
           <span
             className={cx(
               'mx-1 inline-block min-w-16 rounded-lg border-b-4 px-2',
-              filled ? 'border-emerald-500 bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300' : 'border-indigo-400',
+              filled ? 'border-emerald-500 bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300' : 'border-brand-400',
             )}
           >
             {filled ?? ' '}
@@ -78,8 +94,8 @@ function PromptView({ prompt, answered, filled, say }: { prompt: Prompt; answere
           {prompt.cloze.after}
         </p>
       )}
-      {prompt.sub && (!prompt.hidden || answered) && <p className="text-lg text-slate-500 dark:text-slate-400">{prompt.sub}</p>}
-      {prompt.note && <p className="text-sm text-slate-500">💡 {prompt.note}</p>}
+      {prompt.sub && (!prompt.hidden || answered) && <p className="text-lg text-ink-500 dark:text-ink-400">{prompt.sub}</p>}
+      {prompt.note && <p className="text-sm text-ink-500">💡 {prompt.note}</p>}
     </div>
   )
 }
@@ -127,20 +143,20 @@ export function ChoiceExercise({ spec, answered, onAnswer, say, autoPlay }: Base
               onClick={() => choose(i)}
               disabled={answered}
               className={cx(
-                'flex items-center gap-3 rounded-2xl border-2 px-4 py-3 text-left transition',
-                state === 'idle' && 'border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-indigo-500/10',
-                state === 'right' && 'border-emerald-500 bg-emerald-50 dark:bg-emerald-500/10',
-                state === 'wrong' && 'border-rose-500 bg-rose-50 dark:bg-rose-500/10',
-                state === 'dim' && 'border-slate-200 opacity-50 dark:border-slate-800',
+                'flex items-center gap-3 rounded-2xl border-[1.5px] px-4 py-3.5 text-left font-medium',
+                state === 'idle' && 'pressable bg-white hover:bg-sun-100 dark:bg-ink-900 dark:hover:bg-ink-800',
+                state === 'right' && 'animate-[pop_.3s_var(--ease-out-soft)] border-edge bg-jade-300 text-ink-950 dark:bg-jade-500/25 dark:text-jade-100',
+                state === 'wrong' && 'border-edge bg-seal-200 text-ink-950 dark:bg-seal-500/25 dark:text-seal-100',
+                state === 'dim' && 'border-ink-300 opacity-50 dark:border-ink-700',
               )}
             >
-              <kbd className="hidden size-6 shrink-0 place-items-center rounded-md bg-slate-100 text-xs text-slate-500 sm:grid dark:bg-slate-800">{i + 1}</kbd>
+              <kbd className="hidden size-6 shrink-0 place-items-center rounded-md border-[1.5px] border-edge bg-ink-50 font-sans text-xs font-bold text-ink-700 sm:grid dark:bg-ink-800 dark:text-ink-200">{i + 1}</kbd>
               <span className="flex-1">
                 <span className={cx('block text-lg', zhFont(o.lang))}>{o.label}</span>
-                {o.sub && <span className="block text-sm text-slate-500">{o.sub}</span>}
+                {o.sub && <span className="block text-sm text-ink-500">{o.sub}</span>}
               </span>
-              {state === 'right' && <Check className="size-5 text-emerald-600" />}
-              {state === 'wrong' && <X className="size-5 text-rose-600" />}
+              {state === 'right' && <Check className="size-5" strokeWidth={3} />}
+              {state === 'wrong' && <X className="size-5" strokeWidth={3} />}
             </button>
           )
         })}
@@ -170,17 +186,17 @@ export function ReorderExercise({ spec, language, answered, onAnswer, say }: Bas
       <div
         className={cx(
           'flex min-h-16 flex-wrap items-center gap-2 rounded-2xl border-2 border-dashed p-3',
-          !answered ? 'border-slate-300 dark:border-slate-700' : correct ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-500/10' : 'border-rose-500 bg-rose-50 dark:bg-rose-500/10',
+          !answered ? 'border-ink-300 dark:border-ink-700' : correct ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-500/10' : 'border-rose-500 bg-rose-50 dark:bg-rose-500/10',
         )}
         aria-label="Câu bạn đã xếp"
       >
-        {built.length === 0 && <span className="text-slate-400">Bấm vào các mảnh bên dưới theo đúng thứ tự…</span>}
+        {built.length === 0 && <span className="text-ink-400">Bấm vào các mảnh bên dưới theo đúng thứ tự…</span>}
         {placed.map((i) => (
           <button
             key={i}
             disabled={answered}
             onClick={() => setPlaced((p) => p.filter((x) => x !== i))}
-            className={cx('rounded-xl bg-white px-3 py-1.5 text-lg shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700', zhFont(language))}
+            className={cx('rounded-xl bg-white px-3 py-1.5 text-lg shadow-sm ring-1 ring-ink-200 dark:bg-ink-800 dark:ring-ink-700', zhFont(language))}
           >
             {spec.tokens[i]}
           </button>
@@ -193,7 +209,7 @@ export function ReorderExercise({ spec, language, answered, onAnswer, say }: Bas
             <button
               key={i}
               onClick={() => setPlaced((p) => [...p, i])}
-              className={cx('rounded-xl bg-indigo-50 px-3 py-1.5 text-lg text-indigo-800 transition hover:bg-indigo-100 dark:bg-indigo-500/15 dark:text-indigo-200', zhFont(language))}
+              className={cx('rounded-xl bg-brand-50 px-3 py-1.5 text-lg text-brand-800 transition hover:bg-brand-100 dark:bg-brand-500/15 dark:text-brand-200', zhFont(language))}
             >
               {t}
             </button>
@@ -270,7 +286,7 @@ export function TypeExercise({ spec, language, answered, onAnswer, say, autoPlay
       {spec.kind === 'dictation' && spec.audio && (
         <div className="flex justify-center gap-3">
           <AudioButton onClick={() => say(spec.audio!)} size="lg" label="Nghe lại" />
-          <button onClick={() => say(spec.audio!, 0.6)} className="self-end text-sm text-indigo-600 hover:underline">
+          <button onClick={() => say(spec.audio!, 0.6)} className="self-end text-sm text-brand-600 hover:underline">
             🐢 Nghe chậm
           </button>
         </div>
@@ -296,7 +312,7 @@ export function TypeExercise({ spec, language, answered, onAnswer, say, autoPlay
           className={cx(inputClass, 'py-3 text-center text-xl', zhFont(language))}
           aria-label="Câu trả lời"
         />
-        {hintText && <p className="text-center text-slate-500">💡 {hintText}</p>}
+        {hintText && <p className="text-center text-ink-500">💡 {hintText}</p>}
         {!answered && (
           <div className="flex flex-wrap justify-center gap-2">
             <Button type="submit" disabled={!value.trim()} className="px-8">
@@ -321,8 +337,23 @@ export function TypeExercise({ spec, language, answered, onAnswer, say, autoPlay
 
 // ───────────────────────────── Nói (bậc 4) ─────────────────────────────
 
-export function SpeakExercise({ spec, language, answered, onAnswer, say }: BaseProps & { spec: SpeakSelfSpec }) {
+export function SpeakExercise(props: BaseProps & { spec: SpeakSelfSpec }) {
+  const { spec, language, answered, onAnswer, say } = props
   const settings = useSettings()
+  // Không tiện nói: chuyển sang gõ lại câu (vẫn luyện nhớ câu), không tính là đã nói được
+  const [typing, setTyping] = useState(false)
+  useEffect(() => setTyping(false), [spec])
+  if (typing) {
+    const typeSpec: TypeSpec = { kind: 'type-sentence', prompt: spec.prompt, expected: spec.answer, audio: spec.audio, autoplay: false }
+    return (
+      <div className="flex flex-col gap-3">
+        <p className="rounded-xl bg-brand-50 px-3 py-2 text-center text-sm text-brand-900 dark:bg-brand-500/10 dark:text-brand-100">
+          Gõ lại câu thay cho nói. Lượt này không tính là đã nói được; bài nói sẽ quay lại ở lần ôn sau.
+        </p>
+        <TypeExercise {...props} spec={typeSpec} onAnswer={(r) => onAnswer({ ...r, altKind: 'type-sentence', holdLadder: true })} />
+      </div>
+    )
+  }
   return (
     <SpeechPractice
       key={spec.answer}
@@ -337,7 +368,9 @@ export function SpeakExercise({ spec, language, answered, onAnswer, say }: BaseP
       say={say}
       keyboard={!answered}
       onDone={(r) =>
-        onAnswer({
+        r.unavailable
+          ? setTyping(true)
+          : onAnswer({
           correct: r.passed,
           hintUsed: r.hintUsed,
           selfRated: r.selfRated,
@@ -353,6 +386,7 @@ export function SpeakExercise({ spec, language, answered, onAnswer, say }: BaseP
 
 export function WriteHanziExercise({ spec, answered, onAnswer, say }: BaseProps & { spec: WriteSpec }) {
   const [result, setResult] = useState<{ mistakes: number } | null>(null)
+  const [practice, setPractice] = useState(false)
   useKeys(!answered, (e) => {
     if (e.key.toLowerCase() === 'r') say(spec.audio)
   })
@@ -369,11 +403,16 @@ export function WriteHanziExercise({ spec, answered, onAnswer, say }: BaseProps 
             onAnswer({ correct: r.mistakes <= r.chars * 2, near: r.mistakes > 0, hintUsed: r.hintsUsed })
           }}
         />
+      ) : practice ? (
+        <HandwritingPractice chars={spec.word} title="Luyện viết thêm" startWithGuide={false} onFinish={() => setPractice(false)} />
       ) : (
-        <p className="text-center">
-          <span className="font-zh text-5xl font-semibold">{spec.word}</span>
-          {result && <span className="mt-1 block text-sm text-slate-500">Sai {result.mistakes} nét</span>}
-        </p>
+        <div className="flex flex-col items-center gap-2 text-center">
+          <HanziGrid text={spec.word} className="text-6xl" />
+          {result && <span className="block text-sm text-ink-500">Sai {result.mistakes} nét</span>}
+          <Button variant="secondary" className="px-3 py-1.5 text-sm" onClick={() => setPractice(true)}>
+            Luyện viết thêm
+          </Button>
+        </div>
       )}
     </div>
   )
@@ -387,33 +426,55 @@ export function WordFace({ word, example, onSay }: { word: WordCard; example?: E
   const meaning = meaningOf(word)
   return (
     <div className="flex flex-col items-center gap-3 text-center">
-      {word.emoji && <span className="text-6xl leading-none">{word.emoji}</span>}
-      <div className="flex items-end gap-3">
-        <p className={cx('font-bold', zh ? 'text-6xl leading-snug' : 'text-5xl')}>{zh ? <ChineseText text={word.word} /> : word.word}</p>
+      {settings.showEmoji && word.emoji && <span className="text-5xl leading-none sm:text-6xl">{word.emoji}</span>}
+      <div className="flex items-center gap-4">
+        {zh ? <HanziGrid text={word.word} className="text-6xl" /> : <CopybookWord className="text-6xl">{word.word}</CopybookWord>}
         <AudioButton onClick={() => onSay(word.word)} />
       </div>
-      <p className="text-lg text-slate-500">
+      <p className="text-lg text-ink-500">
         {zh ? (settings.showPinyin ? '' : word.pinyin) : word.ipa}
-        {word.pos.length > 0 && <span className="ml-2 text-sm">({word.pos.join(', ')})</span>}
+        {word.pos.length > 0 && <span className="ml-2 text-sm">({posLabel(word.pos, word.language)})</span>}
       </p>
       {zh && <HanVietLine word={word.word} hanViet={word.hanViet} radicals={word.radicals} />}
       {zh && <RadicalChips radicals={word.radicals} />}
-      <p className="text-2xl">{meaning ?? <span className="text-slate-400">(chưa có nghĩa — xem câu ví dụ)</span>}</p>
+      <p className="text-2xl font-medium text-balance">{meaning ?? <span className="text-ink-400">(chưa có nghĩa — xem câu ví dụ)</span>}</p>
       {!word.meaningVi && meaning && <Badge tone="slate">Nghĩa tiếng Anh</Badge>}
-      {word.usageNote && <p className="max-w-lg rounded-2xl bg-amber-50 px-4 py-2 text-sm dark:bg-amber-500/10">💡 {word.usageNote}</p>}
+      {word.usageNote && <p className="max-w-lg rounded-2xl bg-sun-100 px-4 py-2 text-sm dark:bg-sun-500/10">💡 {word.usageNote}</p>}
+      {/* Tiếng Trung: cụm từ ngắn dùng được ngay (你好, 很好…) — dễ hơn nhiều so với một câu dài */}
+      {zh && !!word.collocations?.length && (
+        <div className="w-full max-w-lg">
+          <p className="mb-1.5 text-xs font-semibold tracking-[0.12em] text-ink-400 uppercase">Cụm từ hay dùng</p>
+          <ul className="grid gap-1.5 sm:grid-cols-2">
+            {word.collocations.slice(0, 4).map((c) => (
+              <li key={c.text}>
+                <button
+                  type="button"
+                  onClick={() => onSay(c.text)}
+                  className="flex w-full items-center gap-2 rounded-xl bg-ink-50 px-3 py-1.5 text-left transition hover:bg-ink-100 dark:bg-ink-800/60 dark:hover:bg-ink-800"
+                >
+                  <Volume2 className="size-3.5 shrink-0 text-brand-500" aria-hidden />
+                  <ChineseText text={c.text} ruby className="text-lg" />
+                  <span className="min-w-0 flex-1 text-sm text-ink-600 dark:text-ink-300">{c.vi}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       {example && (
         <button
           onClick={() => onSay(example.text)}
-          className="mt-2 w-full max-w-lg rounded-2xl bg-slate-50 px-4 py-3 text-left transition hover:bg-slate-100 dark:bg-slate-800/60 dark:hover:bg-slate-800"
+          className="mt-2 w-full max-w-lg rounded-2xl border-l-4 border-brand-300 bg-ink-50 px-4 py-3 text-left transition hover:bg-ink-100 dark:border-brand-700 dark:bg-ink-800/60 dark:hover:bg-ink-800"
         >
-          <p className="text-lg leading-loose">
-            <Volume2 className="mr-2 inline size-4 text-indigo-500" />
+          <p className="text-lg leading-relaxed">
+            <Volume2 className="mr-2 inline size-4 align-[-0.1em] text-brand-500" />
             <InteractiveText text={example.text} language={word.language} tappable={false} />
           </p>
-          {example.pinyin && !settings.showPinyin && <p className="text-sm text-slate-500">{example.pinyin}</p>}
-          <p className="text-slate-600 dark:text-slate-300">{example.vi}</p>
+          {example.pinyin && !settings.showPinyin && <p className="text-sm text-ink-500">{example.pinyin}</p>}
+          <p className="text-ink-600 dark:text-ink-300">{example.vi}</p>
         </button>
       )}
+      {example && zh && <WordGloss text={example.text} highlight={word.word} className="max-w-lg" />}
     </div>
   )
 }
@@ -425,14 +486,15 @@ export function SentenceFace({ sentence, onSay }: { sentence: SentenceCard; onSa
   return (
     <div className="flex flex-col items-center gap-3 text-center">
       <div className="flex items-center gap-3">
-        <p className="text-3xl leading-loose font-semibold">
+        <p className={cx('text-3xl text-balance', sentence.language === 'zh' ? 'font-zh-display leading-loose font-semibold' : 'font-display leading-snug font-medium')}>
           <InteractiveText text={sentence.text} language={sentence.language} keywords={sentence.keywords} tappable={false} />
         </p>
         <AudioButton onClick={() => onSay(sentence.text)} />
       </div>
-      {sentence.pinyin && !settings.showPinyin && <p className="text-lg text-slate-500">{sentence.pinyin}</p>}
+      {sentence.pinyin && !settings.showPinyin && <p className="text-lg text-ink-500">{sentence.pinyin}</p>}
       <p className="text-xl">{sentence.translationVi}</p>
-      {sentence.usageNote && <p className="max-w-lg rounded-2xl bg-amber-50 px-4 py-2 text-sm dark:bg-amber-500/10">💡 {sentence.usageNote}</p>}
+      {sentence.language === 'zh' && <WordGloss text={sentence.text} highlight={sentence.keywords[0]?.text} />}
+      {sentence.usageNote && <p className="max-w-lg rounded-2xl bg-sun-100 px-4 py-2 text-sm dark:bg-sun-500/10">💡 {sentence.usageNote}</p>}
       <div className="flex flex-wrap justify-center gap-1.5">
         {sentence.register && <Badge tone="slate">{REGISTER[sentence.register]}</Badge>}
         {sentence.source?.title && <Badge tone="indigo">📍 {sentence.source.title}{sentence.source.timestamp ? ` · ${sentence.source.timestamp}` : ''}</Badge>}
@@ -450,15 +512,37 @@ export function IntroExercise({
   say,
   autoPlay,
   language,
-}: BaseProps & { spec: IntroSpec; card: StudyCard; example?: ExampleRef }) {
-  const [step, setStep] = useState<'study' | 'quiz'>('study')
+  canListen = true,
+  trace = [],
+  onTraced,
+}: BaseProps & {
+  spec: IntroSpec
+  card: StudyCard
+  example?: ExampleRef
+  canListen?: boolean
+  /** Chữ Hán gặp lần đầu: tập tô trước khi sang phần kiểm tra */
+  trace?: string[]
+  onTraced?: (chars: string[]) => void
+}) {
+  const [step, setStep] = useState<'guess' | 'study' | 'trace' | 'quiz'>(spec.guess ? 'guess' : 'study')
+  /** Kết quả đoán nghĩa qua Hán Việt (null = chưa đoán / không có bước đoán) */
+  const [guessed, setGuessed] = useState<boolean | null>(null)
   const audio = card.cardType === 'word' ? card.card.word : card.card.text
   useEffect(() => {
-    setStep('study')
+    setStep(spec.guess ? 'guess' : 'study')
+    setGuessed(null)
+    // Bước đoán: đọc to sẽ lộ âm, nhưng không lộ nghĩa nên vẫn phát được
     if (autoPlay) say(audio)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [card.card.id])
-  const next = () => (spec.quiz ? setStep('quiz') : onAnswer({ correct: true }))
+  useKeys(step === 'guess' && guessed !== null, (e) => {
+    if (e.key === ' ' || e.key === 'Enter') {
+      e.preventDefault()
+      setStep('study')
+    }
+  })
+  const afterTrace = () => (spec.quiz ? setStep('quiz') : onAnswer({ correct: true }))
+  const next = () => (step === 'study' && trace.length ? setStep('trace') : afterTrace())
   useKeys(step === 'study' && !answered, (e) => {
     if (e.key === ' ' || e.key === 'Enter') {
       e.preventDefault()
@@ -467,27 +551,58 @@ export function IntroExercise({
     if (e.key.toLowerCase() === 'r') say(audio)
   })
 
+  if (step === 'trace') {
+    return (
+      <HandwritingPractice
+        chars={trace.join('')}
+        title={trace.length > 1 ? 'Tập viết chữ mới' : `Tập viết chữ ${trace[0]}`}
+        onFinish={(rounds) => {
+          if (rounds > 0) onTraced?.(trace)
+          afterTrace()
+        }}
+      />
+    )
+  }
   if (step === 'quiz' && spec.quiz) {
     return (
       <div className="flex flex-col gap-3">
-        <p className="text-center text-sm font-medium text-indigo-600 dark:text-indigo-400">Kiểm tra nhanh</p>
+        <p className="text-center text-xs font-semibold tracking-[0.14em] text-brand-600 uppercase dark:text-brand-400">Kiểm tra nhanh</p>
         <ChoiceExercise spec={spec.quiz} language={language} answered={answered} onAnswer={onAnswer} say={say} autoPlay={false} />
+      </div>
+    )
+  }
+  if (step === 'guess' && spec.guess) {
+    const hv = card.cardType === 'word' ? card.card.hanViet : undefined
+    return (
+      <div className="flex flex-col gap-4">
+        <p className="text-center text-xs font-semibold tracking-[0.14em] text-amber-700 uppercase dark:text-amber-400">Đoán nghĩa qua Hán Việt</p>
+        <ChoiceExercise spec={spec.guess} language={language} answered={guessed !== null} onAnswer={(r) => setGuessed(r.correct)} say={say} autoPlay={false} />
+        {guessed !== null && (
+          <StickyActions className="flex flex-col items-center gap-2 text-center">
+            <p className="text-sm font-medium text-ink-700 dark:text-ink-200">
+              {guessed ? `🎯 Đoán đúng! Âm Hán Việt «${hv}» đã gợi ra nghĩa.` : `Chưa đúng, nhưng giờ bạn có mẹo nhớ: «${hv}».`}
+            </p>
+            <Button onClick={() => setStep('study')} className="w-full px-8 sm:w-auto">
+              Xem thẻ từ<span className="hidden sm:inline"> (Space)</span>
+            </Button>
+          </StickyActions>
+        )}
       </div>
     )
   }
   return (
     <div className="flex flex-col gap-6">
       {card.cardType === 'word' ? <WordFace word={card.card} example={example} onSay={say} /> : <SentenceFace sentence={card.card} onSay={say} />}
-      <div className="flex flex-col items-center gap-2">
-        <p className="text-sm text-slate-500">Nghe và nói theo to một lần 🗣️</p>
-        <Button onClick={next} className="px-8">
-          <Check className="size-4" /> Tôi đã nói theo (Space)
+      <StickyActions className="flex flex-col items-center gap-2">
+        <p className="text-sm text-ink-500">{canListen ? 'Nghe và nói theo to một lần 🗣️' : 'Đọc to theo phiên âm một lần 🗣️'}</p>
+        <Button onClick={next} className="w-full px-8 sm:w-auto">
+          <Check className="size-4" /> {canListen ? 'Tôi đã nói theo' : 'Tôi đã đọc to'}<span className="hidden sm:inline"> (Space)</span>
         </Button>
-      </div>
+      </StickyActions>
     </div>
   )
 }
 
 export function Kbd({ children }: { children: ReactNode }) {
-  return <kbd className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs dark:bg-slate-800">{children}</kbd>
+  return <kbd className="rounded-md border border-ink-200 bg-white px-1.5 py-0.5 font-mono text-xs shadow-[0_1px_0_var(--color-ink-200)] dark:border-ink-700 dark:bg-ink-800 dark:shadow-none">{children}</kbd>
 }
