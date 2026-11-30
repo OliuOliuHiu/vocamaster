@@ -11,6 +11,10 @@ Web app học **tiếng Anh (A2–C1)** và **tiếng Trung (HSK 1–4)** cho ng
 - **Luyện nói:** nhận dạng giọng nói + ghi âm, chấm từng từ, so giọng mẫu/giọng mình; hội thoại đóng vai; nghe rảnh tay.
 - **Thêm từ / bắt câu:** tự tìm nghĩa, câu ví dụ, emoji, ảnh (Unsplash/Pexels/Pixabay); Inbox; OCR; phụ đề .srt; bookmarklet; chia sẻ trên Android; phím tắt iPhone.
 - **Tiếng Trung:** pinyin trên chữ, màu thanh điệu, Hán Việt, tách bộ thủ, thứ tự nét, luyện viết.
+- **Bắt đầu nhanh:** lần đầu mở app đi 3 bước (chọn ngôn ngữ → kiểm tra trình độ 3 phút → chọn số phút mỗi ngày); app tự bật bộ phù hợp và bỏ qua từ đã biết.
+- **Giữ thói quen:** mục tiêu theo phút kèm ước lượng thời gian mỗi phiên; nhắc học mỗi ngày (thông báo + file lịch .ics); sao lưu tự động vào một thư mục (Chrome/Edge) hoặc nhắc tải file.
+- **Ôn có chủ đích:** ghim (★) từ để ôn riêng; cuối phiên liệt kê thẻ vừa quên và vừa lên bậc, có nút ôn lại ngay; ghép cặp và nghe rảnh tay chọn được nguồn “hay quên” / “đã ghim”.
+- **Nói tự do với AI:** tự đặt câu với từ vừa học (nói hoặc gõ), Claude chấm ngữ pháp, cách dùng từ và gợi ý cách nói tự nhiên (cần Claude API key).
 - **Khác:** chạm từ để tra, sửa/xóa thẻ, deck riêng, sao lưu JSON, xuất Anki, nhập CSV, thống kê (streak, lịch học, tiến độ cấp, dự báo), kiểm tra trình độ, ôn thẻ hay quên, ghép cặp, PWA chạy offline, sáng/tối.
 
 ## 1. Cài đặt
@@ -77,7 +81,7 @@ make data-validate    # 4. Kiểm tra + đóng gói → data/report.md, data/sam
 
 Chưa làm giàu thì app vẫn chạy được: mỗi từ có nghĩa tiếng Anh (CC-CEDICT với tiếng Trung) và câu ví dụ Tatoeba.
 
-**Bước 4, kiểm tra.** Bước này đánh dấu các mục có câu ví dụ thiếu từ khóa, quá dài (quá 15 từ tiếng Anh hoặc 20 chữ Hán), dùng từ vượt cấp quá 1 bậc, lệch pinyin so với nguồn, có ký tự lạ hoặc thiếu trường bắt buộc. Kết quả nằm trong `data/report.md`. File `data/samples.md` chứa 20 mục ngẫu nhiên mỗi cấp để bạn tự đọc kiểm tra (đổi bộ mẫu bằng `ARGS="--seed 7"`).
+**Bước 4, kiểm tra.** Bước này đánh dấu các mục có câu ví dụ thiếu từ khóa, quá dài (quá 15 từ tiếng Anh hoặc 20 chữ Hán), dùng từ vượt cấp quá 1 bậc, lệch pinyin so với nguồn, có ký tự lạ hoặc thiếu trường bắt buộc. Kết quả nằm trong `data/report.md`. Câu ví dụ đã rà tay nằm trong `data/overrides/examples.json` (khóa = ID mục từ), được áp dụng ở bước này nên chạy lại bước 3 không làm mất; danh sách còn cần rà ở `data/review-todo.md`. File `data/samples.md` chứa 20 mục ngẫu nhiên mỗi cấp để bạn tự đọc kiểm tra (đổi bộ mẫu bằng `ARGS="--seed 7"`).
 
 **Nguồn dữ liệu:**
 - Tiếng Anh: CEFR-J 1.5 (A2–B2) và Octanove C1. Tần suất được đếm trên khoảng 2 triệu câu tiếng Anh của Tatoeba.
@@ -102,7 +106,7 @@ Không có key: tiếng Trung vẫn có nghĩa Việt (CVDICT offline), ảnh d�
 
 - **Bookmarklet (máy tính):** trong app vào Thêm → “Cách bắt câu”, kéo nút “＋ VocaMaster” lên thanh dấu trang. Bôi đen câu trên web → bấm → câu + link nguồn vào Inbox.
 - **Android (Share Target):** cài app lên màn hình chính (PWA, hoàn thiện ở giai đoạn 8) → bôi đen → Chia sẻ → VocaMaster.
-- **iPhone (Shortcuts):** tạo phím tắt nhận Văn bản từ Bảng chia sẻ → Mã hóa URL → mở `https://<địa-chỉ-app>/chia-se?text=<đầu vào>`. Hướng dẫn chi tiết trong app.
+- **iPhone (Shortcuts):** tạo phím tắt nhận Văn bản từ Bảng chia sẻ → Mã hóa URL → mở `https://<địa-chỉ-app>/share?text=<đầu vào>`. Hướng dẫn chi tiết trong app.
 - **OCR ảnh chụp màn hình** (Tesseract.js, lần đầu cần mạng để tải dữ liệu nhận dạng), **phụ đề .srt/.vtt**, ô **Thêm nhanh** có nút đọc clipboard.
 
 ## 6. Build và deploy
