@@ -23,6 +23,15 @@ export function levelRank(level: string): number {
   return LEVEL_RANK[level] ?? 99
 }
 
+/**
+ * Cấp hiển thị trong app. App chỉ dạy HSK 1–4: từ thuộc HSK 2.0 cấp 1–4 mà HSK 3.0 xếp lên 5, 6, 7–9
+ * (vd. 钥匙: 2.0 cấp 4, 3.0 cấp 7–9) được gắn theo cấp cũ, để người học không thấy nhãn HSK 5–9.
+ */
+export function appLevel(e: { level: string; oldHskLevel?: number }): Level {
+  const extra = (ZH_EXTRA_LEVELS as readonly string[]).includes(e.level)
+  return (extra && e.oldHskLevel && e.oldHskLevel <= 4 ? `HSK${e.oldHskLevel}` : e.level) as Level
+}
+
 export const TOPICS = [
   'greetings', 'people', 'family', 'body-health', 'food-drink', 'home', 'shopping-money',
   'work', 'education', 'travel-transport', 'places', 'nature-weather', 'time', 'emotions',

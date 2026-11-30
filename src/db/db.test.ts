@@ -36,4 +36,23 @@ describe('nâng cấp DB v2', () => {
     expect((await db.decks.get('my-sentences-en'))?.count).toBe(2)
     db.close()
   })
+  it('v5: từ tiếng Trung đã lưu nhãn HSK 5/6/7–9 được gắn lại theo cấp HSK 2.0 cũ, không rõ cấp cũ thì HSK4', async () => {
+    const old = new Dexie('upgrade-test-5')
+    old.version(4).stores({ words: 'id', sentences: 'id, deckId', decks: 'id, language, kind', reviews: '++id', dialogues: 'id', images: 'id', settings: 'key' })
+    await old.table('words').bulkPut([
+      { id: 'zh-钥匙', language: 'zh', word: '钥匙', level: 'HSK7-9', oldHskLevel: 4, origin: 'builtin' },
+      { id: 'zh-孤单', language: 'zh', word: '孤单', level: 'HSK7-9', origin: 'user' },
+      { id: 'zh-你', language: 'zh', word: '你', level: 'HSK1', oldHskLevel: 1, origin: 'builtin' },
+      { id: 'u-zh-2', language: 'zh', word: '某', level: 'HSK6', origin: 'user' },
+      { id: 'u-zh-3', language: 'zh', word: '某某', origin: 'user' },
+    ])
+    old.close()
+    const db = new VocaDB('upgrade-test-5')
+    expect((await db.words.get('zh-钥匙'))?.level).toBe('HSK4')
+    expect((await db.words.get('zh-孤单'))?.level).toBe('HSK4')
+    expect((await db.words.get('zh-你'))?.level).toBe('HSK1')
+    expect((await db.words.get('u-zh-2'))?.level).toBe('HSK4')
+    expect((await db.words.get('u-zh-3'))?.level).toBeUndefined()
+    db.close()
+  })
 })
