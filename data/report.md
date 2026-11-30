@@ -1,250 +1,176 @@
 # Báo cáo dữ liệu VocaMaster
 
-_Tạo lúc 2026-11-02T15:59:47.033Z_
+_Tạo lúc 2026-11-29T13:48:40.600Z_
 
 ## Tổng quan
 
 | Bộ | Số mục | Đã làm giàu | Bị đánh dấu | Câu Tatoeba | Câu AI |
 |---|---:|---:|---:|---:|---:|
-| EN A2 | 1411 | 1411 | 84 | 1677 | 1145 |
-| EN B1 | 2445 | 2445 | 23 | 1710 | 3180 |
-| EN B2 | 2778 | 2778 | 17 | 1018 | 4538 |
-| EN C1 | 1064 | 1064 | 3 | 111 | 2017 |
-| ZH HSK1 | 508 | 508 | 69 | 883 | 131 |
-| ZH HSK2 | 752 | 752 | 159 | 1260 | 242 |
-| ZH HSK3 | 955 | 955 | 231 | 1447 | 461 |
-| ZH HSK4 | 977 | 977 | 233 | 1339 | 613 |
-| ZH HSK 2.0 ngoài HSK 3.0 cấp 1–4 | 112 | 112 | 4 | 198 | 25 |
+| EN A2 | 1411 | 1411 | 3 | 1606 | 1126 |
+| EN B1 | 2445 | 2445 | 1 | 1700 | 3166 |
+| EN B2 | 2778 | 2778 | 10 | 1015 | 4535 |
+| EN C1 | 1064 | 1064 | 1 | 111 | 2016 |
+| ZH HSK1 | 508 | 508 | 22 | 847 | 117 |
+| ZH HSK2 | 752 | 752 | 18 | 1135 | 212 |
+| ZH HSK3 | 955 | 955 | 54 | 1261 | 435 |
+| ZH HSK4 | 977 | 977 | 19 | 1156 | 557 |
+| ZH HSK 2.0 ngoài HSK 3.0 cấp 1–4 | 112 | 112 | 0 | 194 | 25 |
 
 ## Mục bị đánh dấu theo loại
 
 | Loại | Số mục |
 |---|---:|
-| Thiếu trường bắt buộc (`missing-field`) | 16 |
-| Câu ví dụ không chứa từ khóa (`keyword-missing`) | 59 |
+| Thiếu trường bắt buộc (`missing-field`) | 0 |
+| Câu ví dụ không chứa từ khóa (`keyword-missing`) | 34 |
 | Câu ví dụ quá dài (`too-long`) | 0 |
-| Câu ví dụ dùng từ vượt cấp quá 1 bậc (`above-level`) | 723 |
-| Pinyin của từ trong câu khác pinyin nguồn (`pinyin-mismatch`) | 45 |
-| Có ký tự lạ (`odd-chars`) | 16 |
+| Câu ví dụ dùng từ vượt cấp quá 1 bậc (`above-level`) | 98 |
+| Pinyin của từ trong câu khác pinyin nguồn (`pinyin-mismatch`) | 1 |
+| Có ký tự lạ (`odd-chars`) | 0 |
 | Hai câu ví dụ trùng nhau (`duplicate-example`) | 0 |
 | Câu ví dụ thiếu bản dịch tiếng Việt (`missing-translation`) | 0 |
-| Số âm Hán Việt khác số chữ Hán (`hanviet-mismatch`) | 1 |
+| Số âm Hán Việt khác số chữ Hán (`hanviet-mismatch`) | 0 |
 
-### Thiếu trường bắt buộc (16)
+### Câu ví dụ không chứa từ khóa (34)
 
-- `zh-爸爸` 爸爸: radicals có 1 chữ, từ có 2 chữ
-- `zh-纷纷` 纷纷: radicals có 1 chữ, từ có 2 chữ
-- `zh-复习` 复习: chỉ có 1 câu ví dụ
-- `zh-刚刚` 刚刚: radicals có 1 chữ, từ có 2 chữ
-- `zh-渐渐` 渐渐: radicals có 1 chữ, từ có 2 chữ · 破灭 trong "他的希望渐渐破灭了。"
-- `zh-仅仅` 仅仅: radicals có 1 chữ, từ có 2 chữ
-- `zh-路` 路: chỉ có 0 câu ví dụ
-- `zh-美丽` 美丽: chỉ có 0 câu ví dụ
-- `zh-妹妹` 妹妹: radicals có 1 chữ, từ có 2 chữ
-- `zh-默默` 默默: radicals có 1 chữ, từ có 2 chữ
-- `zh-奶奶` 奶奶: radicals có 1 chữ, từ có 2 chữ
-- `zh-亲爱` 亲爱: chỉ có 0 câu ví dụ
-- `zh-扔` 扔: chỉ có 1 câu ví dụ
-- `zh-爷爷` 爷爷: radicals có 1 chữ, từ có 2 chữ
-- `zh-整整` 整整: radicals có 1 chữ, từ có 2 chữ
-- `zh-只能` 只能: chỉ có 1 câu ví dụ
+- `en-equip-v` equip (B2): "The kitchen is equipped with a new oven."
+- `en-foresee-v` foresee (B2): "Nobody could have foreseen this problem."
+- `en-grandchild-n` grandchild (A2): "My grandmother has five grandchildren."
+- `en-hearted-adj` hearted (B1): "My grandmother is a very kind-hearted person." · "He seems cold-hearted, but he's actually shy."
+- `en-misunderstand-v` misunderstand (B2): "I think I misunderstood the question."
+- `en-outdo-v` outdo (B2): "Mom really outdid herself with dinner tonight."
+- `en-outgrow-v` outgrow (B2): "My son has outgrown all his shoes already." · "She outgrew her fear of dogs."
+- `en-outshine-v` outshine (B2): "He outshone the other players today."
+- `en-overhear-v` overhear (B2): "I overheard them talking about the party."
+- `en-overthrow-v` overthrow (B2): "The government was overthrown in 1975."
+- `en-schoolchild-n` schoolchild (A2): "The schoolchildren are waiting for the bus."
+- `en-stride-v` stride (B2): "He strode into the office and sat down." · "She strode across the street to catch the bus."
+- `en-undreamed-adj` undreamed (B2): "The internet gave us undreamed-of opportunities." · "She achieved undreamed-of success."
+- `en-quip-v` quip (C1): ""I'm not lazy, I'm saving energy," she quipped." · "He quipped that the coffee was stronger than his boss."
+- `zh-帮忙` 帮忙 (HSK1): "你能帮我一个忙吗？"
+- `zh-打` 打 (HSK1): "我晚上给你打电话。"
+- `zh-地` 地 (HSK1): "书掉在地上了。" · "这个地方很安静。"
+- `zh-得` 得 (HSK2): "你得了第一名吗？" · 得了 trong "你得了第一名吗？"
+- `zh-东` 东 (HSK1): "太阳从东边出来。"
+- `zh-交朋友` 交朋友 (HSK2): "到新学校后，他很快就交到了朋友。"
+- `zh-科` 科 (HSK2): "我在儿科工作。" · 儿科 trong "我在儿科工作。"
+- `zh-乐-yue4` 乐 (HSK3): "我们学校有一个乐队。"
+- `zh-米` 米 (HSK2): "我想买一袋大米。" · 大米 trong "我想买一袋大米。"
+- `zh-南` 南 (HSK1): "我想去南方玩。"
+- `zh-跑` 跑 (HSK1): "我每天早上去公园跑步。" · 跑步 trong "我每天早上去公园跑步。"
+- `zh-起` 起 (HSK1): "我每天六点起床。"
+- `zh-请假` 请假 (HSK1): "我明天想请一天假。"
+- `zh-上` 上 (HSK1): "我八点上班。"
+- `zh-数` 数 (HSK2): "这个数字不对，你再看看。"
+- `zh-西` 西 (HSK1): "超市在学校的西边。"
+- `zh-再` 再 (HSK1): "请再说一遍，好吗？" · 再说 trong "请再说一遍，好吗？"
+- `zh-照相` 照相 (HSK2): "请你给我们照张相。"
+- `zh-中奖` 中奖 (HSK4): "听说他买彩票中了大奖。"
+- `zh-重-chong2` 重 (HSK1): "我想重新写一遍。"
 
-### Câu ví dụ không chứa từ khóa (59)
+### Câu ví dụ dùng từ vượt cấp quá 1 bậc (98)
 
-- `en-acceptance-n` acceptance: "Self-acceptance takes time."
-- `en-axis-n` axis: "Put the dates on the x-axis."
-- `en-commerce-n` commerce: "My sister works in e-commerce."
-- `en-defense-n` defense: "She took a class in self-defense."
-- `en-dozen-det` dozen: "I've told you dozens of times already!"
-- `en-equip-v` equip: "The kitchen is equipped with a new oven."
-- `en-foresee-v` foresee: "Nobody could have foreseen this problem."
-- `en-grandchild-n` grandchild: "My grandmother has five grandchildren."
-- `en-hearted-adj` hearted: "My grandmother is a very kind-hearted person." · "He seems cold-hearted, but he's actually shy."
-- `en-literal-adj` literal: "Don't take it literally; he was joking."
-- `en-misunderstand-v` misunderstand: "I think I misunderstood the question."
-- `en-outdo-v` outdo: "Mom really outdid herself with dinner tonight."
-- `en-outgrow-v` outgrow: "My son has outgrown all his shoes already." · "She outgrew her fear of dogs."
-- `en-out-of-date-adj` out-of-date: "This map is out of date." · "My phone is out of date, so I need a new one."
-- `en-outshine-v` outshine: "He outshone the other players today."
-- `en-overhear-v` overhear: "I overheard them talking about the party."
-- `en-overthrow-v` overthrow: "The government was overthrown in 1975."
-- `en-schoolchild-n` schoolchild: "The schoolchildren are waiting for the bus."
-- `en-stricken-adj` stricken: "She was grief-stricken after the news." · "We sent food to the drought-stricken area."
-- `en-stride-v` stride: "He strode into the office and sat down." · "She strode across the street to catch the bus."
-- `en-undreamed-adj` undreamed: "The internet gave us undreamed-of opportunities." · "She achieved undreamed-of success."
-- `en-up-to-date-adj` up-to-date: "Is your phone software up to date?"
-- `en-repellant-adj` repellant: "This jacket is water-repellant."
-- `en-quip-v` quip: ""I'm not lazy, I'm saving energy," she quipped." · "He quipped that the coffee was stronger than his boss."
-- `en-tastebud-n` tastebud: "This spicy dish will wake up your taste buds." · "Kids have more taste buds than adults."
-- `zh-帮忙` 帮忙: "你能帮我一个忙吗？"
-- `zh-打` 打: "我晚上给你打电话。"
-- `zh-地` 地: "书掉在地上了。" · "这个地方很安静。"
-- `zh-得` 得: "你得了第一名吗？" · 得了 trong "你得了第一名吗？"
-- `zh-底` 底: "这个月底我要搬家。"
-- `zh-东` 东: "太阳从东边出来。"
-- `zh-度` 度: "我们打算去海边度假。" · 度假 trong "我们打算去海边度假。"
-- `zh-古` 古: "我喜欢古典音乐。" · 古典 trong "我喜欢古典音乐。"
-- `zh-环` 环: "这对耳环是我妈妈送的。" · 耳环 trong "这对耳环是我妈妈送的。"
-- `zh-极` 极: 潜力 trong "他有极大的潜力。" · "这个主意好极了！"
-- `zh-加` 加: "我今晚要加班。" · 加班 trong "我今晚要加班。"
-- `zh-奖` 奖: "我昨天抽奖中了一个手机！"
-- `zh-交朋友` 交朋友: "到新学校后，他很快就交到了朋友。"
-- `zh-角` 角: "这个本子五块三角。" · 三角 trong "这个本子五块三角。"
-- `zh-教` 教: "这个房间是教室。"
-- `zh-解开` 解开: 谜 trong "你解开谜团了吗？" · "这个结我解不开。"
-- `zh-科` 科: "我在儿科工作。" · 儿科 trong "我在儿科工作。"
-- `zh-流传` 流传: "这个传说在我们这儿很流行。"
-- `zh-米` 米: "我想买一袋大米。" · 大米 trong "我想买一袋大米。"
-- `zh-南` 南: "我想去南方玩。"
-- `zh-牌` 牌: "周末我们在家打牌吧。" · 打牌 trong "周末我们在家打牌吧。"
-- `zh-跑` 跑: "我每天早上去公园跑步。" · 跑步 trong "我每天早上去公园跑步。"
-- `zh-起` 起: "我每天六点起床。" · "对不起，我来晚了。"
-- `zh-请假` 请假: "我明天想请一天假。" · 感冒 trong "他感冒了，今天请假了。"
-- `zh-上` 上: "我八点上班。"
-- `zh-数` 数: "这个数字不对，你再看看。"
-- `zh-为-wei2` 为: "我以为你已经走了。"
-- `zh-西` 西: "超市在学校的西边。"
-- `zh-牙` 牙: "我每天早晚都刷牙。" · 早晚 trong "我每天早晚都刷牙。"
-- `zh-再` 再: "请再说一遍，好吗？" · 再说 trong "请再说一遍，好吗？"
-- `zh-照相` 照相: "请你给我们照张相。"
-- `zh-阵` 阵: "刚才吹来一阵风，好凉快。" · 一阵 trong "刚才吹来一阵风，好凉快。"
-- `zh-中奖` 中奖: "听说他买彩票中了大奖。"
-- `zh-重-chong2` 重: 预定 trong "服务器重启预定在今晚9点。" · "我想重新写一遍。"
+- `en-staff-n` staff (A2): friendly trong "The hotel staff were very friendly."
+- `zh-安装` 安装 (HSK3): 师傅 trong "师傅明天来安装空调。" · 软件 trong "你的电脑安装这个软件了吗？"
+- `zh-白菜` 白菜 (HSK3): 炒 trong "今天晚上我们吃炒白菜。"
+- `zh-班级` 班级 (HSK3): 样 trong "新的班级怎么样？"
+- `zh-办公室` 办公室 (HSK2): 办公 trong "下午请到我办公室来。" · 办公 trong "你几点离开办公室？"
+- `zh-办理` 办理 (HSK3): 登机 trong "请问在哪儿办理登机手续？"
+- `zh-本领` 本领 (HSK3): 都会 trong "他很有本领，什么都会做。"
+- `zh-表面` 表面 (HSK3): 表面上 trong "他表面上很冷静，其实很紧张。"
+- `zh-表现` 表现 (HSK3): 棒 trong "你今天表现得很棒！"
+- `zh-播出` 播出 (HSK3): 剧 trong "这部电视剧几点播出？"
+- `zh-补充` 补充 (HSK3): 水分 trong "运动后要补充水分。"
+- `zh-不` 不 (HSK1): 咖啡 trong "我不喝咖啡。"
+- `zh-不一会儿` 不一会儿 (HSK2): 完了 trong "他不一会儿就做完了作业。"
+- `zh-彩色` 彩色 (HSK3): 铅笔 trong "我想买一盒彩色铅笔。"
+- `zh-初一` 初一 (HSK3): 拜年 trong "大年初一我们去奶奶家拜年。"
+- `zh-创新` 创新 (HSK3): 做生意 trong "做生意要不断创新。"
+- `zh-创业` 创业 (HSK3): 辛苦 trong "创业很辛苦，但是我很喜欢。"
+- `zh-粗心` 粗心 (HSK4): 钥匙 trong "我太粗心了，又忘带钥匙了。"
+- `zh-得` 得 (HSK2): "你得了第一名吗？" · 得了 trong "你得了第一名吗？"
+- `zh-电视剧` 电视剧 (HSK3): 剧 trong "你最喜欢什么电视剧？" · 剧 trong "我晚上喜欢看电视剧。"
+- `zh-动画片` 动画片 (HSK4): 日语, 动画 trong "我想学日语，但是我不喜欢看日本动画片。" · 动画 trong "孩子每天都想看动画片。"
+- `zh-动力` 动力 (HSK3): 鼓励 trong "朋友的鼓励是我最大的动力。"
+- `zh-动物园` 动物园 (HSK2): 园 trong "我昨天去了动物园。" · 园 trong "你今天下午想不想去动物园？"
+- `zh-发出` 发出 (HSK3): 邀请 trong "我们昨天发出了邀请。"
+- `zh-放到` 放到 (HSK3): 盒子 trong "他把这个盒子放到了桌子上。"
+- `zh-隔` 隔 (HSK4): 图书 trong "她每隔一天去图书馆。"
+- `zh-个` 个 (HSK1): 苹果 trong "我想买两个苹果。"
+- `zh-公交车` 公交车 (HSK2): 公 trong "我在公交车上睡觉了。" · 公 trong "她一定坐错公交车了。"
+- `zh-公务员` 公务员 (HSK3): 公务 trong "我哥哥是公务员。" · 公务 trong "她想考公务员。"
+- `zh-好玩儿` 好玩儿 (HSK1): 游戏 trong "这个游戏太好玩儿了！"
+- `zh-获奖` 获奖 (HSK4): 恭喜 trong "恭喜你获奖了！"
+- `zh-基本上` 基本上 (HSK3): 完了 trong "这些工作基本上做完了。"
+- `zh-及格` 及格 (HSK4): 及, 格 trong "及格就行，不用考一百分。"
+- `zh-急忙` 急忙 (HSK4): 办公 trong "他急忙出了办公室。"
+- `zh-技术` 技术 (HSK3): 摩托 trong "她骑摩托车的技术不错！"
+- `zh-加快` 加快 (HSK3): 进度 trong "公司想加快工作进度。"
+- `zh-交费` 交费 (HSK3): 前台 trong "请到前台交费。"
+- `zh-经历` 经历 (HSK3): 棒 trong "这是一次很棒的经历。"
+- `zh-精彩` 精彩 (HSK3): 错过 trong "你一定不要错过这部精彩的电影。"
+- `zh-考验` 考验 (HSK3): 友谊 trong "我们的友谊受到了考验。" · 耐心 trong "这份工作很考验耐心。"
+- `zh-科` 科 (HSK2): "我在儿科工作。" · 儿科 trong "我在儿科工作。"
+- `zh-空儿` 空儿 (HSK3): 再说 trong "我现在没空儿，一会儿再说。"
+- `zh-来不及` 来不及 (HSK4): 啦 trong "我时间来不及啦，你快一点呀！"
+- `zh-老头儿` 老头儿 (HSK3): 下棋 trong "那个老头儿每天都在公园下棋。"
+- `zh-例如` 例如 (HSK2): 西瓜 trong "我喜欢水果，例如苹果和西瓜。"
+- `zh-连续剧` 连续剧 (HSK3): 剧 trong "他们今晚看了电视连续剧。" · 剧 trong "我妈妈每天晚上都看连续剧。"
+- `zh-楼上` 楼上 (HSK1): 图书 trong "图书馆在楼上。"
+- `zh-落后` 落后 (HSK3): 于 trong "我们落后于原定计划。"
+- `zh-毛病` 毛病 (HSK3): 宿舍 trong "宿舍里的暖气系统出毛病了。"
+- `zh-米` 米 (HSK2): "我想买一袋大米。" · 大米 trong "我想买一袋大米。"
+- `zh-面试` 面试 (HSK4): 样 trong "你的面试怎么样？"
+- `zh-面条儿` 面条儿 (HSK1): 面条 trong "中午我想吃面条儿。" · 面条 trong "他做的面条儿特别好吃。"
+- `zh-牛` 牛 (HSK3): 完了 trong "你这么快就做完了，太牛了！"
+- `zh-跑` 跑 (HSK1): "我每天早上去公园跑步。" · 跑步 trong "我每天早上去公园跑步。"
+- `zh-票价` 票价 (HSK3): 价 trong "这趟火车的票价是多少？" · 价 trong "学生的票价是多少？"
+- `zh-清楚` 清楚 (HSK2): 再说 trong "我没听清楚，你再说一遍吧。"
+- `zh-庆祝` 庆祝 (HSK3): 火锅 trong "我们去吃火锅庆祝一下吧！"
+- `zh-缺少` 缺少 (HSK3): 厨房 trong "厨房里缺少一台洗碗机。"
+- `zh-上升` 上升 (HSK3): 价 trong "最近房价一直在上升。"
+- `zh-少` 少 (HSK1): 酒吧 trong "你少喝点酒吧。"
+- `zh-什么样` 什么样 (HSK2): 样 trong "你最喜欢什么样的人？" · 样 trong "你喜欢什么样的食物？"
+- `zh-生动` 生动 (HSK3): 书写 trong "这本书写得很生动。"
+- `zh-生长` 生长 (HSK3): 橘子 trong "橘子在温暖的地方生长。"
+- `zh-石头` 石头 (HSK3): 剪刀 trong "来玩石头剪刀布吧！"
+- `zh-市区` 市区 (HSK4): 都会 trong "我每周末都会去市区。"
+- `zh-适用` 适用 (HSK3): 于 trong "这个规定适用于所有人。"
+- `zh-手指` 手指 (HSK3): 礼貌 trong "用手指点别人不礼貌。"
+- `zh-属于` 属于 (HSK3): 自行 trong "这辆自行车属于我。"
+- `zh-谈判` 谈判 (HSK3): 客户 trong "我们下周要跟客户谈判。"
+- `zh-汤` 汤 (HSK3): 煮 trong "妈妈在煮汤。"
+- `zh-体会` 体会 (HSK3): 人体 trong "没人体会我的感受。"
+- `zh-头脑` 头脑 (HSK3): 聪明 trong "希望头脑变得聪明一些。"
+- `zh-图书馆` 图书馆 (HSK1): 图书 trong "他才从图书馆回来。" · 图书 trong "你的学校有图书馆吗？"
+- `zh-脱` 脱 (HSK4): 哦 trong "进门要脱鞋哦。"
+- `zh-外文` 外文 (HSK3): 图书 trong "图书馆有很多外文书。"
+- `zh-微信` 微信 (HSK4): 有事 trong "有事微信联系我。"
+- `zh-位于` 位于 (HSK4): 图书 trong "图书馆位于城市中心。"
+- `zh-武器` 武器 (HSK3): 耐心 trong "耐心有时候是最有效的武器。"
+- `zh-系列` 系列 (HSK4): 一系列 trong "他刚发表一系列有趣的文章。"
+- `zh-现代化` 现代化 (HSK3): 厨房 trong "他们的厨房已经现代化了。"
+- `zh-小伙子` 小伙子 (HSK4): 嘛 trong "小伙子，在这儿干嘛呢？"
+- `zh-小时候` 小时候 (HSK2): 自行 trong "小时候我没有自行车。"
+- `zh-信号` 信号 (HSK2): 不见 trong "你说什么？我听不见，这里信号太差了。"
+- `zh-要` 要 (HSK1): 咖啡 trong "我要一杯咖啡。"
+- `zh-银牌` 银牌 (HSK3): 得了 trong "我们队得了一块银牌。"
+- `zh-有利` 有利 (HSK3): 于 trong "做运动有利于健康。"
+- `zh-幼儿园` 幼儿园 (HSK4): 园 trong "我们上幼儿园。" · 园 trong "我每天早上送女儿去幼儿园。"
+- `zh-院长` 院长 (HSK2): 办公 trong "院长今天不在办公室。" · 王 trong "王院长明天要开会。"
+- `zh-再` 再 (HSK1): "请再说一遍，好吗？" · 再说 trong "请再说一遍，好吗？"
+- `zh-怎么样` 怎么样 (HSK2): 样 trong "我们去电影院怎么样？" · 样 trong "现在的天气怎么样了？"
+- `zh-招呼` 招呼 (HSK4): 打招呼 trong "每次见面都打招呼。"
+- `zh-找` 找 (HSK1): 有事 trong "有事可以找我。"
+- `zh-证件` 证件 (HSK3): 丢 trong "我的证件丢了。"
+- `zh-中华民族` 中华民族 (HSK3): 中华 trong "春节是中华民族的传统节日。" · 中华 trong "中华民族有五千年历史。"
+- `zh-自行车` 自行车 (HSK2): 自行 trong "小时候我没有自行车。" · 自行 trong "我有一辆旧的自行车。"
+- `zh-自主` 自主 (HSK3): 学会 trong "孩子要学会自主。"
+- `zh-总之` 总之 (HSK4): 再说 trong "总之，我们明天再说吧。"
+- `zh-左边` 左边 (HSK1): 图书 trong "图书馆在左边。"
 
-### Câu ví dụ dùng từ vượt cấp quá 1 bậc (723)
+### Pinyin của từ trong câu khác pinyin nguồn (1)
 
-- `en-ability-n` ability: overestimated trong "He overestimated his ability."
-- `en-adorn-v` adorn: ornate trong "The loaf of bread was adorned with ornate tiny squirrels."
-- `en-advantage-n` advantage: procedure trong "This procedure has advantages and disadvantages."
-- `en-advertising-n` advertising: campaign trong "The advertising campaign generated a lot of business for the company."
-- `en-affair-n` affair: interfere trong "Why did you interfere in an affair that did not concern you at all?"
-- `en-ancient-adj` ancient: monastery trong "I want to be a monk in an ancient monastery." · god trong "Some ancient peoples thought of the sun as their god."
-- `en-armed-adj` armed: territory trong "The armed forces occupied the entire territory."
-- `en-balloon-n` balloon: popped trong "The balloon popped."
-- `en-base-n` base: fundamental trong "The family is the fundamental base of society."
-- `en-basic-adj` basic: division trong "Division is one of the basic arithmetic operations."
-- `en-bite-n` bite: malaria trong "Mosquito's bite can cause malaria."
-- `en-blessing-n` blessing: intellect trong "Health and intellect are the two blessings of life."
-- `en-boiled-adj` boiled: chips trong "Would you prefer chips or boiled potatoes?"
-- `en-boom-n` boom: housing trong "The city is enjoying a housing boom."
-- `en-brake-n` brake: pedal trong "He pressed the brake pedal."
-- `en-budget-n` budget: reviewed trong "I reviewed the budget, and decided to cut costs."
-- `en-bureau-n` bureau: meteorological trong "The meteorological bureau has issued a red rainstorm alert."
-- `en-bury-v` bury: nuts trong "Squirrels bury nuts."
-- `en-chairman-n` chairman: elected trong "We elected Jack chairman."
-- `en-chemical-adj` chemical: acid, reaction trong "When acid touches metal, a chemical reaction happens."
-- `en-coin-n` coin: flip trong "Let's flip the coin."
-- `en-crisp-n` crisp: packet trong "Can I have a packet of crisps?"
-- `en-crop-n` crop: harvested trong "The rice crop was harvested."
-- `en-cycle-n` cycle: vicious trong "I'm stuck in a vicious cycle of stress and bad sleep."
-- `en-dancer-n` dancer: ballet trong "My sister is a ballet dancer."
-- `en-defeat-n` defeat: lament trong "While we lament our team's defeat, the opposing fans dance and laugh."
-- `en-disadvantage-n` disadvantage: procedure trong "This procedure has advantages and disadvantages."
-- `en-double-adj` double: salary trong "He earns double my salary."
-- `en-drawer-n` drawer: cables trong "Tom has a drawer full of USB cables."
-- `en-dressed-adj` dressed: nicely trong "Tom is dressed very nicely."
-- `en-east-adj` east: province trong "Zhejiang is a coastal province in East China."
-- `en-endangered-adj` endangered: species trong "We must protect endangered species."
-- `en-essay-n` essay: environment trong "Yanni wrote an essay about the environment."
-- `en-euro-n` euro: conversion trong "Do you know the conversion rate between dollars and euros?"
-- `en-evidence-n` evidence: evolution trong "Evolution has no evidence."
-- `en-fairly-adv` fairly: spacious trong "The room was fairly spacious."
-- `en-fiction-n` fiction: devotees trong "Devotees of science fiction will enjoy this new film."
-- `en-fisherman-n` fisherman: skilled trong "My father is a skilled fisherman."
-- `en-float-n` float: parade trong "Our school made a float for the parade."
-- `en-forbid-v` forbid: clients trong "Company policy forbids us from dating clients."
-- `en-force-n` force: territory trong "The armed forces occupied the entire territory."
-- `en-fortune-n` fortune: stock trong "He lost a fortune in the stock market."
-- `en-gas-n` gas: motorbike trong "My motorbike uses up a lot of gas."
-- `en-gender-n` gender: regardless trong "Everyone should get the same chance, regardless of gender."
-- `en-guard-n` guard: disguised trong "He entered the bank disguised as a guard."
-- `en-harm-v` harm: oath trong "Doctors take an oath not to harm anyone."
-- `en-highly-adv` highly: versatile trong "The programming language Java is highly versatile."
-- `en-horn-n` horn: honking trong "Stop honking your horn, please!"
-- `en-hunter-n` hunter: quiver trong "The hunter lost his quiver."
-- `en-illegal-adj` illegal: fined trong "He was fined for illegal parking."
-- `en-importance-n` importance: punctuality trong "Punctuality is of great importance in your new job."
-- `en-it-n` IT: laptop trong "Call IT if your laptop won't start."
-- `en-killer-n` killer: identified trong "The killer was identified thanks to footprints left at the scene."
-- `en-labor-n` labor: manual trong "He does manual labor on a farm."
-- `en-liter-n` liter: tub trong "How many liters does it take to fill a hot tub?"
-- `en-load-n` load: laundry trong "I need to do a load of laundry."
-- `en-loudly-adv` loudly: snored trong "He snored loudly during his sleep."
-- `en-low-adj` low: ceilings trong "In Japan the ceilings are quite low for foreigners."
-- `en-mass-adj` mass: transit trong "Mass transit is cheaper than driving."
-- `en-military-adj` military: parade trong "What a nice military parade!"
-- … và 663 mục khác
-
-### Pinyin của từ trong câu khác pinyin nguồn (45)
-
-- `zh-变为` 变为: biàn wéi ≠ biàn wèi trong "天气由晴变为阴。" · biàn wéi ≠ biàn wèi trong "他的梦想终于变为现实。"
-- `zh-不一会儿` 不一会儿: bù yīhuǐr5 ≠ bù yī huì er trong "不一会儿，雨就停了。" · 完了 trong "他不一会儿就做完了作业。"
-- `zh-调-diao4` 调: 以 trong "她以轻柔的语调说话。" · diào ≠ tiáo trong "他被调到北京的分公司了。"
-- `zh-干活儿` 干活儿: gàn huó r ≠ gàn huó ér trong "我爸爸每天都在地里干活儿。" · gàn huó r ≠ gàn huó ér trong "大家快去干活儿吧！"
-- `zh-好处` 好处: hǎo chǔ ≠ hǎo chù trong "多喝水对身体有好处。" · hǎo chǔ ≠ hǎo chù trong "早睡早起有很多好处。"
-- `zh-好玩儿` 好玩儿: 游戏 trong "这个游戏太好玩儿了！" · hǎo wán r ≠ hǎo wán ér trong "这个游戏太好玩儿了！"
-- `zh-画儿` 画儿: huà r ≠ huà ér trong "墙上挂着一幅画儿。" · huà r ≠ huà ér trong "这张画儿是我女儿画的。"
-- `zh-空儿` 空儿: kòng r ≠ kòng er trong "你明天有空儿吗？" · 再说 trong "我现在没空儿，一会儿再说。"
-- `zh-快点儿` 快点儿: 迟到 trong "快点儿，要迟到了！" · kuài diǎn r ≠ kuài diǎn ér trong "快点儿，要迟到了！"
-- `zh-老头儿` 老头儿: 下棋 trong "那个老头儿每天都在公园下棋。" · lǎo tóu r ≠ lǎo tóu er trong "那个老头儿每天都在公园下棋。"
-- `zh-类似` 类似: 于 trong "你的问题类似于我的。" · lèi sì ≠ lèi shì trong "我也遇到过类似的事。"
-- `zh-理发` 理发: lǐ fà ≠ lǐ fā trong "我下午要去理发。" · lǐ fà ≠ lǐ fā trong "你的头发太长了，该理发了。"
-- `zh-列为` 列为: liè wéi ≠ liè wèi trong "这件事被列为第一位。" · 必修 trong "学校把这门课列为必修课。"
-- `zh-率先` 率先: shuài xiān ≠ lǜ xiān trong "他率先举手回答了问题。" · shuài xiān ≠ lǜ xiān trong "我们公司率先用了新系统。"
-- `zh-没法儿` 没法儿: méifǎr5 ≠ méi fǎ ér trong "这事儿我真没法儿帮你。" · méifǎr5 ≠ méi fǎ ér trong "堵车了，没法儿准时到。"
-- `zh-没事儿` 没事儿: méi shì r ≠ méi shì ér trong "没事儿，我自己来就行。" · 摔 trong "你摔疼了吧？没事儿吧？"
-- `zh-面条儿` 面条儿: 面条 trong "中午我想吃面条儿。" · miàn tiáo r ≠ miàn tiáo ér trong "中午我想吃面条儿。"
-- `zh-名牌儿` 名牌儿: míngpáir5 ≠ míng pái ér trong "她就爱买名牌儿。" · míngpáir5 ≠ míng pái ér trong "名牌儿太贵了，我买不起。"
-- `zh-模特儿` 模特儿: mó tè r ≠ mó tè ér trong "她以前是个模特儿。" · mó tè r ≠ mó tè ér trong "我姐姐想当模特儿。"
-- `zh-哪儿` 哪儿: nǎ r ≠ nǎ ér trong "你现在在哪儿？" · nǎ r ≠ nǎ ér trong "我哪儿有时间啊？"
-- `zh-那儿` 那儿: nà r ≠ nà ér trong "我明天去那儿。" · nà r ≠ nà ér trong "你的手机在那儿。"
-- `zh-那会儿` 那会儿: nà huì r ≠ nà huì er trong "那会儿我还在上学。" · nà huì r ≠ nà huì er trong "那会儿没有手机。"
-- `zh-男孩儿` 男孩儿: nán hái r ≠ nán hái ér trong "那个男孩儿是我弟弟。" · nán hái r ≠ nán hái ér trong "她生了一个男孩儿。"
-- `zh-女孩儿` 女孩儿: nǚ hái r ≠ nǚ hái ér trong "那个女孩儿是我妹妹。" · nǚ hái r ≠ nǚ hái ér trong "她是个很可爱的女孩儿。"
-- `zh-实际上` 实际上: shí jì shàng ≠ shí jì shang trong "实际上，我也不太清楚。" · 凶 trong "他看起来很凶，实际上人很好。"
-- `zh-谁` 谁: shéi ≠ shuí trong "你是谁？" · 咖啡 trong "谁想喝咖啡？"
-- `zh-玩儿` 玩儿: wán r ≠ wán ér trong "周末你想去哪儿玩儿？" · wán r ≠ wán ér trong "孩子们在外边玩儿呢。"
-- `zh-味儿` 味儿: wèi r ≠ wèi ér trong "这个汤的味儿真不错。" · wèi r ≠ wèi ér trong "屋子里有一股怪味儿。"
-- `zh-下载` 下载: chữ Latin trong câu tiếng Trung "你先下载这个APP吧。" · xià zǎi ≠ xià zài trong "你先下载这个APP吧。"
-- `zh-相片` 相片: xiàng piàn ≠ xiāng piàn trong "这张相片是在哪儿拍的？" · xiàng piàn ≠ xiāng piàn trong "我给你看看我家人的相片。"
-- `zh-小孩儿` 小孩儿: xiǎo hái r ≠ xiǎo hái ér trong "那个小孩儿在哭。" · xiǎo hái r ≠ xiǎo hái ér trong "公园里有很多小孩儿。"
-- `zh-笑话儿` 笑话儿: xiàohuar5 ≠ xiào huà ér trong "他很会讲笑话儿。" · xiàohuar5 ≠ xiào huà ér trong "你再讲一个笑话儿吧。"
-- `zh-眼里` 眼里: yǎnli ≠ yǎn lǐ trong "在妈妈眼里，我永远是孩子。" · yǎnli ≠ yǎn lǐ trong "他眼里全是泪水。"
-- `zh-一点儿` 一点儿: yī diǎn r ≠ yī diǎn ér trong "你说慢一点儿，好吗？" · yī diǎn r ≠ yī diǎn ér trong "我一点儿也不饿。"
-- `zh-一会儿` 一会儿: yī huì r ≠ yī huì er trong "你等我一会儿，好吗？" · yī huì r ≠ yī huì er trong "我一会儿就回来。"
-- `zh-一块儿` 一块儿: yī kuài r ≠ yī kuài ér trong "明天咱们一块儿去吧。" · yī kuài r ≠ yī kuài ér trong "中午一块儿吃饭吧？"
-- `zh-一下儿` 一下儿: yī xià r ≠ yī xià ér trong "你等一下儿,我马上来。" · yī xià r ≠ yī xià ér trong "请帮我看一下儿。"
-- `zh-有点儿` 有点儿: yǒu diǎn r ≠ yǒu diǎn er trong "今天有点儿冷。" · yǒu diǎn r ≠ yǒu diǎn er trong "我有点儿累，想休息一下。"
-- `zh-有劲儿` 有劲儿: "hữu kính" cho 有劲儿 · yǒujìnr5 ≠ yǒu jìn ér trong "他今天看起来很有劲儿。"
-- `zh-有空儿` 有空儿: yǒukòngr5 ≠ yǒu kòng er trong "你明天有空儿吗？" · yǒukòngr5 ≠ yǒu kòng er trong "我现在有空儿，你说吧。"
-- `zh-有一点儿` 有一点儿: yǒu yī diǎn r ≠ yǒu yī diǎn ér trong "这件衣服有一点儿贵。" · yǒu yī diǎn r ≠ yǒu yī diǎn ér trong "我今天有一点儿累。"
-- `zh-这儿` 这儿: zhè r ≠ zhè ér trong "你在这儿等我吧。" · zhè r ≠ zhè ér trong "这儿有人吗？"
-- `zh-中医` 中医: Zhōng yī ≠ zhòng yī trong "我奶奶喜欢看中医。"
-- `zh-种植` 种植: 乡下 trong "我爷爷在乡下种植蔬菜。" · zhòng zhí ≠ zhǒng zhí trong "我爷爷在乡下种植蔬菜。"
-- `zh-重` 重: 行李箱 trong "您的行李箱有多重?" · zhòng ≠ chóng trong "您的行李箱有多重?"
-
-### Có ký tự lạ (16)
-
-- `en-layabout-n` layabout: ký tự lạ trong "kẻ lười biếng; người游手好闲"
-- `en-piety-n` piety: ký tự lạ trong "lòng sùng đạo; sự虔 thành"
-- `zh-表明` 表明: 迹象 trong "所有迹象表明她好起来了。" · 无辜 trong "DNA检测表明，他是无辜的。"
-- `zh-大姐` 大姐: chữ Latin trong câu tiếng Trung "Nancy很像我的大姐。"
-- `zh-登录` 登录: chữ Latin trong câu tiếng Trung "我每周登录 tatoeba 一次。"
-- `zh-分别` 分别: chữ Latin trong câu tiếng Trung "Fred来不来聚会对我来说没分别。"
-- `zh-妹` 妹: chữ Latin trong câu tiếng Trung "Luke，我是你的表妹。"
-- `zh-人工` 人工: chữ Latin trong câu tiếng Trung "AI是人工智能的略称。"
-- `zh-提到` 提到: chữ Latin trong câu tiếng Trung "这就是昨天Linda提到的那个车。"
-- `zh-西红柿` 西红柿: chữ Latin trong câu tiếng Trung "Tom喜不喜欢吃西红柿？"
-- `zh-下载` 下载: chữ Latin trong câu tiếng Trung "你先下载这个APP吧。" · xià zǎi ≠ xià zài trong "你先下载这个APP吧。"
-- `zh-应用` 应用: 删除 trong "我删除了这个应用。" · chữ Latin trong câu tiếng Trung "你最喜欢的iPad应用是什么?"
-- `zh-用途` 用途: chữ Latin trong câu tiếng Trung "编程语言JAVA非常多用途的。"
-- `zh-月底` 月底: chữ Latin trong câu tiếng Trung "Ken七月底要去美国了。"
-- `zh-智能` 智能: chữ Latin trong câu tiếng Trung "AI 代表人工智能。"
-- `zh-子女` 子女: 独 trong "Tom和Mary都是独生子女。" · chữ Latin trong câu tiếng Trung "Tom和Mary都是独生子女。"
-
-### Số âm Hán Việt khác số chữ Hán (1)
-
-- `zh-有劲儿` 有劲儿: "hữu kính" cho 有劲儿 · yǒujìnr5 ≠ yǒu jìn ér trong "他今天看起来很有劲儿。"
+- `zh-眼里` 眼里 (HSK4): yǎnli ≠ yǎn lǐ trong "在妈妈眼里，我永远是孩子。" · yǎnli ≠ yǎn lǐ trong "他眼里全是泪水。"
 
 ## Mục trùng lặp (0)
 

@@ -9,6 +9,7 @@
  */
 import { copyFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { writeFileSync } from 'node:fs'
 import { pinyin } from 'pinyin-pro'
 import {
@@ -23,7 +24,7 @@ import {
   seededRandom,
   writeJson,
 } from './lib/common'
-import { matchesSourcePinyin, sentencePinyin, syllablesInSentence } from './lib/pinyin'
+import { erhuaWords, matchesSourcePinyin, sentencePinyin, syllablesInSentence } from './lib/pinyin'
 import type { EnrichCacheFile, EnrichedItem } from './enrich'
 import {
   EN_LEVELS,
@@ -37,7 +38,7 @@ import {
   type WordEntry,
 } from '../src/lib/data-schema'
 import { containsEnglishWord, englishMatchPatterns, tokenizeEnglish } from '../src/lib/english'
-import { containsChineseWord, countHanzi, segmentChinese } from '../src/lib/chinese'
+import { containsChineseWord, countHanzi, normalizePinyin, segmentChinese } from '../src/lib/chinese'
 import { MAX_LENGTH, sentenceLength } from '../src/lib/examples'
 
 const ROOT = process.cwd()
@@ -64,6 +65,8 @@ interface Ctx {
   levelsZh: Record<string, number>
   hskWords: Set<string>
   traditionalOnly: Set<string>
+  /** Từ nhi hóa có trong danh sách HSK (xem erhuaWords) */
+  erhua: Set<string>
 }
 
 function loadEnrichment(lang: Language): Map<string, Partial<EnrichedItem>> {
@@ -92,7 +95,33 @@ function fallbackExamples(cands: TatoebaSentence[]): Example[] {
   }))
 }
 
-function merge(raw: RawEntry, item: Partial<EnrichedItem> | undefined, cands: TatoebaSentence[]): WordEntry {
+/**
+ * Câu ví dụ viết/rà bằng tay, thay hẳn câu của mục đó (data/overrides/examples.json).
+ * Nằm ngoài cache làm giàu nên chạy lại enrich/validate không làm mất bản sửa.
+ */
+type ExampleOverrides = Record<string, (Pick<Example, 'text' | 'vi'> & Partial<Example>)[]>
+/** Sửa tay trường gốc của mục từ (data/overrides/fields.json). Chỉ nhận các trường dưới đây; ID, cấp độ không đổi. */
+const FIELD_KEYS = ['meaningVi', 'pinyin', 'pinyinNumeric', 'word', 'variants'] as const
+type FieldOverride = Partial<Pick<WordEntry, (typeof FIELD_KEYS)[number]>>
+function loadFieldOverrides(): Record<string, FieldOverride> {
+  const file = join(ROOT, 'data/overrides/fields.json')
+  if (!fileExists(file)) return {}
+  const { _ghi_chu: _note, ...rest } = readJson<Record<string, Record<string, unknown>>>(file)
+  for (const [id, f] of Object.entries(rest)) {
+    const bad = Object.keys(f).filter((k) => !(FIELD_KEYS as readonly string[]).includes(k))
+    if (bad.length) throw new Error(`data/overrides/fields.json: ${id} có trường không được phép sửa: ${bad.join(', ')}`)
+  }
+  return rest as Record<string, FieldOverride>
+}
+
+function loadExampleOverrides(): ExampleOverrides {
+  const file = join(ROOT, 'data/overrides/examples.json')
+  if (!fileExists(file)) return {}
+  const { _ghi_chu: _note, ...rest } = readJson<Record<string, unknown>>(file)
+  return rest as ExampleOverrides
+}
+
+export function merge(raw: RawEntry, item: Partial<EnrichedItem> | undefined, cands: TatoebaSentence[], manual: ExampleOverrides[string] | undefined, erhua: ReadonlySet<string>): WordEntry {
   const enriched = item !== undefined
   const { id: _id, examples, meaningEn, ...rest } = item ?? {}
   const entry: WordEntry = {
@@ -107,13 +136,17 @@ function merge(raw: RawEntry, item: Partial<EnrichedItem> | undefined, cands: Ta
     flags: [],
   }
   if (raw.language === 'zh') {
-    entry.examples = entry.examples.map((ex) => ({ ...ex, pinyin: sentencePinyin(ex.text) }))
+    entry.examples = entry.examples.map((ex) => ({ ...ex, pinyin: sentencePinyin(ex.text, erhua) }))
+  }
+  // Pinyin viết tay (chữ đa âm mà pinyin-pro đọc sai) được giữ nguyên
+  if (manual) entry.examples = manual.map((m) => ({ source: 'user' as const, viSource: 'user' as const, ...m, ...(raw.language === 'zh' ? { pinyin: m.pinyin ?? sentencePinyin(m.text, erhua) } : {}) }))
+  if (raw.language === 'zh') {
     if (entry.relatedWords) entry.relatedWords = entry.relatedWords.map((r) => ({ ...r, pinyin: pinyin(r.word) }))
   }
   return entry
 }
 
-function check(e: WordEntry, ctx: Ctx): { flags: string[]; details: string[] } {
+export function check(e: WordEntry, ctx: Ctx): { flags: string[]; details: string[] } {
   const flags = new Set<string>()
   const details: string[] = []
   const add = (flag: string, detail: string) => {
@@ -127,9 +160,13 @@ function check(e: WordEntry, ctx: Ctx): { flags: string[]; details: string[] } {
     if (e.examples.length < 2) add('missing-field', `chỉ có ${e.examples.length} câu ví dụ`)
     if (isEn && !e.ipa?.trim()) add('missing-field', 'thiếu IPA')
     if (!isEn && !e.hanViet?.trim()) add('missing-field', 'thiếu Hán Việt')
-    if (!isEn && e.radicals && e.radicals.length !== [...e.word].length)
+    // Từ láy (爸爸) chỉ cần tách bộ thủ một lần cho mỗi chữ khác nhau
+    const distinct = new Set([...e.word].filter((c) => countHanzi(c))).size
+    if (!isEn && e.radicals && e.radicals.length !== [...e.word].length && e.radicals.length !== distinct)
       add('missing-field', `radicals có ${e.radicals.length} chữ, từ có ${[...e.word].length} chữ`)
-    if (!isEn && e.hanViet && e.hanViet.trim().split(/\s+/).length !== countHanzi(e.word))
+    // 儿 nhi hóa (有劲儿) có thể ghi hoặc không ghi âm Hán Việt "nhi"
+    const hv = e.hanViet?.trim().split(/\s+/).length
+    if (!isEn && e.hanViet && hv !== countHanzi(e.word) && !(ctx.erhua.has(e.word) && hv === countHanzi(e.word) - 1))
       add('hanviet-mismatch', `"${e.hanViet}" cho ${e.word}`)
     for (const field of [e.meaningVi, e.usageNote]) {
       if (field && (BAD.test(field) || CJK.test(field) && isEn)) add('odd-chars', `ký tự lạ trong "${field}"`)
@@ -165,8 +202,15 @@ function check(e: WordEntry, ctx: Ctx): { flags: string[]; details: string[] } {
     if (!isEn && [...t].some((c) => ctx.traditionalOnly.has(c))) add('odd-chars', `chữ phồn thể trong "${t}"`)
     if (e.enriched && !ex.vi.trim()) add('missing-translation', `"${t}"`)
 
-    if (!isEn && e.pinyin && t.includes(e.word)) {
-      const got = syllablesInSentence(t, e.word)
+    if (!isEn && e.pinyin && t.includes(e.word) && ex.pinyin && ex.pinyin !== sentencePinyin(t, ctx.erhua)) {
+      // Pinyin đã sửa tay (khác bản tự sinh): kiểm tra trên đúng pinyin đang hiển thị
+      // 一/不 đổi thanh khi nói (yí zài, bú shì): so sánh không phân biệt biến điệu này
+      const unSandhi = (p: string) => normalizePinyin(p).replace(/5$/, '').replace(/y[íì]/g, 'yī').replace(/bú/g, 'bù')
+      const readings = [e.pinyin, ...(e.altReadings ?? []).map((r) => r.pinyin)].map(unSandhi)
+      if (!readings.some((r) => unSandhi(ex.pinyin!).includes(r)))
+        add('pinyin-mismatch', `${e.pinyin} không có trong pinyin viết tay "${ex.pinyin}"`)
+    } else if (!isEn && e.pinyin && t.includes(e.word)) {
+      const got = syllablesInSentence(t, e.word, ctx.erhua)
       if (got.length && !got.some((g) => matchesSourcePinyin(e.pinyin!, g)))
         add('pinyin-mismatch', `${e.pinyin} ≠ ${got[0].join(' ')} trong "${t}"`)
     }
@@ -210,12 +254,8 @@ function deckFile(e: WordEntry): string {
   return (ZH_LEVELS as readonly string[]).includes(e.level) ? `zh/${e.level.toLowerCase()}.json` : 'zh/hsk-extra.json'
 }
 
-async function main() {
-  const args = parseArgs()
-  if (!fileExists(join(NORMALIZED_DIR, 'en.json'))) {
-    console.error('Chưa có dữ liệu chuẩn hóa. Chạy: make data-normalize')
-    process.exit(1)
-  }
+/** Ngữ cảnh kiểm tra (cấp độ từ, chữ phồn thể, từ nhi hóa), dùng chung với scripts/check-examples.ts. */
+export function loadCtx(): { ctx: Ctx; zhRaw: RawEntry[] } {
   const cedict = readJson<[string, string, string, string][]>(join(NORMALIZED_DIR, 'cedict.json'))
   const zhRaw = readJson<RawEntry[]>(join(NORMALIZED_DIR, 'zh.json'))
   const ctx: Ctx = {
@@ -223,16 +263,35 @@ async function main() {
     levelsZh: readJson(join(NORMALIZED_DIR, 'levels-zh.json')),
     hskWords: new Set(Object.keys(readJson<Record<string, number>>(join(NORMALIZED_DIR, 'levels-zh.json')))),
     traditionalOnly: traditionalOnlyChars(cedict),
+    erhua: erhuaWords(zhRaw),
   }
+  return { ctx, zhRaw }
+}
 
+async function main() {
+  const args = parseArgs()
+  if (!fileExists(join(NORMALIZED_DIR, 'en.json'))) {
+    console.error('Chưa có dữ liệu chuẩn hóa. Chạy: make data-normalize')
+    process.exit(1)
+  }
+  const { ctx, zhRaw } = loadCtx()
+
+  const overrides = loadExampleOverrides()
+  const fields = loadFieldOverrides()
+  const unknownOverride = new Set([...Object.keys(overrides), ...Object.keys(fields)])
   const all: WordEntry[] = []
   const detailsById = new Map<string, string[]>()
   for (const lang of ['en', 'zh'] as const) {
     const raws = lang === 'en' ? readJson<RawEntry[]>(join(NORMALIZED_DIR, 'en.json')) : zhRaw
     const enrichment = loadEnrichment(lang)
     const cands = readJson<Record<string, TatoebaSentence[]>>(join(NORMALIZED_DIR, `candidates-${lang}.json`))
-    for (const raw of raws) {
-      const entry = merge(raw, enrichment.get(raw.id), cands[raw.id] ?? [])
+    for (const source of raws) {
+      const { meaningVi, ...rawFields } = fields[source.id] ?? {}
+      const raw = { ...source, ...rawFields }
+      const entry = merge(raw, enrichment.get(raw.id), cands[raw.id] ?? [], overrides[raw.id], ctx.erhua)
+      unknownOverride.delete(raw.id)
+      // Nghĩa do làm giàu ghi đè nghĩa gốc, nên sửa nghĩa áp dụng sau bước ghép
+      if (meaningVi) entry.meaningVi = meaningVi
       const { flags, details } = check(entry, ctx)
       // Mục chưa làm giàu: chỉ đánh dấu lỗi của dữ liệu gốc, không tính câu Tatoeba dự phòng là "lỗi"
       entry.flags = entry.enriched || args.strict === true ? flags : []
@@ -242,6 +301,8 @@ async function main() {
       all.push(entry)
     }
   }
+
+  if (unknownOverride.size) throw new Error(`data/overrides (examples.json/fields.json) có ID không tồn tại: ${[...unknownOverride].join(', ')}`)
 
   // Trùng lặp: cùng ngôn ngữ + từ + loại từ + nghĩa
   const dupKey = new Map<string, string[]>()
@@ -276,11 +337,11 @@ async function main() {
     const list = all.filter((e) => e.flags.includes(code))
     if (!list.length) continue
     r.push(`\n### ${FLAG_LABELS[code]} (${list.length})\n`)
-    for (const e of list.slice(0, 60)) {
+    // Liệt kê đủ: đây là danh sách cần người rà soát, cờ tự động chưa phải kết luận mục đó sai
+    for (const e of list) {
       const d = (detailsById.get(e.id) ?? []).filter((x) => x).slice(0, 2).join(' · ')
-      r.push(`- \`${e.id}\` ${e.word}: ${d}`)
+      r.push(`- \`${e.id}\` ${e.word} (${e.level}): ${d}`)
     }
-    if (list.length > 60) r.push(`- … và ${list.length - 60} mục khác`)
   }
   r.push(`\n## Mục trùng lặp (${duplicates.length})\n`)
   for (const ids of duplicates.slice(0, 100)) r.push(`- ${ids.join(', ')}`)
@@ -348,4 +409,5 @@ async function main() {
   console.log('Xem: data/report.md và data/samples.md')
 }
 
-await main()
+// Chỉ chạy khi gọi trực tiếp (file này còn được import bởi check-examples.ts)
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main()

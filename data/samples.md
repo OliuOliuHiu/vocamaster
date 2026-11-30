@@ -11,8 +11,7 @@
   - Cụm từ: square root (căn bậc hai), root of the problem (gốc rễ của vấn đề), take root (bén rễ)
   - Họ từ: root (v), rooted (adj)
   - 💬 What is the square root of nine? → Căn bậc hai của chín là bao nhiêu? `Tatoeba #13602321`
-  - 💬 Money is the root of all evil. → Tiền là gốc rễ của mọi điều xấu. `Tatoeba #18505, dịch: AI`
-  - ⚠️ Câu ví dụ dùng từ vượt cấp quá 1 bậc
+  - 💬 This plant has very long roots. → Cây này có rễ rất dài. `AI tạo`
 - 🏢 **apartment** /əˈpɑːrtmənt/ _(noun)_ — A2  `en-apartment-n`
   - Nghĩa: căn hộ; chung cư · EN: a set of rooms for living in, in a larger building
   - Ghi chú: Tiếng Anh Mỹ dùng 'apartment', người Anh hay nói 'flat'. 'Apartment building' là tòa chung cư.
@@ -60,8 +59,7 @@
   - Cụm từ: the ability to do (khả năng làm gì), to the best of my ability (hết khả năng của mình), natural ability (năng khiếu bẩm sinh)
   - Họ từ: able (adj), enable (v), unable (adj), disability (n)
   - 💬 I know your abilities. → Mình biết năng lực của bạn mà. `Tatoeba #7155943, dịch: AI`
-  - 💬 He overestimated his ability. → Anh ấy đã đánh giá quá cao khả năng của mình. `Tatoeba #6477593`
-  - ⚠️ Câu ví dụ dùng từ vượt cấp quá 1 bậc
+  - 💬 She has the ability to learn fast. → Cô ấy có khả năng học rất nhanh. `AI tạo`
 - 👥 **committee** /kəˈmɪti/ _(noun)_ — A2  `en-committee-n`
   - Nghĩa: ủy ban; hội đồng · EN: a group chosen to make decisions or organize something
   - Ghi chú: Viết 2 chữ m, 2 chữ t, 2 chữ e. Nhấn âm thứ hai 'mit'.
@@ -125,9 +123,8 @@
   - Nghĩa: đồng xu; tiền xu · EN: a small flat piece of metal used as money
   - Ghi chú: Coin là tiền xu, khác với banknote/bill (tiền giấy). "Flip a coin" là tung đồng xu để quyết định.
   - Cụm từ: flip a coin (tung đồng xu), collect coins (sưu tập tiền xu), a gold coin (đồng xu vàng)
-  - 💬 Let's flip the coin. → Tung đồng xu đi. `Tatoeba #14022546, dịch: AI`
+  - 💬 I found a coin on the floor. → Mình nhặt được một đồng xu dưới sàn. `AI tạo`
   - 💬 My hobby is collecting old coins. → Sở thích của mình là sưu tập đồng xu cổ. `Tatoeba #321510, dịch: AI`
-  - ⚠️ Câu ví dụ dùng từ vượt cấp quá 1 bậc
 - 🪪 **citizen** /ˈsɪtɪzən/ _(noun)_ — A2  `en-citizen-n`
   - Nghĩa: công dân; người dân · EN: a person who legally belongs to a country or city
   - Ghi chú: Chỉ người có quốc tịch: a Vietnamese citizen. Khác 'resident' (người cư trú) không nhất thiết có quốc tịch.
@@ -599,9 +596,8 @@
   - Bộ thủ: 东 (đông: phía đông) = 东 mặt trời mọc sau cây (bản gốc 東); 边 (biên: bên; rìa) = 辶 bước đi + 力 phần giản thể
   - Cụm từ: 在东边 (ở phía đông), 往东边走 (đi về phía đông), 东边的房间 (căn phòng phía đông)
   - Từ liên quan: 东西 dōng xī (đồ vật), 东方 dōng fāng (phương đông), 旁边 páng biān (bên cạnh)
-  - 💬 太阳从东边升起，西边落下。 _(tài yáng cóng dōng biān shēng qǐ， xī biān luò xià。)_ → Mặt trời mọc ở phía đông và lặn ở phía tây. `Tatoeba #2595789, dịch: AI`
-  - 💬 超市就在学校东边。 _(chāo shì jiù zài xué xiào dōng biān。)_ → Siêu thị ở ngay phía đông trường học. `AI tạo`
-  - ⚠️ Câu ví dụ dùng từ vượt cấp quá 1 bậc
+  - 💬 超市就在学校东边。 _(chāo shì jiù zài xué xiào dōng bian。)_ → Siêu thị ở ngay phía đông trường học. `AI tạo`
+  - 💬 我家在东边。 _(wǒ jiā zài dōng bian。)_ → Nhà mình ở phía đông. `AI tạo`
 - 🏠 **家里** jiā lǐ [gia lý] _(s, n)_ — HSK1  `zh-家里`
   - Nghĩa: trong nhà; ở nhà · EN: home
   - Ghi chú: Chỉ nơi chốn, hay đứng sau 在: 在家里. Cũng chỉ gia đình: 家里人.
@@ -703,9 +699,8 @@
   - Bộ thủ: 教 (giáo: dạy) = 孝 hiếu; học theo + 攵 tay cầm roi
   - Cụm từ: 教书 (dạy học), 教室 (phòng học), 教育 (giáo dục)
   - Từ liên quan: 教室 jiào shì (lớp học), 教师 jiào shī (giáo viên), 教育 jiào yù (giáo dục)
-  - 💬 老师教我们汉语。 _(lǎo shī jiào wǒ men hàn yǔ。)_ → Thầy giáo dạy tụi mình tiếng Trung. `AI tạo`
-  - 💬 这个房间是教室。 _(zhè ge fáng jiān shì jiào shì。)_ → Phòng này là lớp học. `AI tạo`
-  - ⚠️ Câu ví dụ không chứa từ khóa
+  - 💬 老师教我们汉语。 _(lǎo shī jiāo wǒ men hàn yǔ。)_ → Thầy giáo dạy tụi mình tiếng Trung. `AI tạo`
+  - 💬 妈妈教我做饭。 _(mā ma jiāo wǒ zuò fàn。)_ → Mẹ dạy mình nấu cơm. `AI tạo`
 - 🍳 **早饭** zǎo fàn [tảo phạn] _(n)_ — HSK1  `zh-早饭`
   - Nghĩa: bữa sáng; ăn sáng · EN: breakfast
   - Ghi chú: Khẩu ngữ, dùng với 吃: 吃早饭. Văn viết hoặc trang trọng hơn dùng 早餐.
@@ -748,8 +743,7 @@
   - Cụm từ: 练习口语 (luyện nói), 多练习 (luyện tập nhiều), 做练习 (làm bài tập), 每天练习 (luyện tập mỗi ngày)
   - Từ liên quan: 练习册 liàn xí cè (vở bài tập), 学习 xué xí (học tập), 复习 fù xí (ôn tập), 预习 yù xí (chuẩn bị bài)
   - 💬 是的，你需要每天练习。 _(shì de， nǐ xū yào měi tiān liàn xí。)_ → Đúng rồi, bạn cần luyện tập mỗi ngày. `Tatoeba #380887, dịch: AI`
-  - 💬 你可以和我一起练习日语吗？ _(nǐ kě yǐ hé wǒ yì qǐ liàn xí rì yǔ ma？)_ → Bạn có thể cùng mình luyện tiếng Nhật không? `Tatoeba #1020102, dịch: AI`
-  - ⚠️ Câu ví dụ dùng từ vượt cấp quá 1 bậc
+  - 💬 你可以和我一起练习汉语吗？ _(nǐ kě yǐ hé wǒ yì qǐ liàn xí hàn yǔ ma？)_ → Bạn có thể cùng mình luyện tiếng Trung không? `AI tạo`
 - 🚪 **机会** jī huì [cơ hội] _(n)_ — HSK2 (HSK 2.0: 3)  `zh-机会`
   - Nghĩa: cơ hội; dịp · EN: opportunity; chance; occasion
   - Ghi chú: Hay đi với 有, 没有, 给, 抓住, 错过. Không dùng 机会 cho 'cơ hội' kiểu trúng thưởng bằng 运气.
@@ -765,8 +759,7 @@
   - Cụm từ: 加油站 (trạm xăng), 给你加油 (cổ vũ bạn), 一起加油 (cùng cố gắng), 加满油 (đổ đầy xăng)
   - Từ liên quan: 加班 jiā bān (làm thêm giờ), 加油站 jiā yóu zhàn (trạm xăng), 油 yóu (dầu)
   - 💬 考试加油！ _(kǎo shì jiā yóu！)_ → Thi cố lên nhé! `Tatoeba #4885094, dịch: AI`
-  - 💬 我们在下个加油站停一下。 _(wǒ men zài xià gè jiā yóu zhàn tíng yí xià。)_ → Mình dừng ở trạm xăng tiếp theo nhé. `Tatoeba #333010, dịch: AI`
-  - ⚠️ Câu ví dụ dùng từ vượt cấp quá 1 bậc
+  - 💬 车没油了，我们去加油吧。 _(chē méi yóu le， wǒ men qù jiā yóu ba。)_ → Xe hết xăng rồi, mình đi đổ xăng thôi. `AI tạo`
 - 📖 **故事** gù shì [cố sự] _(n)_ — HSK2 (HSK 2.0: 3)  `zh-故事`
   - Nghĩa: câu chuyện, truyện · EN: old practice
   - Ghi chú: Dùng để kể chuyện: 讲故事. Lượng từ: 个 hoặc 篇. Đừng nhầm với nghĩa gốc cổ "tục lệ cũ".
@@ -789,9 +782,8 @@
   - Bộ thủ: 那 (na: đó; kia) = 冄 phần âm + 阝 đất, ấp; 时 (thời: thời gian) = 日 mặt trời + 寸 tấc; 候 (hậu: lúc; chờ) = 亻 người + 侯 phần âm
   - Cụm từ: 那时候的我 (tôi hồi đó), 从那时候起 (từ lúc đó), 那时候还小 (hồi đó còn nhỏ)
   - Từ liên quan: 这时候 zhè shí hòu (lúc này), 时间 shí jiān (thời gian), 时候 shí hòu (lúc)
-  - 💬 那时候我不喜欢啤酒。 _(nà shí hòu wǒ bù xǐ huan pí jiǔ。)_ → Hồi đó mình không thích bia. `Tatoeba #336274, dịch: AI`
-  - 💬 很抱歉，我那时候不能来。 _(hěn bào qiàn， wǒ nà shí hòu bù néng lái。)_ → Xin lỗi nhé, lúc đó mình không đến được. `Tatoeba #574495, dịch: AI`
-  - ⚠️ Câu ví dụ dùng từ vượt cấp quá 1 bậc
+  - 💬 那时候我不喜欢啤酒。 _(nà shí hou wǒ bù xǐ huan pí jiǔ。)_ → Hồi đó mình không thích bia. `Tatoeba #336274, dịch: AI`
+  - 💬 那时候我还是学生。 _(nà shí hou wǒ hái shì xué shēng。)_ → Hồi đó mình vẫn còn là học sinh. `AI tạo`
 - 👁️ **眼睛** yǎn jing [nhãn tinh] _(n)_ — HSK2 (HSK 2.0: 2)  `zh-眼睛`
   - Nghĩa: mắt · EN: eye
   - Ghi chú: Lượng từ: 一双眼睛 (đôi mắt), 一只眼睛 (một mắt). Chữ 睛 đọc nhẹ: yǎn jing.
@@ -806,9 +798,8 @@
   - Bộ thủ: 练 (luyện: luyện tập) = 纟 sợi tơ + 东 đông (âm)
   - Cụm từ: 练钢琴 (tập đàn piano), 练口语 (luyện nói), 多练 (luyện nhiều)
   - Từ liên quan: 练习 liàn xí (luyện tập; bài tập), 锻炼 duàn liàn (rèn luyện), 教练 jiào liàn (huấn luyện viên)
-  - 💬 她花很多时间练钢琴。 _(tā huā hěn duō shí jiān liàn gāng qín。)_ → Cô ấy dành nhiều thời gian tập piano. `Tatoeba #336428, dịch: AI`
-  - 💬 我每天晚上都练口语。 _(wǒ měi tiān wǎn shàng dōu liàn kǒu yǔ。)_ → Tối nào mình cũng luyện nói. `AI tạo`
-  - ⚠️ Câu ví dụ dùng từ vượt cấp quá 1 bậc
+  - 💬 我每天都练写汉字。 _(wǒ měi tiān dōu liàn xiě hàn zì。)_ → Ngày nào mình cũng luyện viết chữ Hán. `AI tạo`
+  - 💬 你要多练才能说好。 _(nǐ yào duō liàn cái néng shuō hǎo。)_ → Bạn phải luyện nhiều mới nói giỏi được. `AI tạo`
 - 🤏 **碰** pèng [bính] _(v)_ — HSK2  `zh-碰`
   - Nghĩa: chạm vào; va phải; tình cờ gặp · EN: variant of 碰; to touch; to meet with
   - Ghi chú: 碰 có thể là chạm/đụng (别碰!) hoặc tình cờ gặp (碰头 = gặp nhau). Gặp ngẫu nhiên thường dùng 碰到/碰见.
@@ -831,9 +822,8 @@
   - Bộ thủ: 全 (toàn: toàn bộ) = 入 vào + 王 ngọc; 年 (niên: năm) = 年 mùa lúa chín, năm
   - Cụm từ: 全年无休 (làm quanh năm không nghỉ), 全年都 (cả năm đều), 全年收入 (thu nhập cả năm)
   - Từ liên quan: 全部 quán bù (toàn bộ), 全家 quán jiā (cả nhà), 今年 jīn nián (năm nay)
-  - 💬 这树全年常绿。 _(zhè shù quán nián cháng lǜ。)_ → Cây này xanh tốt quanh năm. `Tatoeba #7768333, dịch: AI`
-  - 💬 这座山全年覆盖着雪。 _(zhè zuò shān quán nián fù gài zhe xuě。)_ → Ngọn núi này phủ tuyết quanh năm. `Tatoeba #465936, dịch: AI`
-  - ⚠️ Câu ví dụ dùng từ vượt cấp quá 1 bậc
+  - 💬 这里全年都很热。 _(zhè lǐ quán nián dōu hěn rè。)_ → Ở đây quanh năm đều nóng. `AI tạo`
+  - 💬 他全年都在工作。 _(tā quán nián dōu zài gōng zuò。)_ → Anh ấy làm việc suốt cả năm. `AI tạo`
 - 🌙 **夜里** yè li [dạ lý] _(t)_ — HSK2  `zh-夜里`
   - Nghĩa: ban đêm; trong đêm · EN: during the night; at night; nighttime
   - Ghi chú: Khẩu ngữ, thường đứng đầu câu hoặc sau chủ ngữ. Chữ 里 đọc nhẹ. Cũng nói 晚上, nhưng 夜里 nhấn mạnh đêm khuya.
@@ -873,9 +863,8 @@
   - Bộ thủ: 中 (trung: giữa) = 口 khung + 丨 nét xuyên giữa; 小 (tiểu: nhỏ) = 小 vật nhỏ chia ra; 学 (học: học) = 子 đứa trẻ + 冖 mái nhà
   - Cụm từ: 中小学生 (học sinh phổ thông), 中小学老师 (giáo viên phổ thông), 中小学教育 (giáo dục phổ thông)
   - Từ liên quan: 中学 zhōng xué (trung học), 小学 xiǎo xué (tiểu học), 大学 dà xué (đại học)
-  - 💬 这附近有几所中小学。 _(zhè fù jìn yǒu jǐ suǒ zhōng xiǎo xué。)_ → Gần đây có mấy trường tiểu học và trung học. `AI tạo`
   - 💬 我妈妈是中小学老师。 _(wǒ mā ma shì zhōng xiǎo xué lǎo shī。)_ → Mẹ mình là giáo viên phổ thông. `AI tạo`
-  - ⚠️ Câu ví dụ dùng từ vượt cấp quá 1 bậc
+  - 💬 这里有很多中小学。 _(zhè lǐ yǒu hěn duō zhōng xiǎo xué。)_ → Ở đây có nhiều trường phổ thông. `AI tạo`
 - 📰 **日报** rì bào [nhật báo] _(n)_ — HSK2  `zh-日报`
   - Nghĩa: nhật báo; báo hằng ngày · EN: daily newspaper
   - Ghi chú: Thường nằm trong tên báo, như 人民日报. Ở công sở, 日报 còn là báo cáo công việc hằng ngày.
@@ -918,8 +907,7 @@
   - Cụm từ: 飞行员 (phi công), 飞行时间 (thời gian bay), 不明飞行物 (vật thể bay không xác định)
   - Từ liên quan: 飞行员 fēi xíng yuán (phi công), 飞机 fēi jī (máy bay), 旅行 lǚ xíng (du lịch)
   - 💬 将来我想做飞行员。 _(jiāng lái wǒ xiǎng zuò fēi xíng yuán。)_ → Sau này mình muốn làm phi công. `Tatoeba #735321, dịch: AI`
-  - 💬 蜜蜂在花丛中飞行。 _(mì fēng zài huā cóng zhōng fēi xíng。)_ → Ong đang bay giữa các bông hoa. `Tatoeba #1394863, dịch: AI`
-  - ⚠️ Câu ví dụ dùng từ vượt cấp quá 1 bậc
+  - 💬 这次飞行时间是三个小时。 _(zhè cì fēi xíng shí jiān shì sān gè xiǎo shí。)_ → Chuyến bay lần này mất ba tiếng. `AI tạo`
 - 🛣️ **高速公路** gāo sù gōng lù [cao tốc công lộ] _(n)_ — HSK3  `zh-高速公路`
   - Nghĩa: đường cao tốc · EN: expressway; highway; freeway
   - Ghi chú: Hay nói tắt là 高速. Đi cao tốc: 上高速 (lên cao tốc), 下高速 (xuống cao tốc).
@@ -951,9 +939,9 @@
   - Bộ thủ: 乐 (nhạc: âm nhạc) = 乐 hình nhạc cụ có dây (giản thể)
   - Cụm từ: 爵士乐 (nhạc jazz), 摇滚乐 (nhạc rock), 古典乐 (nhạc cổ điển)
   - Từ liên quan: 音乐 yīn yuè (âm nhạc), 乐队 yuè duì (ban nhạc), 乐器 yuè qì (nhạc cụ)
-  - 💬 您也喜欢爵士乐吗？ _(nín yě xǐ huan jué shì yuè ma？)_ → Bạn cũng thích nhạc jazz à? `Tatoeba #472350, dịch: AI`
-  - 💬 她沉迷于摇滚乐。 _(tā chén mí yú yáo gǔn yuè。)_ → Cô ấy mê nhạc rock lắm. `Tatoeba #863808, dịch: AI`
-  - ⚠️ Câu ví dụ dùng từ vượt cấp quá 1 bậc
+  - 💬 我爸爸喜欢听民乐。 _(wǒ bà ba xǐ huan tīng mín yuè。)_ → Bố mình thích nghe nhạc dân tộc. `AI tạo`
+  - 💬 我们学校有一个乐队。 _(wǒ men xué xiào yǒu yí gè yuè duì。)_ → Trường mình có một ban nhạc. `AI tạo`
+  - ⚠️ Câu ví dụ không chứa từ khóa
 - 🏢 **单元** dān yuán [đơn nguyên] _(n)_ — HSK3 (HSK 2.0: 5)  `zh-单元`
   - Nghĩa: đơn nguyên (bài, chương); lối cầu thang (chung cư) · EN: unit (forming an entity); element; (in a residential building) entrance or staircase
   - Ghi chú: Trong sách giáo khoa là "bài/chương"; ở chung cư là "lối/cầu thang" như 3号楼2单元.
@@ -969,8 +957,7 @@
   - Cụm từ: 防止感冒 (phòng cảm lạnh), 防止迟到 (tránh đi muộn), 防止事故 (ngăn ngừa tai nạn)
   - Từ liên quan: 预防 yù fáng (phòng ngừa), 防火 fáng huǒ (phòng cháy), 禁止 jìn zhǐ (cấm)
   - 💬 出门戴帽子可以防止晒伤。 _(chū mén dài mào zi kě yǐ fáng zhǐ shài shāng。)_ → Ra ngoài đội mũ có thể tránh bị cháy nắng. `AI tạo`
-  - 💬 设个闹钟，防止睡过头。 _(shè gè nào zhōng， fáng zhǐ shuì guò tóu。)_ → Đặt báo thức để khỏi ngủ quên nhé. `AI tạo`
-  - ⚠️ Câu ví dụ dùng từ vượt cấp quá 1 bậc
+  - 💬 多穿点衣服，防止感冒。 _(duō chuān diǎn yī fu， fáng zhǐ gǎn mào。)_ → Mặc thêm áo vào để khỏi bị cảm nhé. `AI tạo`
 - 👷 **工程师** gōng chéng shī [công trình sư] _(n)_ — HSK3 (HSK 2.0: 5)  `zh-工程师`
   - Nghĩa: kỹ sư · EN: engineer
   - Ghi chú: Dùng cho nhiều ngành: 软件工程师 (kỹ sư phần mềm). Nói nghề nghiệp: 我是工程师 (không cần lượng từ).
@@ -993,9 +980,8 @@
   - Bộ thủ: 发 (phát: phát ra; phát triển) = 又 tay + 丿 nét phẩy; 达 (đạt: đạt tới) = 辶 đi + 大 lớn
   - Cụm từ: 发达国家 (nước phát triển), 经济发达 (kinh tế phát triển), 交通发达 (giao thông phát triển)
   - Từ liên quan: 发展 fā zhǎn (phát triển), 发现 fā xiàn (phát hiện), 到达 dào dá (đến nơi)
-  - 💬 尽管美国是个发达国家，却还有些很贫穷的人。 _(jǐn guǎn měi guó shì gè fā dá guó jiā， què hái yǒu xiē hěn pín qióng de rén。)_ → Dù Mỹ là nước phát triển, vẫn có những người rất nghèo. `Tatoeba #746454, dịch: AI`
   - 💬 这个城市交通很发达。 _(zhè ge chéng shì jiāo tōng hěn fā dá。)_ → Thành phố này giao thông rất phát triển. `AI tạo`
-  - ⚠️ Câu ví dụ dùng từ vượt cấp quá 1 bậc
+  - 💬 这是一个发达国家。 _(zhè shì yí gè fā dá guó jiā。)_ → Đây là một nước phát triển. `AI tạo`
 - 🏃 **赶快** gǎn kuài [cản khoái] _(d)_ — HSK3 (HSK 2.0: 5)  `zh-赶快`
   - Nghĩa: mau lên; nhanh chóng · EN: quickly; at once
   - Ghi chú: Phó từ dùng để giục hoặc nhắc làm gấp: 赶快走! Đứng trước động từ; khác 快 ở chỗ nhấn mạnh việc cần làm ngay.
@@ -1095,8 +1081,7 @@
   - Cụm từ: 湿透 (ướt sũng), 糟透了 (tệ hết sức), 看透 (nhìn thấu)
   - Từ liên quan: 透明 tòu míng (trong suốt), 透过 tòu guò (xuyên qua), 渗透 shèn tòu (thẩm thấu)
   - 💬 我看那糟透了。 _(wǒ kàn nà zāo tòu le。)_ → Mình thấy cái đó tệ hết sức. `Tatoeba #5576797, dịch: AI`
-  - 💬 他从头到脚都湿透了。 _(tā cóng tóu dào jiǎo dōu shī tòu le。)_ → Anh ấy ướt sũng từ đầu đến chân. `Tatoeba #10715243, dịch: AI`
-  - ⚠️ Câu ví dụ dùng từ vượt cấp quá 1 bậc
+  - 💬 我的衣服都湿透了。 _(wǒ de yī fu dōu shī tòu le。)_ → Quần áo mình ướt sũng hết rồi. `AI tạo`
 - 😎 **帅** shuài [soái] _(nr, g)_ — HSK4 (HSK 2.0: 4)  `zh-帅`
   - Nghĩa: đẹp trai; ngầu · EN: (bound form) commander-in-chief; (bound form) to lead; to command; handsome; graceful; dashing; elegant
   - Ghi chú: Khẩu ngữ, khen nam giới đẹp trai, hoặc khen hành động ngầu: 好帅！ Nữ đẹp thì dùng 漂亮.
@@ -1151,9 +1136,8 @@
   - Bộ thủ: 神 (thần: thần) = 礻 thần linh, cúng tế + 申 phần âm; 话 (thoại: lời nói) = 讠 lời nói + 舌 cái lưỡi
   - Cụm từ: 希腊神话 (thần thoại Hy Lạp), 神话故事 (truyện thần thoại), 神话人物 (nhân vật thần thoại)
   - Từ liên quan: 神奇 shén qí (thần kỳ), 童话 tóng huà (truyện cổ tích), 电话 diàn huà (điện thoại)
-  - 💬 在希腊神话中，阿瑞斯是战争之神。 _(zài xī là shén huà zhōng， ā ruì sī shì zhàn zhēng zhī shén。)_ → Trong thần thoại Hy Lạp, Ares là thần chiến tranh. `Tatoeba #10871961, dịch: AI`
+  - 💬 这是一个很古老的神话。 _(zhè shì yí gè hěn gǔ lǎo de shén huà。)_ → Đây là một câu chuyện thần thoại rất cổ xưa. `AI tạo`
   - 💬 我小时候最爱听神话故事。 _(wǒ xiǎo shí hòu zuì ài tīng shén huà gù shì。)_ → Hồi nhỏ mình thích nghe truyện thần thoại nhất. `AI tạo`
-  - ⚠️ Câu ví dụ dùng từ vượt cấp quá 1 bậc
 - 🪪 **身份** shēn fèn [thân phận] _(n)_ — HSK4 (HSK 2.0: 5)  `zh-身份`
   - Nghĩa: danh tính; thân phận; tư cách · EN: identity; aspect of one's identity (i.e. sth that one is – mayor, father, permanent resident etc); role
   - Ghi chú: Hay gặp trong 身份证 (căn cước). Cũng chỉ tư cách/vị thế xã hội: 以…的身份.
@@ -1161,8 +1145,7 @@
   - Cụm từ: 身份证 (căn cước), 身份证明 (giấy tờ tùy thân), 社会身份 (thân phận xã hội)
   - Từ liên quan: 身份证 shēn fèn zhèng (căn cước công dân), 身体 shēn tǐ (cơ thể), 身边 shēn biān (bên cạnh)
   - 💬 这是我的身份证。 _(zhè shì wǒ de shēn fèn zhèng。)_ → Đây là căn cước của mình. `Tatoeba #471072, dịch: AI`
-  - 💬 请出示你的身份证明。 _(qǐng chū shì nǐ de shēn fèn zhèng míng。)_ → Xin vui lòng xuất trình giấy tờ tùy thân. `AI tạo`
-  - ⚠️ Câu ví dụ dùng từ vượt cấp quá 1 bậc
+  - 💬 他用学生的身份买了便宜票。 _(tā yòng xué shēng de shēn fèn mǎi le pián yi piào。)_ → Anh ấy dùng tư cách sinh viên để mua vé rẻ. `AI tạo`
 - 👨 **叔叔** shū shu [thúc thúc] _(n)_ — HSK4 (HSK 2.0: 3)  `zh-叔叔`
   - Nghĩa: chú (em trai của bố); chú (gọi người đàn ông trạc tuổi bố) · EN: father's younger brother; uncle; Taiwan pr. [shú shu]
   - Ghi chú: Trẻ con hay gọi người đàn ông lớn tuổi hơn mình là 叔叔, rất thân thiện. Chữ thứ hai đọc nhẹ (shu).
@@ -1193,9 +1176,8 @@
   - Bộ thủ: 爱 (ái: yêu) = 爫 bàn tay + 冖 che phủ + 友 bạn; 护 (hộ: bảo vệ) = 扌 tay + 户 cửa, nhà
   - Cụm từ: 爱护公物 (giữ gìn của công), 爱护环境 (bảo vệ môi trường), 爱护眼睛 (giữ gìn đôi mắt)
   - Từ liên quan: 爱情 ài qíng (tình yêu), 保护 bǎo hù (bảo vệ), 护士 hù shì (y tá)
-  - 💬 爱护文物, 人人有责。 _(ài hù wén wù,  rén rén yǒu zé。)_ → Giữ gìn di tích văn vật là trách nhiệm của mọi người. `Tatoeba #6089712, dịch: AI`
+  - 💬 我们要爱护公共的东西。 _(wǒ men yào ài hù gōng gòng de dōng xī。)_ → Chúng ta phải giữ gìn đồ dùng công cộng. `AI tạo`
   - 💬 我们要爱护身边的小动物。 _(wǒ men yào ài hù shēn biān de xiǎo dòng wù。)_ → Chúng ta nên yêu quý và bảo vệ những con vật nhỏ xung quanh. `AI tạo`
-  - ⚠️ Câu ví dụ dùng từ vượt cấp quá 1 bậc
 - 🎓 **毕业** bì yè [tất nghiệp] _(v, vn)_ — HSK4 (HSK 2.0: 4)  `zh-毕业`
   - Nghĩa: tốt nghiệp · EN: graduation; to graduate; to finish school
   - Ghi chú: Là động từ ly hợp: 毕业 + 于/从 …; nói 大学毕业, 毕了业. Không nói 毕业大学 trực tiếp theo kiểu tân ngữ.
@@ -1210,9 +1192,8 @@
   - Bộ thủ: 燃 (nhiên: cháy) = 火 lửa + 然 như vậy (phần ghi âm); 料 (liệu: nguyên liệu) = 米 gạo + 斗 cái đấu
   - Cụm từ: 化石燃料 (nhiên liệu hóa thạch), 燃料短缺 (thiếu nhiên liệu), 燃料费 (chi phí nhiên liệu)
   - Từ liên quan: 燃烧 rán shāo (cháy), 材料 cái liào (vật liệu), 饮料 yǐn liào (đồ uống)
-  - 💬 燃料短缺。 _(rán liào duǎn quē。)_ → Đang thiếu nhiên liệu. `Tatoeba #801472, dịch: AI`
-  - 💬 褐煤是一种化石燃料。 _(hè méi shì yì zhǒng huà shí rán liào。)_ → Than nâu là một loại nhiên liệu hóa thạch. `Tatoeba #2028045, dịch: AI`
-  - ⚠️ Câu ví dụ dùng từ vượt cấp quá 1 bậc
+  - 💬 汽车没有燃料了。 _(qì chē méi yǒu rán liào le。)_ → Xe hết nhiên liệu rồi. `AI tạo`
+  - 💬 木头也可以当燃料。 _(mù tou yě kě yǐ dàng rán liào。)_ → Gỗ cũng có thể dùng làm nhiên liệu. `AI tạo`
 - 🧊 **冰箱** bīng xiāng [băng sương] _(n)_ — HSK4 (HSK 2.0: 3)  `zh-冰箱`
   - Nghĩa: tủ lạnh · EN: icebox; freezer cabinet; refrigerator
   - Ghi chú: Lượng từ: 台 (一台冰箱). Nói 放进冰箱 (cho vào tủ lạnh).
