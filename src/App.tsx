@@ -22,6 +22,7 @@ const StatsPage = lazy(() => import('@/pages/StatsPage'))
 const SourcesPage = lazy(() => import('@/pages/SourcesPage'))
 const GuidePage = lazy(() => import('@/pages/GuidePage'))
 const MatchGamePage = lazy(() => import('@/pages/MatchGamePage'))
+const HangmanPage = lazy(() => import('@/pages/HangmanPage'))
 const PlacementPage = lazy(() => import('@/pages/PlacementPage'))
 const FreeSpeakingPage = lazy(() => import('@/pages/FreeSpeakingPage'))
 const OnboardingPage = lazy(() => import('@/pages/OnboardingPage'))
@@ -44,6 +45,7 @@ const router = createBrowserRouter([
       { path: '/learn/dialogues/:id', element: <DialoguePage /> },
       { path: '/learn/hands-free', element: <HandsFreePage /> },
       { path: '/learn/match', element: <MatchGamePage /> },
+      { path: '/learn/hangman', element: <HangmanPage /> },
       { path: '/learn/placement', element: <PlacementPage /> },
       { path: '/learn/free-speaking', element: <FreeSpeakingPage /> },
       { path: '/onboarding', element: <OnboardingPage /> },

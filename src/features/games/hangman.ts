@@ -19,8 +19,13 @@ export function isHangmanWord(w: Pick<WordCard, 'word' | 'meaningVi' | 'meaningE
 }
 
 export function pickRound(words: WordCard[], rng: () => number = Math.random): WordCard[] {
-  const ok = words.filter(isHangmanWord)
-  return ok.length < MIN_ROUND ? [] : shuffle(ok, rng).slice(0, ROUND_SIZE)
+  // Một chữ có thể có nhiều mục (across giới từ / trạng từ): mỗi cách viết chỉ lấy một lần
+  const seen = new Set<string>()
+  const ok = shuffle(words.filter(isHangmanWord), rng).filter((w) => {
+    const key = w.word.toLowerCase()
+    return !seen.has(key) && !!seen.add(key)
+  })
+  return ok.length < MIN_ROUND ? [] : ok.slice(0, ROUND_SIZE)
 }
 
 export interface WordState {
