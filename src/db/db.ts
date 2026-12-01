@@ -1,4 +1,5 @@
 import Dexie, { type EntityTable } from 'dexie'
+import { appLevel, ZH_EXTRA_LEVELS } from '@/lib/data-schema'
 import type { Deck, Dialogue, Language, ReviewLog, SentenceCard, Setting, StoredImage, WordCard } from './types'
 
 /** Tên bộ mặc định (cả bộ từ lẫn bộ câu) — nơi thẻ rơi vào khi không chọn bộ riêng. */
@@ -68,6 +69,19 @@ export class VocaDB extends Dexie {
           })
           .delete()
         for (const [deckId, n] of removed) await tx.table('decks').where('id').equals(deckId).modify((d: Deck) => void (d.count = Math.max(0, d.count - n)))
+      })
+    // v5: app chỉ dạy HSK 1–4 → từ đã lưu nhãn HSK 3.0 cấp 5/6/7–9 (HSK 2.0 cấp 1–4) gắn lại theo cấp cũ.
+    // Từ tự thêm trước đây không lưu cấp cũ → HSK4 (cấp cao nhất app dạy; đúng cho mọi từ HSK 3.0 cấp 7–9).
+    this.version(5)
+      .stores({})
+      .upgrade(async (tx) => {
+        await tx
+          .table('words')
+          .filter((w: WordCard) => w.language === 'zh')
+          .modify((w: WordCard) => {
+            const level = appLevel(w)
+            w.level = (ZH_EXTRA_LEVELS as readonly string[]).includes(level) ? 'HSK4' : level
+          })
       })
   }
 }
