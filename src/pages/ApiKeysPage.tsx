@@ -1,10 +1,10 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import { ArrowLeft, Eye, EyeOff, KeyRound, ShieldAlert, Trash2 } from 'lucide-react'
-import { saveSettings, useSettings, type AppSettings } from '@/lib/settings'
+import { ArrowLeft, Check, CheckCircle2, Eye, EyeOff, KeyRound, Loader2, PlugZap, ShieldAlert, Trash2, XCircle } from 'lucide-react'
+import { saveSettings, useSettings } from '@/lib/settings'
+import { checkApiKey, type KeyName } from '@/lib/apiKeyCheck'
 import { Button, Card, PageHeader, cx, inputClass, selectClass } from '@/components/ui'
 
-type KeyName = keyof AppSettings['apiKeys']
 
 const KEYS: { name: KeyName; label: string; help: React.ReactNode; placeholder: string }[] = [
   {
@@ -67,7 +67,6 @@ const KEYS: { name: KeyName; label: string; help: React.ReactNode; placeholder: 
 
 export default function ApiKeysPage() {
   const settings = useSettings()
-  const [show, setShow] = useState<Record<string, boolean>>({})
   const setKey = (name: KeyName, value: string) => saveSettings({ apiKeys: { ...settings.apiKeys, [name]: value.trim() || undefined } })
   const hasAny = Object.values(settings.apiKeys).some(Boolean)
 
@@ -107,42 +106,7 @@ export default function ApiKeysPage() {
       <div className="space-y-3">
         {KEYS.map((k) => (
           <Card key={k.name}>
-            <label htmlFor={`key-${k.name}`} className="flex items-center gap-2 font-semibold">
-              <KeyRound className="size-4 text-brand-500" /> {k.label}
-              {settings.apiKeys[k.name] && (
-                <>
-                  <span className="text-xs font-normal text-emerald-600">● đã lưu</span>
-                  <button
-                    type="button"
-                    onClick={() => setKey(k.name, '')}
-                    className="ml-auto flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-500/10"
-                  >
-                    <Trash2 className="size-3.5" /> Xóa key
-                  </button>
-                </>
-              )}
-            </label>
-            <div className="relative mt-2">
-              <input
-                id={`key-${k.name}`}
-                type={show[k.name] ? 'text' : 'password'}
-                autoComplete="off"
-                spellCheck={false}
-                className={cx(inputClass, 'pr-11 font-mono text-sm')}
-                placeholder={k.placeholder}
-                defaultValue={settings.apiKeys[k.name] ?? ''}
-                key={settings.apiKeys[k.name] ? 'set' : 'empty'}
-                onBlur={(e) => setKey(k.name, e.target.value)}
-              />
-              <button
-                type="button"
-                onClick={() => setShow((s) => ({ ...s, [k.name]: !s[k.name] }))}
-                className="absolute top-1/2 right-2 -translate-y-1/2 rounded-lg p-1.5 text-ink-400 hover:text-ink-600"
-                aria-label={show[k.name] ? 'Ẩn key' : 'Hiện key'}
-              >
-                {show[k.name] ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
-              </button>
-            </div>
+            <KeyField name={k.name} label={k.label} placeholder={k.placeholder} saved={settings.apiKeys[k.name]} onSave={(v) => setKey(k.name, v)} />
             <p className="mt-2 text-sm text-ink-500">{k.help}</p>
             {k.name === 'claude' && (
               <label className="mt-3 flex items-center gap-2 text-sm">
@@ -157,6 +121,129 @@ export default function ApiKeysPage() {
           </Card>
         ))}
       </div>
+    </>
+  )
+}
+
+/**
+ * Ô nhập một API key, hai bước: “Kiểm tra kết nối” → thành công mới bật nút “Lưu”.
+ * Sửa key sau khi kiểm tra thì phải kiểm tra lại.
+ */
+function KeyField({ name, label, placeholder, saved, onSave }: { name: KeyName; label: string; placeholder: string; saved?: string; onSave: (value: string) => Promise<void> }) {
+  const [draft, setDraft] = useState(saved ?? '')
+  const [show, setShow] = useState(false)
+  const [status, setStatus] = useState<{ tone: 'ok' | 'error' | 'info'; text: string } | null>(null)
+  const [busy, setBusy] = useState<'test' | 'save' | null>(null)
+  /** Giá trị key vừa kiểm tra thành công */
+  const [verified, setVerified] = useState<string | null>(null)
+  // Key đổi từ nơi khác (Xóa tất cả, tải xong cài đặt) → cập nhật ô nhập
+  useEffect(() => setDraft(saved ?? ''), [saved])
+
+  const value = draft.trim()
+  const dirty = value !== (saved ?? '')
+  const canSave = dirty && !!value && verified === value
+
+  const test = async () => {
+    if (!value) return
+    setBusy('test')
+    setStatus({ tone: 'info', text: 'Đang kiểm tra kết nối…' })
+    try {
+      await checkApiKey(name, value)
+      setVerified(value)
+      setStatus({ tone: 'ok', text: dirty ? 'Kết nối thành công! Bấm “Lưu” để lưu key.' : 'Kết nối thành công — key đang lưu vẫn dùng tốt.' })
+    } catch (e) {
+      setVerified(null)
+      setStatus({ tone: 'error', text: (e as Error).message })
+    } finally {
+      setBusy(null)
+    }
+  }
+
+  const save = async (v: string) => {
+    setBusy('save')
+    try {
+      await onSave(v)
+      setStatus(v ? { tone: 'ok', text: 'Đã lưu key thành công.' } : { tone: 'ok', text: 'Đã xóa key.' })
+    } catch (e) {
+      setStatus({ tone: 'error', text: `Không lưu được: ${(e as Error).message}` })
+    } finally {
+      setBusy(null)
+    }
+  }
+
+  return (
+    <>
+      <label htmlFor={`key-${name}`} className="flex items-center gap-2 font-semibold">
+        <KeyRound className="size-4 text-brand-500" /> {label}
+        {saved && (
+          <>
+            <span className="text-xs font-normal text-emerald-600">● đã lưu</span>
+            <button
+              type="button"
+              onClick={() => (setDraft(''), setVerified(null), save(''))}
+              className="ml-auto flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-500/10"
+            >
+              <Trash2 className="size-3.5" /> Xóa key
+            </button>
+          </>
+        )}
+      </label>
+      <form
+        className="mt-2 space-y-2"
+        onSubmit={(e) => {
+          e.preventDefault()
+          // Enter: đã kiểm tra thì lưu, chưa thì kiểm tra
+          if (canSave) save(value)
+          else if (value && verified !== value) test()
+        }}
+      >
+        <div className="relative">
+          <input
+            id={`key-${name}`}
+            type={show ? 'text' : 'password'}
+            autoComplete="off"
+            spellCheck={false}
+            className={cx(inputClass, 'pr-11 font-mono text-sm')}
+            placeholder={placeholder}
+            value={draft}
+            onChange={(e) => {
+              setDraft(e.target.value)
+              setStatus(null)
+            }}
+          />
+          <button
+            type="button"
+            onClick={() => setShow((v) => !v)}
+            className="absolute top-1/2 right-2 -translate-y-1/2 rounded-lg p-1.5 text-ink-400 hover:text-ink-600"
+            aria-label={show ? 'Ẩn key' : 'Hiện key'}
+          >
+            {show ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+          </button>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <Button type="button" variant="secondary" className="px-4" onClick={test} disabled={!value || !!busy}>
+            {busy === 'test' ? <Loader2 className="size-4 animate-spin" /> : <PlugZap className="size-4" />} Kiểm tra kết nối
+          </Button>
+          <Button type="submit" className="px-4" disabled={!canSave || !!busy} title={canSave ? undefined : 'Kiểm tra kết nối thành công rồi mới lưu được'}>
+            {busy === 'save' ? <Loader2 className="size-4 animate-spin" /> : <Check className="size-4" />} Lưu
+          </Button>
+        </div>
+      </form>
+      {status ? (
+        <p
+          role="status"
+          className={cx(
+            'mt-2 flex items-center gap-1.5 text-sm font-medium',
+            status.tone === 'ok' ? 'text-emerald-600 dark:text-emerald-400' : status.tone === 'error' ? 'text-rose-600 dark:text-rose-400' : 'text-ink-500',
+          )}
+        >
+          {status.tone === 'ok' && <CheckCircle2 className="size-4 shrink-0" />}
+          {status.tone === 'error' && <XCircle className="size-4 shrink-0" />}
+          {status.text}
+        </p>
+      ) : (
+        dirty && value && <p className="mt-2 text-sm text-amber-700 dark:text-amber-300">Chưa lưu — bấm “Kiểm tra kết nối”, thành công rồi bấm “Lưu”.</p>
+      )}
     </>
   )
 }
