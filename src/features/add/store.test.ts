@@ -20,6 +20,15 @@ beforeEach(async () => {
 })
 
 describe('thêm từ của tôi', () => {
+  it('nghĩa AI/từ điển gợi ý mà người dùng chưa sửa thì lưu đúng nguồn', async () => {
+    const ai = await saveUserWord(draft({ word: 'burnout', suggested: { meaningVi: 'ai' } }), [])
+    const dict = await saveUserWord(draft({ language: 'zh', word: '内卷', suggested: { meaningVi: 'dict' } }), [])
+    const mine = await saveUserWord(draft(), [])
+    expect((await db.words.get(ai))?.meaningViSource).toBe('ai')
+    expect((await db.words.get(dict))?.meaningViSource).toBe('cvdict')
+    expect((await db.words.get(mine))?.meaningViSource).toBe('user')
+  })
+
   it('lưu từ + câu ví dụ nằm trong thẻ từ (không tạo thẻ câu riêng), từ vào phiên học như thẻ mới', async () => {
     const id = await saveUserWord(draft(), [
       { key: 't:1', text: 'He tried to gaslight me.', vi: 'Anh ta cố thao túng tâm lý tôi.', source: 'tatoeba', tatoebaId: 1 },

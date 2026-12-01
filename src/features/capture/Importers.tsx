@@ -8,7 +8,7 @@ import { parseSubtitles, type SubtitleCue } from '@/lib/srt'
 import { aiWordInfo } from '@/lib/ai'
 import { useSettings } from '@/lib/settings'
 import { addInboxSentence, findExistingWord, saveUserWord } from '@/features/add/store'
-import { prefillWord } from '@/features/add/prefill'
+import { aiPatch, prefillWord } from '@/features/add/prefill'
 import { DeckSelect, useDeckChoice } from '@/features/add/DeckSelect'
 import { moveToDeck } from '@/features/manage/store'
 import { Button, Card, ProgressBar, cx, inputClass, selectClass } from '@/components/ui'
@@ -40,22 +40,19 @@ export function BulkWords() {
           setLog((l) => [...l, { word: w, status: 'exists', note: move ? `đã có — chuyển vào “${decks?.find((d) => d.id === to)?.title}”` : undefined }])
         } else {
           const { draft } = await prefillWord(w, lang)
+          // Gõ dạng biến đổi (vd. “went”) mà dạng gốc đã có trong kho → coi như đã có
+          const base = draft.inflectedFrom ? await findExistingWord(lang, draft.word) : undefined
+          if (base) {
+            setLog((l) => [...l, { word: w, status: 'exists', note: `dạng gốc “${base.word}” đã có trong kho` }])
+            setProgress((i + 1) / words.length)
+            continue
+          }
           if (!draft.meaningVi && settings.apiKeys.claude) {
-            const info = await aiWordInfo(settings.apiKeys.claude, settings.aiModel, { word: w, language: lang, pinyin: draft.pinyin })
-            Object.assign(draft, {
-              meaningVi: info.meaningVi,
-              meaningEn: draft.meaningEn.length ? draft.meaningEn : [info.meaningEn],
-              ipa: draft.ipa || info.ipa || undefined,
-              pos: draft.pos.length ? draft.pos : [info.pos],
-              hanViet: draft.hanViet || info.hanViet || undefined,
-              usageNote: draft.usageNote || info.usageNote,
-              emoji: draft.emoji || info.emoji,
-              isAbstract: info.isAbstract,
-              enriched: true,
-            })
+            const info = await aiWordInfo(settings.apiKeys.claude, settings.aiModel, { word: draft.word, language: lang, pinyin: draft.pinyin })
+            Object.assign(draft, aiPatch(draft, info))
           }
           await saveUserWord(draft, [], { inbox: true, deckId: target(lang) })
-          setLog((l) => [...l, { word: w, status: 'added', note: draft.meaningVi || 'chưa có nghĩa' }])
+          setLog((l) => [...l, { word: w, status: 'added', note: `${draft.inflectedFrom ? `→ ${draft.word}: ` : ''}${draft.meaningVi || 'chưa có nghĩa'}` }])
         }
       } catch (e) {
         setLog((l) => [...l, { word: w, status: 'error', note: (e as Error).message }])

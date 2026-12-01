@@ -164,6 +164,7 @@ export default function WordDetailPage() {
           {word.usageNote && <p className="rounded-2xl bg-amber-50 px-4 py-3 text-sm dark:bg-amber-500/10">💡 {word.usageNote}</p>}
           {word.mnemonic && <p className="rounded-2xl bg-brand-50 px-4 py-3 text-sm dark:bg-brand-500/10">🧠 Mẹo nhớ: {word.mnemonic}</p>}
           {word.meaningVi && word.meaningViSource === 'cvdict' && <p className="text-xs text-ink-400">Nghĩa tiếng Việt từ từ điển CVDICT</p>}
+          {word.meaningVi && word.meaningViSource === 'ai' && <p className="text-xs text-ink-400">Nghĩa tiếng Việt do AI gợi ý — sửa lại nếu chưa đúng</p>}
           {zh && <RadicalChips radicals={word.radicals} />}
           {word.altReadings && word.altReadings.length > 0 && (
             <p className="text-sm text-ink-500">

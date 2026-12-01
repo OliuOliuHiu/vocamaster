@@ -46,6 +46,10 @@ export async function toPinyin(text: string): Promise<string> {
 
 // ───────────────────────────── Từ ─────────────────────────────
 
+/** Nguồn của một trường được điền sẵn: bộ có sẵn, từ điển offline, AI, hay sinh tự động (pinyin). */
+export type SuggestSource = 'builtin' | 'dict' | 'ai' | 'auto'
+export type SuggestableField = 'pinyin' | 'ipa' | 'pos' | 'meaningVi' | 'meaningEn' | 'hanViet' | 'usageNote'
+
 export interface WordDraft {
   language: Language
   word: string
@@ -64,7 +68,25 @@ export interface WordDraft {
   /** Dữ liệu gốc khi từ có trong bộ có sẵn */
   builtinId?: string
   enriched?: boolean
+  /** Trường app điền sẵn mà người dùng chưa sửa → hiện nhãn “gợi ý” */
+  suggested?: Partial<Record<SuggestableField, SuggestSource>>
+  /** Người dùng gõ dạng biến đổi (vd. “running”) và app chuyển về dạng gốc */
+  inflectedFrom?: string
 }
+
+/** Ghi nguồn gợi ý cho những trường đang trống mà `patch` lấp vào. */
+export function markSuggested(draft: WordDraft, patch: Partial<WordDraft>, source: SuggestSource): Partial<WordDraft> {
+  const suggested = { ...draft.suggested }
+  for (const f of ['pinyin', 'ipa', 'pos', 'meaningVi', 'meaningEn', 'hanViet', 'usageNote'] as SuggestableField[]) {
+    const before = draft[f]
+    const after = patch[f]
+    const empty = (v: unknown) => v === undefined || v === '' || (Array.isArray(v) && !v.length)
+    if (empty(before) && !empty(after)) suggested[f] = source
+  }
+  return { ...patch, suggested }
+}
+
+const VI_SOURCE: Partial<Record<SuggestSource, 'cvdict' | 'ai'>> = { dict: 'cvdict', ai: 'ai' }
 
 /**
  * Lưu từ của người dùng + câu ví dụ đã chọn.
@@ -92,7 +114,7 @@ export async function saveUserWord(draft: WordDraft, examples: ExampleOption[], 
     level: draft.level ?? previous?.level ?? (lang === 'en' ? 'B1' : 'HSK3'),
     pos: draft.pos,
     meaningEn: draft.meaningEn,
-    ...(draft.meaningVi.trim() ? { meaningVi: draft.meaningVi.trim(), meaningViSource: 'user' as const } : {}),
+    ...(draft.meaningVi.trim() ? { meaningVi: draft.meaningVi.trim(), meaningViSource: (draft.suggested?.meaningVi && VI_SOURCE[draft.suggested.meaningVi]) || ('user' as const) } : {}),
     ...(draft.pinyin ? { pinyin: draft.pinyin } : {}),
     ...(draft.ipa ? { ipa: draft.ipa } : {}),
     ...(draft.hanViet ? { hanViet: draft.hanViet } : {}),
@@ -174,6 +196,16 @@ export interface SentenceEdits {
   keywords: string[]
 }
 
+/** Từ đã có trong kho, kể cả dạng gốc của từ tiếng Anh (went → go). */
+export async function findExistingWordOrLemma(language: Language, text: string): Promise<WordCard | undefined> {
+  let word = await findExistingWord(language, text)
+  if (!word && language === 'en') {
+    const { englishLemmaCandidates } = await import('@/lib/english')
+    for (const lemma of englishLemmaCandidates(text)) if (!word) word = await findExistingWord(language, lemma)
+  }
+  return word
+}
+
 /**
  * Duyệt câu: lưu chỉnh sửa, gắn từ khóa; từ khóa chưa có trong kho thì tạo thẻ từ mới
  * (dùng `makeWord` để điền nghĩa từ từ điển / AI). Câu vào lịch ôn.
@@ -192,11 +224,7 @@ export async function approveSentence(
   for (const kwText of edits.keywords) {
     const span = findKeywordSpan(edits.text, kwText, lang)
     if (!span) continue
-    let word = await findExistingWord(lang, kwText)
-    if (!word && lang === 'en') {
-      const { englishLemmaCandidates } = await import('@/lib/english')
-      for (const lemma of englishLemmaCandidates(kwText)) if (!word) word = await findExistingWord(lang, lemma)
-    }
+    const word = await findExistingWordOrLemma(lang, kwText)
     let wordId = word?.id
     if (!wordId) {
       wordId = await saveUserWord(await makeWord(kwText, lang), [])

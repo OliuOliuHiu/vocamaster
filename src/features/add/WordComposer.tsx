@@ -18,9 +18,9 @@ import { Badge, Button, Card, cx, inputClass } from '@/components/ui'
 import { moveToDeck } from '@/features/manage/store'
 import { gatherExamples, type ExampleOption } from './examples'
 import { ImagePicker, type ImageChoice } from './ImagePicker'
-import { findExistingWord, loadTatoebaIndex, saveUserWord, toPinyin, type WordDraft } from './store'
+import { findExistingWord, loadTatoebaIndex, saveUserWord, toPinyin, type SuggestableField, type SuggestSource, type WordDraft } from './store'
 import { DeckSelect, deckTitleOf, ensureDefaultDeck, useDeckChoice } from './DeckSelect'
-import { emptyDraft, prefillWord } from './prefill'
+import { aiPatch, emptyDraft, prefillWord } from './prefill'
 import { findKeywordSpan } from '@/lib/keywords'
 import { clearComposerDraft, loadComposerDraft, saveComposerDraft } from './draft'
 
@@ -48,6 +48,7 @@ export function WordComposer({
   const [existing, setExisting] = useState<WordCard>()
   const [draft, setDraft] = useState<WordDraft>(restored?.draft ?? emptyDraft('en', ''))
   const [readings, setReadings] = useState<ChineseLookup[]>(restored?.readings ?? [])
+  const [baseForms, setBaseForms] = useState<string[]>([])
   const [examples, setExamples] = useState<ExampleOption[]>(restored?.examples ?? [])
   const [selected, setSelected] = useState<Set<string>>(() => new Set(restored?.selected ?? []))
   const [image, setImage] = useState<ImageChoice>(restored?.image ?? { noImage: false })
@@ -58,9 +59,15 @@ export function WordComposer({
   const { deckId, setDeckId, decks, target: targetDeck } = useDeckChoice(editing?.deckId)
   const [moved, setMoved] = useState<string | null>(null)
   const lang = draft.language
-  const set = (patch: Partial<WordDraft>) => setDraft((d) => ({ ...d, ...patch }))
+  /** Người dùng tự sửa → bỏ nhãn “gợi ý” của các trường đó */
+  const edit = (patch: Partial<WordDraft>) =>
+    setDraft((d) => {
+      const suggested = { ...d.suggested }
+      for (const k of Object.keys(patch)) delete suggested[k as SuggestableField]
+      return { ...d, ...patch, suggested }
+    })
 
-  const lookup = async (raw: string) => {
+  const lookup = async (raw: string, opts: { lemma?: boolean } = {}) => {
     const word = raw.trim()
     const detected = detectLanguage(word)
     if (!word || detected === 'unknown') return
@@ -75,10 +82,28 @@ export function WordComposer({
         setPhase('exists')
         return
       }
-      const { draft: d, readings: r } = await prefillWord(word, detected)
-      if (editing) Object.assign(d, { ...editing, meaningVi: editing.meaningVi ?? d.meaningVi, pos: editing.pos.length ? editing.pos : d.pos })
+      const { draft: d, readings: r, baseForms: bf } = await prefillWord(word, detected, { lemma: editing ? false : opts.lemma })
+      // Gõ dạng biến đổi (vd. “went”) mà dạng gốc đã có trong kho → báo đã có
+      const base = d.inflectedFrom ? await findExistingWord(detected, d.word) : undefined
+      if (base && base.id !== editing?.id) {
+        setMoved(null)
+        setExisting(base)
+        setPhase('exists')
+        return
+      }
+      if (editing) {
+        // Nghĩa đã lưu do AI/từ điển điền (từ thêm hàng loạt) → vẫn đánh dấu là gợi ý
+        const viSource: SuggestSource | undefined = editing.meaningViSource === 'ai' ? 'ai' : editing.meaningViSource === 'cvdict' ? 'dict' : undefined
+        Object.assign(d, {
+          ...editing,
+          meaningVi: editing.meaningVi ?? d.meaningVi,
+          pos: editing.pos.length ? editing.pos : d.pos,
+          suggested: editing.meaningVi ? (viSource ? { meaningVi: viSource } : {}) : d.suggested,
+        })
+      }
       setDraft(d)
       setReadings(r)
+      setBaseForms(editing ? [] : bf)
       setImage({ emoji: d.emoji, stored: editing?.image, noImage: d.isAbstract })
 
       // Câu ví dụ: kho của bạn → Tatoeba
@@ -86,7 +111,7 @@ export function WordComposer({
       const levels = new Map((await db.words.where('language').equals(detected).toArray()).map((w) => [w.word.toLowerCase(), levelRank(w.level)]))
       const tatoeba = await loadTatoebaIndex(detected, (t) => levels.has(t)).catch(() => null)
       const ex = gatherExamples({
-        word,
+        word: d.word,
         language: detected,
         pos: d.pos,
         userSentences,
@@ -112,18 +137,7 @@ export function WordComposer({
     setError(null)
     try {
       const info = await aiWordInfo(claudeKey, settings.aiModel, { word: base.word, language: base.language, pinyin: base.pinyin })
-      setDraft((d) => ({
-        ...d,
-        meaningVi: d.meaningVi || info.meaningVi,
-        meaningEn: d.meaningEn.length ? d.meaningEn : [info.meaningEn],
-        ipa: d.ipa || info.ipa || undefined,
-        pos: d.pos.length ? d.pos : [info.pos],
-        hanViet: d.hanViet || info.hanViet || undefined,
-        usageNote: d.usageNote || info.usageNote,
-        emoji: d.emoji || info.emoji,
-        isAbstract: info.isAbstract,
-        enriched: true,
-      }))
+      setDraft((d) => ({ ...d, ...aiPatch(d, info) }))
       setImage((im) => ({ ...im, emoji: im.emoji || info.emoji, noImage: im.noImage || info.isAbstract }))
       const pinyins = await Promise.all(info.examples.map((e) => (base.language === 'zh' ? toPinyin(e.text) : Promise.resolve(undefined))))
       setExamples((list) => {
@@ -268,6 +282,37 @@ export function WordComposer({
               )}
             </div>
 
+            {draft.inflectedFrom && (
+              <p className="flex flex-wrap items-center gap-2 rounded-xl bg-sun-100 px-3 py-2 text-sm dark:bg-sun-500/10">
+                <span>
+                  Đã chuyển về dạng gốc <strong>“{draft.word}”</strong> (bạn gõ “{draft.inflectedFrom}”).
+                </span>
+                <button type="button" className="font-medium text-brand-600 underline underline-offset-2" onClick={() => lookup(draft.inflectedFrom!, { lemma: false })}>
+                  Giữ nguyên “{draft.inflectedFrom}”
+                </button>
+              </p>
+            )}
+
+            {!draft.inflectedFrom && baseForms.length > 0 && (
+              <p className="flex flex-wrap items-center gap-2 text-sm text-ink-500">
+                <span>Có thể là dạng biến đổi của:</span>
+                {baseForms.map((b) => (
+                  <button
+                    key={b}
+                    type="button"
+                    onClick={() => (setInput(b), lookup(b))}
+                    className="rounded-full bg-brand-50 px-3 py-0.5 font-medium text-brand-700 hover:bg-brand-100 dark:bg-brand-500/10 dark:text-brand-300"
+                  >
+                    {b}
+                  </button>
+                ))}
+              </p>
+            )}
+
+            {Object.values(draft.suggested ?? {}).some((x) => x === 'ai' || x === 'dict' || x === 'auto') && (
+              <p className="text-xs text-ink-500">Ô có nhãn <Badge tone="amber">Gợi ý</Badge> do app tự điền — xem lại và sửa nếu chưa đúng.</p>
+            )}
+
             <div className="rounded-xl bg-brand-50/60 px-3 py-2 dark:bg-brand-500/10">
               <DeckSelect language={lang} decks={decks} value={deckId} onChange={setDeckId} />
             </div>
@@ -279,7 +324,15 @@ export function WordComposer({
                   <button
                     key={r.pinyin}
                     type="button"
-                    onClick={() => set({ pinyin: r.pinyin, meaningVi: shortViMeaning(r.meaningVi) ?? '', meaningEn: r.meaningEn.slice(0, 4) })}
+                    onClick={() =>
+                      setDraft((d) => ({
+                        ...d,
+                        pinyin: r.pinyin,
+                        meaningVi: shortViMeaning(r.meaningVi) ?? '',
+                        meaningEn: r.meaningEn.slice(0, 4),
+                        suggested: { ...d.suggested, pinyin: 'dict', meaningVi: 'dict', meaningEn: 'dict' },
+                      }))
+                    }
                     className={cx('rounded-lg px-2 py-1 text-sm', draft.pinyin === r.pinyin ? 'bg-brand-500 text-white' : 'bg-ink-100 dark:bg-ink-800')}
                   >
                     {r.pinyin}
@@ -290,23 +343,24 @@ export function WordComposer({
 
             <div className="grid gap-3 sm:grid-cols-2">
               {lang === 'zh' ? (
-                <Field label="Pinyin" value={draft.pinyin ?? ''} onChange={(v) => set({ pinyin: v })} />
+                <Field label="Pinyin" value={draft.pinyin ?? ''} onChange={(v) => edit({ pinyin: v })} source={draft.suggested?.pinyin} />
               ) : (
-                <Field label="Phiên âm IPA" value={draft.ipa ?? ''} onChange={(v) => set({ ipa: v })} placeholder="/əˈfɔːrd/" />
+                <Field label="Phiên âm IPA" value={draft.ipa ?? ''} onChange={(v) => edit({ ipa: v })} placeholder="/əˈfɔːrd/" source={draft.suggested?.ipa} />
               )}
-              <Field label="Loại từ" value={draft.pos.join(', ')} onChange={(v) => set({ pos: v.split(',').map((x) => x.trim()).filter(Boolean) })} placeholder="verb, noun…" />
+              <Field label="Loại từ" value={draft.pos.join(', ')} onChange={(v) => edit({ pos: v.split(',').map((x) => x.trim()).filter(Boolean) })} placeholder="verb, noun…" source={draft.suggested?.pos} />
             </div>
             <Field
               label="Nghĩa tiếng Việt"
               value={draft.meaningVi}
-              onChange={(v) => set({ meaningVi: v })}
+              onChange={(v) => edit({ meaningVi: v })}
+              source={draft.suggested?.meaningVi}
               placeholder={claudeKey ? 'AI sẽ điền, hoặc tự gõ…' : 'Gõ nghĩa tiếng Việt…'}
               hint={!draft.meaningVi && draft.meaningEn.length ? `Gợi ý (tiếng Anh): ${draft.meaningEn.slice(0, 3).join('; ')}` : undefined}
               big
             />
-            {lang === 'zh' && <Field label="Hán Việt" value={draft.hanViet ?? ''} onChange={(v) => set({ hanViet: v })} placeholder="kinh nghiệm" />}
-            <Field label="Ghi chú cách dùng" value={draft.usageNote ?? ''} onChange={(v) => set({ usageNote: v })} />
-            <Field label="Mẹo nhớ của bạn" value={draft.mnemonic ?? ''} onChange={(v) => set({ mnemonic: v })} />
+            {lang === 'zh' && <Field label="Hán Việt" value={draft.hanViet ?? ''} onChange={(v) => edit({ hanViet: v })} placeholder="kinh nghiệm" source={draft.suggested?.hanViet} />}
+            <Field label="Ghi chú cách dùng" value={draft.usageNote ?? ''} onChange={(v) => edit({ usageNote: v })} source={draft.suggested?.usageNote} />
+            <Field label="Mẹo nhớ của bạn" value={draft.mnemonic ?? ''} onChange={(v) => edit({ mnemonic: v })} />
           </Card>
 
           <Card>
@@ -428,6 +482,7 @@ function Field({
   placeholder,
   hint,
   big,
+  source,
 }: {
   label: string
   value: string
@@ -435,10 +490,15 @@ function Field({
   placeholder?: string
   hint?: string
   big?: boolean
+  /** Ô do app tự điền và người dùng chưa sửa */
+  source?: SuggestSource
 }) {
   return (
     <label className="block">
-      <span className="mb-1 block text-sm font-medium text-ink-500">{label}</span>
+      <span className="mb-1 flex items-center gap-2 text-sm font-medium text-ink-500">
+        {label}
+        {value && source && <SuggestBadge source={source} />}
+      </span>
       <input className={cx(inputClass, big && 'py-3 text-lg')} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} />
       {hint && <span className="mt-1 block text-xs text-ink-500">{hint}</span>}
     </label>
@@ -479,4 +539,12 @@ function RecentWords({ onPick }: { onPick: (word: string) => void }) {
       )}
     </Card>
   )
+}
+
+const SUGGEST_LABEL: Partial<Record<SuggestSource, string>> = { dict: 'Gợi ý · từ điển', ai: 'Gợi ý · AI', auto: 'Gợi ý · tự động' }
+
+/** Nhãn cho ô app tự điền. Dữ liệu từ bộ có sẵn đã được kiểm duyệt nên không gắn nhãn. */
+export function SuggestBadge({ source }: { source: SuggestSource }) {
+  const label = SUGGEST_LABEL[source]
+  return label ? <Badge tone="amber">{label}</Badge> : null
 }

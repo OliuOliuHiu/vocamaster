@@ -187,3 +187,16 @@ export function englishLemmaCandidates(token: string): string[] {
   }
   return [...guesses].filter((g) => g === t || englishWordForms(g).includes(t) || englishWordForms(g, ['adjective']).includes(t))
 }
+
+const MODALS = new Set(['can', 'will', 'shall', 'may'])
+
+/**
+ * Dạng gốc chắc chắn của một dạng bất quy tắc (went → go, children → child).
+ * Bỏ qua động từ khuyết thiếu và so sánh hơn (would/more là từ riêng, không nên đổi).
+ */
+export function irregularBaseForms(token: string): string[] {
+  const t = token.toLowerCase().trim()
+  const out: string[] = []
+  for (const table of [VERBS, PLURALS]) for (const [base, forms] of table) if (base !== t && !MODALS.has(base) && forms.includes(t)) out.push(base)
+  return out
+}
