@@ -10,6 +10,7 @@ import { Badge, Button, StickyActions, cx, inputClass } from '@/components/ui'
 import { InteractiveText } from '@/components/InteractiveText'
 import { ChineseText, HanVietLine, RadicalChips } from '@/components/ChineseText'
 import { WordGloss } from '@/components/WordGloss'
+import { StoredImage } from '@/components/StoredImage'
 import { posLabel } from '@/lib/pos'
 import { CopybookWord, HanziGrid } from '@/components/Notebook'
 import { checkSentence, checkWord, type AlignOp } from './answers'
@@ -67,6 +68,8 @@ function PromptView({ prompt, answered, filled, say }: { prompt: Prompt; answere
   const showEmoji = !!prompt.emoji && (settings.showEmoji || prompt.main === undefined)
   return (
     <div className="flex flex-col items-center gap-3 text-center">
+      {/* Ảnh người học tự chọn luôn hiện; là đề chính (nhìn hình chọn từ) thì to hơn */}
+      {prompt.image && <StoredImage image={prompt.image} className={prompt.main === undefined ? 'max-h-56 sm:max-h-64' : 'max-h-32 sm:max-h-40'} />}
       {showEmoji && <span className="text-6xl leading-none sm:text-7xl">{prompt.emoji}</span>}
       {prompt.main !== undefined &&
         (prompt.hidden && !answered ? (
@@ -426,7 +429,11 @@ export function WordFace({ word, example, onSay }: { word: WordCard; example?: E
   const meaning = meaningOf(word)
   return (
     <div className="flex flex-col items-center gap-3 text-center">
-      {settings.showEmoji && word.emoji && <span className="text-5xl leading-none sm:text-6xl">{word.emoji}</span>}
+      {word.image && !word.isAbstract ? (
+        <StoredImage image={word.image} className="max-h-48 sm:max-h-56" />
+      ) : (
+        settings.showEmoji && word.emoji && <span className="text-5xl leading-none sm:text-6xl">{word.emoji}</span>
+      )}
       <div className="flex items-center gap-4">
         {zh ? <HanziGrid text={word.word} className="text-6xl" /> : <CopybookWord className="text-6xl">{word.word}</CopybookWord>}
         <AudioButton onClick={() => onSay(word.word)} />

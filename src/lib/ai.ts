@@ -23,6 +23,16 @@ function toAiError(e: unknown): AiError {
   return new AiError(`Lỗi Claude API: ${err.message ?? String(e)}`)
 }
 
+/** Kiểm tra key Claude bằng cách liệt kê model (miễn phí, không tốn token). Lỗi → AiError với thông báo tiếng Việt. */
+export async function checkClaudeKey(apiKey: string): Promise<void> {
+  try {
+    const client = await getClient(apiKey)
+    await client.models.list({ limit: 1 })
+  } catch (e) {
+    throw toAiError(e)
+  }
+}
+
 async function parse<T extends z.ZodType>(apiKey: string, model: string, system: string, user: string, schema: T): Promise<z.infer<T>> {
   try {
     const client = await getClient(apiKey)
