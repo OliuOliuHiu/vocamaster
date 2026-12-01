@@ -2,7 +2,7 @@
  * Dựng đề bài cho từng dạng bài từ thẻ + kho từ/câu (để lấy đáp án nhiễu). Hàm thuần.
  */
 import type { Language } from '@/lib/data-schema'
-import type { SentenceCard, WordCard } from '@/db/types'
+import type { ImageRef, SentenceCard, WordCard } from '@/db/types'
 import { findKeywordSpan } from '@/lib/keywords'
 import { segmentChinese, toneVariants } from '@/lib/chinese'
 import { chooseDistractors, shuffle } from './distractors'
@@ -16,6 +16,8 @@ export interface Prompt {
   mainLang?: Language
   sub?: string
   emoji?: string
+  /** Ảnh người học tự chọn cho từ (lưu offline) — ưu tiên hơn emoji */
+  image?: ImageRef
   /** Câu có chỗ trống */
   cloze?: { before: string; after: string }
   note?: string
@@ -207,6 +209,12 @@ function wordDistractors(w: WordCard, ctx: SpecContext, key: (x: WordCard) => st
   return chooseDistractors(w, ctx.wordPool, 3, key, ctx.rng)
 }
 
+/** Hình gợi nhớ kèm nghĩa (bài đọc nghĩa → chọn/gõ từ): ảnh đã chọn, không có thì emoji. */
+function visual(w: WordCard): Pick<Prompt, 'image' | 'emoji'> {
+  if (w.isAbstract) return {}
+  return w.image ? { image: w.image } : { emoji: w.emoji }
+}
+
 function buildWordSpec(w: WordCard, kind: ExerciseKind, ctx: SpecContext): ExerciseSpec {
   const lang = w.language
   const meaning = meaningOf(w)
@@ -243,7 +251,7 @@ function buildWordSpec(w: WordCard, kind: ExerciseKind, ctx: SpecContext): Exerc
     case 'image-choose-word':
       return choice(
         kind,
-        { emoji: w.emoji, sub: 'Từ nào khớp với hình này?' },
+        { image: w.image, emoji: w.image ? undefined : w.emoji, sub: 'Từ nào khớp với hình này?' },
         wordOpt(w),
         wordDistractors(w, ctx, (x) => x.word).map(wordOpt),
         ctx.rng,
@@ -252,7 +260,7 @@ function buildWordSpec(w: WordCard, kind: ExerciseKind, ctx: SpecContext): Exerc
     case 'choose-word':
       return choice(
         kind,
-        { main: meaning, emoji: w.isAbstract ? undefined : w.emoji },
+        { main: meaning, ...visual(w) },
         wordOpt(w),
         wordDistractors(w, ctx, (x) => x.word).map(wordOpt),
         ctx.rng,
@@ -283,7 +291,7 @@ function buildWordSpec(w: WordCard, kind: ExerciseKind, ctx: SpecContext): Exerc
     case 'type-word':
       return {
         kind,
-        prompt: { main: meaning, emoji: w.isAbstract ? undefined : w.emoji, note: lang === 'zh' ? 'Gõ chữ Hán hoặc pinyin (không cần dấu)' : undefined },
+        prompt: { main: meaning, ...visual(w), note: lang === 'zh' ? 'Gõ chữ Hán hoặc pinyin (không cần dấu)' : undefined },
         expected: w.word,
         target: { word: w.word, pinyin: w.pinyin, variants: w.variants },
         audio: w.word,
@@ -293,7 +301,7 @@ function buildWordSpec(w: WordCard, kind: ExerciseKind, ctx: SpecContext): Exerc
     case 'dictation':
       return { kind, prompt: { sub: 'Nghe và gõ lại cả câu' }, expected: ex!.text, audio: ex!.text, autoplay: true, reveal: ex!.vi }
     case 'write-hanzi':
-      return { kind, prompt: { main: meaning, sub: w.pinyin, emoji: w.isAbstract ? undefined : w.emoji }, word: w.word, audio: w.word }
+      return { kind, prompt: { main: meaning, sub: w.pinyin, ...visual(w) }, word: w.word, audio: w.word }
     case 'speak-self':
       return {
         kind,

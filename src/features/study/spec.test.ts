@@ -52,6 +52,19 @@ describe('buildSpec', () => {
     const spec = buildSpec({ cardType: 'word', card: word('x', 'afford', undefined) }, 'intro', ctx())
     expect(spec.kind === 'intro' && spec.quiz?.kind).toBe('cloze')
   })
+  it('ảnh người học chọn: làm đề bài nhìn hình chọn từ, và thay emoji ở bài đọc nghĩa', () => {
+    const image = { imageId: 'img1', provider: 'unsplash' as const }
+    const bridge = word('bridge', 'bridge', 'cây cầu', { image })
+    const look = buildSpec({ cardType: 'word', card: bridge }, 'image-choose-word', ctx()) as ChoiceSpec
+    expect(look.prompt).toMatchObject({ image })
+    expect(look.prompt.emoji).toBeUndefined()
+    const choose = buildSpec({ cardType: 'word', card: bridge }, 'choose-word', ctx()) as ChoiceSpec
+    expect(choose.prompt).toMatchObject({ main: 'cây cầu', image })
+    // Bài nhìn từ chọn nghĩa không kèm ảnh (ảnh làm lộ đáp án)
+    expect((buildSpec({ cardType: 'word', card: bridge }, 'choose-meaning', ctx()) as ChoiceSpec).prompt.image).toBeUndefined()
+    // Từ trừu tượng không kèm hình
+    expect((buildSpec({ cardType: 'word', card: { ...bridge, isAbstract: true } }, 'choose-word', ctx()) as ChoiceSpec).prompt.image).toBeUndefined()
+  })
   it('thẻ câu: chọn nghĩa của câu', () => {
     const s = sentence('s0', 'I am on my way.', 'Mình đang tới đây.')
     const spec = buildSpec({ cardType: 'sentence', card: s }, 'choose-translation', ctx()) as ChoiceSpec
