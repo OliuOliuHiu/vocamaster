@@ -5,6 +5,9 @@ ENV NPM_CONFIG_UPDATE_NOTIFIER=false NPM_CONFIG_FUND=false NPM_CONFIG_AUDIT=fals
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
+# Địa chỉ Dexie Cloud (đồng bộ giữa các thiết bị) được nhúng vào bản build; để trống = không đồng bộ
+ARG VITE_DEXIE_CLOUD_URL=
+ENV VITE_DEXIE_CLOUD_URL=$VITE_DEXIE_CLOUD_URL
 RUN npm run build
 
 # Giai đoạn 2: phục vụ file tĩnh bằng nginx

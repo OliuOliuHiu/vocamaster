@@ -1,6 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
-import { Camera, ImageOff, Loader2, Search, Upload, X } from 'lucide-react'
-import { useSettings } from '@/lib/settings'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { Link } from 'react-router'
+import { Camera, Check, ImageOff, KeyRound, Loader2, Search, Upload, X } from 'lucide-react'
+import { saveSettings, useSettings } from '@/lib/settings'
+import { checkApiKey } from '@/lib/apiKeyCheck'
 import { loadEmojiData, suggestEmojis } from '@/lib/emoji'
 import { PROVIDER_LABEL, downloadImage, resizeImage, searchImages, type ImageProvider, type ImageResult } from '@/lib/images'
 import type { ImageRef } from '@/db/types'
@@ -208,9 +210,7 @@ export function ImagePicker({
               )}
             </div>
           ) : (
-            <p className="text-sm text-ink-500">
-              Muốn tìm ảnh online? Thêm API key miễn phí của Unsplash, Pexels hoặc Pixabay trong <a href="/settings/api-keys" className="text-brand-600 hover:underline">Cài đặt → API key</a>.
-            </p>
+            <InlineImageKey />
           )}
 
           <div className="flex flex-wrap gap-2">
@@ -227,5 +227,95 @@ export function ImagePicker({
       )}
       {error && <p className="rounded-xl bg-rose-50 px-3 py-2 text-sm text-rose-700 dark:bg-rose-500/10 dark:text-rose-300">{error}</p>}
     </div>
+  )
+}
+
+const KEY_HELP: Record<ImageProvider, { url: string; host: string; hint: string }> = {
+  unsplash: { url: 'https://unsplash.com/developers', host: 'unsplash.com/developers', hint: 'New Application → copy Access Key' },
+  pexels: { url: 'https://www.pexels.com/api/', host: 'pexels.com/api', hint: 'Đăng nhập → Your API Key' },
+  pixabay: { url: 'https://pixabay.com/api/docs/', host: 'pixabay.com/api/docs', hint: 'Đăng nhập → key hiện trong trang' },
+}
+
+/**
+ * Chưa có key tìm ảnh: cho dán key ngay tại đây (kiểm tra rồi lưu) thay vì phải rời trang
+ * — rời trang đang thêm từ dễ mất công đang làm.
+ */
+function InlineImageKey() {
+  const { apiKeys } = useSettings()
+  const [open, setOpen] = useState(false)
+  const [provider, setProvider] = useState<ImageProvider>('unsplash')
+  const [key, setKey] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  async function submit(e: FormEvent) {
+    e.preventDefault()
+    const value = key.trim()
+    if (!value) return
+    setBusy(true)
+    setError(null)
+    try {
+      await checkApiKey(provider, value)
+      // Lưu xong thì ô tìm ảnh hiện ra ngay (ImagePicker đọc key từ cài đặt)
+      await saveSettings({ apiKeys: { ...apiKeys, [provider]: value } })
+    } catch (err) {
+      setError((err as Error).message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  if (!open) {
+    return (
+      <div className="space-y-1 text-sm text-ink-500">
+        <p>Muốn tìm ảnh online? Cần một API key miễn phí của Unsplash, Pexels hoặc Pixabay.</p>
+        <button type="button" className="inline-flex items-center gap-1 font-semibold text-brand-700 hover:underline dark:text-brand-300" onClick={() => setOpen(true)}>
+          <KeyRound className="size-4" /> Thêm key ngay tại đây
+        </button>
+      </div>
+    )
+  }
+
+  const help = KEY_HELP[provider]
+  return (
+    <form onSubmit={submit} className="space-y-2 rounded-2xl bg-ink-50 p-3 dark:bg-ink-800/60">
+      <p className="flex items-center gap-2 text-sm font-medium">
+        <KeyRound className="size-4 text-brand-500" /> Thêm key tìm ảnh
+      </p>
+      <div className="flex flex-wrap gap-2">
+        <select className={selectClass} value={provider} onChange={(e) => (setProvider(e.target.value as ImageProvider), setError(null))} aria-label="Dịch vụ ảnh">
+          {(Object.keys(KEY_HELP) as ImageProvider[]).map((p) => (
+            <option key={p} value={p}>
+              {PROVIDER_LABEL[p]}
+            </option>
+          ))}
+        </select>
+        <input
+          className={cx(inputClass, 'min-w-40 flex-1 py-2 font-mono text-sm')}
+          value={key}
+          onChange={(e) => setKey(e.target.value)}
+          placeholder={provider === 'unsplash' ? 'Access Key' : 'API key'}
+          aria-label={`API key ${PROVIDER_LABEL[provider]}`}
+          autoComplete="off"
+          spellCheck={false}
+          autoFocus
+        />
+        <Button type="submit" variant="secondary" disabled={busy || !key.trim()}>
+          {busy ? <Loader2 className="size-4 animate-spin" /> : <Check className="size-4" />} Kiểm tra và lưu
+        </Button>
+      </div>
+      <p className="text-xs text-ink-500">
+        Lấy key tại{' '}
+        <a className="text-brand-600 hover:underline" href={help.url} target="_blank" rel="noreferrer">
+          {help.host}
+        </a>{' '}
+        ({help.hint}). Mở ở tab mới nên từ đang thêm vẫn còn. Quản lý mọi key ở{' '}
+        <Link to="/settings/api-keys" className="text-brand-600 hover:underline">
+          Cài đặt → API key
+        </Link>
+        .
+      </p>
+      {error && <p className="text-sm text-rose-700 dark:text-rose-300">{error}</p>}
+    </form>
   )
 }

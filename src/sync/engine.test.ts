@@ -1,0 +1,311 @@
+import 'fake-indexeddb/auto'
+import Dexie, { type Table } from 'dexie'
+import { afterEach, describe, expect, it } from 'vitest'
+import { VocaDB } from '@/db/db'
+import { NEW_STUDY_STATE } from '@/db/cards'
+import type { SentenceCard, WordCard } from '@/db/types'
+import type { Fetcher } from '@/db/importer'
+import type { WordEntry } from '@/lib/data-schema'
+import { SyncEngine, type SyncItem } from './engine'
+import { missingBuiltinDecks, restoreBuiltinDecks } from './restore'
+
+let n = 0
+const opened: Dexie[] = []
+
+function itemsTable(): Table<SyncItem, string> {
+  const d = new Dexie(`items-${++n}`)
+  d.version(1).stores({ items: 'id, kind, t' })
+  opened.push(d)
+  return d.table('items')
+}
+
+/** Một "thiết bị": DB chính riêng + bộ máy đồng bộ */
+function device(items: Table<SyncItem, string>, user = 'u1') {
+  const db = new VocaDB(`dev-${++n}`)
+  opened.push(db)
+  let clock = 1_000
+  const engine = new SyncEngine(db, items, user, { debounceMs: 0, now: () => ++clock * 1000 + n })
+  engine.listen()
+  return { db, engine }
+}
+
+/** Đợi các thay đổi vừa ghi được gửi đi (debounce 0 + hàng đợi) */
+const settle = async (...devs: { engine: SyncEngine }[]) => {
+  await new Promise((r) => setTimeout(r, 5))
+  for (const d of devs) await d.engine.flush()
+}
+
+const word = (id: string, extra: Partial<WordCard> = {}): WordCard =>
+  ({
+    id,
+    language: 'en',
+    word: id,
+    pos: 'noun',
+    meaningVi: 'nghĩa',
+    examples: [],
+    level: 'A1',
+    ...NEW_STUDY_STATE,
+    origin: 'builtin',
+    deckId: 'en-A1',
+    tags: [],
+    mastery: { meaning: false, typed: false, spoken: false },
+    createdAt: new Date(0),
+    updatedAt: new Date(0),
+    ...extra,
+  }) as WordCard
+
+const studied = (ladderLevel: 0 | 1 | 2 | 3 | 4, at: number) => ({
+  ladderLevel,
+  srs: { due: new Date(at + 86400_000), last_review: new Date(at), stability: 1, difficulty: 5, elapsed_days: 0, scheduled_days: 1, reps: 1, lapses: 0, state: 2, learning_steps: 0 } as unknown as WordCard['srs'],
+})
+
+afterEach(async () => {
+  for (const d of opened.splice(0)) {
+    d.close()
+    await d.delete()
+  }
+})
+
+describe('đồng bộ tiến độ giữa hai thiết bị', () => {
+  it('học trên điện thoại → laptop thấy tiến độ; thẻ có sẵn chưa học không bị đẩy lên', async () => {
+    const items = itemsTable()
+    const phone = device(items)
+    const laptop = device(items)
+    await phone.db.words.bulkPut([word('apple'), word('pear')])
+    await laptop.db.words.bulkPut([word('apple'), word('pear')])
+    await phone.engine.fullSync()
+    await laptop.engine.fullSync()
+    expect(await items.count()).toBe(0)
+
+    await phone.db.words.update('apple', studied(3, 5_000_000))
+    await settle(phone)
+    expect(await items.count()).toBe(1)
+
+    await laptop.engine.pull()
+    const a = await laptop.db.words.get('apple')
+    expect(a?.ladderLevel).toBe(3)
+    expect(a?.srs?.last_review).toEqual(new Date(5_000_000))
+    expect((await laptop.db.words.get('pear'))?.ladderLevel).toBe(0)
+  })
+
+  it('tiến độ tới trước khi máy kia tải bộ từ: tải xong thì tiến độ được áp vào, không bị ghi đè bằng thẻ mới', async () => {
+    const items = itemsTable()
+    const phone = device(items)
+    const laptop = device(items)
+    await phone.db.words.put(word('apple'))
+    await phone.engine.fullSync()
+    await laptop.engine.fullSync()
+    await phone.db.words.update('apple', studied(2, 5_000_000))
+    await settle(phone)
+
+    await laptop.engine.pull() // chưa có thẻ: chưa áp được
+    expect(await laptop.db.words.get('apple')).toBeUndefined()
+    await laptop.db.words.put(word('apple')) // tải bộ có sẵn
+    await settle(laptop)
+    expect((await laptop.db.words.get('apple'))?.ladderLevel).toBe(2)
+    expect((await items.toArray())[0].p.ladderLevel).toBe(2)
+  })
+
+  it('học lại từ đầu trên một máy → máy kia cũng về như mới', async () => {
+    const items = itemsTable()
+    const phone = device(items)
+    const laptop = device(items)
+    await phone.db.words.put(word('apple', studied(3, 5_000_000)))
+    await laptop.db.words.put(word('apple'))
+    await phone.engine.fullSync()
+    await laptop.engine.fullSync()
+    expect((await laptop.db.words.get('apple'))?.ladderLevel).toBe(3)
+
+    await laptop.db.words.update('apple', { ...NEW_STUDY_STATE, due: undefined })
+    await settle(laptop)
+    expect(await items.count()).toBe(0)
+    await phone.engine.pull()
+    const a = await phone.db.words.get('apple')
+    expect(a?.ladderLevel).toBe(0)
+    expect(a?.srs).toBeNull()
+  })
+
+  it('hai máy sửa hai trường khác nhau của cùng một thẻ: giữ cả hai', async () => {
+    const itemsPhone = itemsTable()
+    const itemsLaptop = itemsTable()
+    const phone = device(itemsPhone)
+    const laptop = device(itemsLaptop)
+    const card = word('apple', studied(2, 5_000_000))
+    await phone.db.words.put(card)
+    await laptop.db.words.put(card)
+    await phone.engine.fullSync()
+    // "server" chuyển dòng sang laptop
+    await itemsLaptop.bulkPut(await itemsPhone.toArray())
+    await laptop.engine.fullSync()
+
+    // Cả hai offline: điện thoại học tiếp, laptop ghim sao
+    await phone.db.words.update('apple', studied(3, 6_000_000))
+    await laptop.db.words.update('apple', { starred: true })
+    await settle(phone, laptop)
+
+    // "server" gộp theo từng trường rồi gửi lại cả hai máy
+    const [rp, rl] = [(await itemsPhone.toArray())[0], (await itemsLaptop.toArray())[0]]
+    const merged = { ...rp, p: { ...rp.p, starred: rl.p.starred }, t: Math.max(rp.t, rl.t) + 1 }
+    await itemsPhone.put(merged)
+    await itemsLaptop.put(merged)
+    await phone.engine.pull()
+    await laptop.engine.pull()
+    for (const d of [phone, laptop]) {
+      const a = await d.db.words.get('apple')
+      expect(a?.ladderLevel).toBe(3)
+      expect(a?.starred).toBe(true)
+    }
+  })
+
+  it('đăng nhập lần đầu trên máy đã có dữ liệu: gộp, thẻ nào học gần đây hơn thì thắng', async () => {
+    const items = itemsTable()
+    const phone = device(items)
+    await phone.db.words.bulkPut([word('apple', studied(3, 9_000_000)), word('pear', studied(1, 1_000_000))])
+    await phone.engine.fullSync()
+
+    const laptop = device(items)
+    await laptop.db.words.bulkPut([word('apple', studied(1, 2_000_000)), word('pear', studied(4, 8_000_000)), word('kiwi', studied(2, 3_000_000))])
+    await laptop.engine.fullSync()
+    await phone.engine.pull()
+    for (const d of [phone, laptop]) {
+      expect((await d.db.words.get('apple'))?.ladderLevel).toBe(3)
+      expect((await d.db.words.get('pear'))?.ladderLevel).toBe(4)
+    }
+    expect((await phone.db.words.get('kiwi'))).toBeUndefined() // thẻ có sẵn: chờ máy này tải bộ
+    expect((await items.get('u1|w|kiwi'))?.p.ladderLevel).toBe(2)
+  })
+
+  it('từ người dùng tự thêm và bộ thẻ riêng: tạo, sửa, xóa đều sang máy kia', async () => {
+    const items = itemsTable()
+    const phone = device(items)
+    const laptop = device(items)
+    await phone.engine.fullSync()
+    await laptop.engine.fullSync()
+
+    await phone.db.decks.put({ id: 'my-words-en-x', language: 'en', kind: 'words', source: 'user', title: 'Phim', enabled: true, count: 1 })
+    await phone.db.words.put(word('u-en-1', { origin: 'user', word: 'serendipity', deckId: 'my-words-en-x' }))
+    await settle(phone)
+    await laptop.engine.pull()
+    expect((await laptop.db.words.get('u-en-1'))?.word).toBe('serendipity')
+    expect((await laptop.db.decks.get('my-words-en-x'))?.count).toBe(1)
+
+    await laptop.db.words.update('u-en-1', { meaningVi: 'sự tình cờ may mắn' })
+    await settle(laptop)
+    await phone.engine.pull()
+    expect((await phone.db.words.get('u-en-1'))?.meaningVi).toBe('sự tình cờ may mắn')
+
+    await phone.db.words.delete('u-en-1')
+    await settle(phone)
+    await laptop.engine.pull()
+    expect(await laptop.db.words.get('u-en-1')).toBeUndefined()
+    expect((await laptop.db.decks.get('my-words-en-x'))?.count).toBe(0)
+  })
+
+  it('lượt ôn: mỗi lượt có uid, sang máy kia đúng một lần; xóa thẻ thì lượt ôn của nó cũng đi', async () => {
+    const items = itemsTable()
+    const phone = device(items)
+    const laptop = device(items)
+    await phone.engine.fullSync()
+    await laptop.engine.fullSync()
+    const log = { cardId: 'apple', cardType: 'word' as const, at: new Date(5_000), exercise: 'intro', rating: 3 as const, correct: true, ladderBefore: 0 as const, ladderAfter: 1 as const }
+    await phone.db.reviews.add({ ...log })
+    await laptop.db.reviews.add({ ...log, exercise: 'cloze' })
+    await settle(phone, laptop)
+    await phone.engine.pull()
+    await laptop.engine.pull()
+    await laptop.engine.pull()
+    expect(await phone.db.reviews.count()).toBe(2)
+    expect(await laptop.db.reviews.count()).toBe(2)
+    const uids = (await phone.db.reviews.toArray()).map((r) => r.uid).sort()
+    expect((await laptop.db.reviews.toArray()).map((r) => r.uid).sort()).toEqual(uids)
+
+    await phone.db.reviews.where('cardId').equals('apple').delete()
+    await settle(phone)
+    await laptop.engine.pull()
+    expect(await laptop.db.reviews.count()).toBe(0)
+  })
+
+  it('cài đặt học đồng bộ; API key và lời nhắc chỉ ở máy này; tiến độ viết chữ Hán gộp theo từng chữ', async () => {
+    const items = itemsTable()
+    const phone = device(items)
+    const laptop = device(items)
+    await laptop.db.settings.put({ key: 'app', value: { newWordsPerDay: 5, apiKeys: { claude: 'sk-laptop' } } })
+    await phone.engine.fullSync()
+    await laptop.engine.fullSync()
+    await phone.engine.pull()
+
+    await phone.db.settings.put({ key: 'app', value: { newWordsPerDay: 12, apiKeys: { claude: 'sk-phone' }, reminder: { enabled: true, time: '07:00' } } })
+    await phone.db.settings.put({ key: 'hanzi-progress', value: { 你: { tracedAt: 'a' } } })
+    await laptop.db.settings.put({ key: 'hanzi-progress', value: { 好: { writtenAt: 'b' } } })
+    await settle(phone, laptop)
+    await phone.engine.pull()
+    await laptop.engine.pull()
+
+    const app = (await laptop.db.settings.get('app'))?.value as Record<string, unknown>
+    expect(app.newWordsPerDay).toBe(12)
+    expect(app.apiKeys).toEqual({ claude: 'sk-laptop' })
+    expect(app.reminder).toBeUndefined()
+    expect(JSON.stringify(await items.toArray())).not.toContain('sk-')
+    for (const d of [phone, laptop]) expect((await d.db.settings.get('hanzi-progress'))?.value).toEqual({ 你: { tracedAt: 'a' }, 好: { writtenAt: 'b' } })
+  })
+
+  it('khóa đồng bộ có userId: hai tài khoản trên cùng server không đè lên nhau', async () => {
+    const items = itemsTable()
+    const a = device(items, 'alice')
+    const b = device(items, 'bob')
+    await a.db.words.put(word('apple', studied(4, 5_000_000)))
+    await b.db.words.put(word('apple', studied(1, 9_000_000)))
+    await a.engine.fullSync()
+    await b.engine.fullSync()
+    await a.engine.pull()
+    expect((await a.db.words.get('apple'))?.ladderLevel).toBe(4)
+    expect((await items.toCollection().primaryKeys()).sort()).toEqual(['alice|w|apple', 'bob|w|apple'])
+  })
+
+  it('câu đi kèm từ (sinh ra lúc học) sang máy kia đầy đủ nội dung', async () => {
+    const items = itemsTable()
+    const phone = device(items)
+    const laptop = device(items)
+    await phone.engine.fullSync()
+    await laptop.engine.fullSync()
+    const companion = {
+      id: 'x-apple', language: 'en', text: 'I ate an apple.', translationVi: 'Tôi ăn một quả táo.', keywords: [], keywordIds: ['apple'],
+      deckId: 'examples-en', status: 'active', origin: 'builtin', generatedFrom: { wordId: 'apple', text: 'I ate an apple.' },
+      ...NEW_STUDY_STATE, createdAt: new Date(1), updatedAt: new Date(1),
+    } as SentenceCard
+    await phone.db.decks.put({ id: 'examples-en', language: 'en', kind: 'sentences', source: 'builtin', title: 'Câu ví dụ', enabled: true, count: 1 })
+    await phone.db.sentences.put(companion)
+    await settle(phone)
+    await laptop.engine.pull()
+    expect((await laptop.db.sentences.get('x-apple'))?.text).toBe('I ate an apple.')
+    expect((await laptop.db.decks.get('examples-en'))?.count).toBe(1)
+  })
+
+  it('máy mới đăng nhập: tự tải bộ có sẵn tài khoản đang học, rồi áp tiến độ (giữ bộ đã tắt)', async () => {
+    const entry = (id: string): WordEntry => ({ id, language: 'en', word: id, level: 'A2', pos: ['noun'], meaningEn: [], examples: [], enriched: false, flagged: false, flags: [] })
+    const fetcher: Fetcher = async (path) => {
+      if (path === 'manifest.json') return { generatedAt: 'v1', decks: [{ file: 'en/A2.json', language: 'en', level: 'A2', count: 2, enriched: 0 }, { file: 'en/B1.json', language: 'en', level: 'B1', count: 1, enriched: 0 }] }
+      if (path === 'en/A2.json') return [entry('apple'), entry('pear')]
+      if (path === 'en/B1.json') return [entry('kiwi')]
+      throw new Error(path)
+    }
+    const { importWordDeck } = await import('@/db/importer')
+    const items = itemsTable()
+    const phone = device(items)
+    const manifest = await fetcher('manifest.json') as { generatedAt: string; decks: Parameters<typeof importWordDeck>[0][] }
+    for (const m of manifest.decks) await importWordDeck(m, 'v1', { db: phone.db, fetcher })
+    await phone.db.decks.update('en-B1', { enabled: false })
+    await phone.db.words.update('pear', studied(3, 5_000_000))
+    await phone.engine.fullSync()
+
+    const laptop = device(items)
+    await laptop.engine.fullSync()
+    const missing = await missingBuiltinDecks(laptop.db, items, 'u1')
+    expect(missing.map((r) => r.key).sort()).toEqual(['en-A2', 'en-B1'])
+    expect(await restoreBuiltinDecks(laptop.db, missing, { fetcher })).toBe(2)
+    await settle(laptop)
+    expect((await laptop.db.words.get('pear'))?.ladderLevel).toBe(3)
+    expect((await laptop.db.decks.get('en-B1'))?.enabled).toBe(false)
+    expect(await missingBuiltinDecks(laptop.db, items, 'u1')).toEqual([])
+  })
+})

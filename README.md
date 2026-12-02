@@ -102,14 +102,32 @@ Trong app: **Cài đặt → API key**. Key lưu cục bộ trong trình duyệt
 
 Không có key: tiếng Trung vẫn có nghĩa Việt (CVDICT offline), ảnh dùng emoji hoặc ảnh bạn tải lên/chụp.
 
-## 5. Bắt câu
+## 5. Đồng bộ giữa các thiết bị (không bắt buộc)
+
+Mặc định mọi dữ liệu chỉ nằm trong trình duyệt đang dùng. Bật đồng bộ thì người học đăng nhập bằng email (mã gửi qua email, không mật khẩu) ở **Cài đặt → Đồng bộ giữa các thiết bị**, và tiến độ học trên điện thoại, máy tính, app cài trên màn hình chính sẽ giống nhau. Server là [Dexie Cloud](https://dexie.org/cloud/).
+
+Đồng bộ những gì: tiến độ học (bậc, lịch ôn, đã biết, ghim, tạm ngưng, mức thuộc), lịch sử ôn, từ/câu/bộ thẻ tự tạo, nội dung tự sửa, ảnh, mẹo nhớ, cài đặt học, tiến độ viết chữ Hán. **Không** đồng bộ: API key, lời nhắc học, cài đặt sao lưu (mỗi máy một khác), và nội dung bộ từ có sẵn (máy nào cũng tự tải từ `public/data/`).
+
+Thiết lập một lần:
+
+```bash
+npx dexie-cloud create          # nhập email, nhận mã → tạo dexie-cloud.json (URL) và dexie-cloud.key (bí mật, không commit)
+npx dexie-cloud whitelist http://localhost:5173
+npx dexie-cloud whitelist https://<địa-chỉ-deploy>   # mỗi địa chỉ chạy app
+```
+
+Rồi đặt `VITE_DEXIE_CLOUD_URL=<dbUrl trong dexie-cloud.json>` trong `.env` (dev, `make prod`) hoặc trong biến môi trường của Vercel/Netlify, rồi build lại. Gói miễn phí của Dexie Cloud giới hạn số người dùng thật (xem [dexie.org/pricing](https://dexie.org/pricing)).
+
+Cách hoạt động (`src/sync/`): app vẫn đọc/ghi DB cục bộ như trước. `capture.ts` ghi nhận dòng nào vừa đổi; `engine.ts` so ba bên — bản trên máy, bản đồng bộ, và lần khớp trước (bảng `syncSeen`) — để biết bên nào đã sửa gì rồi gộp; `cloud.ts` lo đăng nhập, còn Dexie Cloud lo gửi/nhận với server, kể cả khi mất mạng rồi có mạng lại.
+
+## 6. Bắt câu
 
 - **Bookmarklet (máy tính):** trong app vào Thêm → “Cách bắt câu”, kéo nút “＋ VocaMaster” lên thanh dấu trang. Bôi đen câu trên web → bấm → câu + link nguồn vào Inbox.
 - **Android (Share Target):** cài app lên màn hình chính (PWA, hoàn thiện ở giai đoạn 8) → bôi đen → Chia sẻ → VocaMaster.
 - **iPhone (Shortcuts):** tạo phím tắt nhận Văn bản từ Bảng chia sẻ → Mã hóa URL → mở `https://<địa-chỉ-app>/share?text=<đầu vào>`. Hướng dẫn chi tiết trong app.
 - **OCR ảnh chụp màn hình** (Tesseract.js, lần đầu cần mạng để tải dữ liệu nhận dạng), **phụ đề .srt/.vtt**, ô **Thêm nhanh** có nút đọc clipboard.
 
-## 6. Build và deploy
+## 7. Build và deploy
 
 **Image nginx (Docker):** `make prod` → http://localhost:8080 (dừng: `make prod-stop`). Image tự chứa mọi thứ, chạy được ở bất kỳ máy chủ nào có Docker:
 
@@ -122,7 +140,7 @@ docker run -d -p 80:80 --restart unless-stopped vocamaster:prod
 
 **Cài lên điện thoại (PWA):** mở bản deploy (HTTPS) bằng Chrome trên Android → ⋮ → “Cài đặt ứng dụng”; Safari trên iPhone → Chia sẻ → “Thêm vào MH chính”. App chạy offline (trừ nhận dạng giọng nói, AI, tìm ảnh). Trên Android, app đã cài xuất hiện trong menu Chia sẻ để bắt câu.
 
-## 7. Thử trên điện thoại qua mạng LAN (HTTPS)
+## 8. Thử trên điện thoại qua mạng LAN (HTTPS)
 
 Micro, nhận dạng giọng nói và cài PWA đều cần **secure context** (HTTPS), nên khi mở bằng IP LAN phải bật HTTPS:
 
@@ -132,11 +150,11 @@ Micro, nhận dạng giọng nói và cài PWA đều cần **secure context** (
 4. Trình duyệt sẽ cảnh báo chứng chỉ tự ký. Chọn **Nâng cao → Tiếp tục truy cập** (Chrome) hoặc **Hiển thị chi tiết → truy cập trang web** (Safari).
 5. Nếu không vào được, hãy mở cổng 5173 trên tường lửa của máy tính.
 
-## 8. VS Code Dev Containers
+## 9. VS Code Dev Containers
 
 Mở thư mục bằng VS Code, chọn **Reopen in Container**. VS Code dùng `docker-compose.yml` (service `app`), terminal chạy bên trong container, cổng 5173 được chuyển tiếp tự động.
 
-## 9. Cấu trúc thư mục
+## 10. Cấu trúc thư mục
 
 ```
 scripts/        Pipeline dữ liệu (chạy trong service "tools")
@@ -150,6 +168,6 @@ docker/         entrypoint dev, cấu hình nginx
 
 `data/` nằm trong thư mục dự án được mount vào container, nên xóa container không làm mất dữ liệu.
 
-## 10. Nguồn dữ liệu và giấy phép
+## 11. Nguồn dữ liệu và giấy phép
 
 CEFR-J Vocabulary Profile (Tono Laboratory, TUFS) · Octanove Vocabulary Profile C1/C2 (CC BY-SA 4.0) · complete-hsk-vocabulary (MIT) · Tatoeba (CC BY 2.0 FR) · CC-CEDICT (CC BY-SA 4.0) · CVDICT (CC BY-SA 4.0) · hanzi-writer-data / Make Me a Hanzi (Arphic Public License) · emojilib (MIT) · ảnh: Unsplash, Pexels, Pixabay (theo giấy phép từng dịch vụ, có ghi tác giả). Chi tiết trong app: Cài đặt → Nguồn dữ liệu và giấy phép.

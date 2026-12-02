@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { db } from '@/db/db'
 import { buildWordCard } from '@/db/cards'
 import { addInboxSentence, saveUserWord, userWordDeck } from '@/features/add/store'
-import { createDeck, deleteDeck, deleteWord, moveToDeck, resetProgress, updateWord } from './store'
+import { createDeck, deleteDeck, deleteWord, moveCardsToDeck, moveToDeck, resetProgress, updateWord } from './store'
 
 beforeEach(async () => {
   await db.delete()
@@ -60,5 +60,23 @@ describe('quản lý thẻ', () => {
     await deleteDeck((await db.decks.get(deck))!, false)
     expect(await db.decks.get(deck)).toBeUndefined()
     expect((await db.words.get(id))?.deckId).toBe(userWordDeck('en'))
+  })
+  it('chuyển nhiều thẻ một lúc (từ nhiều bộ), đếm lại số thẻ, giữ bộ mới khi cập nhật dữ liệu', async () => {
+    const mk = (id: string, deckId: string) =>
+      buildWordCard({ id, language: 'en', word: id, level: 'B1', pos: ['noun'], meaningEn: [], examples: [], isAbstract: true, enriched: false, flagged: false, flags: [] }, deckId, undefined, new Date())
+    await db.decks.put({ id: 'en-B1', language: 'en', kind: 'words', source: 'builtin', title: 'B1', enabled: true, count: 2 })
+    await db.words.bulkPut([mk('w1', 'en-B1'), mk('w2', 'en-B1')])
+    const mine = await saveUserWord(draft, [])
+    const target = await createDeck('Ôn thi', 'en', 'words')
+    await db.words.update('w2', { ladderLevel: 3 })
+
+    expect(await moveCardsToDeck('words', ['w1', 'w2', mine], target)).toBe(3)
+    expect((await db.decks.get(target))?.count).toBe(3)
+    expect((await db.decks.get('en-B1'))?.count).toBe(0)
+    expect((await db.decks.get(userWordDeck('en')))?.count).toBe(0)
+    expect((await db.words.get('w2'))?.ladderLevel).toBe(3) // giữ tiến độ
+    expect(buildWordCard(mk('w1', 'en-B1'), 'en-B1', await db.words.get('w1'), new Date()).deckId).toBe(target)
+    // Chuyển lại: thẻ đã ở bộ đích thì bỏ qua
+    expect(await moveCardsToDeck('words', ['w1'], target)).toBe(0)
   })
 })

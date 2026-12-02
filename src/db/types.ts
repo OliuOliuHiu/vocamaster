@@ -145,6 +145,8 @@ export interface ReviewLog {
   viaSentenceId?: string
   /** Phiên học hằng ngày ghi lượt này (để khôi phục phiên đang dở cho đúng) */
   sessionId?: string
+  /** Mã ngẫu nhiên, giống nhau trên mọi thiết bị (đồng bộ); tự gán khi ghi */
+  uid?: string
 }
 
 export interface StoredImage {
@@ -156,6 +158,15 @@ export interface StoredImage {
 export interface Setting<T = unknown> {
   key: string
   value: T
+}
+
+/** Trạng thái đã khớp của một mục đồng bộ trên máy này (id = '<loại>:<khóa>') */
+export interface SyncSeen {
+  id: string
+  /** Mốc `t` của bản đồng bộ lúc khớp lần cuối */
+  t: number
+  /** Dữ liệu cá nhân lúc khớp lần cuối — gốc để so ba bên (máy này / bản đồng bộ / lần khớp trước) */
+  base: Record<string, unknown> | null
 }
 
 export type { Language, Level }

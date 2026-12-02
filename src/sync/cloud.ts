@@ -1,0 +1,163 @@
+/**
+ * Kết nối Dexie Cloud: đăng nhập bằng email (mã OTP, giao diện của app — xem SyncDialogs.tsx),
+ * DB đồng bộ riêng `vocamaster-sync` chỉ có bảng `items`, và bật/tắt bộ máy đồng bộ theo trạng thái đăng nhập.
+ *
+ * Chỉ được nạp khi có VITE_DEXIE_CLOUD_URL (xem config.ts), nên bản build không cấu hình đồng bộ không tải addon.
+ */
+import Dexie, { type Table } from 'dexie'
+import dexieCloud, { type DXCUserInteraction } from 'dexie-cloud-addon'
+import { db } from '@/db/db'
+import { SYNC_URL } from './config'
+import { SyncEngine, type SyncItem } from './engine'
+import { missingBuiltinDecks, restoreBuiltinDecks } from './restore'
+
+class SyncDB extends Dexie {
+  items!: Table<SyncItem, string>
+  constructor() {
+    super('vocamaster-sync', { addons: [dexieCloud] })
+    this.version(1).stores({ items: 'id, kind, t' })
+    this.cloud.configure({
+      databaseUrl: SYNC_URL!,
+      // Không đăng nhập vẫn dùng app bình thường (chỉ lưu trên máy này)
+      requireAuth: false,
+      // Luôn dùng mã gửi qua email; hộp thoại do app tự vẽ
+      socialAuth: false,
+      customLoginGui: true,
+    })
+  }
+}
+
+export const syncDb = new SyncDB()
+
+/** Người dùng gần nhất đã khớp dữ liệu trên máy này — đổi tài khoản thì khớp lại từ đầu */
+const USER_KEY = 'vocamaster-sync-user'
+
+export type SyncPhase = 'off' | 'first-sync' | 'syncing' | 'in-sync' | 'offline' | 'error'
+
+export interface SyncStatus {
+  /** undefined = đang kiểm tra đăng nhập */
+  loggedIn?: boolean
+  email?: string
+  phase: SyncPhase
+  /** Đang tải bộ có sẵn của tài khoản về máy này (tên bộ) */
+  restoring?: string
+  lastError?: string
+  /** Hộp thoại đăng nhập/đăng xuất Dexie Cloud đang chờ người dùng */
+  interaction?: DXCUserInteraction
+}
+
+let status: SyncStatus = { phase: 'off' }
+const listeners = new Set<() => void>()
+function setStatus(patch: Partial<SyncStatus>) {
+  status = { ...status, ...patch }
+  listeners.forEach((l) => l())
+}
+export const getSyncStatus = () => status
+export function onSyncStatus(l: () => void) {
+  listeners.add(l)
+  return () => void listeners.delete(l)
+}
+const errText = (err: unknown) => String((err as Error)?.message ?? err)
+
+let engine: SyncEngine | undefined
+let unsubscribeSync: (() => void) | undefined
+
+function waitForSync(): Promise<void> {
+  return new Promise((resolve) => {
+    const sub = syncDb.cloud.events.syncComplete.subscribe(() => {
+      queueMicrotask(() => sub.unsubscribe())
+      resolve()
+    })
+  })
+}
+
+/** Tải các bộ có sẵn tài khoản đang dùng mà máy này chưa có, rồi áp tiến độ vào */
+async function restore(e: SyncEngine, userId: string) {
+  const missing = await missingBuiltinDecks(db, syncDb.items, userId)
+  if (!missing.length) return
+  try {
+    await restoreBuiltinDecks(db, missing, { onStep: (title) => setStatus({ restoring: title }) })
+  } finally {
+    setStatus({ restoring: undefined })
+  }
+  await e.flush()
+}
+
+async function start(userId: string) {
+  if (engine) return
+  const e = new SyncEngine(db, syncDb.items, userId, { onError: (err) => setStatus({ phase: 'error', lastError: errText(err) }) })
+  engine = e
+  e.listen()
+  const firstTime = localStorage.getItem(USER_KEY) !== userId
+  if (firstTime) {
+    // Máy này chưa từng khớp với tài khoản này: quên trạng thái khớp cũ, đợi tải dữ liệu tài khoản về trước
+    await db.syncSeen.clear()
+    setStatus({ phase: 'first-sync' })
+    await Promise.race([waitForSync(), syncDb.cloud.sync({ wait: true, purpose: 'pull' }).catch(() => waitForSync())])
+  }
+  if (engine !== e) return
+  await e.fullSync()
+  localStorage.setItem(USER_KEY, userId)
+  await restore(e, userId)
+  if (engine !== e) return
+  setStatus({ phase: 'in-sync', lastError: undefined })
+  // Mỗi lần nhận dữ liệu mới: áp vào máy này; máy khác vừa tải thêm bộ có sẵn thì máy này cũng tải
+  const sub = syncDb.cloud.events.syncComplete.subscribe(() => {
+    void e.pull().then(() => restore(e, userId)).catch((err) => setStatus({ phase: 'error', lastError: errText(err) }))
+  })
+  unsubscribeSync = () => sub.unsubscribe()
+}
+
+function stop() {
+  engine?.stop()
+  engine = undefined
+  unsubscribeSync?.()
+  unsubscribeSync = undefined
+  setStatus({ phase: 'off', restoring: undefined })
+}
+
+/** Gọi một lần khi mở app */
+export function initSync() {
+  // Dexie Cloud chỉ nạp người dùng thật khi DB đã mở (Dexie mở lười, ở truy vấn đầu tiên). Trước đó currentUser
+  // là giá trị mặc định "chưa đăng nhập, đang tải" — và isLoading có thể vẫn true với người chưa đăng nhập,
+  // nên chờ open() xong rồi mới tin currentUser.
+  let opened = false
+  const onUser = (u: typeof syncDb.cloud.currentUser.value) => {
+    if (!opened) return
+    setStatus({ loggedIn: !!u.isLoggedIn, email: u.isLoggedIn ? (u.email ?? u.userId) : undefined })
+    if (u.isLoggedIn && u.userId) start(u.userId).catch((err) => setStatus({ phase: 'error', lastError: errText(err) }))
+    else stop()
+  }
+  syncDb.cloud.currentUser.subscribe(onUser)
+  syncDb.cloud.userInteraction.subscribe((interaction) => setStatus({ interaction }))
+  syncDb.cloud.syncState.subscribe((s) => {
+    if (!engine || status.phase === 'first-sync' || status.restoring) return
+    if (s.phase === 'error') setStatus({ phase: 'error', lastError: s.error ? errText(s.error) : undefined })
+    else if (s.phase === 'offline') setStatus({ phase: 'offline' })
+    else if (s.phase === 'pushing' || s.phase === 'pulling') setStatus({ phase: 'syncing' })
+    else if (s.phase === 'in-sync') setStatus({ phase: 'in-sync', lastError: undefined })
+  })
+  syncDb
+    .open()
+    .then(() => {
+      opened = true
+      onUser(syncDb.cloud.currentUser.value)
+    })
+    .catch((err) => setStatus({ loggedIn: false, phase: 'error', lastError: errText(err) }))
+}
+
+/**
+ * Đăng nhập (cũng là đăng ký: email mới tự tạo tài khoản). Có email thì gửi mã ngay; không thì hỏi email.
+ * Bước nhập mã hiện qua `interaction` (SyncDialogs). Hủy giữa chừng thì promise bị từ chối.
+ */
+export async function login(email?: string) {
+  await syncDb.cloud.login(email ? { email, grant_type: 'otp' } : { grant_type: 'otp' })
+}
+
+/** Đăng xuất: dữ liệu trên máy này vẫn giữ nguyên, chỉ ngừng đồng bộ */
+export async function logout() {
+  await syncDb.cloud.logout()
+  stop()
+  await db.syncSeen.clear()
+  localStorage.removeItem(USER_KEY)
+}

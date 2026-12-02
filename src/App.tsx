@@ -4,6 +4,7 @@ import { setSpeechPrefs } from '@/lib/speech'
 import { createBrowserRouter, RouterProvider } from 'react-router'
 import { Layout } from '@/components/Layout'
 import HomePage from '@/pages/HomePage'
+import { SyncInteractionDialog } from '@/sync/SyncDialogs'
 const LibraryPage = lazy(() => import('@/pages/LibraryPage'))
 const WordDetailPage = lazy(() => import('@/pages/WordDetailPage'))
 const SettingsPage = lazy(() => import('@/pages/SettingsPage'))
@@ -75,6 +76,7 @@ export default function App() {
   return (
     <>
     <SpeechPrefsSync />
+    <SyncInteractionDialog />
     <Suspense fallback={<p className="p-8 text-center text-ink-400">Đang tải…</p>}>
       <RouterProvider router={router} />
     </Suspense>

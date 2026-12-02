@@ -52,7 +52,7 @@ build: .env ## Build production vào dist/
 	$(RUN) npm run build
 
 prod: ## Build image nginx production và chạy ở cổng $(PROD_PORT)
-	docker build -f Dockerfile.prod -t $(PROD_IMAGE) .
+	docker build -f Dockerfile.prod --build-arg VITE_DEXIE_CLOUD_URL=$$(grep -s '^VITE_DEXIE_CLOUD_URL=' .env | cut -d= -f2-) -t $(PROD_IMAGE) .
 	-docker rm -f vocamaster-prod 2>/dev/null
 	docker run -d --name vocamaster-prod -p $(PROD_PORT):80 $(PROD_IMAGE)
 	@echo "Bản production: http://localhost:$(PROD_PORT)"
