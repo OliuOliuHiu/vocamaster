@@ -225,16 +225,16 @@ describe('đồng bộ tiến độ giữa hai thiết bị', () => {
     expect(await laptop.db.reviews.count()).toBe(0)
   })
 
-  it('cài đặt học đồng bộ; API key và lời nhắc chỉ ở máy này; tiến độ viết chữ Hán gộp theo từng chữ', async () => {
+  it('cài đặt học đồng bộ; lời nhắc chỉ ở máy này; tiến độ viết chữ Hán gộp theo từng chữ', async () => {
     const items = itemsTable()
     const phone = device(items)
     const laptop = device(items)
-    await laptop.db.settings.put({ key: 'app', value: { newWordsPerDay: 5, apiKeys: { claude: 'sk-laptop' } } })
+    await laptop.db.settings.put({ key: 'app', value: { newWordsPerDay: 5 } })
     await phone.engine.fullSync()
     await laptop.engine.fullSync()
     await phone.engine.pull()
 
-    await phone.db.settings.put({ key: 'app', value: { newWordsPerDay: 12, apiKeys: { claude: 'sk-phone' }, reminder: { enabled: true, time: '07:00' } } })
+    await phone.db.settings.put({ key: 'app', value: { newWordsPerDay: 12, reminder: { enabled: true, time: '07:00' } } })
     await phone.db.settings.put({ key: 'hanzi-progress', value: { 你: { tracedAt: 'a' } } })
     await laptop.db.settings.put({ key: 'hanzi-progress', value: { 好: { writtenAt: 'b' } } })
     await settle(phone, laptop)
@@ -243,10 +243,31 @@ describe('đồng bộ tiến độ giữa hai thiết bị', () => {
 
     const app = (await laptop.db.settings.get('app'))?.value as Record<string, unknown>
     expect(app.newWordsPerDay).toBe(12)
-    expect(app.apiKeys).toEqual({ claude: 'sk-laptop' })
     expect(app.reminder).toBeUndefined()
-    expect(JSON.stringify(await items.toArray())).not.toContain('sk-')
     for (const d of [phone, laptop]) expect((await d.db.settings.get('hanzi-progress'))?.value).toEqual({ 你: { tracedAt: 'a' }, 好: { writtenAt: 'b' } })
+  })
+
+  it('API key đồng bộ theo từng key: máy mới có sẵn key, hai máy thêm hai key khác nhau thì giữ cả hai, xóa key thì máy kia cũng xóa', async () => {
+    const items = itemsTable()
+    const web = device(items)
+    const phone = device(items)
+    await web.db.settings.put({ key: 'app', value: { newWordsPerDay: 5, apiKeys: { unsplash: 'u-web' } } })
+    await web.engine.fullSync()
+    await phone.engine.fullSync()
+    const keysOf = async (d: typeof web) => ((await d.db.settings.get('app'))?.value as { apiKeys?: Record<string, string> }).apiKeys
+    expect(await keysOf(phone)).toEqual({ unsplash: 'u-web' })
+
+    await web.db.settings.put({ key: 'app', value: { newWordsPerDay: 5, apiKeys: { unsplash: 'u-web', pexels: 'p-web' } } })
+    await phone.db.settings.put({ key: 'app', value: { newWordsPerDay: 5, apiKeys: { unsplash: 'u-web', claude: 'sk-phone' } } })
+    await settle(web, phone)
+    await web.engine.pull()
+    await phone.engine.pull()
+    for (const d of [web, phone]) expect(await keysOf(d)).toEqual({ unsplash: 'u-web', pexels: 'p-web', claude: 'sk-phone' })
+
+    await phone.db.settings.put({ key: 'app', value: { newWordsPerDay: 5, apiKeys: { pexels: 'p-web', claude: 'sk-phone' } } })
+    await settle(phone)
+    await web.engine.pull()
+    expect(await keysOf(web)).toEqual({ pexels: 'p-web', claude: 'sk-phone' })
   })
 
   it('khóa đồng bộ có userId: hai tài khoản trên cùng server không đè lên nhau', async () => {

@@ -285,20 +285,24 @@ const imageAdapter: KindAdapter = {
 // ───────────────────────────── Cài đặt ─────────────────────────────
 
 /**
- * Cài đặt chỉ có nghĩa trên máy này: API key (không gửi lên server), sao lưu ra thư mục/tệp của máy,
- * lời nhắc học (thông báo của máy). Các khóa settings khác ngoài 'app' và tiến độ viết chữ Hán đều là của máy.
+ * Cài đặt chỉ có nghĩa trên máy này: sao lưu ra thư mục/tệp của máy, lời nhắc học (thông báo của máy).
+ * Các khóa settings khác ngoài 'app' và tiến độ viết chữ Hán đều là của máy.
+ * API key đồng bộ riêng từng key ('key.<tên>'), không phải cả mục 'app.apiKeys': hai máy thêm hai key khác nhau thì giữ cả hai.
  */
 const DEVICE_ONLY_APP = new Set(['apiKeys', 'autoBackup', 'lastBackupAt', 'lastBackupKind', 'backupNudgeDismissed', 'reminder'])
 const HANZI_KEY = 'hanzi-progress'
 
 async function readSettingRows(db: VocaDB) {
   const [app, hz] = await db.settings.bulkGet(['app', HANZI_KEY])
-  return { app: (app?.value ?? {}) as Record<string, unknown>, hz: (hz?.value ?? {}) as Record<string, unknown> }
+  const appValue = (app?.value ?? {}) as Record<string, unknown>
+  const keys = (appValue.apiKeys ?? {}) as Record<string, unknown>
+  return { app: appValue, hz: (hz?.value ?? {}) as Record<string, unknown>, keys }
 }
 
-/** Khóa cài đặt: 'app.<tên>' (một mục trong Cài đặt) hoặc 'hz.<chữ>' (tiến độ viết một chữ Hán) */
+/** Khóa cài đặt: 'app.<tên>' (một mục trong Cài đặt), 'key.<dịch vụ>' (một API key) hoặc 'hz.<chữ>' (tiến độ viết một chữ Hán) */
 function settingValue(rows: Awaited<ReturnType<typeof readSettingRows>>, key: string): unknown {
   if (key.startsWith('app.')) return DEVICE_ONLY_APP.has(key.slice(4)) ? undefined : rows.app[key.slice(4)]
+  if (key.startsWith('key.')) return rows.keys[key.slice(4)] || undefined
   if (key.startsWith('hz.')) return rows.hz[key.slice(3)]
   return undefined
 }
@@ -309,6 +313,7 @@ const settingsAdapter: KindAdapter = {
     const rows = await readSettingRows(db)
     return [
       ...Object.keys(rows.app).filter((k) => !DEVICE_ONLY_APP.has(k) && rows.app[k] !== undefined).map((k) => `app.${k}`),
+      ...Object.keys(rows.keys).filter((k) => rows.keys[k]).map((k) => `key.${k}`),
       ...Object.keys(rows.hz).map((c) => `hz.${c}`),
     ]
   },
@@ -320,18 +325,20 @@ const settingsAdapter: KindAdapter = {
     })
   },
   async applyLocal(db, entries) {
-    const ok = entries.map((e) => e.key.startsWith('hz.') || (e.key.startsWith('app.') && !DEVICE_ONLY_APP.has(e.key.slice(4))))
+    const ok = entries.map((e) => e.key.startsWith('hz.') || e.key.startsWith('key.') || (e.key.startsWith('app.') && !DEVICE_ONLY_APP.has(e.key.slice(4))))
     if (!ok.some(Boolean)) return ok
     await db.transaction('rw', db.settings, async () => {
       const rows = await readSettingRows(db)
       const app = { ...rows.app }
+      const keys = { ...rows.keys }
       const hz = { ...rows.hz }
       entries.forEach(({ key, p }, i) => {
         if (!ok[i]) return
-        const [target, name] = key.startsWith('app.') ? [app, key.slice(4)] : [hz, key.slice(3)]
+        const [target, name] = key.startsWith('app.') ? [app, key.slice(4)] : key.startsWith('key.') ? [keys, key.slice(4)] : [hz, key.slice(3)]
         if (p) target[name] = p.v
         else delete target[name]
       })
+      if (!same(keys, rows.keys)) app.apiKeys = keys
       if (!same(app, rows.app)) await db.settings.put({ key: 'app', value: app })
       if (!same(hz, rows.hz)) await db.settings.put({ key: HANZI_KEY, value: hz })
     })

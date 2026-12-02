@@ -91,7 +91,7 @@ Chưa làm giàu thì app vẫn chạy được: mỗi từ có nghĩa tiếng A
 
 ## 4. API key (không bắt buộc)
 
-Trong app: **Cài đặt → API key**. Key lưu cục bộ trong trình duyệt (IndexedDB), gửi thẳng tới dịch vụ tương ứng.
+Trong app: **Cài đặt → API key**. Key lưu cục bộ trong trình duyệt (IndexedDB), gửi thẳng tới dịch vụ tương ứng. Khi người dùng đăng nhập đồng bộ, từng key cũng được đồng bộ (`key.<dịch vụ>` trong `src/sync/kinds.ts`) để thiết bị khác không phải nhập lại.
 
 | Dịch vụ | Dùng để | Lấy key |
 |---|---|---|
@@ -106,7 +106,7 @@ Không có key: tiếng Trung vẫn có nghĩa Việt (CVDICT offline), ảnh d�
 
 Mặc định mọi dữ liệu chỉ nằm trong trình duyệt đang dùng. Bật đồng bộ thì người học đăng nhập bằng email (mã gửi qua email, không mật khẩu) ở **Cài đặt → Đồng bộ giữa các thiết bị**, và tiến độ học trên điện thoại, máy tính, app cài trên màn hình chính sẽ giống nhau. Server là [Dexie Cloud](https://dexie.org/cloud/).
 
-Đồng bộ những gì: tiến độ học (bậc, lịch ôn, đã biết, ghim, tạm ngưng, mức thuộc), lịch sử ôn, từ/câu/bộ thẻ tự tạo, nội dung tự sửa, ảnh, mẹo nhớ, cài đặt học, tiến độ viết chữ Hán. **Không** đồng bộ: API key, lời nhắc học, cài đặt sao lưu (mỗi máy một khác), và nội dung bộ từ có sẵn (máy nào cũng tự tải từ `public/data/`).
+Đồng bộ những gì: tiến độ học (bậc, lịch ôn, đã biết, ghim, tạm ngưng, mức thuộc), lịch sử ôn, từ/câu/bộ thẻ tự tạo, nội dung tự sửa, ảnh, mẹo nhớ, cài đặt học, tiến độ viết chữ Hán, API key. **Không** đồng bộ: lời nhắc học, cài đặt sao lưu (mỗi máy một khác), và nội dung bộ từ có sẵn (máy nào cũng tự tải từ `public/data/`).
 
 Thiết lập một lần:
 
