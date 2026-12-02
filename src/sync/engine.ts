@@ -102,6 +102,7 @@ export class SyncEngine {
         if (!keys?.size) continue
         await this.reconcile(kind, keys.has('*') ? await this.allKeys(kind) : [...keys])
       }
+      this.throwFailure()
     })
   }
 
@@ -113,6 +114,7 @@ export class SyncEngine {
       this.ready = true
       // Thay đổi ghi trong lúc đang khớp: gửi ngay sau đó
       if (this.dirty.size) this.timer = setTimeout(() => void this.flush(), 0)
+      this.throwFailure()
     })
   }
 
@@ -148,6 +150,7 @@ export class SyncEngine {
         const keys = changed.get(kind)
         if (keys?.length) await this.reconcile(kind, keys)
       }
+      this.throwFailure()
     })
   }
 
@@ -160,9 +163,26 @@ export class SyncEngine {
     return [...new Set([...local, ...rows.map((r) => r.slice(rowPrefix.length)), ...seen.map((s) => s.slice(2))])]
   }
 
+  /**
+   * Khớp một loại dữ liệu. Lỗi ở một loại (vd. ảnh không ghi được) không chặn các loại sau:
+   * ghi lại lỗi đầu tiên, khớp tiếp, rồi báo lỗi khi khớp xong (xem `throwFailure`).
+   */
   private async reconcile(kind: SyncKind, keys: string[]) {
     const CHUNK = 500
-    for (let i = 0; i < keys.length; i += CHUNK) await this.reconcileChunk(ADAPTERS[kind], keys.slice(i, i + CHUNK))
+    for (let i = 0; i < keys.length; i += CHUNK) {
+      try {
+        await this.reconcileChunk(ADAPTERS[kind], keys.slice(i, i + CHUNK))
+      } catch (e) {
+        this.failure ??= e
+      }
+    }
+  }
+
+  private failure: unknown
+  private throwFailure() {
+    const e = this.failure
+    this.failure = undefined
+    if (e !== undefined) throw e
   }
 
   private async reconcileChunk(adapter: KindAdapter, keys: string[]) {
@@ -236,7 +256,10 @@ export class SyncEngine {
       else if (seen.t !== row!.t || !same(B, R)) agree(key, R, row!.t)
     })
 
-    if (rowPuts.length) await this.items.bulkPut(rowPuts)
+    if (rowPuts.length) {
+      const prepare = adapter.toRemote
+      await this.items.bulkPut(prepare ? await Promise.all(rowPuts.map(async (r) => ({ ...r, p: await prepare(r.p) }))) : rowPuts)
+    }
     if (rowUpdates.length) await this.items.bulkUpdate(rowUpdates)
     if (rowDeletes.length) await this.items.bulkDelete(rowDeletes)
 

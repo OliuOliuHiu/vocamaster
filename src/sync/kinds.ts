@@ -26,6 +26,8 @@ export interface KindAdapter {
    * Trả false cho mục chưa ghi được (vd. thẻ có sẵn mà máy này chưa tải bộ đó) — sẽ thử lại sau.
    */
   applyLocal(db: VocaDB, entries: { key: string; p: Personal | null }[]): Promise<boolean[]>
+  /** Chuẩn bị dữ liệu trước khi ghi vào bảng đồng bộ (vd. chép lại ảnh cho Safari) */
+  toRemote?(p: Personal): Promise<Personal>
   /** Thời điểm sửa gần nhất trên máy này (ms) — chọn bên mới hơn khi gộp lần đầu; không có thì lấy bản đồng bộ */
   localTime?(p: Personal): number | undefined
 }
@@ -264,6 +266,14 @@ const reviewAdapter: KindAdapter = {
 
 // ───────────────────────────── Ảnh ─────────────────────────────
 
+/**
+ * Chép ảnh ra một Blob mới nằm trong bộ nhớ. Safari (iPhone) không ghi được Blob vừa đọc từ một DB sang DB khác
+ * ("Error preparing Blob/File data to be stored in object store"), nên ảnh đi giữa DB chính và DB đồng bộ phải chép lại.
+ */
+async function copyBlob(b: unknown): Promise<unknown> {
+  return b instanceof Blob ? new Blob([await b.arrayBuffer()], { type: b.type }) : b
+}
+
 const imageAdapter: KindAdapter = {
   kind: 'i',
   immutable: true,
@@ -273,12 +283,24 @@ const imageAdapter: KindAdapter = {
   async readLocal(db, keys) {
     return (await db.images.bulkGet(keys)).map((img) => (img ? { blob: img.blob, createdAt: img.createdAt } : null))
   },
+  async toRemote(p) {
+    return { ...p, blob: await copyBlob(p.blob) }
+  },
   async applyLocal(db, entries) {
-    const puts = entries.filter((e) => e.p).map((e) => ({ ...(e.p as unknown as StoredImage), id: e.key }))
     const dels = entries.filter((e) => !e.p).map((e) => e.key)
-    if (puts.length) await db.images.bulkPut(puts)
     if (dels.length) await db.images.bulkDelete(dels)
-    return entries.map(() => true)
+    // Từng ảnh một: một ảnh không ghi được thì để lần sau thử lại, không chặn các ảnh khác
+    return Promise.all(
+      entries.map(async ({ key, p }) => {
+        if (!p) return true
+        try {
+          await db.images.put({ ...(p as unknown as StoredImage), blob: (await copyBlob(p.blob)) as Blob, id: key })
+          return true
+        } catch {
+          return false
+        }
+      }),
+    )
   },
 }
 

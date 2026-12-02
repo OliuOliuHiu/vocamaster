@@ -270,6 +270,29 @@ describe('đồng bộ tiến độ giữa hai thiết bị', () => {
     expect(await keysOf(web)).toEqual({ pexels: 'p-web', claude: 'sk-phone' })
   })
 
+  it('ảnh không ghi được trên máy nhận (Safari) không chặn cài đặt và API key; lần sau ghi lại được', async () => {
+    const items = itemsTable()
+    const web = device(items)
+    const phone = device(items)
+    await web.db.images.put({ id: 'img1', blob: new Blob(['abc'], { type: 'image/png' }), createdAt: new Date(1) })
+    await web.db.settings.put({ key: 'app', value: { apiKeys: { unsplash: 'u-web' } } })
+    await web.engine.fullSync()
+
+    let broken = true
+    phone.db.images.hook('creating', () => {
+      if (broken) throw new Error('Error preparing Blob/File data to be stored in object store')
+    })
+    await phone.engine.fullSync()
+    const keys = ((await phone.db.settings.get('app'))?.value as { apiKeys?: Record<string, string> }).apiKeys
+    expect(keys).toEqual({ unsplash: 'u-web' })
+    expect(await phone.db.images.count()).toBe(0)
+
+    broken = false
+    await phone.engine.pull()
+    const img = await phone.db.images.get('img1')
+    expect(await img?.blob.text()).toBe('abc')
+  })
+
   it('khóa đồng bộ có userId: hai tài khoản trên cùng server không đè lên nhau', async () => {
     const items = itemsTable()
     const a = device(items, 'alice')
