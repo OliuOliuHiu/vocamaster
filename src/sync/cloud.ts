@@ -96,11 +96,13 @@ async function start(userId: string) {
     await Promise.race([waitForSync(), syncDb.cloud.sync({ wait: true, purpose: 'pull' }).catch(() => waitForSync())])
   }
   if (engine !== e) return
-  await e.fullSync()
+  // Một phần không khớp được (vd. một ảnh) vẫn bật đồng bộ cho phần còn lại; lỗi hiện ở Cài đặt và sẽ thử lại
+  let failed: unknown
+  await e.fullSync().catch((err) => (failed = err))
   localStorage.setItem(USER_KEY, userId)
-  await restore(e, userId)
+  await restore(e, userId).catch((err) => (failed ??= err))
   if (engine !== e) return
-  setStatus({ phase: 'in-sync', lastError: undefined })
+  setStatus(failed === undefined ? { phase: 'in-sync', lastError: undefined } : { phase: 'error', lastError: errText(failed) })
   // Mỗi lần nhận dữ liệu mới: áp vào máy này; máy khác vừa tải thêm bộ có sẵn thì máy này cũng tải
   const sub = syncDb.cloud.events.syncComplete.subscribe(() => {
     void e.pull().then(() => restore(e, userId)).catch((err) => setStatus({ phase: 'error', lastError: errText(err) }))
