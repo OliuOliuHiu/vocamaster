@@ -77,10 +77,25 @@ export async function deleteDeck(deck: Deck, withCards: boolean) {
 }
 
 /** Chuyển thẻ sang deck khác. Ghi 'deckId' vào userEdited để cập nhật bộ dữ liệu không kéo thẻ về bộ cũ. */
-export async function moveToDeck(table: 'words' | 'sentences', id: string, from: string, to: string) {
-  const card = await db[table].get(id)
-  if (!card) return
-  const userEdited = [...new Set([...(card.userEdited ?? []), 'deckId'])]
-  await db[table].update(id, { deckId: to, userEdited })
-  for (const d of [from, to]) await db.decks.update(d, { count: await db[table].where('deckId').equals(d).count() })
+export async function moveToDeck(table: 'words' | 'sentences', id: string, _from: string, to: string) {
+  await moveCardsToDeck(table, [id], to)
+}
+
+/**
+ * Chuyển nhiều thẻ (có thể từ nhiều bộ khác nhau) sang bộ `to` trong một lần.
+ * Thẻ đã ở sẵn bộ `to` thì bỏ qua. Đếm lại số thẻ của mọi bộ liên quan. Trả số thẻ đã chuyển.
+ */
+export async function moveCardsToDeck(table: 'words' | 'sentences', ids: readonly string[], to: string): Promise<number> {
+  const t = db[table] as unknown as typeof db.words
+  let moved = 0
+  await db.transaction('rw', t, db.decks, async () => {
+    const cards = (await t.bulkGet([...ids])).filter((c): c is WordCard => !!c && c.deckId !== to)
+    if (!cards.length) return
+    const now = new Date()
+    const from = new Set(cards.map((c) => c.deckId))
+    await t.bulkPut(cards.map((c) => ({ ...c, deckId: to, userEdited: [...new Set([...(c.userEdited ?? []), 'deckId'])], updatedAt: now })))
+    for (const d of [...from, to]) await db.decks.update(d, { count: await t.where('deckId').equals(d).count() })
+    moved = cards.length
+  })
+  return moved
 }
