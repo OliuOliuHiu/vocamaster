@@ -6,9 +6,9 @@ import type { Language, Register, SentenceCard, WordCard } from '@/db/types'
 import { aiSentenceInfo, aiWordInfo } from '@/lib/ai'
 import { useSettings, type AppSettings } from '@/lib/settings'
 import { useSpeak } from '@/hooks/useSpeak'
-import { approveSentence, deleteSentence, knownWordsIn, type WordDraft } from '@/features/add/store'
-import { WordComposer } from '@/features/add/WordComposer'
-import { prefillWord } from '@/features/add/prefill'
+import { approveSentence, deleteSentence, findExistingWordOrLemma, knownWordsIn, type WordDraft } from '@/features/add/store'
+import { SuggestBadge, WordComposer } from '@/features/add/WordComposer'
+import { aiPatch, emptyDraft, prefillWord } from '@/features/add/prefill'
 import { zhFont } from '@/components/DiffView'
 import { Badge, Button, Card, EmptyState, cx, inputClass, selectClass } from '@/components/ui'
 
@@ -67,23 +67,65 @@ async function makeWordDraft(keyword: string, language: Language, settings: AppS
   const { draft } = await prefillWord(keyword, language)
   if (!draft.meaningVi && settings.apiKeys.claude) {
     try {
-      const info = await aiWordInfo(settings.apiKeys.claude, settings.aiModel, { word: keyword, language, pinyin: draft.pinyin, context })
-      Object.assign(draft, {
-        meaningVi: info.meaningVi,
-        meaningEn: draft.meaningEn.length ? draft.meaningEn : [info.meaningEn],
-        ipa: draft.ipa || info.ipa || undefined,
-        pos: draft.pos.length ? draft.pos : [info.pos],
-        hanViet: draft.hanViet || info.hanViet || undefined,
-        usageNote: info.usageNote,
-        emoji: info.emoji,
-        isAbstract: info.isAbstract,
-        enriched: true,
-      })
+      const info = await aiWordInfo(settings.apiKeys.claude, settings.aiModel, { word: draft.word, language, pinyin: draft.pinyin, context })
+      Object.assign(draft, aiPatch(draft, info))
     } catch {
-      /* không có nghĩa thì người dùng sửa sau trong Kho */
+      /* không có nghĩa thì người dùng tự gõ trong phần xem trước, hoặc sửa sau trong Kho */
     }
   }
   return draft
+}
+
+/** Xem trước từ khóa: đã có trong kho, hoặc bản nháp từ mới (nghĩa gợi ý, sửa được trước khi duyệt). */
+type KeywordPreview = { status: 'loading' } | { status: 'existing'; word: WordCard } | { status: 'new'; draft: WordDraft }
+
+function KeywordPreviews({
+  keywords,
+  previews,
+  language,
+  onMeaning,
+}: {
+  keywords: string[]
+  previews: Record<string, KeywordPreview>
+  language: Language
+  onMeaning: (keyword: string, meaningVi: string) => void
+}) {
+  if (!keywords.length) return null
+  return (
+    <ul className="mt-2 space-y-1.5" aria-label="Xem trước từ khóa">
+      {keywords.map((k) => {
+        const p = previews[k] ?? { status: 'loading' }
+        return (
+          <li key={k} className="rounded-xl border border-ink-200 px-3 py-2 text-sm dark:border-ink-700">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <strong className={cx('text-base', zhFont(language))}>{k}</strong>
+              {p.status === 'new' && p.draft.inflectedFrom && <span className={cx('text-ink-500', zhFont(language))}>→ {p.draft.word}</span>}
+              {p.status === 'new' && (p.draft.pinyin || p.draft.ipa) && <span className="text-ink-500">{p.draft.pinyin || p.draft.ipa}</span>}
+              {p.status === 'new' && p.draft.pos.length > 0 && <span className="text-xs text-ink-400">{p.draft.pos.join(', ')}</span>}
+              {p.status === 'existing' && <Badge tone="emerald">Đã có trong kho</Badge>}
+              {p.status === 'new' && <Badge tone="slate">Từ mới</Badge>}
+              {p.status === 'new' && p.draft.meaningVi && p.draft.suggested?.meaningVi && <SuggestBadge source={p.draft.suggested.meaningVi} />}
+            </div>
+            {p.status === 'loading' && (
+              <p className="mt-1 flex items-center gap-1.5 text-ink-500">
+                <Loader2 className="size-3.5 animate-spin" /> Đang tìm nghĩa…
+              </p>
+            )}
+            {p.status === 'existing' && <p className="mt-1 text-ink-500">{p.word.meaningVi ?? p.word.meaningEn.slice(0, 2).join('; ')}</p>}
+            {p.status === 'new' && (
+              <input
+                className={cx(inputClass, 'mt-1 py-1.5 text-sm')}
+                value={p.draft.meaningVi}
+                onChange={(e) => onMeaning(k, e.target.value)}
+                placeholder="Nghĩa tiếng Việt (để trống thì bổ sung sau trong Kho)"
+                aria-label={`Nghĩa tiếng Việt của “${k}”`}
+              />
+            )}
+          </li>
+        )
+      })}
+    </ul>
+  )
 }
 
 function InboxSentence({ sentence, defaultOpen, onToast }: { sentence: SentenceCard; defaultOpen: boolean; onToast: (t: string, tone?: 'ok' | 'error') => void }) {
@@ -104,6 +146,42 @@ function InboxSentence({ sentence, defaultOpen, onToast }: { sentence: SentenceC
   const [busy, setBusy] = useState(false)
   const sentenceRef = useRef<HTMLParagraphElement>(null)
   const autoAi = useRef(false)
+  const [previews, setPreviews] = useState<Record<string, KeywordPreview>>({})
+  const requested = useRef(new Set<string>())
+
+  // Mỗi từ khóa mới chọn: tìm trong kho, chưa có thì điền sẵn nghĩa (từ điển → AI) để xem/sửa trước khi duyệt.
+  // Cài đặt (API key) tải xong sau → thử lại những từ còn thiếu nghĩa, không đè nghĩa đã có.
+  const claudeKey = settings.apiKeys.claude
+  useEffect(() => {
+    for (const k of keywords) {
+      const reqKey = `${k}|${claudeKey ? 'ai' : ''}`
+      if (requested.current.has(reqKey)) continue
+      requested.current.add(reqKey)
+      setPreviews((p) => (p[k] ? p : { ...p, [k]: { status: 'loading' } }))
+      ;(async (): Promise<KeywordPreview> => {
+        const word = await findExistingWordOrLemma(lang, k)
+        return word ? { status: 'existing', word } : { status: 'new', draft: await makeWordDraft(k, lang, settings, text) }
+      })()
+        .catch((): KeywordPreview => ({ status: 'new', draft: emptyDraft(lang, k) }))
+        .then((preview) =>
+          setPreviews((p) => {
+            const cur = p[k]
+            if (cur?.status === 'new' && (cur.draft.meaningVi || (preview.status === 'new' && !preview.draft.meaningVi))) return p
+            return { ...p, [k]: preview }
+          }),
+        )
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [keywords, lang, claudeKey])
+
+  const setKeywordMeaning = (k: string, meaningVi: string) =>
+    setPreviews((p) => {
+      const cur = p[k]
+      if (cur?.status !== 'new') return p
+      const suggested = { ...cur.draft.suggested }
+      delete suggested.meaningVi
+      return { ...p, [k]: { status: 'new', draft: { ...cur.draft, meaningVi, suggested } } }
+    })
 
   useEffect(() => {
     knownWordsIn(text, lang).then(setKnown)
@@ -155,7 +233,10 @@ function InboxSentence({ sentence, defaultOpen, onToast }: { sentence: SentenceC
           source: sourceTitle || speaker || timestamp ? { ...(sentence.source ?? { kind: 'other' }), title: sourceTitle || undefined, speaker: speaker || undefined, timestamp: timestamp || undefined } : sentence.source,
           keywords,
         },
-        (kw, language) => makeWordDraft(kw, language, settings, text),
+        (kw, language) => {
+          const p = previews[kw]
+          return p?.status === 'new' ? Promise.resolve(p.draft) : makeWordDraft(kw, language, settings, text)
+        },
       )
       onToast(`Đã duyệt câu${createdWords.length ? ` · tạo ${createdWords.length} từ mới: ${createdWords.join(', ')}` : ''}`)
     } catch (e) {
@@ -224,6 +305,7 @@ function InboxSentence({ sentence, defaultOpen, onToast }: { sentence: SentenceC
                   </button>
                 ))}
               </div>
+              <KeywordPreviews keywords={keywords} previews={previews} language={lang} onMeaning={setKeywordMeaning} />
             </div>
 
             <label className="block text-sm">
