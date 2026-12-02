@@ -45,7 +45,7 @@ export function SyncPanel() {
         <Badge tone={label.tone}>{label.text}</Badge>
       </div>
       {status.phase === 'error' && status.lastError && <p className="text-sm text-seal-700 dark:text-seal-300">{status.lastError}</p>}
-      <p className="text-sm text-ink-500">API key, lời nhắc học và cài đặt sao lưu chỉ lưu trên từng máy, không đồng bộ.</p>
+      <p className="text-sm text-ink-500">API key cũng được đồng bộ. Lời nhắc học và cài đặt sao lưu chỉ lưu trên từng máy.</p>
       <Button
         variant="ghost"
         disabled={busy}

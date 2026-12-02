@@ -81,8 +81,8 @@ export default function ApiKeysPage() {
         <ShieldAlert className="size-5 shrink-0" />
         <div className="space-y-2">
           <p>
-            Key được lưu <strong>chỉ trên trình duyệt này</strong> (IndexedDB), ở <strong>dạng chữ thường, không mã hóa</strong>, và gửi thẳng tới dịch vụ tương
-            ứng, không qua máy chủ nào khác.
+            Key được lưu trên trình duyệt này (IndexedDB), ở <strong>dạng chữ thường, không mã hóa</strong>, và gửi thẳng tới dịch vụ tương ứng. Nếu bạn đăng
+            nhập đồng bộ, key cũng được lưu trong tài khoản đồng bộ để các thiết bị khác của bạn dùng luôn, không phải nhập lại.
           </p>
           <ul className="list-disc space-y-1 pl-5">
             <li>Ai dùng được máy hoặc trình duyệt này đều có thể đọc key. Đừng lưu key trên máy dùng chung.</li>
@@ -94,10 +94,10 @@ export default function ApiKeysPage() {
               variant="danger"
               className="mt-1 px-3 py-1.5 text-sm"
               onClick={() => {
-                if (confirm('Xóa mọi API key đã lưu trên trình duyệt này?')) saveSettings({ apiKeys: {} })
+                if (confirm('Xóa mọi API key đã lưu? Nếu đang đồng bộ, các thiết bị khác của bạn cũng bị xóa key.')) saveSettings({ apiKeys: {} })
               }}
             >
-              <Trash2 className="size-4" /> Xóa tất cả key trên máy này
+              <Trash2 className="size-4" /> Xóa tất cả key
             </Button>
           )}
         </div>
