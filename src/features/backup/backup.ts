@@ -94,8 +94,10 @@ export async function importBackup(file: File, mode: 'merge' | 'replace'): Promi
     for (const t of TABLES) {
       if (mode === 'replace') await db.table(t).clear()
       if (t === 'reviews' && mode === 'merge') {
-        // Lịch sử ôn không có id ổn định → thêm, bỏ id cũ để tránh đè
-        await db.reviews.bulkAdd((prepared[t] as { id?: number }[]).map(({ id: _id, ...r }) => r) as never)
+        // id tự tăng khác nhau giữa các máy → thêm mới, bỏ id cũ; lượt đã có (cùng uid) thì bỏ qua
+        const rows = (prepared[t] as { id?: number; uid?: string }[]).map(({ id: _id, ...r }) => r)
+        const have = new Set((await db.reviews.where('uid').anyOf(rows.flatMap((r) => (r.uid ? [r.uid] : []))).keys()) as string[])
+        await db.reviews.bulkAdd(rows.filter((r) => !r.uid || !have.has(r.uid)) as never)
       } else await db.table(t).bulkPut(prepared[t])
     }
   })

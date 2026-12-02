@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router'
-import { BookOpen, ChevronRight, Database, GraduationCap, HardDriveDownload, KeyRound, Languages, Mic, Monitor, Moon, Palette, Scale, Share2, Sun, Trash2, Volume2 } from 'lucide-react'
+import { BookOpen, ChevronRight, Cloud, Database, GraduationCap, HardDriveDownload, KeyRound, Languages, Mic, Monitor, Moon, Palette, Scale, Share2, Sun, Trash2, Volume2 } from 'lucide-react'
 import { db } from '@/db/db'
 import { saveSettings, useSettings, type AppSettings } from '@/lib/settings'
 import { applyTheme, getTheme, type Theme } from '@/lib/theme'
@@ -10,6 +10,7 @@ import { newCardsForMinutes } from '@/features/study/time'
 import { ChineseText } from '@/components/ChineseText'
 import { ReminderSettings } from '@/features/reminder/ReminderSettings'
 import { Button, Card, PageHeader, cx, inputClass } from '@/components/ui'
+import { SyncPanel } from '@/sync/SyncPanel'
 
 function LinkRow({ to, icon: Icon, title, sub }: { to: string; icon: typeof Database; title: string; sub: string }) {
   return (
@@ -89,6 +90,9 @@ export default function SettingsPage() {
     <>
       <PageHeader title="Cài đặt" />
       <div className="space-y-4">
+        <Section icon={Cloud} title="Đồng bộ giữa các thiết bị" id="sync">
+          <SyncPanel />
+        </Section>
         <LinkRow to="/settings/decks" icon={Database} title="Bộ dữ liệu" sub="Bật/tắt bộ từ theo cấp, câu tình huống, bộ của tôi" />
         <LinkRow to="/settings/api-keys" icon={KeyRound} title="API key" sub="Claude (AI tự điền), Unsplash, Pexels, Pixabay (tìm ảnh)" />
         <LinkRow to="/settings/backup" icon={HardDriveDownload} title="Sao lưu và nhập/xuất" sub="Sao lưu JSON (kèm ảnh), xuất CSV cho Anki, nhập danh sách từ" />
@@ -244,7 +248,7 @@ export default function SettingsPage() {
           <h2 className="flex items-center gap-2 font-semibold text-rose-700 dark:text-rose-300">
             <Trash2 className="size-5" /> Xóa toàn bộ dữ liệu
           </h2>
-          <p className="text-sm text-ink-500">Xóa mọi từ, câu, tiến độ học, ảnh, API key và cài đặt trên trình duyệt này. Không thể hoàn tác — hãy sao lưu trước.</p>
+          <p className="text-sm text-ink-500">Xóa mọi từ, câu, tiến độ học, ảnh, API key và cài đặt trên trình duyệt này. Không thể hoàn tác — hãy sao lưu trước. Nếu đang đăng nhập đồng bộ, dữ liệu của tài khoản sẽ tự tải lại về máy này.</p>
           {!danger.open ? (
             <Button variant="ghost" className="text-rose-600" onClick={() => setDanger({ open: true, confirm: '' })}>
               Tôi muốn xóa toàn bộ dữ liệu…

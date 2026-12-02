@@ -1,6 +1,7 @@
 import Dexie, { type EntityTable } from 'dexie'
 import { appLevel, ZH_EXTRA_LEVELS } from '@/lib/data-schema'
-import type { Deck, Dialogue, Language, ReviewLog, SentenceCard, Setting, StoredImage, WordCard } from './types'
+import { captureMiddleware, newUid } from '@/sync/capture'
+import type { Deck, Dialogue, Language, ReviewLog, SentenceCard, Setting, StoredImage, SyncSeen, WordCard } from './types'
 
 /** Tên bộ mặc định (cả bộ từ lẫn bộ câu) — nơi thẻ rơi vào khi không chọn bộ riêng. */
 export const defaultDeckTitle = (l: Language) => `default (${l === 'en' ? 'Tiếng Anh' : 'Tiếng Trung'})`
@@ -13,9 +14,12 @@ export class VocaDB extends Dexie {
   dialogues!: EntityTable<Dialogue, 'id'>
   images!: EntityTable<StoredImage, 'id'>
   settings!: EntityTable<Setting, 'key'>
+  /** Chỉ trên máy này: trạng thái đã khớp với bản đồng bộ của từng mục (xem src/sync/engine.ts) */
+  syncSeen!: EntityTable<SyncSeen, 'id'>
 
   constructor(name = 'vocamaster') {
     super(name)
+    this.use(captureMiddleware)
     // Lưu ý: IndexedDB không đánh chỉ mục được giá trị boolean → lọc trong bộ nhớ
     this.version(1).stores({
       words: 'id, language, deckId, origin, word, level, topic, due, ladderLevel, [language+level]',
@@ -83,6 +87,17 @@ export class VocaDB extends Dexie {
             w.level = (ZH_EXTRA_LEVELS as readonly string[]).includes(level) ? 'HSK4' : level
           })
       })
+    // v6: đồng bộ giữa các thiết bị — lượt ôn có uid ổn định; bảng syncSeen ghi trạng thái đã khớp
+    this.version(6)
+      .stores({ reviews: '++id, cardId, cardType, at, uid', syncSeen: 'id, t' })
+      .upgrade((tx) =>
+        tx
+          .table('reviews')
+          .toCollection()
+          .modify((r: ReviewLog) => {
+            if (!r.uid) r.uid = newUid()
+          }),
+      )
   }
 }
 

@@ -6,6 +6,9 @@ coverage/
 .env
 .env.*
 !.env.example
+# Dexie Cloud: dexie-cloud.key là bí mật (client secret)
+dexie-cloud.json
+dexie-cloud.key
 
 # Dữ liệu gốc tải về (tải lại bằng make data-fetch)
 data/raw/*

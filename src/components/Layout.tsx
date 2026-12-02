@@ -5,6 +5,8 @@ import { cx } from './ui'
 import { LookupProvider } from '@/features/lookup/LookupProvider'
 import { useStudyReminder } from '@/features/reminder/useStudyReminder'
 import { AutoBackupBanner, BackupNudge, useAutoBackup } from '@/features/backup/useAutoBackup'
+import { SyncNudge, SyncWelcome, useSyncNudge, useWelcomeGate } from '@/sync/SyncWelcome'
+import { useSync } from '@/sync/useSync'
 import { shouldNudgeBackup } from '@/features/backup/autoBackup'
 import { useSettings } from '@/lib/settings'
 import { useProgress, type Progress } from '@/features/stats/useProgress'
@@ -26,6 +28,11 @@ export function Layout() {
   const settings = useSettings()
   // Luồng làm quen: ẩn thanh điều hướng để người mới không lỡ tay rời đi giữa chừng
   const focus = useLocation().pathname === '/onboarding'
+  const gate = useWelcomeGate()
+  const syncNudge = useSyncNudge()
+  const synced = !!useSync().status.loggedIn
+  if (gate === 'welcome') return <SyncWelcome />
+  if (gate === 'wait') return <div className="min-h-dvh" />
   return (
     <div className="min-h-dvh md:flex">
       {/* Sidebar — máy tính */}
@@ -79,7 +86,14 @@ export function Layout() {
             <WifiOff className="size-4 shrink-0" /> Đang offline: vẫn học và ôn bình thường. Nhận dạng giọng nói, AI và tìm ảnh online tạm không dùng được.
           </p>
         )}
-        {backup.pending ? <AutoBackupBanner state={backup} /> : progress && shouldNudgeBackup(settings, progress.perDay.size) && <BackupNudge />}
+        {backup.pending ? (
+          <AutoBackupBanner state={backup} />
+        ) : syncNudge.show ? (
+          <SyncNudge learned={syncNudge.learned} />
+        ) : (
+          // Đã đồng bộ lên tài khoản thì không cần nhắc sao lưu thủ công
+          !synced && progress && shouldNudgeBackup(settings, progress.perDay.size) && <BackupNudge />
+        )}
         <main className={cx('mx-auto w-full max-w-4xl flex-1 px-4 pt-6 md:px-10 md:pt-12 md:pb-14', focus ? 'pb-10' : 'pb-32')}>
           <LookupProvider>
             <Outlet />
