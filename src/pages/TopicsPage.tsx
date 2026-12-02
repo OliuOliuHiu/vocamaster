@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { ArrowLeft, Database } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
 import type { Language } from '@/lib/data-schema'
 import { saveSettings, useSettings } from '@/lib/settings'
 import { EmptyState, PageHeader, ProgressBar, cx } from '@/components/ui'
@@ -43,7 +43,7 @@ export default function TopicsPage() {
     return (
       <>
         {header}
-        <EmptyState icon={<Database />} title="Chưa có bộ dữ liệu nào đang bật">
+        <EmptyState mascot="search" title="Chưa có bộ dữ liệu nào đang bật">
           Bật một bộ (vd. Tiếng Anh A2 hoặc HSK 1) trong{' '}
           <Link to="/settings/decks" className="font-semibold text-brand-700 hover:underline dark:text-brand-300">
             Cài đặt → Bộ dữ liệu

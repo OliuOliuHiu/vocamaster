@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { ArrowLeft, KeyRound, Loader2, Mic, RefreshCw, Shuffle, Sparkles, Square, Volume2 } from 'lucide-react'
+import { ArrowLeft, Loader2, Mic, RefreshCw, Shuffle, Sparkles, Square, Volume2 } from 'lucide-react'
 import { db } from '@/db/db'
 import type { Language, WordCard } from '@/db/types'
 import { useSettings } from '@/lib/settings'
@@ -89,7 +89,7 @@ export default function FreeSpeakingPage() {
     return (
       <>
         {header}
-        <EmptyState icon={<KeyRound className="size-10" />} title="Cần Claude API key">
+        <EmptyState mascot="checklist" title="Cần Claude API key">
           Tính năng này gửi câu của bạn tới Claude để chấm.{' '}
           <Link to="/settings/api-keys" className="font-medium text-brand-600 hover:underline">
             Thêm API key
@@ -126,7 +126,7 @@ export default function FreeSpeakingPage() {
       </div>
 
       {pool && pool.length === 0 && (
-        <EmptyState icon={<Sparkles className="size-10" />} title="Chưa có từ đang học">
+        <EmptyState mascot="reading" title="Chưa có từ đang học">
           Học vài phiên trước, rồi quay lại đây để tự đặt câu với những từ vừa học.
         </EmptyState>
       )}

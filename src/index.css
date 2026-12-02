@@ -246,6 +246,34 @@ h1,
   }
 }
 
+/* Mascot: thở/lắc lư nhẹ như đang sống; bật lên kiểu nén-giãn khi xuất hiện */
+@keyframes mascot-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(1.5deg);
+  }
+}
+
+@keyframes mascot-hop {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.8, 1.15);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(-10px) scale(1.06, 0.94);
+  }
+  80% {
+    transform: translateY(2px) scale(0.97, 1.03);
+  }
+  100% {
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

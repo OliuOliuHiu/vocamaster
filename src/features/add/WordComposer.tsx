@@ -131,20 +131,21 @@ export function WordComposer({
     }
   }
 
-  const runAi = async (base: WordDraft = draft) => {
+  const runAi = async (base: WordDraft = draft, overwrite = false) => {
     if (!claudeKey) return
     setAi('running')
     setError(null)
     try {
       const info = await aiWordInfo(claudeKey, settings.aiModel, { word: base.word, language: base.language, pinyin: base.pinyin })
-      setDraft((d) => ({ ...d, ...aiPatch(d, info) }))
-      setImage((im) => ({ ...im, emoji: im.emoji || info.emoji, noImage: im.noImage || info.isAbstract }))
+      setDraft((d) => ({ ...d, ...aiPatch(d, info, { overwrite }) }))
+      setImage((im) => ({ ...im, emoji: overwrite ? info.emoji || im.emoji : im.emoji || info.emoji, noImage: im.noImage || info.isAbstract }))
       const pinyins = await Promise.all(info.examples.map((e) => (base.language === 'zh' ? toPinyin(e.text) : Promise.resolve(undefined))))
       setExamples((list) => {
         const extra = info.examples
           .filter((e) => !list.some((x) => x.text === e.text))
           .map<ExampleOption>((e, i) => ({ key: `a:${Date.now()}:${i}`, text: e.text, vi: e.vi, pinyin: pinyins[i], source: 'ai' }))
-        if (!list.length && extra[0]) setSelected(new Set([extra[0].key]))
+        if (overwrite) setSelected((sel) => new Set([...sel, ...extra.map((x) => x.key)]))
+        else if (!list.length && extra[0]) setSelected(new Set([extra[0].key]))
         return [...list, ...extra]
       })
       setAi('done')
@@ -274,11 +275,15 @@ export function WordComposer({
               </button>
               {draft.level && <Badge tone="slate">{draft.level}</Badge>}
               {draft.builtinId && <Badge tone="emerald">Có trong bộ dữ liệu</Badge>}
-              {claudeKey && (
-                <Button type="button" variant="ghost" className="ml-auto px-3 py-1.5 text-sm" onClick={() => runAi()} disabled={ai === 'running'}>
+              {claudeKey ? (
+                <Button type="button" variant="secondary" className="ml-auto px-3 py-1.5 text-sm" onClick={() => runAi(draft, true)} disabled={ai === 'running'} title="AI điền tất cả các ô — xem lại, sửa rồi mới lưu">
                   {ai === 'running' ? <Loader2 className="size-4 animate-spin" /> : <Sparkles className="size-4" />}
-                  {ai === 'done' ? 'AI điền lại' : 'AI điền giúp'}
+                  {ai === 'done' ? 'Đề xuất lại' : 'Đề xuất của AI'}
                 </Button>
+              ) : (
+                <Link to="/settings/api-keys" className="ml-auto text-sm text-brand-600 underline">
+                  Thêm Claude API key để AI đề xuất
+                </Link>
               )}
             </div>
 

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { ClipboardPaste, Inbox, Loader2 } from 'lucide-react'
 import { captureLanguage, cleanCaptured, splitSentences } from '@/lib/capture'
-import { addInboxSentence } from '@/features/add/store'
+import { addCaptured } from './addCaptured'
 import { Button, cx, inputClass } from '@/components/ui'
 
 /** Ô "Thêm nhanh": dán câu gặp ngoài đời → vào Inbox chờ duyệt. */
@@ -34,9 +34,16 @@ export function QuickAdd({ compact, onAdded }: { compact?: boolean; onAdded?: (n
           ? { kind: 'url' as const, url: source.trim(), title: new URL(source.trim()).hostname }
           : { kind: 'other' as const, title: source.trim() }
         : undefined
-      for (const p of parts) await addInboxSentence(p, captureLanguage(p, lang), src)
+      const kinds = []
+      for (const p of parts) kinds.push(await addCaptured(p, captureLanguage(p, lang), src))
       setText('')
-      setMsg(`Đã thêm ${parts.length} câu vào Inbox ✓`)
+      setMsg(
+        kinds.length === 1 && kinds[0] !== 'sentence'
+          ? kinds[0] === 'word'
+            ? 'Đã thêm từ vào Inbox (có nghĩa gợi ý) ✓'
+            : 'Từ này đã có trong kho'
+          : `Đã thêm ${parts.length} câu vào Inbox ✓`,
+      )
       onAdded?.(parts.length)
     } catch (e) {
       setMsg(`Không thêm được: ${(e as Error).message}`)

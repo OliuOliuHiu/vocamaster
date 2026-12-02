@@ -1,6 +1,7 @@
+import { Mascot } from '@/components/Mascot'
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
-import { ArrowLeft, ArrowRight, Check, ClipboardCheck, Loader2, Play, Sprout } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ClipboardCheck, Loader2, Play, Sprout } from 'lucide-react'
 import type { Language } from '@/db/types'
 import { deckTitle, importSituations, importWordDeck, loadManifest, wordDeckId, type Manifest, type ManifestDeck } from '@/db/importer'
 import { saveSettings, useSettings } from '@/lib/settings'
@@ -215,9 +216,7 @@ export default function OnboardingPage() {
 
       {step === 'done' && (
         <section>
-          <span className="grid size-16 rotate-[-4deg] place-items-center rounded-2xl bg-seal-500 text-white shadow-[0_3px_0_var(--color-seal-600)]">
-            <Check className="size-8" strokeWidth={3} />
-          </span>
+          <Mascot name="celebrate" motion="hop" className="w-40 md:w-48" />
           <h1 className="mt-5 text-[2.2rem] leading-tight font-medium md:text-5xl">Sẵn sàng rồi.</h1>
           <ul className="mt-4 space-y-1.5 text-ink-600 dark:text-ink-300">
             <li>Đã bật: {result.decks.join(', ')} và câu tình huống.</li>

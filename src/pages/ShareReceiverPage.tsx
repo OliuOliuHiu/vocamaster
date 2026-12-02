@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { CheckCircle2, Loader2, XCircle } from 'lucide-react'
 import { captureLanguage, cleanCaptured } from '@/lib/capture'
-import { addInboxSentence } from '@/features/add/store'
+import { addCaptured } from '@/features/capture/addCaptured'
 import type { SentenceSource } from '@/db/types'
 import { Button, Card } from '@/components/ui'
 
@@ -26,9 +26,9 @@ export default function ShareReceiverPage() {
     const text = cleanCaptured(rawText.replace(/https?:\/\/\S+/g, '')) || (rawText ? '' : cleanCaptured(title))
     if (!text) return setState('empty')
     const source: SentenceSource | undefined = url ? { kind: 'url', url, title: title || new URL(url).hostname } : title ? { kind: 'other', title } : undefined
-    addInboxSentence(text, captureLanguage(text), source)
-      .then(() => {
-        setSaved(text)
+    addCaptured(text, captureLanguage(text), source)
+      .then((kind) => {
+        setSaved(kind === 'exists' ? `${text} — đã có trong kho` : text)
         setState('saved')
       })
       .catch(() => setState('error'))

@@ -43,3 +43,17 @@ export function bookmarkletCode(origin: string): string {
   const js = `(()=>{const t=String(getSelection()||'').trim();if(!t){alert('VocaMaster: hãy bôi đen một câu trước');return}window.open('${origin}/share?text='+encodeURIComponent(t)+'&url='+encodeURIComponent(location.href)+'&title='+encodeURIComponent(document.title),'vocamaster','width=480,height=640')})()`
   return `javascript:${js}`
 }
+
+/**
+ * Đoạn bắt được chỉ là một từ (không phải câu)?
+ * zh: toàn chữ Hán, ≤ 4 chữ, bộ tách từ cho đúng 1 từ (要, 招呼; không phải 我爱你).
+ * en: một từ đơn (kể cả don't, well-known).
+ */
+export function isSingleWord(text: string, language: Language): boolean {
+  const t = text.trim()
+  if (language === 'zh') {
+    if (!/^\p{Script=Han}{1,4}$/u.test(t)) return false
+    return [...new Intl.Segmenter('zh', { granularity: 'word' }).segment(t)].length === 1
+  }
+  return /^\p{L}+(?:['’-]\p{L}+)*$/u.test(t)
+}

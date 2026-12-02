@@ -93,7 +93,7 @@ export default function StatsPage() {
       <>
         <PageHeader title="Thống kê" />
         <LevelProgress levels={stats.levels} />
-        <EmptyState icon={<BarChart3 className="size-10" />} title="Chưa có lượt ôn nào">
+        <EmptyState mascot="statistics" title="Chưa có lượt ôn nào">
           Học vài phiên đầu tiên, số liệu về chuỗi ngày học, tỉ lệ nhớ và dự báo ôn tập sẽ hiện ở đây.
         </EmptyState>
       </>

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { Check, ChevronDown, ChevronUp, Inbox, Loader2, Sparkles, Trash2, Volume2 } from 'lucide-react'
+import { Link } from 'react-router'
+import { Check, ChevronDown, ChevronUp, Loader2, Sparkles, Trash2, Volume2 } from 'lucide-react'
 import { db } from '@/db/db'
 import type { Language, Register, SentenceCard, WordCard } from '@/db/types'
 import { aiSentenceInfo, aiWordInfo } from '@/lib/ai'
@@ -8,6 +9,7 @@ import { useSettings, type AppSettings } from '@/lib/settings'
 import { useSpeak } from '@/hooks/useSpeak'
 import { approveSentence, deleteSentence, findExistingWordOrLemma, knownWordsIn, type WordDraft } from '@/features/add/store'
 import { SuggestBadge, WordComposer } from '@/features/add/WordComposer'
+import { moveToDeck } from '@/features/manage/store'
 import { aiPatch, emptyDraft, prefillWord } from '@/features/add/prefill'
 import { zhFont } from '@/components/DiffView'
 import { Badge, Button, Card, EmptyState, cx, inputClass, selectClass } from '@/components/ui'
@@ -18,7 +20,7 @@ export function InboxPanel({ onToast }: { onToast: (text: string, tone?: 'ok' | 
   if (!sentences || !words) return null
   if (!sentences.length && !words.length)
     return (
-      <EmptyState icon={<Inbox className="size-10" />} title="Inbox trống">
+      <EmptyState mascot="empty_box" title="Inbox trống">
         Câu bạn bắt được (Thêm nhanh, chia sẻ, OCR, phụ đề) và từ thêm hàng loạt sẽ chờ ở đây để duyệt trước khi vào lịch học.
       </EmptyState>
     )
@@ -141,6 +143,8 @@ function InboxSentence({ sentence, defaultOpen, onToast }: { sentence: SentenceC
   const [speaker, setSpeaker] = useState(sentence.source?.speaker ?? '')
   const [timestamp, setTimestamp] = useState(sentence.source?.timestamp ?? '')
   const [keywords, setKeywords] = useState<string[]>(sentence.keywords.map((k) => k.text))
+  const [deckId, setDeckId] = useState(sentence.deckId)
+  const decks = useLiveQuery(() => db.decks.where('language').equals(lang).filter((d) => d.kind === 'sentences' && d.source === 'user').toArray(), [lang])
   const [known, setKnown] = useState<{ text: string; start: number; end: number }[]>([])
   const [ai, setAi] = useState<'idle' | 'running'>('idle')
   const [busy, setBusy] = useState(false)
@@ -187,16 +191,18 @@ function InboxSentence({ sentence, defaultOpen, onToast }: { sentence: SentenceC
     knownWordsIn(text, lang).then(setKnown)
   }, [text, lang])
 
-  const runAi = async () => {
+  /** overwrite: người dùng bấm “Đề xuất của AI” → AI điền mọi ô (từ khóa AI thêm vào từ khóa đã chọn). */
+  const runAi = async (overwrite = false) => {
     const key = settings.apiKeys.claude
     if (!key) return
     setAi('running')
     try {
       const info = await aiSentenceInfo(key, settings.aiModel, { text, language: lang })
-      setTranslation((t) => t || info.translationVi)
-      setNote((n) => n || info.usageNote)
-      setRegister((r) => r || info.register)
-      setKeywords((k) => (k.length ? k : info.keywords.filter((x) => text.includes(x))))
+      const aiKeywords = info.keywords.filter((x) => text.includes(x))
+      setTranslation((t) => (overwrite ? info.translationVi || t : t || info.translationVi))
+      setNote((n) => (overwrite ? info.usageNote || n : n || info.usageNote))
+      setRegister((r) => (overwrite ? info.register || r : r || info.register))
+      setKeywords((k) => (overwrite ? [...new Set([...k, ...aiKeywords])] : k.length ? k : aiKeywords))
     } catch (e) {
       onToast((e as Error).message, 'error')
     } finally {
@@ -238,6 +244,7 @@ function InboxSentence({ sentence, defaultOpen, onToast }: { sentence: SentenceC
           return p?.status === 'new' ? Promise.resolve(p.draft) : makeWordDraft(kw, language, settings, text)
         },
       )
+      if (deckId !== sentence.deckId) await moveToDeck('sentences', sentence.id, sentence.deckId, deckId)
       onToast(`Đã duyệt câu${createdWords.length ? ` · tạo ${createdWords.length} từ mới: ${createdWords.join(', ')}` : ''}`)
     } catch (e) {
       onToast((e as Error).message, 'error')
@@ -312,17 +319,35 @@ function InboxSentence({ sentence, defaultOpen, onToast }: { sentence: SentenceC
               <span className="text-ink-500">Câu (sửa nếu bắt sai)</span>
               <input className={cx(inputClass, 'mt-1', zhFont(lang))} value={text} onChange={(e) => setText(e.target.value)} />
             </label>
-            <div className="flex items-end gap-2">
-              <label className="block flex-1 text-sm">
-                <span className="text-ink-500">Nghĩa tiếng Việt</span>
-                <input className={cx(inputClass, 'mt-1')} value={translation} onChange={(e) => setTranslation(e.target.value)} placeholder={settings.apiKeys.claude ? 'AI đang điền…' : 'Gõ bản dịch tự nhiên…'} />
-              </label>
-              {settings.apiKeys.claude && (
-                <Button variant="ghost" onClick={runAi} disabled={ai === 'running'} title="AI dịch và ghi chú">
-                  {ai === 'running' ? <Loader2 className="size-4 animate-spin" /> : <Sparkles className="size-4" />}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              {decks?.length ? (
+                <label className="flex items-center gap-2 text-sm">
+                  <span className="font-medium text-ink-600 dark:text-ink-300">Lưu vào bộ</span>
+                  <select className={cx(selectClass, 'py-2')} value={deckId} onChange={(e) => setDeckId(e.target.value)} aria-label="Lưu vào bộ câu">
+                    {decks.map((d) => (
+                      <option key={d.id} value={d.id}>
+                        {d.title}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              ) : (
+                <span />
+              )}
+              {settings.apiKeys.claude ? (
+                <Button variant="secondary" className="px-3 py-1.5 text-sm" onClick={() => runAi(true)} disabled={ai === 'running'} title="AI dịch, ghi chú, sắc thái và gợi ý từ khóa — xem lại rồi mới duyệt">
+                  {ai === 'running' ? <Loader2 className="size-4 animate-spin" /> : <Sparkles className="size-4" />} Đề xuất của AI
                 </Button>
+              ) : (
+                <Link to="/settings/api-keys" className="text-sm text-brand-600 underline">
+                  Thêm Claude API key để AI dịch
+                </Link>
               )}
             </div>
+            <label className="block text-sm">
+              <span className="text-ink-500">Nghĩa tiếng Việt</span>
+              <input className={cx(inputClass, 'mt-1')} value={translation} onChange={(e) => setTranslation(e.target.value)} placeholder={settings.apiKeys.claude ? 'AI đang điền…' : 'Gõ bản dịch tự nhiên…'} />
+            </label>
             <label className="block text-sm">
               <span className="text-ink-500">Ghi chú cách dùng</span>
               <input className={cx(inputClass, 'mt-1')} value={note} onChange={(e) => setNote(e.target.value)} />

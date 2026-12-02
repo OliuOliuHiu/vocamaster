@@ -62,4 +62,12 @@ describe('đánh dấu gợi ý', () => {
     expect(patch).toMatchObject({ meaningVi: 'của tôi', ipa: '/x/', pos: ['noun'], usageNote: 'ghi chú', enriched: true })
     expect(patch.suggested).toEqual({ meaningEn: 'ai', ipa: 'ai', pos: 'ai', usageNote: 'ai' })
   })
+
+  it('“Đề xuất của AI” thay mọi trường AI có giá trị, giữ trường AI bỏ trống', () => {
+    const d = { ...emptyDraft('zh', '要'), meaningVi: 'từ điển', hanViet: 'YẾU', suggested: { meaningVi: 'dict' as const } }
+    const info = { meaningVi: 'muốn; sắp', meaningEn: 'want', ipa: '', pos: 'verb', hanViet: '', usageNote: 'ghi chú', emoji: '🙋', isAbstract: true, topic: 't', examples: [] }
+    const patch = aiPatch(d, info as Parameters<typeof aiPatch>[1], { overwrite: true })
+    expect({ ...d, ...patch }).toMatchObject({ meaningVi: 'muốn; sắp', hanViet: 'YẾU', pos: ['verb'], usageNote: 'ghi chú', emoji: '🙋' })
+    expect(patch.suggested).toMatchObject({ meaningVi: 'ai', pos: 'ai', usageNote: 'ai' })
+  })
 })

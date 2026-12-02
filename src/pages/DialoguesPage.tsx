@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { ArrowLeft, MessagesSquare } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
 import { db } from '@/db/db'
 import { SITUATION_TITLES } from '@/db/cards'
 import { Card, EmptyState, PageHeader } from '@/components/ui'
@@ -15,7 +15,7 @@ export default function DialoguesPage() {
       </Link>
       <PageHeader title="Hội thoại mini" subtitle="Nghe cả đoạn, rồi đóng vai một bên: app đọc lời bên kia, bạn nói phần của mình." />
       {dialogues.length === 0 && (
-        <EmptyState icon={<MessagesSquare className="size-10" />} title="Chưa có hội thoại">
+        <EmptyState mascot="paper_plane" title="Chưa có hội thoại">
           Bật bộ “Câu tình huống” trong{' '}
           <Link to="/settings/decks" className="font-medium text-brand-600 hover:underline">
             Cài đặt → Bộ dữ liệu
