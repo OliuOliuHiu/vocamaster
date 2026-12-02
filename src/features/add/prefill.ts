@@ -108,8 +108,22 @@ export async function prefillWord(
 
 type AiWordInfo = Awaited<ReturnType<typeof aiWordInfo>>
 
-/** Phần AI bổ sung cho bản nháp: chỉ lấp trường còn trống, ghi nguồn “AI”. */
-export function aiPatch(draft: WordDraft, info: AiWordInfo): Partial<WordDraft> {
+/**
+ * Phần AI bổ sung cho bản nháp, ghi nguồn “AI”. Mặc định chỉ lấp trường còn trống;
+ * `overwrite` (người dùng bấm “Đề xuất của AI”) thay mọi trường mà AI có giá trị.
+ */
+export function aiPatch(draft: WordDraft, info: AiWordInfo, { overwrite = false } = {}): Partial<WordDraft> {
+  if (overwrite)
+    draft = {
+      ...draft,
+      ...(info.meaningVi && { meaningVi: '' }),
+      ...(info.meaningEn && { meaningEn: [] }),
+      ...(info.ipa && { ipa: undefined }),
+      ...(info.pos && { pos: [] }),
+      ...(info.hanViet && { hanViet: undefined }),
+      ...(info.usageNote && { usageNote: undefined }),
+      ...(info.emoji && { emoji: undefined }),
+    }
   return {
     ...markSuggested(
       draft,
