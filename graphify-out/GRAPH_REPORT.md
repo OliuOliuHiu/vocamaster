@@ -1,7 +1,7 @@
 # Graph Report - vocamaster  (2026-12-02)
 
 ## Corpus Check
-- 693 files · ~4,834,280 words
+- 693 files · ~4,834,554 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 14 file(s) not represented in the graph (top: (none) 10, .example 1, .prod 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `dd261e21`
+- Built from commit: `bb3528bd`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -93,20 +93,20 @@
 6. `react` - 59 edges
 7. `SessionPage()` - 57 edges
 8. `vitest` - 53 edges
-9. `db` - 50 edges
-10. `lucide-react` - 50 edges
+9. `lucide-react` - 50 edges
+10. `db` - 50 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Task 1: Game logic` --references--> `WordCard`  [INFERRED]
   docs/superpowers/plans/2026-11-30-hangman-game.md → src/db/types.ts
-- `Task 2: Hangman page and route` --references--> `MatchGamePage()`  [INFERRED]
-  docs/superpowers/plans/2026-11-30-hangman-game.md → src/pages/MatchGamePage.tsx
-- `Cách tiếp cận đã chọn` --references--> `practiceHref()`  [INFERRED]
-  docs/superpowers/specs/2026-11-30-hangman-design.md → src/features/study/items.ts
 - `Task 3: Entry points` --references--> `ModeGroup()`  [INFERRED]
   docs/superpowers/plans/2026-11-30-hangman-game.md → src/pages/LearnPage.tsx
 - `Thiết kế` --references--> `useSpeak()`  [INFERRED]
   docs/superpowers/specs/2026-11-30-hangman-design.md → src/hooks/useSpeak.ts
+- `Task 2: Hangman page and route` --references--> `MatchGamePage()`  [INFERRED]
+  docs/superpowers/plans/2026-11-30-hangman-game.md → src/pages/MatchGamePage.tsx
+- `Cách tiếp cận đã chọn` --references--> `practiceHref()`  [INFERRED]
+  docs/superpowers/specs/2026-11-30-hangman-design.md → src/features/study/items.ts
 
 ## Import Cycles
 - None detected.
@@ -372,15 +372,15 @@ Nodes (5): HOW_TO, readDismissed(), RoboticVoiceNotice(), saveDismissed(), Speec
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Language` connect `Language` to `ai.ts`, `App.tsx`, `study/store.ts`, `SettingsPage.tsx`, `types.ts`, `data-schema.ts`, `HangmanPage.tsx`, `vitest`, `TopicDetailPage.tsx`, `Button`, `backup.ts`, `validate.ts`, `importer.ts`, `lib/examples.ts`, `WordComposer.tsx`, `spec.ts`, `db`, `comprehensible.ts`, `TopicDetailPage.tsx`, `add/store.ts`, `SpeechPractice.tsx`, `DataDecksPage.tsx`, `ui.tsx`, `Button`, `useSettings`, `cx`, `SessionPage.tsx`, `SpeechNotice.tsx`?**
-  _High betweenness centrality (0.062) - this node is a cross-community bridge._
+  _High betweenness centrality (0.093) - this node is a cross-community bridge._
 - **Should `App.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.07239819004524888 - nodes in this community are weakly interconnected._
-- **Why does `cx()` connect `cx` to `App.tsx`, `SettingsPage.tsx`, `StatsPage.tsx`, `HangmanPage.tsx`, `SyncWelcome.tsx`, `Button`, `backup.ts`, `ladder.ts`, `WordComposer.tsx`, `db`, `TopicDetailPage.tsx`, `Layout.tsx`, `SpeechPractice.tsx`, `HomePage.tsx`, `DataDecksPage.tsx`, `ui.tsx`, `Button`, `useSettings`, `SessionPage.tsx`, `useStudyReminder.ts`, `SpeechNotice.tsx`?**
-  _High betweenness centrality (0.046) - this node is a cross-community bridge._
+- **Why does `vitest` connect `vitest` to `study/store.ts`, `SettingsPage.tsx`, `ImagePicker.tsx`, `types.ts`, `StatsPage.tsx`, `HangmanPage.tsx`, `resume.ts`, `useProgress.ts`, `backup.ts`, `importer.ts`, `devDependencies`, `lib/examples.ts`, `spec.ts`, `db`, `comprehensible.ts`, `TopicDetailPage.tsx`, `add/store.ts`, `SpeechPractice.tsx`, `vite.config.ts`, `Language`, `ActiveClock`, `time.ts`, `chinese.ts`, `ui.tsx`, `Button`, `SessionPage.tsx`, `queue.ts`, `useStudyReminder.ts`, `update.test.ts`?**
+  _High betweenness centrality (0.059) - this node is a cross-community bridge._
 - **Should `study/store.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.10099573257467995 - nodes in this community are weakly interconnected._
-- **Why does `vitest` connect `vitest` to `study/store.ts`, `SettingsPage.tsx`, `ImagePicker.tsx`, `types.ts`, `StatsPage.tsx`, `HangmanPage.tsx`, `resume.ts`, `useProgress.ts`, `backup.ts`, `importer.ts`, `devDependencies`, `lib/examples.ts`, `spec.ts`, `db`, `comprehensible.ts`, `TopicDetailPage.tsx`, `add/store.ts`, `SpeechPractice.tsx`, `vite.config.ts`, `Language`, `ActiveClock`, `time.ts`, `chinese.ts`, `ui.tsx`, `Button`, `SessionPage.tsx`, `queue.ts`, `useStudyReminder.ts`, `update.test.ts`?**
-  _High betweenness centrality (0.046) - this node is a cross-community bridge._
+- **Why does `react` connect `ui.tsx` to `App.tsx`, `dependencies`, `SettingsPage.tsx`, `StatsPage.tsx`, `HangmanPage.tsx`, `SyncWelcome.tsx`, `Button`, `useProgress.ts`, `backup.ts`, `devDependencies`, `WordComposer.tsx`, `spec.ts`, `db`, `TopicDetailPage.tsx`, `cloud.ts`, `Layout.tsx`, `SpeechPractice.tsx`, `DataDecksPage.tsx`, `ActiveClock`, `Button`, `useSettings`, `cx`, `SessionPage.tsx`, `useStudyReminder.ts`, `SpeechNotice.tsx`?**
+  _High betweenness centrality (0.057) - this node is a cross-community bridge._
 - **Should `dependencies` be split into smaller, more focused modules?**
   _Cohesion score 0.10526315789473684 - nodes in this community are weakly interconnected._
 - **Should `SettingsPage.tsx` be split into smaller, more focused modules?**
