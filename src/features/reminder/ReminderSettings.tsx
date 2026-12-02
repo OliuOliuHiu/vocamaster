@@ -1,10 +1,10 @@
 import { useState } from 'react'
-import { BellRing, CalendarPlus } from 'lucide-react'
+import { CalendarPlus } from 'lucide-react'
 import { saveSettings, useSettings } from '@/lib/settings'
-import { Button, Card, cx, inputClass } from '@/components/ui'
+import { Button, cx, inputClass } from '@/components/ui'
 import { disableReminder, downloadReminderIcs, enableReminder, notificationsSupported } from './useStudyReminder'
 
-/** Mục "Nhắc học mỗi ngày" trong Cài đặt. */
+/** Nội dung mục "Nhắc học mỗi ngày" trong Cài đặt (khung và tiêu đề do trang Cài đặt vẽ). */
 export function ReminderSettings() {
   const s = useSettings()
   const [status, setStatus] = useState<string | null>(null)
@@ -36,11 +36,7 @@ export function ReminderSettings() {
   }
 
   return (
-    <section id="reminder" className="scroll-mt-20">
-      <Card className="space-y-4">
-        <h2 className="flex items-center gap-2 font-semibold">
-          <BellRing className="size-5 text-brand-500" /> Nhắc học mỗi ngày
-        </h2>
+    <div className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <label className="flex items-center gap-3">
             <input
@@ -82,7 +78,6 @@ export function ReminderSettings() {
             để thêm vào Lịch Google hoặc Lịch iPhone.
           </p>
         </div>
-      </Card>
-    </section>
+    </div>
   )
 }

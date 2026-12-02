@@ -17,7 +17,7 @@ const KEYS: { name: KeyName; label: string; help: React.ReactNode; placeholder: 
         <a className="text-brand-600 hover:underline" href="https://console.anthropic.com/settings/keys" target="_blank" rel="noreferrer">
           console.anthropic.com
         </a>{' '}
-        (trả theo lượng dùng, tính riêng với gói Claude Pro).
+        (trả theo lượng dùng, tính riêng với gói Claude Pro). Nên đặt giới hạn chi tiêu trong console.
       </>
     ),
   },
@@ -77,30 +77,19 @@ export default function ApiKeysPage() {
       </Link>
       <PageHeader title="API key" subtitle="Không bắt buộc. Không có key, app vẫn chạy với dữ liệu sẵn có, emoji và ảnh bạn tải lên." />
 
-      <div role="note" className="mb-5 flex gap-3 rounded-2xl bg-amber-50 p-4 text-sm text-amber-900 dark:bg-amber-500/10 dark:text-amber-100">
-        <ShieldAlert className="size-5 shrink-0" />
-        <div className="space-y-2">
-          <p>
-            Key được lưu trên trình duyệt này (IndexedDB), ở <strong>dạng chữ thường, không mã hóa</strong>, và gửi thẳng tới dịch vụ tương ứng. Nếu bạn đăng
-            nhập đồng bộ, key cũng được lưu trong tài khoản đồng bộ để các thiết bị khác của bạn dùng luôn, không phải nhập lại.
-          </p>
-          <ul className="list-disc space-y-1 pl-5">
-            <li>Ai dùng được máy hoặc trình duyệt này đều có thể đọc key. Đừng lưu key trên máy dùng chung.</li>
-            <li>File sao lưu không kèm key, trừ khi bạn tự chọn “kèm API key” lúc xuất.</li>
-            <li>Với Claude, nên đặt giới hạn chi tiêu trong console. Lỡ lộ key thì vào console thu hồi key đó.</li>
-          </ul>
-          {hasAny && (
-            <Button
-              variant="danger"
-              className="mt-1 px-3 py-1.5 text-sm"
-              onClick={() => {
-                if (confirm('Xóa mọi API key đã lưu? Nếu đang đồng bộ, các thiết bị khác của bạn cũng bị xóa key.')) saveSettings({ apiKeys: {} })
-              }}
-            >
-              <Trash2 className="size-4" /> Xóa tất cả key
-            </Button>
-          )}
-        </div>
+      <div role="note" className="mb-5 flex items-start gap-3 rounded-2xl bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:bg-amber-500/10 dark:text-amber-100">
+        <ShieldAlert className="mt-0.5 size-4 shrink-0" />
+        <p className="flex-1">Key lưu trên máy này và trong tài khoản đồng bộ, không mã hóa. Đừng lưu trên máy dùng chung.</p>
+        {hasAny && (
+          <button
+            className="shrink-0 font-semibold text-rose-700 hover:underline dark:text-rose-300"
+            onClick={() => {
+              if (confirm('Xóa mọi API key? Nếu đang đồng bộ, các thiết bị khác cũng bị xóa.')) saveSettings({ apiKeys: {} })
+            }}
+          >
+            Xóa hết
+          </button>
+        )}
       </div>
 
       <div className="space-y-3">
