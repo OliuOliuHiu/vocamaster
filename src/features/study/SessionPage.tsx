@@ -1,6 +1,7 @@
+import { Mascot } from '@/components/Mascot'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router'
-import { ArrowUp, CheckCircle2, Database, Loader2, Play, RotateCcw, Star, X, XCircle } from 'lucide-react'
+import { ArrowUp, CheckCircle2, Loader2, Play, RotateCcw, Star, X, XCircle } from 'lucide-react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from '@/db/db'
 import type { LadderLevel } from '@/db/types'
@@ -759,9 +760,7 @@ function SessionDone({
   if (total === 0 && enabledDecks === 0) {
     return (
       <div className="mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center gap-4 px-4 text-center">
-        <span className="grid size-20 place-items-center -rotate-6 rounded-3xl border-[1.5px] border-edge bg-brand-200 text-ink-950 shadow-lift">
-          <Database className="size-10" />
-        </span>
+        <Mascot name="empty_box" motion="hop" className="w-40" />
         <h1 className="text-4xl text-balance">Chưa có gì để học.</h1>
         <p className="text-ink-500">Bạn chưa bật bộ dữ liệu nào. Chọn một bộ (vd. Tiếng Anh A2 hoặc HSK 1) là có thể bắt đầu ngay.</p>
         <div className="flex gap-2">
@@ -779,9 +778,7 @@ function SessionDone({
   if (total === 0 && (mode === 'starred' || mode === 'review')) {
     return (
       <div className="mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center gap-4 px-4 text-center">
-        <span className="grid size-20 place-items-center -rotate-6 rounded-3xl border-[1.5px] border-edge bg-sun-300 text-ink-950 shadow-lift">
-          <Star className="size-10" />
-        </span>
+        <Mascot name="search" motion="hop" className="w-40" />
         <h1 className="text-4xl text-balance">{mode === 'starred' ? 'Chưa ghim thẻ nào.' : 'Không còn thẻ để ôn lại.'}</h1>
         <p className="text-ink-500">{mode === 'starred' ? 'Bấm ngôi sao trên thẻ trong phiên học, hoặc ở trang chi tiết từ, để ghim từ bạn muốn ôn riêng.' : 'Các thẻ này đã được ôn xong.'}</p>
         <Link to="/learn">
@@ -822,9 +819,7 @@ function SessionDone({
   if (total === 0) {
     return (
       <div className="mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center gap-4 px-4 text-center">
-        <span className="grid size-20 place-items-center -rotate-6 rounded-3xl border-[1.5px] border-edge bg-jade-300 text-ink-950 shadow-lift">
-          <CheckCircle2 className="size-10" />
-        </span>
+        <Mascot name="cool" motion="hop" className="w-40" />
         <h1 className="text-4xl text-balance">Đã ôn hết thẻ đến hạn.</h1>
         <p className="text-ink-500">
           Không còn thẻ đến hạn, và hôm nay đã học đủ số từ, câu mới tối đa ({settings.newWordsPerDay} từ, {settings.newSentencesPerDay} câu).
@@ -848,7 +843,8 @@ function SessionDone({
   const accuracy = summary.answered ? Math.round((summary.correct / summary.answered) * 100) : 0
   return (
     <div className="mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center gap-5 px-4 py-10 text-center">
-      {/* Khoảnh khắc thưởng: con dấu son dập xuống trang, rồi mới tới con số */}
+      {/* Khoảnh khắc thưởng: mèo bật lên theo kết quả, con dấu son dập xuống, rồi mới tới con số */}
+      <Mascot name={goalDone ? 'celebrate' : accuracy >= 90 ? 'trophy' : accuracy >= 70 ? 'proud' : 'calm'} motion="hop" className="-mb-3 w-40 md:w-48" />
       <span className="stamp animate-[stamp-in_.6s_var(--ease-out-soft)_.15s_both] px-5 py-3 text-3xl [--stamp-rot:-7deg]" aria-hidden>
         Đã học
       </span>

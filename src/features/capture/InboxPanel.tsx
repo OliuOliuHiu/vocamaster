@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Link } from 'react-router'
-import { Check, ChevronDown, ChevronUp, Inbox, Loader2, Sparkles, Trash2, Volume2 } from 'lucide-react'
+import { Check, ChevronDown, ChevronUp, Loader2, Sparkles, Trash2, Volume2 } from 'lucide-react'
 import { db } from '@/db/db'
 import type { Language, Register, SentenceCard, WordCard } from '@/db/types'
 import { aiSentenceInfo, aiWordInfo } from '@/lib/ai'
@@ -20,7 +20,7 @@ export function InboxPanel({ onToast }: { onToast: (text: string, tone?: 'ok' | 
   if (!sentences || !words) return null
   if (!sentences.length && !words.length)
     return (
-      <EmptyState icon={<Inbox className="size-10" />} title="Inbox trống">
+      <EmptyState mascot="empty_box" title="Inbox trống">
         Câu bạn bắt được (Thêm nhanh, chia sẻ, OCR, phụ đề) và từ thêm hàng loạt sẽ chờ ở đây để duyệt trước khi vào lịch học.
       </EmptyState>
     )

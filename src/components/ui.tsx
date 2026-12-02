@@ -1,3 +1,4 @@
+import { Mascot, type MascotName } from './Mascot'
 import { useEffect, useState, type ButtonHTMLAttributes, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 
@@ -73,10 +74,15 @@ export function PageHeader({ title, subtitle, actions }: { title: string; subtit
   )
 }
 
-export function EmptyState({ icon, title, children }: { icon: ReactNode; title: string; children?: ReactNode }) {
+/** mascot: mèo minh họa thay cho ô biểu tượng (icon vẫn dùng khi không có mascot). */
+export function EmptyState({ icon, mascot, title, children }: { icon?: ReactNode; mascot?: MascotName; title: string; children?: ReactNode }) {
   return (
     <div className="flex flex-col items-center gap-3 rounded-[1.375rem] border-[1.5px] border-dashed border-ink-400 bg-white/60 px-6 py-14 text-center dark:border-ink-600 dark:bg-ink-900/40">
-      <div className="grid size-16 -rotate-6 place-items-center rounded-2xl border-[1.5px] border-edge bg-sun-300 text-ink-950 shadow-card [&_svg]:size-8">{icon}</div>
+      {mascot ? (
+        <Mascot name={mascot} motion="hop" className="w-36 md:w-44" />
+      ) : (
+        <div className="grid size-16 -rotate-6 place-items-center rounded-2xl border-[1.5px] border-edge bg-sun-300 text-ink-950 shadow-card [&_svg]:size-8">{icon}</div>
+      )}
       <p className="font-display text-2xl">{title}</p>
       {children && <div className="max-w-md text-ink-600 dark:text-ink-400">{children}</div>}
     </div>

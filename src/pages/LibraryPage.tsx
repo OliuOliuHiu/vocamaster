@@ -386,7 +386,7 @@ function useSelection() {
 
 function NoData({ what }: { what: string }) {
   return (
-    <EmptyState icon={<BookText className="size-10" />} title={`Chưa có ${what} nào`}>
+    <EmptyState mascot="reading" title={`Chưa có ${what} nào`}>
       Hãy bật bộ dữ liệu trong{' '}
       <Link to="/settings/decks" className="font-medium text-brand-600 hover:underline">
         Cài đặt → Bộ dữ liệu

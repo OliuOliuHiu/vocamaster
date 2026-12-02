@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router'
-import { ArrowLeft, Cat, Check, Lightbulb, RotateCcw, Trophy, Volume2, X } from 'lucide-react'
+import { ArrowLeft, Check, Lightbulb, RotateCcw, Trophy, Volume2, X } from 'lucide-react'
 import { db } from '@/db/db'
 import type { WordCard } from '@/db/types'
 import { meaningOf } from '@/features/study/spec'
@@ -175,7 +175,7 @@ export default function HangmanPage() {
       </div>
 
       {round && round.length === 0 && (
-        <EmptyState icon={<Cat className="size-10" />} title="Chưa đủ từ để chơi">
+        <EmptyState mascot="sad" title="Chưa đủ từ để chơi">
           Cần ít nhất 3 từ tiếng Anh đã học. Học thêm vài từ, hoặc chọn nguồn “Từ đang học”.
         </EmptyState>
       )}

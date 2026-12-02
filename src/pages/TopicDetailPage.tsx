@@ -75,7 +75,7 @@ export default function TopicDetailPage() {
       <>
         {back}
         {header}
-        <EmptyState icon={<Sparkles />} title={`Chưa có từ nào ở cấp ${level ?? 'này'}`}>
+        <EmptyState mascot="search" title={`Chưa có từ nào ở cấp ${level ?? 'này'}`}>
           Chủ đề này chưa có từ ở cấp đang chọn trong các bộ đang bật.{' '}
           <Link to="/learn/topics" className="font-semibold text-brand-700 hover:underline dark:text-brand-300">
             Chọn cấp hoặc chủ đề khác

@@ -10,6 +10,7 @@ import { getDailyCounts } from '@/features/study/store'
 import { peekActiveSession } from '@/features/study/resume'
 import { Badge, Button, Card, ProgressBar, Ring, cx } from '@/components/ui'
 import { DayStamp, RankSeal, StreakFlame, XpBar } from '@/components/Reward'
+import { Mascot, type MascotName } from '@/components/Mascot'
 import { useProgress } from '@/features/stats/useProgress'
 
 export default function HomePage() {
@@ -65,7 +66,10 @@ export default function HomePage() {
   if (stats.decks === 0) {
     return (
       <div className="max-w-2xl pt-2 md:pt-6">
-        <p className="stamp -rotate-3 px-3 py-2 text-xs">Học để nói được</p>
+        <div className="flex items-end justify-between gap-4">
+          <p className="stamp -rotate-3 px-3 py-2 text-xs">Học để nói được</p>
+          <Mascot name="welcome" motion="hop" className="-mb-4 w-36 md:w-48" />
+        </div>
         <h1 className="mt-5 text-[2.9rem] leading-[0.98] text-balance md:text-7xl">
           Học từ trong câu thật,{' '}
           <span className="bg-[linear-gradient(transparent_58%,var(--color-sun-300)_58%,var(--color-sun-300)_92%,transparent_92%)] dark:text-sun-300 dark:[background:none]">nhớ</span>{' '}
@@ -119,11 +123,12 @@ export default function HomePage() {
 
   return (
     <>
-      <header className="mb-5 flex items-end justify-between gap-3">
+      <header className="relative mb-5 flex items-end justify-between gap-3">
         <div>
           <p className="text-sm font-semibold text-ink-500 first-letter:uppercase">{today}</p>
           <h1 className="mt-1 text-[2.4rem] leading-[1.02] md:text-[3.25rem]">{greeting(now.getHours())}.</h1>
         </div>
+        <HomeMascot {...homeMood(now.getHours(), { goalDone, atRisk, allDone, hoursLeft })} />
       </header>
 
       {/* Phiên chưa làm thẻ nào thì "Bắt đầu học" là đủ, không cần thêm nút tiếp tục */}
@@ -321,6 +326,32 @@ function Ladder({ dist, suggestPlacement }: { dist: Record<0 | 1 | 2 | 3 | 4, nu
         ))}
       </ol>
     </Card>
+  )
+}
+
+/** Mèo trên trang chủ đổi theo giờ và tình trạng học; có lời nhắn khi đáng nói. */
+function homeMood(h: number, s: { goalDone: boolean; atRisk: boolean; allDone: boolean; hoursLeft: number }): { name: MascotName; say?: string } {
+  if (s.goalDone) return { name: 'celebrate', say: 'Đạt mục tiêu rồi!' }
+  if (s.atRisk) return { name: 'streak', say: `Còn ${s.hoursLeft} giờ giữ chuỗi!` }
+  if (s.allDone) return { name: 'cool', say: 'Hết bài, nghỉ thôi~' }
+  if (h < 5 || h >= 22) return { name: 'sleepy' }
+  if (h < 11) return { name: 'coffee' }
+  if (h < 14) return { name: 'snack' }
+  if (h < 18) return { name: 'study_laptop' }
+  return { name: 'reading' }
+}
+
+function HomeMascot({ name, say }: { name: MascotName; say?: string }) {
+  return (
+    // Ngồi vắt lên mép trên của bảng “hôm nay” (z-10 để nằm trên bảng) — tiêu đề giữ đủ chỗ trên điện thoại
+    <div className="absolute right-3 -bottom-7 z-10 md:right-6">
+      {say && (
+        <p className="absolute -top-7 right-full mr-[-1.5rem] w-max max-w-40 animate-[pop_.5s_var(--ease-out-soft)_.6s_both] rounded-2xl rounded-br-sm border-[1.5px] border-edge bg-white px-2.5 py-1 text-xs font-bold text-ink-900 shadow-card dark:bg-ink-800 dark:text-ink-100">
+          {say}
+        </p>
+      )}
+      <Mascot name={name} motion="hop" className="w-20 md:w-28" />
+    </div>
   )
 }
 

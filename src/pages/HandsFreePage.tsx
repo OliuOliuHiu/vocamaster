@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
-import { ArrowLeft, Headphones, Pause, Play, SkipBack, SkipForward } from 'lucide-react'
+import { ArrowLeft, Pause, Play, SkipBack, SkipForward } from 'lucide-react'
 import { db } from '@/db/db'
 import type { Language, SentenceCard, StudyState } from '@/db/types'
 import { isLeech } from '@/lib/status'
@@ -153,7 +153,7 @@ export default function HandsFreePage() {
       )}
 
       {list && list.length === 0 && (
-        <EmptyState icon={<Headphones className="size-10" />} title="Chưa có câu nào">
+        <EmptyState mascot="listening" title="Chưa có câu nào">
           {source === 'learning' ? 'Học vài câu trong phiên học hằng ngày trước, hoặc chọn “Câu tình huống”.' : 'Hãy bật bộ câu tình huống trong Cài đặt → Bộ dữ liệu.'}
         </EmptyState>
       )}

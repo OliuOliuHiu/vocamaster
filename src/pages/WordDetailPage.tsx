@@ -34,7 +34,7 @@ export default function WordDetailPage() {
   const navigate = useNavigate()
 
   if (word === undefined) return null
-  if (!word) return <EmptyState icon={<Quote className="size-10" />} title="Không tìm thấy từ này" />
+  if (!word) return <EmptyState mascot="surprised" title="Không tìm thấy từ này" />
 
   const zh = word.language === 'zh'
   return (

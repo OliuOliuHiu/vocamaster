@@ -136,7 +136,7 @@ export default function MatchGamePage() {
         <p className="mb-3 text-sm text-ink-500">Chưa đủ 6 từ {source === 'leech' ? 'hay quên' : 'đã ghim'}, nên ván này có thêm {topUp} từ đang học.</p>
       )}
       {tiles && tiles.length === 0 && (
-        <EmptyState icon={<Trophy className="size-10" />} title="Chưa đủ từ để chơi">
+        <EmptyState mascot="sad" title="Chưa đủ từ để chơi">
           Cần ít nhất 6 từ có nghĩa. Học thêm vài từ, hoặc chọn “Mọi từ trong kho”.
         </EmptyState>
       )}

@@ -38,7 +38,7 @@ export default function LearnPage() {
     return (
       <>
         <PageHeader title="Học" />
-        <EmptyState icon={<Sparkles className="size-10" />} title="Chưa có bộ dữ liệu nào">
+        <EmptyState mascot="study_laptop" title="Chưa có bộ dữ liệu nào">
           Bật một bộ trong{' '}
           <Link className="font-medium text-brand-600 hover:underline" to="/settings/decks">
             Cài đặt → Bộ dữ liệu
