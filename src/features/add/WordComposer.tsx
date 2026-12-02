@@ -22,6 +22,7 @@ import { findExistingWord, loadTatoebaIndex, saveUserWord, toPinyin, type WordDr
 import { DeckSelect, deckTitleOf, ensureDefaultDeck, useDeckChoice } from './DeckSelect'
 import { emptyDraft, prefillWord } from './prefill'
 import { findKeywordSpan } from '@/lib/keywords'
+import { clearComposerDraft, loadComposerDraft, saveComposerDraft } from './draft'
 
 const SOURCE_LABEL: Record<ExampleOption['source'], string> = { user: 'Kho của bạn', tatoeba: 'Tatoeba', ai: 'AI tạo' }
 
@@ -39,14 +40,17 @@ export function WordComposer({
   const settings = useSettings()
   const { say } = useSpeak()
   const claudeKey = settings.apiKeys.claude
-  const [input, setInput] = useState(editing?.word ?? initialWord)
-  const [phase, setPhase] = useState<'input' | 'loading' | 'edit' | 'exists'>('input')
+  // Thêm từ mới (không phải duyệt Inbox, không mở sẵn một từ): giữ nháp khi rời trang rồi quay lại
+  const keepDraft = !editing && !initialWord
+  const [restored] = useState(() => (keepDraft ? loadComposerDraft() : undefined))
+  const [input, setInput] = useState(restored?.input ?? editing?.word ?? initialWord)
+  const [phase, setPhase] = useState<'input' | 'loading' | 'edit' | 'exists'>(restored?.draft ? 'edit' : 'input')
   const [existing, setExisting] = useState<WordCard>()
-  const [draft, setDraft] = useState<WordDraft>(emptyDraft('en', ''))
-  const [readings, setReadings] = useState<ChineseLookup[]>([])
-  const [examples, setExamples] = useState<ExampleOption[]>([])
-  const [selected, setSelected] = useState<Set<string>>(new Set())
-  const [image, setImage] = useState<ImageChoice>({ noImage: false })
+  const [draft, setDraft] = useState<WordDraft>(restored?.draft ?? emptyDraft('en', ''))
+  const [readings, setReadings] = useState<ChineseLookup[]>(restored?.readings ?? [])
+  const [examples, setExamples] = useState<ExampleOption[]>(restored?.examples ?? [])
+  const [selected, setSelected] = useState<Set<string>>(() => new Set(restored?.selected ?? []))
+  const [image, setImage] = useState<ImageChoice>(restored?.image ?? { noImage: false })
   const [ai, setAi] = useState<'idle' | 'running' | 'done'>('idle')
   const [error, setError] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
@@ -149,6 +153,7 @@ export function WordComposer({
       )
       onSaved?.(id, draft.word)
       if (!editing) {
+        clearComposerDraft()
         setInput('')
         setPhase('input')
         setExamples([])
@@ -159,6 +164,14 @@ export function WordComposer({
       setSaving(false)
     }
   }
+
+  // Ghi nháp sau mỗi thay đổi; ô tra trống thì xóa nháp
+  useEffect(() => {
+    if (!keepDraft) return
+    if (phase === 'edit') saveComposerDraft({ input, draft, readings, examples, selected: [...selected], image })
+    else if (input.trim()) saveComposerDraft({ input, readings: [], examples: [], selected: [], image: { noImage: false } })
+    else if (phase === 'input') clearComposerDraft()
+  }, [keepDraft, input, phase, draft, readings, examples, selected, image])
 
   useEffect(() => {
     if (editing) lookup(editing.word)
