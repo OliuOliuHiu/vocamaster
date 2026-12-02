@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { bookmarkletCode, captureLanguage, cleanCaptured, splitSentences } from './capture'
+import { bookmarkletCode, captureLanguage, cleanCaptured, isSingleWord, splitSentences } from './capture'
 
 describe('cleanCaptured', () => {
   it('bỏ khoảng trắng thừa và ngoặc kép bao ngoài', () => {
@@ -29,5 +29,15 @@ describe('captureLanguage / bookmarklet', () => {
     const code = bookmarkletCode('https://example.app')
     expect(code.startsWith('javascript:')).toBe(true)
     expect(code).toContain('https://example.app/share?text=')
+  })
+})
+
+describe('isSingleWord', () => {
+  it('một từ thì là thẻ từ, câu thì không', () => {
+    expect(isSingleWord('要', 'zh')).toBe(true)
+    expect(isSingleWord('我走了', 'zh')).toBe(false)
+    expect(isSingleWord('你先忙吧。', 'zh')).toBe(false)
+    expect(isSingleWord("don't", 'en')).toBe(true)
+    expect(isSingleWord('no cap', 'en')).toBe(false)
   })
 })
