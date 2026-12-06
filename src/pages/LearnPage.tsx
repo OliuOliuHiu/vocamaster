@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { Cat, LayoutGrid, Check, ChevronRight, ClipboardCheck, Flame, Headphones, Keyboard, MessagesSquare, Mic, Play, Puzzle, RotateCcw, Sparkles, Star } from 'lucide-react'
+import { Cat, LayoutGrid, Check, ChevronRight, ClipboardCheck, Flame, Headphones, Keyboard, MessagesSquare, Mic, PenLine, Play, Puzzle, RotateCcw, Sparkles, Star } from 'lucide-react'
 import { leechCards, starredCards } from '@/features/study/store'
 import { db } from '@/db/db'
 import { isCompanionDeck } from '@/db/deckScope'
@@ -183,6 +183,7 @@ export default function LearnPage() {
         <ModeRow to="/learn/dialogues" icon={<MessagesSquare className="size-5" />} title="Hội thoại mini" sub="Nghe cả đoạn rồi đóng vai, nói và được chấm điểm" />
         <ModeRow to="/learn/match" icon={<Puzzle className="size-5" />} tone="jade" title="Ghép cặp" sub="Ghép từ với nghĩa, đếm giờ, phá kỷ lục" />
         <ModeRow to="/learn/hangman" icon={<Cat className="size-5" />} tone="amber" title="Mèo leo thang" sub="Nhìn nghĩa, đánh vần từ tiếng Anh trước khi thang gãy" />
+        <ModeRow to="/learn/writing" icon={<PenLine className="size-5" />} tone="seal" title="Luyện viết chữ Hán" sub="Nhìn nghĩa tiếng Việt, tự viết tay chữ Hán hoặc cả câu" />
         <ModeRow to="/learn/hands-free" icon={<Headphones className="size-5" />} tone="amber" title="Nghe rảnh tay" sub="Câu → dừng tự dịch → nghĩa → câu chậm" />
         <ModeRow to="/learn/free-speaking" icon={<Mic className="size-5" />} tone="seal" title="Nói tự do với AI" sub="Tự đặt câu với từ vừa học, AI sửa ngữ pháp" />
       </ModeGroup>
