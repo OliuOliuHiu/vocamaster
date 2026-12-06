@@ -3,8 +3,8 @@ import { Link } from 'react-router'
 import { ArrowLeft, Check, CheckCircle2, Eye, EyeOff, KeyRound, Loader2, PlugZap, ShieldAlert, Trash2, XCircle } from 'lucide-react'
 import { saveSettings, useSettings } from '@/lib/settings'
 import { checkApiKey, type KeyName } from '@/lib/apiKeyCheck'
-import { AI_PROVIDERS, aiAccess, providerOf, type AiProvider } from '@/lib/ai'
-import { Button, Card, PageHeader, cx, inputClass, selectClass } from '@/components/ui'
+import { AI_PROVIDERS, DEFAULT_MODEL, aiAccess, providerOf, type AiProvider } from '@/lib/ai'
+import { Badge, Button, Card, PageHeader, cx, inputClass, selectClass } from '@/components/ui'
 
 
 const KEYS: { name: KeyName; label: string; help: React.ReactNode; placeholder: string }[] = [
@@ -126,7 +126,7 @@ export default function ApiKeysPage() {
           <Card key={k.name}>
             <KeyField name={k.name} label={k.label} placeholder={k.placeholder} saved={settings.apiKeys[k.name]} onSave={(v) => setKey(k.name, v)} />
             <p className="mt-2 text-sm text-ink-500">{k.help}</p>
-            {k.name === 'gemini' && <ModelPicker />}
+            {(AI_PROVIDERS as KeyName[]).includes(k.name) && <DefaultModel provider={k.name as AiProvider} />}
           </Card>
         ))}
       </div>
@@ -153,27 +153,38 @@ const MODELS: Record<AiProvider, { id: string; label: string }[]> = {
 }
 const GROUP: Record<AiProvider, string> = { claude: 'Claude', openai: 'OpenAI', gemini: 'Gemini' }
 
-/** Chọn model AI dùng cho mọi tính năng; chỉ bật model của hãng đã có key. */
-function ModelPicker() {
+/**
+ * Mỗi thẻ AI: nút "Dùng làm mặc định" (cần có key). Thẻ mặc định có nhãn và ô chọn model của hãng đó.
+ * Mặc định lưu trong `aiModel`; hãng suy ra từ tên model.
+ */
+function DefaultModel({ provider }: { provider: AiProvider }) {
   const settings = useSettings()
   const active = aiAccess(settings)
+  const isDefault = !!active && providerOf(active.model) === provider
+  if (!settings.apiKeys[provider]) return null
   return (
-    <label className="mt-3 flex flex-wrap items-center gap-2 border-t border-ink-100 pt-3 text-sm dark:border-ink-800">
-      Model AI đang dùng:
-      <select className={selectClass} value={active?.model ?? settings.aiModel} onChange={(e) => saveSettings({ aiModel: e.target.value })}>
-        {AI_PROVIDERS.map((p) => (
-          <optgroup key={p} label={settings.apiKeys[p] ? GROUP[p] : `${GROUP[p]} (chưa có key)`}>
-            {MODELS[p].map((m) => (
-              <option key={m.id} value={m.id} disabled={!settings.apiKeys[p]}>
-                {m.label}
-              </option>
-            ))}
-          </optgroup>
-        ))}
-      </select>
-      {!active && <span className="text-ink-500">Thêm một key Claude, OpenAI hoặc Gemini để bật AI.</span>}
-      {active && providerOf(active.model) !== providerOf(settings.aiModel) && <span className="text-ink-500">(model đã chọn chưa có key nên tạm dùng {GROUP[providerOf(active.model)]})</span>}
-    </label>
+    <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-ink-100 pt-3 text-sm dark:border-ink-800">
+      {isDefault ? (
+        <>
+          <Badge tone="emerald">Mặc định</Badge>
+          <label className="flex items-center gap-2">
+            Model:
+            <select className={selectClass} value={active.model} onChange={(e) => saveSettings({ aiModel: e.target.value })}>
+              {MODELS[provider].map((m) => (
+                <option key={m.id} value={m.id}>
+                  {m.label}
+                </option>
+              ))}
+            </select>
+          </label>
+          {providerOf(settings.aiModel) !== provider && <span className="text-ink-500">(hãng đã chọn trước đó chưa có key nên tạm dùng {GROUP[provider]})</span>}
+        </>
+      ) : (
+        <Button variant="secondary" className="px-3 py-1.5 text-sm" onClick={() => saveSettings({ aiModel: DEFAULT_MODEL[provider] })}>
+          Dùng {GROUP[provider]} làm mặc định
+        </Button>
+      )}
+    </div>
   )
 }
 
