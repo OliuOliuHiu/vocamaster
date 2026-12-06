@@ -5,7 +5,7 @@ import type { Language } from '@/db/types'
 import { captureLanguage, splitSentences } from '@/lib/capture'
 import { detectLanguage } from '@/lib/detectLanguage'
 import { parseSubtitles, type SubtitleCue } from '@/lib/srt'
-import { aiWordInfo } from '@/lib/ai'
+import { aiAccess, aiWordInfo } from '@/lib/ai'
 import { useSettings } from '@/lib/settings'
 import { addInboxSentence, findExistingWord, saveUserWord } from '@/features/add/store'
 import { aiPatch, prefillWord } from '@/features/add/prefill'
@@ -17,6 +17,7 @@ import { Button, Card, ProgressBar, cx, inputClass, selectClass } from '@/compon
 
 export function BulkWords() {
   const settings = useSettings()
+  const ai = aiAccess(settings)
   const [text, setText] = useState('')
   const [progress, setProgress] = useState<number | null>(null)
   const [log, setLog] = useState<{ word: string; status: 'added' | 'exists' | 'error'; note?: string }[]>([])
@@ -47,8 +48,8 @@ export function BulkWords() {
             setProgress((i + 1) / words.length)
             continue
           }
-          if (!draft.meaningVi && settings.apiKeys.claude) {
-            const info = await aiWordInfo(settings.apiKeys.claude, settings.aiModel, { word: draft.word, language: lang, pinyin: draft.pinyin })
+          if (!draft.meaningVi && ai) {
+            const info = await aiWordInfo(ai.key, ai.model, { word: draft.word, language: lang, pinyin: draft.pinyin })
             Object.assign(draft, aiPatch(draft, info))
           }
           await saveUserWord(draft, [], { inbox: true, deckId: target(lang) })

@@ -6,6 +6,7 @@ import { db } from '@/db/db'
 import { STATUS_LABEL, wordStatus } from '@/lib/status'
 import { Badge, Button, Card, EmptyState, cx } from '@/components/ui'
 import { StoredImage } from '@/components/StoredImage'
+import { aiAccess } from '@/lib/ai'
 import { useSettings } from '@/lib/settings'
 import { enrichWordWithAi } from '@/features/add/enrich'
 import { SentenceItem } from './LibraryPage'
@@ -25,6 +26,7 @@ export default function WordDetailPage() {
   const word = useLiveQuery(() => db.words.get(id), [id])
   const sentences = useLiveQuery(() => db.sentences.where('keywordIds').equals(id).toArray(), [id])
   const settings = useSettings()
+  const ai = aiAccess(settings)
   const [enriching, setEnriching] = useState(false)
   const [enrichError, setEnrichError] = useState<string | null>(null)
   const [editing, setEditing] = useState(false)
@@ -120,7 +122,7 @@ export default function WordDetailPage() {
 
         {!word.enriched && (
           <div className="mt-4 flex flex-wrap items-center gap-2">
-            {settings.apiKeys.claude ? (
+            {ai ? (
               <Button
                 variant="secondary"
                 disabled={enriching}
@@ -128,7 +130,7 @@ export default function WordDetailPage() {
                   setEnriching(true)
                   setEnrichError(null)
                   try {
-                    await enrichWordWithAi(word, settings.apiKeys.claude!, settings.aiModel)
+                    await enrichWordWithAi(word, ai.key, ai.model)
                   } catch (e) {
                     setEnrichError((e as Error).message)
                   } finally {
@@ -142,7 +144,7 @@ export default function WordDetailPage() {
               <p className="text-sm text-ink-500">
                 Muốn có nghĩa tiếng Việt, ghi chú và câu ví dụ đầy đủ?{' '}
                 <Link to="/settings/api-keys" className="text-brand-600 hover:underline">
-                  Thêm Claude API key
+                  Thêm API key AI (Claude, OpenAI hoặc Gemini)
                 </Link>{' '}
                 rồi bấm “Làm giàu từ này”.
               </p>

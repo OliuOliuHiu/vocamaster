@@ -5,7 +5,7 @@ import { ArrowLeft, Loader2, Mic, RefreshCw, Shuffle, Sparkles, Square, Volume2 
 import { db } from '@/db/db'
 import type { Language, WordCard } from '@/db/types'
 import { useSettings } from '@/lib/settings'
-import { aiSpeakingFeedback, type AiSpeakingFeedback } from '@/lib/ai'
+import { aiAccess, aiSpeakingFeedback, type AiSpeakingFeedback } from '@/lib/ai'
 import { meaningOf } from '@/features/study/spec'
 import { useSpeak } from '@/hooks/useSpeak'
 import { recognitionSupported, useSpeechCapture } from '@/hooks/useSpeechCapture'
@@ -28,6 +28,7 @@ async function candidateWords(language: Language): Promise<WordCard[]> {
 
 export default function FreeSpeakingPage() {
   const settings = useSettings()
+  const ai = aiAccess(settings)
   const fallbackLang = useDefaultLanguage()
   const [pickedLang, setLanguage] = useState<Language | null>(null)
   const language = pickedLang ?? fallbackLang
@@ -61,11 +62,11 @@ export default function FreeSpeakingPage() {
   }
 
   async function check() {
-    if (!word || !text.trim() || !settings.apiKeys.claude) return
+    if (!word || !text.trim() || !ai) return
     setBusy(true)
     setError(null)
     try {
-      const fb = await aiSpeakingFeedback(settings.apiKeys.claude, settings.aiModel, { language, word: word.word, meaningVi: meaning, sentence: text.trim(), spoken })
+      const fb = await aiSpeakingFeedback(ai.key, ai.model, { language, word: word.word, meaningVi: meaning, sentence: text.trim(), spoken })
       setFeedback(fb)
       // Nói được một câu đúng có chứa từ → tính kỹ năng "nói" cho từ này
       if (spoken && fb.usesWord && fb.isCorrect && !word.mastery.spoken) await db.words.update(word.id, { mastery: { ...word.mastery, spoken: true } })
@@ -85,12 +86,12 @@ export default function FreeSpeakingPage() {
     </>
   )
 
-  if (!settings.apiKeys.claude)
+  if (!ai)
     return (
       <>
         {header}
-        <EmptyState mascot="checklist" title="Cần Claude API key">
-          Tính năng này gửi câu của bạn tới Claude để chấm.{' '}
+        <EmptyState mascot="checklist" title="Cần API key AI">
+          Tính năng này gửi câu của bạn tới AI để chấm.{' '}
           <Link to="/settings/api-keys" className="font-medium text-brand-600 hover:underline">
             Thêm API key
           </Link>{' '}

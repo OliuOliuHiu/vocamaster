@@ -20,7 +20,7 @@ export interface AppSettings {
   forceRetry: boolean
   soundEffects: boolean
   /** Lưu cục bộ trong IndexedDB của trình duyệt này */
-  apiKeys: { claude?: string; unsplash?: string; pexels?: string; pixabay?: string }
+  apiKeys: { claude?: string; openai?: string; gemini?: string; unsplash?: string; pexels?: string; pixabay?: string }
   aiModel: string
   /** Hiển thị tiếng Trung */
   showPinyin: boolean

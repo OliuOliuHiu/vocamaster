@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { ArrowLeft, Check, CheckCircle2, Eye, EyeOff, KeyRound, Loader2, PlugZap, ShieldAlert, Trash2, XCircle } from 'lucide-react'
 import { saveSettings, useSettings } from '@/lib/settings'
 import { checkApiKey, type KeyName } from '@/lib/apiKeyCheck'
+import { AI_PROVIDERS, aiAccess, providerOf, type AiProvider } from '@/lib/ai'
 import { Button, Card, PageHeader, cx, inputClass, selectClass } from '@/components/ui'
 
 
@@ -18,6 +19,34 @@ const KEYS: { name: KeyName; label: string; help: React.ReactNode; placeholder: 
           console.anthropic.com
         </a>{' '}
         (trả theo lượng dùng, tính riêng với gói Claude Pro). Nên đặt giới hạn chi tiêu trong console.
+      </>
+    ),
+  },
+  {
+    name: 'openai',
+    label: 'OpenAI API (GPT)',
+    placeholder: 'sk-…',
+    help: (
+      <>
+        Thay cho Claude, dùng cho các tính năng AI giống hệt. Tạo key tại{' '}
+        <a className="text-brand-600 hover:underline" href="https://platform.openai.com/api-keys" target="_blank" rel="noreferrer">
+          platform.openai.com/api-keys
+        </a>{' '}
+        (trả theo lượng dùng, tính riêng với gói ChatGPT).
+      </>
+    ),
+  },
+  {
+    name: 'gemini',
+    label: 'Gemini API (Google)',
+    placeholder: 'AIza…',
+    help: (
+      <>
+        Thay cho Claude, dùng cho các tính năng AI giống hệt. Tạo key miễn phí tại{' '}
+        <a className="text-brand-600 hover:underline" href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">
+          aistudio.google.com/apikey
+        </a>{' '}
+        (gói miễn phí có giới hạn lượt gọi mỗi phút).
       </>
     ),
   },
@@ -97,20 +126,54 @@ export default function ApiKeysPage() {
           <Card key={k.name}>
             <KeyField name={k.name} label={k.label} placeholder={k.placeholder} saved={settings.apiKeys[k.name]} onSave={(v) => setKey(k.name, v)} />
             <p className="mt-2 text-sm text-ink-500">{k.help}</p>
-            {k.name === 'claude' && (
-              <label className="mt-3 flex items-center gap-2 text-sm">
-                Model:
-                <select className={selectClass} value={settings.aiModel} onChange={(e) => saveSettings({ aiModel: e.target.value })}>
-                  <option value="claude-sonnet-5-5">Claude Sonnet 5.5 (khuyên dùng)</option>
-                  <option value="claude-haiku-5-5">Claude Haiku 5.5 (rẻ nhất)</option>
-                  <option value="claude-opus-5-5">Claude Opus 5.5 (tốt nhất)</option>
-                </select>
-              </label>
-            )}
+            {k.name === 'gemini' && <ModelPicker />}
           </Card>
         ))}
       </div>
     </>
+  )
+}
+
+// shortcut: danh sách model cố định, cập nhật tay khi hãng ra model mới
+const MODELS: Record<AiProvider, { id: string; label: string }[]> = {
+  claude: [
+    { id: 'claude-sonnet-5-5', label: 'Claude Sonnet 5.5 (khuyên dùng)' },
+    { id: 'claude-haiku-5-5', label: 'Claude Haiku 5.5 (rẻ nhất)' },
+    { id: 'claude-opus-5-5', label: 'Claude Opus 5.5 (tốt nhất)' },
+  ],
+  openai: [
+    { id: 'gpt-5.6-sol', label: 'GPT-5.6 Sol' },
+    { id: 'gpt-5.5', label: 'GPT-5.5' },
+  ],
+  gemini: [
+    { id: 'gemini-3.5-flash', label: 'Gemini 3.5 Flash (khuyên dùng)' },
+    { id: 'gemini-3.5-flash-lite', label: 'Gemini 3.5 Flash-Lite (rẻ nhất)' },
+    { id: 'gemini-3.1-pro', label: 'Gemini 3.1 Pro (tốt nhất)' },
+  ],
+}
+const GROUP: Record<AiProvider, string> = { claude: 'Claude', openai: 'OpenAI', gemini: 'Gemini' }
+
+/** Chọn model AI dùng cho mọi tính năng; chỉ bật model của hãng đã có key. */
+function ModelPicker() {
+  const settings = useSettings()
+  const active = aiAccess(settings)
+  return (
+    <label className="mt-3 flex flex-wrap items-center gap-2 border-t border-ink-100 pt-3 text-sm dark:border-ink-800">
+      Model AI đang dùng:
+      <select className={selectClass} value={active?.model ?? settings.aiModel} onChange={(e) => saveSettings({ aiModel: e.target.value })}>
+        {AI_PROVIDERS.map((p) => (
+          <optgroup key={p} label={settings.apiKeys[p] ? GROUP[p] : `${GROUP[p]} (chưa có key)`}>
+            {MODELS[p].map((m) => (
+              <option key={m.id} value={m.id} disabled={!settings.apiKeys[p]}>
+                {m.label}
+              </option>
+            ))}
+          </optgroup>
+        ))}
+      </select>
+      {!active && <span className="text-ink-500">Thêm một key Claude, OpenAI hoặc Gemini để bật AI.</span>}
+      {active && providerOf(active.model) !== providerOf(settings.aiModel) && <span className="text-ink-500">(model đã chọn chưa có key nên tạm dùng {GROUP[providerOf(active.model)]})</span>}
+    </label>
   )
 }
 

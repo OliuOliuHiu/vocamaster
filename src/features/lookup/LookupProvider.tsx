@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import { BookPlus, Check, Loader2, Volume2, X } from 'lucide-react'
 import type { Language } from '@/db/types'
 import { useSettings } from '@/lib/settings'
-import { aiWordInfo } from '@/lib/ai'
+import { aiAccess, aiWordInfo } from '@/lib/ai'
 import { useSpeak } from '@/hooks/useSpeak'
 import { saveUserWord } from '@/features/add/store'
 import { prefillWord } from '@/features/add/prefill'
@@ -24,6 +24,7 @@ export function useLookup(): Open | null {
 export function LookupProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<{ loading: boolean; result?: LookupResult; added?: string; error?: string } | null>(null)
   const settings = useSettings()
+  const ai = aiAccess(settings)
   const { say } = useSpeak()
   const { deckId, setDeckId, decks, target } = useDeckChoice()
   const [movedTo, setMovedTo] = useState<string | null>(null)
@@ -42,8 +43,8 @@ export function LookupProvider({ children }: { children: ReactNode }) {
     setState((s) => s && { ...s, loading: true })
     try {
       const { draft } = await prefillWord(r.word, r.language)
-      if (!draft.meaningVi && settings.apiKeys.claude) {
-        const info = await aiWordInfo(settings.apiKeys.claude, settings.aiModel, { word: r.word, language: r.language, pinyin: draft.pinyin })
+      if (!draft.meaningVi && ai) {
+        const info = await aiWordInfo(ai.key, ai.model, { word: r.word, language: r.language, pinyin: draft.pinyin })
         Object.assign(draft, { meaningVi: info.meaningVi, ipa: draft.ipa || info.ipa || undefined, usageNote: info.usageNote, emoji: info.emoji, isAbstract: info.isAbstract, pos: draft.pos.length ? draft.pos : [info.pos], enriched: true })
       }
       const id = await saveUserWord(draft, [], { deckId: target(r.language) })

@@ -4,7 +4,7 @@ import { Link } from 'react-router'
 import { Check, ChevronDown, ChevronUp, Loader2, Sparkles, Trash2, Volume2 } from 'lucide-react'
 import { db } from '@/db/db'
 import type { Language, Register, SentenceCard, WordCard } from '@/db/types'
-import { aiSentenceInfo, aiWordInfo } from '@/lib/ai'
+import { aiAccess, aiSentenceInfo, aiWordInfo } from '@/lib/ai'
 import { useSettings, type AppSettings } from '@/lib/settings'
 import { useSpeak } from '@/hooks/useSpeak'
 import { approveSentence, deleteSentence, findExistingWordOrLemma, knownWordsIn, type WordDraft } from '@/features/add/store'
@@ -66,10 +66,11 @@ function tokensOf(text: string, language: Language): { text: string; start: numb
 }
 
 async function makeWordDraft(keyword: string, language: Language, settings: AppSettings, context: string): Promise<WordDraft> {
+  const aiCfg = aiAccess(settings)
   const { draft } = await prefillWord(keyword, language)
-  if (!draft.meaningVi && settings.apiKeys.claude) {
+  if (!draft.meaningVi && aiCfg) {
     try {
-      const info = await aiWordInfo(settings.apiKeys.claude, settings.aiModel, { word: draft.word, language, pinyin: draft.pinyin, context })
+      const info = await aiWordInfo(aiCfg.key, aiCfg.model, { word: draft.word, language, pinyin: draft.pinyin, context })
       Object.assign(draft, aiPatch(draft, info))
     } catch {
       /* không có nghĩa thì người dùng tự gõ trong phần xem trước, hoặc sửa sau trong Kho */
@@ -132,6 +133,7 @@ function KeywordPreviews({
 
 function InboxSentence({ sentence, defaultOpen, onToast }: { sentence: SentenceCard; defaultOpen: boolean; onToast: (t: string, tone?: 'ok' | 'error') => void }) {
   const settings = useSettings()
+  const aiCfg = aiAccess(settings)
   const { say } = useSpeak()
   const lang = sentence.language
   const [open, setOpen] = useState(defaultOpen)
@@ -155,10 +157,9 @@ function InboxSentence({ sentence, defaultOpen, onToast }: { sentence: SentenceC
 
   // Mỗi từ khóa mới chọn: tìm trong kho, chưa có thì điền sẵn nghĩa (từ điển → AI) để xem/sửa trước khi duyệt.
   // Cài đặt (API key) tải xong sau → thử lại những từ còn thiếu nghĩa, không đè nghĩa đã có.
-  const claudeKey = settings.apiKeys.claude
   useEffect(() => {
     for (const k of keywords) {
-      const reqKey = `${k}|${claudeKey ? 'ai' : ''}`
+      const reqKey = `${k}|${aiCfg ? 'ai' : ''}`
       if (requested.current.has(reqKey)) continue
       requested.current.add(reqKey)
       setPreviews((p) => (p[k] ? p : { ...p, [k]: { status: 'loading' } }))
@@ -176,7 +177,7 @@ function InboxSentence({ sentence, defaultOpen, onToast }: { sentence: SentenceC
         )
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [keywords, lang, claudeKey])
+  }, [keywords, lang, aiCfg?.key])
 
   const setKeywordMeaning = (k: string, meaningVi: string) =>
     setPreviews((p) => {
@@ -193,11 +194,10 @@ function InboxSentence({ sentence, defaultOpen, onToast }: { sentence: SentenceC
 
   /** overwrite: người dùng bấm “Đề xuất của AI” → AI điền mọi ô (từ khóa AI thêm vào từ khóa đã chọn). */
   const runAi = async (overwrite = false) => {
-    const key = settings.apiKeys.claude
-    if (!key) return
+    if (!aiCfg) return
     setAi('running')
     try {
-      const info = await aiSentenceInfo(key, settings.aiModel, { text, language: lang })
+      const info = await aiSentenceInfo(aiCfg.key, aiCfg.model, { text, language: lang })
       const aiKeywords = info.keywords.filter((x) => text.includes(x))
       setTranslation((t) => (overwrite ? info.translationVi || t : t || info.translationVi))
       setNote((n) => (overwrite ? info.usageNote || n : n || info.usageNote))
@@ -211,12 +211,12 @@ function InboxSentence({ sentence, defaultOpen, onToast }: { sentence: SentenceC
   }
   // Có API key: tự điền khi mở câu chưa có bản dịch (chờ cài đặt tải xong mới biết có key)
   useEffect(() => {
-    if (open && !translation && settings.apiKeys.claude && !autoAi.current) {
+    if (open && !translation && aiCfg && !autoAi.current) {
       autoAi.current = true
       runAi()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, settings.apiKeys.claude])
+  }, [open, aiCfg?.key])
 
   const toggleKeyword = (k: string) => setKeywords((list) => (list.includes(k) ? list.filter((x) => x !== k) : [...list, k]))
   const addSelection = () => {
@@ -334,19 +334,19 @@ function InboxSentence({ sentence, defaultOpen, onToast }: { sentence: SentenceC
               ) : (
                 <span />
               )}
-              {settings.apiKeys.claude ? (
+              {aiCfg ? (
                 <Button variant="secondary" className="px-3 py-1.5 text-sm" onClick={() => runAi(true)} disabled={ai === 'running'} title="AI dịch, ghi chú, sắc thái và gợi ý từ khóa — xem lại rồi mới duyệt">
                   {ai === 'running' ? <Loader2 className="size-4 animate-spin" /> : <Sparkles className="size-4" />} Đề xuất của AI
                 </Button>
               ) : (
                 <Link to="/settings/api-keys" className="text-sm text-brand-600 underline">
-                  Thêm Claude API key để AI dịch
+                  Thêm API key AI (Claude, OpenAI hoặc Gemini) để AI dịch
                 </Link>
               )}
             </div>
             <label className="block text-sm">
               <span className="text-ink-500">Nghĩa tiếng Việt</span>
-              <input className={cx(inputClass, 'mt-1')} value={translation} onChange={(e) => setTranslation(e.target.value)} placeholder={settings.apiKeys.claude ? 'AI đang điền…' : 'Gõ bản dịch tự nhiên…'} />
+              <input className={cx(inputClass, 'mt-1')} value={translation} onChange={(e) => setTranslation(e.target.value)} placeholder={aiCfg ? 'AI đang điền…' : 'Gõ bản dịch tự nhiên…'} />
             </label>
             <label className="block text-sm">
               <span className="text-ink-500">Ghi chú cách dùng</span>
