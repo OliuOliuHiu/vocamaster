@@ -1,8 +1,8 @@
 {
   "src/App.tsx": {
-    "mtime": 1796221639.6887372,
-    "seen": 1796221643.3903017,
-    "ast_hash": "b38523c4b01571f2d488e0b3a3b954d8",
+    "mtime": 1796547074.432805,
+    "seen": 1796547099.9925594,
+    "ast_hash": "ea5db9ada9ae78f74ceb4143058bdaf9",
     "semantic_hash": ""
   },
   "src/components/ChineseText.tsx": {
@@ -816,9 +816,9 @@
     "semantic_hash": ""
   },
   "src/pages/LearnPage.tsx": {
-    "mtime": 1796226724.4221687,
-    "seen": 1796226954.4996853,
-    "ast_hash": "7b49b5f21678843e154cff97293e9e32",
+    "mtime": 1796547074.4329433,
+    "seen": 1796547099.9927592,
+    "ast_hash": "f9cc47fac306f23e8a1309120e4975fe",
     "semantic_hash": ""
   },
   "src/pages/LibraryPage.tsx": {
@@ -3943,25 +3943,25 @@
   },
   "public/data/tatoeba/en.json": {
     "mtime": 1795960120.8805454,
-    "seen": 1796226455.9300308,
+    "seen": 1796547099.992531,
     "ast_hash": "c9b6e6775bf52d8b5550433695ed776b",
     "semantic_hash": ""
   },
   "public/data/tatoeba/zh.json": {
     "mtime": 1795960120.971545,
-    "seen": 1796226455.9300327,
+    "seen": 1796547099.9925325,
     "ast_hash": "95320cee000535668439097944f812a6",
     "semantic_hash": ""
   },
   "public/data/zh/cedict.json": {
     "mtime": 1795960120.790546,
-    "seen": 1796226455.9300342,
+    "seen": 1796547099.992535,
     "ast_hash": "4964ee889016102f485902cab41c7e2e",
     "semantic_hash": ""
   },
   "public/data/zh/cvdict.json": {
     "mtime": 1795960120.796546,
-    "seen": 1796226455.930036,
+    "seen": 1796547099.992537,
     "ast_hash": "3ccaded5520c088f9d1a2ba27a023105",
     "semantic_hash": ""
   },
@@ -3979,43 +3979,43 @@
   },
   "public/data/en/A2.json": {
     "mtime": 1795960120.7145464,
-    "seen": 1796226455.930016,
+    "seen": 1796547099.9925187,
     "ast_hash": "6fe90e32e5944378748aabed943d704a",
     "semantic_hash": ""
   },
   "public/data/en/B1.json": {
     "mtime": 1795960120.6675467,
-    "seen": 1796226455.9300199,
+    "seen": 1796547099.9925215,
     "ast_hash": "36e6a1d7715c8357bbb48f1d77d583f6",
     "semantic_hash": ""
   },
   "public/data/en/B2.json": {
     "mtime": 1795960120.6995466,
-    "seen": 1796226455.930022,
+    "seen": 1796547099.9925227,
     "ast_hash": "81c1a6296100b2ee45c49021a207e322",
     "semantic_hash": ""
   },
   "public/data/en/C1.json": {
     "mtime": 1795960120.7255464,
-    "seen": 1796226455.9300234,
+    "seen": 1796547099.9925246,
     "ast_hash": "be2bcd53012973bf265f1c0a1a20adb8",
     "semantic_hash": ""
   },
   "public/data/zh/hsk2.json": {
     "mtime": 1795960120.7535462,
-    "seen": 1796226455.930041,
+    "seen": 1796547099.9925427,
     "ast_hash": "c5c960df7027ef7f603411aa05de8563",
     "semantic_hash": ""
   },
   "public/data/zh/hsk3.json": {
     "mtime": 1795960120.781546,
-    "seen": 1796226455.930043,
+    "seen": 1796547099.9925442,
     "ast_hash": "d5427cfca737ea89d6ac4b67e478ea31",
     "semantic_hash": ""
   },
   "public/data/zh/hsk4.json": {
     "mtime": 1795960120.7425463,
-    "seen": 1796226455.9300444,
+    "seen": 1796547099.9925456,
     "ast_hash": "9beb411907f2d0dccfb2235f1549c56f",
     "semantic_hash": ""
   },
@@ -4367,9 +4367,39 @@
     "ast_hash": "74839b6c57d59131cd11eac80517525f",
     "semantic_hash": ""
   },
+  "src/features/games/writing.test.ts": {
+    "mtime": 1796547032.951187,
+    "seen": 1796547099.992646,
+    "ast_hash": "b82a6779f27249ca1a0c3554f3ec9982",
+    "semantic_hash": ""
+  },
+  "src/features/games/writing.ts": {
+    "mtime": 1796547041.9331033,
+    "seen": 1796547099.9926472,
+    "ast_hash": "877d413cc63b8277fb0d948e413eb9b9",
+    "semantic_hash": ""
+  },
+  "src/pages/WritingPage.tsx": {
+    "mtime": 1796547074.2558022,
+    "seen": 1796547099.9927707,
+    "ast_hash": "8a7261950555d66e78989d76f0e08e1d",
+    "semantic_hash": ""
+  },
+  "docs/superpowers/plans/2026-12-06-hanzi-writing.md": {
+    "mtime": 1796547021.9732893,
+    "seen": 1796547099.9927928,
+    "ast_hash": "8ad2921113c923688b7abbf81cdaa331",
+    "semantic_hash": ""
+  },
+  "docs/superpowers/specs/2026-12-06-hanzi-writing-design.md": {
+    "mtime": 1796547006.6944315,
+    "seen": 1796547099.9927945,
+    "ast_hash": "005b04632a2aecc084cc5d6d5328f772",
+    "semantic_hash": ""
+  },
   "package-lock.json": {
-    "mtime": 1796222853.43096,
-    "seen": 1796224520.3776305,
+    "mtime": 1796547084.807704,
+    "seen": 1796547099.9928236,
     "ast_hash": "85c79a9e5f947792b279340ca88b591d",
     "semantic_hash": ""
   }
