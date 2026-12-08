@@ -1,12 +1,102 @@
 /**
- * Gọi Claude API trực tiếp từ trình duyệt bằng API key người dùng nhập trong Cài đặt.
- * Key chỉ lưu trên máy người dùng; request đi thẳng tới api.anthropic.com.
+ * Gọi AI (Claude, OpenAI hoặc Gemini) trực tiếp từ trình duyệt bằng API key người dùng nhập trong Cài đặt.
+ * Key chỉ lưu trên máy người dùng; request đi thẳng tới máy chủ của nhà cung cấp.
  */
 import { z } from 'zod'
 import type { Language } from './data-schema'
 import { TopicSchema } from './data-schema'
+import type { AppSettings } from './settings'
 
 export class AiError extends Error {}
+
+export type AiProvider = 'claude' | 'openai' | 'gemini'
+export const AI_PROVIDERS: AiProvider[] = ['claude', 'openai', 'gemini']
+const PROVIDER_NAME: Record<AiProvider, string> = { claude: 'Claude', openai: 'OpenAI', gemini: 'Gemini' }
+export const DEFAULT_MODEL: Record<AiProvider, string> = { claude: 'claude-sonnet-5-5', openai: 'gpt-5.6-sol', gemini: 'gemini-3.5-flash' }
+
+/** Nhà cung cấp suy ra từ tên model: gpt-*, o1/o3… → OpenAI; gemini-* → Gemini; còn lại Claude. */
+export const providerOf = (model: string): AiProvider => (/^(gpt-|o\d)/.test(model) ? 'openai' : model.startsWith('gemini-') ? 'gemini' : 'claude')
+
+/**
+ * Key + model để gọi AI, hoặc null nếu chưa có key AI nào.
+ * Model đã chọn mà thiếu key của hãng đó thì dùng model mặc định của hãng đầu tiên có key.
+ */
+export function aiAccess(s: Pick<AppSettings, 'apiKeys' | 'aiModel'>): { key: string; model: string } | null {
+  const own = s.apiKeys[providerOf(s.aiModel)]
+  if (own) return { key: own, model: s.aiModel }
+  const other = AI_PROVIDERS.find((p) => s.apiKeys[p])
+  return other ? { key: s.apiKeys[other]!, model: DEFAULT_MODEL[other] } : null
+}
+
+function httpError(name: string, status: number, body: string): AiError {
+  if (status === 401 || status === 403 || (status === 400 && /api[ _]?key/i.test(body))) return new AiError(`API key ${name} không hợp lệ. Kiểm tra lại trong Cài đặt → API key.`)
+  if (status === 404) return new AiError(`${name} không có model này (hoặc key chưa được dùng model này). Chọn model khác trong Cài đặt → API key.`)
+  if (status === 429) return new AiError(`${name} đang giới hạn lượt gọi hoặc hết hạn mức. Đợi một chút hoặc kiểm tra billing.`)
+  if (status >= 500) return new AiError(`Máy chủ ${name} đang lỗi tạm thời. Thử lại sau ít phút.`)
+  return new AiError(`Lỗi ${name} API (HTTP ${status}).`)
+}
+
+async function call(provider: Exclude<AiProvider, 'claude'>, url: string, init: RequestInit): Promise<unknown> {
+  const name = PROVIDER_NAME[provider]
+  let res: Response
+  try {
+    res = await fetch(url, init)
+  } catch {
+    throw new AiError(navigator.onLine ? `Không kết nối được tới ${name}. Thử lại sau.` : `Mất kết nối mạng — không gọi được ${name}.`)
+  }
+  if (!res.ok) throw httpError(name, res.status, await res.text().catch(() => ''))
+  return res.json()
+}
+
+const GEMINI = 'https://generativelanguage.googleapis.com/v1beta/models'
+const openaiHeaders = (key: string) => ({ 'Content-Type': 'application/json', Authorization: `Bearer ${key}` })
+const geminiHeaders = (key: string) => ({ 'Content-Type': 'application/json', 'x-goog-api-key': key })
+
+/** Kiểm tra key OpenAI/Gemini bằng cách liệt kê model (miễn phí). Lỗi → AiError tiếng Việt. */
+export async function checkProviderKey(provider: Exclude<AiProvider, 'claude'>, apiKey: string): Promise<void> {
+  if (provider === 'openai') await call(provider, 'https://api.openai.com/v1/models', { headers: openaiHeaders(apiKey) })
+  else await call(provider, `${GEMINI}?pageSize=1`, { headers: geminiHeaders(apiKey) })
+}
+
+/** OpenAI / Gemini: ép trả JSON theo schema (structured output), rồi kiểm lại bằng zod. */
+async function parseJson<T extends z.ZodType>(provider: Exclude<AiProvider, 'claude'>, apiKey: string, model: string, system: string, user: string, schema: T): Promise<z.infer<T>> {
+  const { $schema: _drop, ...json } = z.toJSONSchema(schema, { io: 'output' }) as Record<string, unknown>
+  let text: string | undefined
+  if (provider === 'openai') {
+    const data = (await call(provider, 'https://api.openai.com/v1/chat/completions', {
+      method: 'POST',
+      headers: openaiHeaders(apiKey),
+      body: JSON.stringify({
+        model,
+        messages: [{ role: 'system', content: system }, { role: 'user', content: user }],
+        response_format: { type: 'json_schema', json_schema: { name: 'result', strict: true, schema: json } },
+      }),
+    })) as { choices?: { message?: { content?: string; refusal?: string } }[] }
+    const msg = data.choices?.[0]?.message
+    if (msg?.refusal) throw new AiError('OpenAI từ chối xử lý nội dung này.')
+    text = msg?.content
+  } else {
+    const data = (await call(provider, `${GEMINI}/${encodeURIComponent(model)}:generateContent`, {
+      method: 'POST',
+      headers: geminiHeaders(apiKey),
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: system }] },
+        contents: [{ role: 'user', parts: [{ text: user }] }],
+        generationConfig: { responseMimeType: 'application/json', responseJsonSchema: json },
+      }),
+    })) as { candidates?: { content?: { parts?: { text?: string }[] } }[] }
+    text = data.candidates?.[0]?.content?.parts?.map((p) => p.text ?? '').join('')
+  }
+  let raw: unknown
+  try {
+    raw = JSON.parse(text ?? '')
+  } catch {
+    raw = undefined
+  }
+  const parsed = schema.safeParse(raw)
+  if (!parsed.success) throw new AiError(`${PROVIDER_NAME[provider]} trả về dữ liệu không đúng định dạng. Thử lại nhé.`)
+  return parsed.data as z.infer<T>
+}
 
 async function getClient(apiKey: string) {
   const { default: Anthropic } = await import('@anthropic-ai/sdk')
@@ -34,6 +124,8 @@ export async function checkClaudeKey(apiKey: string): Promise<void> {
 }
 
 async function parse<T extends z.ZodType>(apiKey: string, model: string, system: string, user: string, schema: T): Promise<z.infer<T>> {
+  const provider = providerOf(model)
+  if (provider !== 'claude') return parseJson(provider, apiKey, model, system, user, schema)
   try {
     const client = await getClient(apiKey)
     const { betaZodOutputFormat } = await import('@anthropic-ai/sdk/helpers/beta/zod')

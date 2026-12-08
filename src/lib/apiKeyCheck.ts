@@ -3,13 +3,17 @@ import type { AppSettings } from './settings'
 
 export type KeyName = keyof AppSettings['apiKeys']
 
-const LABEL: Record<KeyName, string> = { claude: 'Claude', unsplash: 'Unsplash', pexels: 'Pexels', pixabay: 'Pixabay' }
+const LABEL: Record<KeyName, string> = { claude: 'Claude', openai: 'OpenAI', gemini: 'Gemini', unsplash: 'Unsplash', pexels: 'Pexels', pixabay: 'Pixabay' }
 
 /** Thành công thì trả về; key sai hoặc lỗi mạng thì ném Error kèm thông báo tiếng Việt. */
 export async function checkApiKey(name: KeyName, key: string): Promise<void> {
   if (name === 'claude') {
     const { checkClaudeKey } = await import('./ai')
     return checkClaudeKey(key)
+  }
+  if (name === 'openai' || name === 'gemini') {
+    const { checkProviderKey } = await import('./ai')
+    return checkProviderKey(name, key)
   }
   let res: Response
   try {

@@ -8,7 +8,7 @@ import { detectLanguage } from '@/lib/detectLanguage'
 import { type ChineseLookup } from '@/lib/dictionary'
 import { shortViMeaning } from '@/lib/cvdict'
 import { emojiKeywords } from '@/lib/emoji'
-import { aiWordInfo } from '@/lib/ai'
+import { aiAccess, aiWordInfo } from '@/lib/ai'
 import { levelRank } from '@/lib/data-schema'
 import { storeImage } from '@/lib/images'
 import { useSettings } from '@/lib/settings'
@@ -38,8 +38,8 @@ export function WordComposer({
   onSaved?: (id: string, word: string) => void
 }) {
   const settings = useSettings()
+  const aiCfg = aiAccess(settings)
   const { say } = useSpeak()
-  const claudeKey = settings.apiKeys.claude
   // Thêm từ mới (không phải duyệt Inbox, không mở sẵn một từ): giữ nháp khi rời trang rồi quay lại
   const keepDraft = !editing && !initialWord
   const [restored] = useState(() => (keepDraft ? loadComposerDraft() : undefined))
@@ -124,7 +124,7 @@ export function WordComposer({
       setExamples(all)
       setSelected(new Set(all.slice(0, 1).map((x) => x.key)))
       setPhase('edit')
-      if (claudeKey && !d.meaningVi) runAi(d)
+      if (aiCfg && !d.meaningVi) runAi(d)
     } catch (e) {
       setError((e as Error).message)
       setPhase('input')
@@ -132,11 +132,11 @@ export function WordComposer({
   }
 
   const runAi = async (base: WordDraft = draft, overwrite = false) => {
-    if (!claudeKey) return
+    if (!aiCfg) return
     setAi('running')
     setError(null)
     try {
-      const info = await aiWordInfo(claudeKey, settings.aiModel, { word: base.word, language: base.language, pinyin: base.pinyin })
+      const info = await aiWordInfo(aiCfg.key, aiCfg.model, { word: base.word, language: base.language, pinyin: base.pinyin })
       setDraft((d) => ({ ...d, ...aiPatch(d, info, { overwrite }) }))
       setImage((im) => ({ ...im, emoji: overwrite ? info.emoji || im.emoji : im.emoji || info.emoji, noImage: im.noImage || info.isAbstract }))
       const pinyins = await Promise.all(info.examples.map((e) => (base.language === 'zh' ? toPinyin(e.text) : Promise.resolve(undefined))))
@@ -275,14 +275,14 @@ export function WordComposer({
               </button>
               {draft.level && <Badge tone="slate">{draft.level}</Badge>}
               {draft.builtinId && <Badge tone="emerald">Có trong bộ dữ liệu</Badge>}
-              {claudeKey ? (
+              {aiCfg ? (
                 <Button type="button" variant="secondary" className="ml-auto px-3 py-1.5 text-sm" onClick={() => runAi(draft, true)} disabled={ai === 'running'} title="AI điền tất cả các ô — xem lại, sửa rồi mới lưu">
                   {ai === 'running' ? <Loader2 className="size-4 animate-spin" /> : <Sparkles className="size-4" />}
                   {ai === 'done' ? 'Đề xuất lại' : 'Đề xuất của AI'}
                 </Button>
               ) : (
                 <Link to="/settings/api-keys" className="ml-auto text-sm text-brand-600 underline">
-                  Thêm Claude API key để AI đề xuất
+                  Thêm API key AI (Claude, OpenAI hoặc Gemini) để AI đề xuất
                 </Link>
               )}
             </div>
@@ -359,7 +359,7 @@ export function WordComposer({
               value={draft.meaningVi}
               onChange={(v) => edit({ meaningVi: v })}
               source={draft.suggested?.meaningVi}
-              placeholder={claudeKey ? 'AI sẽ điền, hoặc tự gõ…' : 'Gõ nghĩa tiếng Việt…'}
+              placeholder={aiCfg ? 'AI sẽ điền, hoặc tự gõ…' : 'Gõ nghĩa tiếng Việt…'}
               hint={!draft.meaningVi && draft.meaningEn.length ? `Gợi ý (tiếng Anh): ${draft.meaningEn.slice(0, 3).join('; ')}` : undefined}
               big
             />
@@ -374,7 +374,7 @@ export function WordComposer({
             {examples.length === 0 && (
               <p className="text-sm text-ink-500">
                 Chưa tìm thấy câu nào chứa từ này.{' '}
-                {claudeKey ? 'Bấm “AI điền giúp” để AI tạo câu.' : 'Thêm Claude API key để AI tạo câu, hoặc bắt câu khi gặp ngoài đời.'}
+                {aiCfg ? 'Bấm “AI điền giúp” để AI tạo câu.' : 'Thêm API key AI (Claude, OpenAI hoặc Gemini) để AI tạo câu, hoặc bắt câu khi gặp ngoài đời.'}
               </p>
             )}
             <ul className="space-y-2">
