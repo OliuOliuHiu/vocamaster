@@ -1,5 +1,5 @@
 import { NavLink, Outlet, useLocation } from 'react-router'
-import { BarChart3, BookOpenCheck, CircleHelp, GraduationCap, Home, Library, Plus, Settings, WifiOff } from 'lucide-react'
+import { BarChart3, CircleHelp, GraduationCap, Home, Library, Plus, Settings, WifiOff } from 'lucide-react'
 import { useOnline } from '@/hooks/useOnline'
 import { cx } from './ui'
 import { LookupProvider } from '@/features/lookup/LookupProvider'
@@ -11,6 +11,7 @@ import { shouldNudgeBackup } from '@/features/backup/autoBackup'
 import { useSettings } from '@/lib/settings'
 import { useProgress, type Progress } from '@/features/stats/useProgress'
 import { RankSeal, StreakFlame, XpBar } from './Reward'
+import logoUrl from '@/image/logo.png'
 
 const NAV = [
   { to: '/', label: 'Trang chủ', icon: Home, end: true },
@@ -147,13 +148,11 @@ export function Layout() {
   )
 }
 
-/** Dấu triện: ô vuông đỏ son, như con dấu đóng trên trang giấy. */
+/** Logo: đầu mèo mascot pixel (cùng hình với icon app). */
 function Brand({ compact }: { compact?: boolean }) {
   return (
     <NavLink to="/" className="flex items-center gap-2.5" aria-label="VocaMaster, về trang chủ">
-      <span className={cx('grid -rotate-6 place-items-center rounded-[0.7rem] border-[1.5px] border-edge bg-seal-500 text-white shadow-[0_2px_0_var(--color-edge)]', compact ? 'size-8' : 'size-10')}>
-        <BookOpenCheck className={compact ? 'size-4.5' : 'size-5.5'} aria-hidden strokeWidth={2.4} />
-      </span>
+      <img src={logoUrl} alt="" aria-hidden draggable={false} className={cx('h-auto -rotate-6 select-none [image-rendering:pixelated]', compact ? 'w-9' : 'w-12')} />
       <span className={cx('font-display leading-none', compact ? 'text-xl max-[380px]:hidden' : 'text-[1.6rem]')}>
         Voca<span className="text-brand-600 dark:text-brand-400">Master</span>
       </span>
