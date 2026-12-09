@@ -1,15 +1,15 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { ArrowLeft, Crown, Heart, Lock, Star, Volume2 } from 'lucide-react'
+import { ArrowLeft, Crown, GraduationCap, Heart, Lock, Star, Volume2 } from 'lucide-react'
 import { db } from '@/db/db'
 import { deckScope } from '@/db/deckScope'
 import type { WordCard } from '@/db/types'
 import { THEMES, THEME_IDS, inTheme } from '@/features/topics/themes'
 import { ThemeIcon } from '@/features/topics/ThemeIcon'
 import {
-  PLAYER_HP, REGION_STAGES, STAGE_QUESTIONS, bossHp, bossStars, catReply, chainQuestion, chainStart, frontier, isUnlocked, lastChar, stageKey, stageStars, toneQuestions,
-  type Progress, type Question, type StageKind,
+  PLAYER_HP, STAGE_QUESTIONS, bossHp, bossStars, catReply, chainQuestion, chainStart, choiceCount, frontier, isLearned, isUnlocked, lastChar, loadProgress, stageKey, stageStars, stagesOf,
+  storeProgress, toneQuestions, type Progress, type Question, type StageKind, type Tone,
 } from '@/features/journey/journey'
 import { BOSS, catLine, toneRoast, type CatEvent } from '@/features/journey/roast'
 import { Mascot, type MascotName } from '@/components/Mascot'
@@ -20,17 +20,17 @@ import { useSpeak } from '@/hooks/useSpeak'
 import { useKeys } from '@/hooks/useKeys'
 import { Button, Card, EmptyState, PageHeader, cx } from '@/components/ui'
 
-const PROGRESS_KEY = 'vm-journey-progress'
-const STAGE_TITLE: Record<StageKind, string> = { tone: 'Nghe đoán thanh điệu', chain: 'Nối chữ với mèo', boss: 'Đấu trùm' }
+const STAGE_TITLE: Record<StageKind, string> = { lesson: 'Làm quen thanh điệu', tone: 'Nghe đoán thanh điệu', chain: 'Nối chữ với mèo', boss: 'Đấu trùm' }
 const TONE_MARK = ['', 'ˉ', 'ˊ', 'ˇ', 'ˋ']
-
-function readProgress(): Progress {
-  try {
-    return JSON.parse(localStorage.getItem(PROGRESS_KEY) ?? '{}')
-  } catch {
-    return {}
-  }
-}
+/** Mẹo so với dấu tiếng Việt */
+const TONE_TIP = ['', 'cao, đều, kéo dài', 'đi lên, như dấu sắc', 'xuống rồi lên, như dấu hỏi', 'rơi mạnh, dứt khoát']
+/** Ví dụ kinh điển mā má mǎ mà */
+const TONE_DEMO = [
+  { tone: 1, char: '妈', py: 'mā', vi: 'mẹ' },
+  { tone: 2, char: '麻', py: 'má', vi: 'cây gai' },
+  { tone: 3, char: '马', py: 'mǎ', vi: 'con ngựa' },
+  { tone: 4, char: '骂', py: 'mà', vi: 'mắng' },
+] as const
 
 export default function JourneyPage() {
   const settings = useSettings()
@@ -39,7 +39,7 @@ export default function JourneyPage() {
     const scope = await deckScope()
     return (await db.words.where('language').equals('zh').toArray()).filter((w) => scope.hasWord(w) && !w.inbox)
   }, [])
-  const [progress, setProgress] = useState<Progress>(readProgress)
+  const [progress, setProgress] = useState<Progress>(loadProgress)
   const [playing, setPlaying] = useState<{ region: number; stage: number; round?: number } | null>(null)
   const front = frontier(progress)
 
@@ -48,15 +48,11 @@ export default function JourneyPage() {
     if (stars <= (progress[key] ?? 0)) return
     const next = { ...progress, [key]: stars }
     setProgress(next)
-    try {
-      localStorage.setItem(PROGRESS_KEY, JSON.stringify(next))
-    } catch {
-      /* không lưu được thì vẫn chơi được */
-    }
+    storeProgress(next)
   }
 
   if (playing && pool) {
-    const nextStage = playing.stage + 1 < REGION_STAGES.length ? { region: playing.region, stage: playing.stage + 1 } : playing.region + 1 < THEME_IDS.length ? { region: playing.region + 1, stage: 0 } : null
+    const nextStage = playing.stage + 1 < stagesOf(playing.region).length ? { region: playing.region, stage: playing.stage + 1 } : playing.region + 1 < THEME_IDS.length ? { region: playing.region + 1, stage: 0 } : null
     return (
       <StagePlay
         key={`${playing.region}-${playing.stage}-${playing.round ?? 0}`}
@@ -90,7 +86,8 @@ export default function JourneyPage() {
         <ol className="space-y-4">
           {THEMES.map((t, r) => {
             const open = isUnlocked(progress, r, 0)
-            const stars = REGION_STAGES.reduce((n, _, s) => n + (progress[stageKey(t.id, s)] ?? 0), 0)
+            const stages = stagesOf(r).filter((k) => k !== 'lesson')
+            const stars = stagesOf(r).reduce((n, k, s) => n + (k === 'lesson' ? 0 : (progress[stageKey(t.id, s)] ?? 0)), 0)
             return (
               <li key={t.id}>
                 <Card className={cx(!open && 'opacity-55')}>
@@ -103,11 +100,11 @@ export default function JourneyPage() {
                       <p className="truncate text-sm text-ink-500">Trùm: {BOSS[t.id]}</p>
                     </div>
                     <span className="flex items-center gap-1 text-sm font-semibold tabular-nums">
-                      <Star className="size-4 fill-sun-400 text-sun-500" /> {stars}/{REGION_STAGES.length * 3}
+                      <Star className="size-4 fill-sun-400 text-sun-500" /> {stars}/{stages.length * 3}
                     </span>
                   </div>
                   <div className="mt-4 flex items-end justify-between gap-1 px-1">
-                    {REGION_STAGES.map((kind, s) => {
+                    {stagesOf(r).map((kind, s) => {
                       const unlocked = isUnlocked(progress, r, s)
                       const got = progress[stageKey(t.id, s)] ?? 0
                       const here = front.region === r && front.stage === s
@@ -127,10 +124,10 @@ export default function JourneyPage() {
                               unlocked && 'shadow-[0_3px_0_var(--color-edge)] hover:-translate-y-0.5 active:translate-y-0.5',
                             )}
                           >
-                            {!unlocked ? <Lock className="size-4" /> : kind === 'boss' ? <Crown className="size-6" /> : s + 1}
+                            {!unlocked ? <Lock className="size-4" /> : kind === 'boss' ? <Crown className="size-6" /> : kind === 'lesson' ? <GraduationCap className="size-5" /> : s + (r === 0 ? 0 : 1)}
                           </button>
                           <span className="h-4 text-xs text-sun-500" aria-label={`${got} sao`}>
-                            {got > 0 && '★'.repeat(got)}
+                            {got > 0 && (kind === 'lesson' ? '✓' : '★'.repeat(got))}
                           </span>
                         </div>
                       )
@@ -162,19 +159,22 @@ function StagePlay({ region, stage, pool, sassy, onDone, onExit, onRetry, onNext
 }) {
   const { say } = useSpeak()
   const theme = THEME_IDS[region]
-  const kind = REGION_STAGES[stage]
+  const kind = stagesOf(region)[stage]
   const regionWords = useMemo(() => pool.filter((w) => inTheme(w, theme)), [pool, theme])
-  const tones = useMemo(() => toneQuestions(regionWords, pool, kind === 'boss' ? 40 : STAGE_QUESTIONS), [regionWords, pool, kind])
+  // Ưu tiên từ đã học của vùng → từ đã học → cả vùng → cả kho
+  const lists = useMemo(() => [regionWords.filter(isLearned), pool.filter(isLearned), regionWords], [regionWords, pool])
+  const tones = useMemo(() => toneQuestions([...lists, pool], kind === 'boss' ? 40 : STAGE_QUESTIONS, choiceCount(region)), [lists, pool, kind, region])
   const [used] = useState(() => new Set<string>())
 
   /** Câu hỏi thứ n. Nối chữ: tiếp từ mèo vừa nối (`from`), bí thì mở lượt mới. */
   const makeQuestion = (n: number, from?: WordCard | null): Question | null => {
+    if (kind === 'lesson') return null
     const wantTone = kind === 'tone' || (kind === 'boss' && n % 2 === 0)
     if (wantTone) return tones[n % Math.max(tones.length, 1)] ?? null
-    const start = (kind === 'chain' && from) || chainStart(regionWords, pool, used)
+    const start = (kind === 'chain' && from) || chainStart(lists, pool, used)
     const q = start && chainQuestion(start, pool, used)
     if (q) return q
-    const fresh = chainStart(regionWords, pool, used)
+    const fresh = chainStart(lists, pool, used)
     return fresh && chainQuestion(fresh, pool, used)
   }
 
@@ -185,7 +185,11 @@ function StagePlay({ region, stage, pool, sassy, onDone, onExit, onRetry, onNext
   const [hp, setHp] = useState({ me: PLAYER_HP, boss: bossHp(region) })
   const [picked, setPicked] = useState<{ value: string; ok: boolean } | null>(null)
   const [cat, setCat] = useState<{ line: string; mood: MascotName }>(() =>
-    kind === 'boss' ? { line: catLine('bossStart', sassy), mood: 'surprised' } : { line: sassy ? 'Bắt đầu đi, mèo đang xem đó.' : 'Cùng chơi nào!', mood: 'welcome' },
+    kind === 'boss'
+      ? { line: catLine('bossStart', sassy), mood: 'surprised' }
+      : kind === 'lesson'
+        ? { line: 'Trước khi chơi, mèo dạy bạn 4 thanh điệu đã. Nghe kỹ nha!', mood: 'reading' }
+        : { line: sassy ? 'Bắt đầu đi, mèo đang xem đó.' : 'Cùng chơi nào!', mood: 'welcome' },
   )
   const [chainNext, setChainNext] = useState<WordCard | null>(null)
   const [done, setDone] = useState<number | null>(null)
@@ -246,7 +250,10 @@ function StagePlay({ region, stage, pool, sassy, onDone, onExit, onRetry, onNext
       return
     }
     const i = Number(e.key)
-    if (!picked && q && i >= 1 && i <= 4) answer(q.kind === 'tone' ? String(i) : q.options[i - 1].id)
+    if (!picked && q && i >= 1 && i <= 4) {
+      if (q.kind === 'chain') answer(q.options[i - 1].id)
+      else if (q.choices.includes(i as Tone)) answer(String(i))
+    }
   })
 
   return (
@@ -259,7 +266,7 @@ function StagePlay({ region, stage, pool, sassy, onDone, onExit, onRetry, onNext
           {kind === 'boss' ? `Trùm: ${BOSS[theme]}` : STAGE_TITLE[kind]}
           <span className="ml-2 text-sm text-ink-500">Vùng {region + 1} · {THEMES[region].title}</span>
         </p>
-        {kind !== 'boss' && !done && <span className="text-sm font-semibold tabular-nums">{Math.min(n + 1, STAGE_QUESTIONS)}/{STAGE_QUESTIONS}</span>}
+        {(kind === 'tone' || kind === 'chain') && done === null && <span className="text-sm font-semibold tabular-nums">{Math.min(n + 1, STAGE_QUESTIONS)}/{STAGE_QUESTIONS}</span>}
       </div>
 
       {kind === 'boss' && (
@@ -274,7 +281,15 @@ function StagePlay({ region, stage, pool, sassy, onDone, onExit, onRetry, onNext
         <p className="relative mb-3 rounded-2xl border-[1.5px] border-edge bg-white px-4 py-2.5 text-sm font-medium dark:bg-ink-900">{cat.line}</p>
       </div>
 
-      {done !== null ? (
+      {kind === 'lesson' && done === null ? (
+        <ToneLesson
+          onFinish={() => {
+            setDone(3)
+            onDone(3)
+            setCat({ line: sassy ? 'Dạy xong rồi đó. Từ giờ sai là mèo chê thật đấy nha.' : 'Giỏi lắm! Giờ mình chơi thật nhé.', mood: 'proud' })
+          }}
+        />
+      ) : done !== null ? (
         <Card className="flex flex-col items-center gap-3 text-center">
           {done === 3 && <Confetti />}
           <p className="text-3xl text-sun-500" aria-label={`${done} sao`}>
@@ -282,7 +297,7 @@ function StagePlay({ region, stage, pool, sassy, onDone, onExit, onRetry, onNext
             <span className="text-ink-200 dark:text-ink-700">{'★'.repeat(3 - done)}</span>
           </p>
           <p className="text-lg font-bold">{done ? 'Qua màn!' : 'Chưa qua màn'}</p>
-          {kind !== 'boss' && <p className="text-sm text-ink-500">Đúng {correct}/{STAGE_QUESTIONS} · cần 6 câu để qua</p>}
+          {(kind === 'tone' || kind === 'chain') && <p className="text-sm text-ink-500">Đúng {correct}/{STAGE_QUESTIONS} · cần 6 câu để qua</p>}
           <div className="flex flex-wrap justify-center gap-2">
             <Button variant="secondary" onClick={onExit}>Về bản đồ</Button>
             <Button variant={done > 0 && onNext ? 'secondary' : 'primary'} onClick={onRetry}>Chơi lại</Button>
@@ -321,12 +336,18 @@ function HpBar({ label, hp, max, tone }: { label: string; hp: number; max: numbe
 }
 
 function ToneView({ q, picked, onPick, onReplay }: { q: Extract<Question, { kind: 'tone' }>; picked: { value: string; ok: boolean } | null; onPick: (v: string) => void; onReplay: () => void }) {
+  const { say } = useSpeak()
   return (
     <>
-      <p className="text-sm text-ink-500">Nghe rồi chọn thanh điệu (phím 1–4)</p>
-      <Button variant="secondary" onClick={onReplay} className="size-16 rounded-full p-0" aria-label="Nghe lại">
-        <Volume2 className="size-7" />
-      </Button>
+      <p className="text-sm text-ink-500">Nghe rồi chọn thanh điệu</p>
+      <div className="flex items-center gap-3">
+        <Button variant="secondary" onClick={onReplay} className="size-16 rounded-full p-0" aria-label="Nghe lại">
+          <Volume2 className="size-7" />
+        </Button>
+        <Button variant="ghost" className="px-3 py-1.5 text-sm" onClick={() => void say(TONE_DEMO.map((d) => d.char).join('，'), 'zh')}>
+          Nghe mẫu mā má mǎ mà
+        </Button>
+      </div>
       {picked && (
         <p className="text-center">
           <span className="font-zh text-5xl">{q.word.word}</span>
@@ -336,7 +357,7 @@ function ToneView({ q, picked, onPick, onReplay }: { q: Extract<Question, { kind
       )}
       {/* 4 bậc thang: thanh 1 → 4 cao dần */}
       <div className="flex items-end gap-2">
-        {[1, 2, 3, 4].map((t) => {
+        {q.choices.map((t) => {
           const isAnswer = picked && t === q.tone
           const isWrongPick = picked && !picked.ok && String(t) === picked.value
           return (
@@ -345,13 +366,14 @@ function ToneView({ q, picked, onPick, onReplay }: { q: Extract<Question, { kind
               disabled={!!picked}
               onClick={() => onPick(String(t))}
               className={cx(
-                'flex w-16 flex-col items-center justify-end rounded-xl border-[1.5px] border-edge pb-2 font-bold shadow-[0_3px_0_var(--color-edge)] transition active:translate-y-0.5',
+                'flex w-20 flex-col items-center justify-end rounded-xl border-[1.5px] border-edge px-1 pb-2 font-bold shadow-[0_3px_0_var(--color-edge)] transition active:translate-y-0.5',
                 ['h-16', 'h-20', 'h-24', 'h-28'][t - 1],
                 isAnswer ? 'bg-jade-300' : isWrongPick ? 'bg-seal-300' : 'bg-white dark:bg-ink-900',
               )}
             >
               <span className="text-2xl leading-none">{TONE_MARK[t]}</span>
               <span>Thanh {t}</span>
+              <span className="text-[0.65rem] leading-tight font-normal text-ink-600">{TONE_TIP[t]}</span>
             </button>
           )
         })}
@@ -394,5 +416,48 @@ function ChainView({ q, picked, onPick, onReplay }: { q: Extract<Question, { kin
         ))}
       </div>
     </>
+  )
+}
+
+/** Màn dạy: nghe đủ 4 thanh mẫu rồi mới được chơi. Không chấm điểm, không bị chê. */
+function ToneLesson({ onFinish }: { onFinish: () => void }) {
+  const { say } = useSpeak()
+  const [heard, setHeard] = useState<Set<number>>(new Set())
+  const play = (d: (typeof TONE_DEMO)[number]) => {
+    void say(d.char, 'zh')
+    setHeard((h) => new Set(h).add(d.tone))
+  }
+  return (
+    <Card className="flex flex-col gap-3">
+      <p className="text-sm">
+        Tiếng Trung có 4 thanh. Cùng âm <b>ma</b> mà đổi thanh là đổi nghĩa. Bấm từng dòng để nghe — nghe đủ 4 thanh là lên đường.
+      </p>
+      {TONE_DEMO.map((d) => (
+        <button
+          key={d.tone}
+          onClick={() => play(d)}
+          className={cx(
+            'flex items-center gap-3 rounded-xl border-[1.5px] border-edge px-3 py-2.5 text-left shadow-[0_3px_0_var(--color-edge)] transition active:translate-y-0.5',
+            heard.has(d.tone) ? 'bg-jade-100 dark:bg-jade-500/15' : 'bg-white dark:bg-ink-900',
+          )}
+        >
+          <span className="w-16 shrink-0 text-center font-bold">
+            Thanh {d.tone}
+            <span className="block text-2xl leading-none">{TONE_MARK[d.tone]}</span>
+          </span>
+          <span className="font-zh text-3xl">{d.char}</span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-semibold">
+              {d.py} · {d.vi}
+            </span>
+            <span className="block text-sm text-ink-500">{TONE_TIP[d.tone]}</span>
+          </span>
+          <Volume2 className="size-5 shrink-0 text-brand-600" />
+        </button>
+      ))}
+      <Button onClick={onFinish} disabled={heard.size < 4} className="self-center">
+        {heard.size < 4 ? `Nghe thêm ${4 - heard.size} thanh nữa` : 'Hiểu rồi, chơi thôi!'}
+      </Button>
+    </Card>
   )
 }

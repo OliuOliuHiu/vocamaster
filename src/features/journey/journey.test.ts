@@ -1,24 +1,28 @@
 import { describe, expect, it } from 'vitest'
 import type { WordCard } from '@/db/types'
 import { THEME_IDS } from '@/features/topics/themes'
-import { REGION_STAGES, bossStars, catReply, chainQuestion, chainStart, continuations, frontier, isUnlocked, stageKey, stageStars, toneCandidates, toneQuestions } from './journey'
+import { bossStars, catReply, chainQuestion, chainStart, choiceCount, continuations, frontier, isUnlocked, stageKey, stageStars, stagesOf, toneCandidates, toneChoices, toneQuestions, type Question } from './journey'
 import { BOSS, catLine } from './roast'
 
 const now = new Date()
-const w = (word: string, pinyin = 'x'): WordCard =>
+const w = (word: string, pinyin = 'x', learned = false): WordCard =>
   ({
     id: `zh-${word}-${pinyin}`, language: 'zh', word, pinyin, level: 'HSK1', pos: [], meaningEn: [], meaningVi: 'nghĩa', examples: [],
     enriched: true, flagged: false, flags: [], ladderLevel: 1, correctStreak: 0, srs: null, origin: 'builtin', deckId: 'd', tags: [],
     mastery: { meaning: false, typed: false, spoken: false }, createdAt: now, updatedAt: now,
-  }) as WordCard
+    ...(learned ? { srs: { due: now } } : {}),
+  }) as unknown as WordCard
 
 describe('mở khóa và sao', () => {
   it('chỉ màn đầu mở lúc đầu; qua màn trước mới mở màn sau; qua trùm mới sang vùng sau', () => {
     expect(isUnlocked({}, 0, 0)).toBe(true)
     expect(isUnlocked({}, 0, 1)).toBe(false)
     expect(isUnlocked({ [stageKey(THEME_IDS[0], 0)]: 1 }, 0, 1)).toBe(true)
-    const boss = REGION_STAGES.length - 1
-    expect(isUnlocked({}, 1, 0)).toBe(false)
+    // Vùng đầu mở bằng màn dạy; trùm là màn cuối của vùng
+    expect(stagesOf(0)[0]).toBe('lesson')
+    expect(stagesOf(1)[0]).toBe('tone')
+    const boss = stagesOf(0).length - 1
+    expect(isUnlocked({ [stageKey(THEME_IDS[0], boss - 1)]: 3 }, 1, 0)).toBe(false)
     expect(isUnlocked({ [stageKey(THEME_IDS[0], boss)]: 2 }, 1, 0)).toBe(true)
     expect(frontier({ [stageKey(THEME_IDS[0], 0)]: 3 })).toEqual({ region: 0, stage: 1 })
   })
@@ -34,9 +38,26 @@ describe('câu hỏi thanh điệu', () => {
     expect(toneCandidates(pool).map((c) => [c.word.word, c.tone])).toEqual([['妈', 1], ['马', 3]])
   })
   it('vùng thiếu chữ thì bù bằng cả kho, không trùng', () => {
-    const qs = toneQuestions([w('妈', 'mā')], [w('妈', 'mā'), w('马', 'mǎ'), w('骂', 'mà')], 10)
+    const qs = toneQuestions([[w('妈', 'mā')], [w('妈', 'mā'), w('马', 'mǎ'), w('骂', 'mà')]], 10)
     expect(qs).toHaveLength(3)
     expect(new Set(qs.map((q) => q.kind === 'tone' && q.word.word)).size).toBe(3)
+  })
+})
+
+describe('dễ trước khó sau', () => {
+  it('vùng đầu 2 lựa chọn (luôn có đáp án và thanh dễ phân biệt), về sau đủ 4', () => {
+    expect([choiceCount(0), choiceCount(1), choiceCount(2), choiceCount(4)]).toEqual([2, 2, 3, 4])
+    expect(toneChoices(3, 2)).toEqual([1, 3])
+    expect(toneChoices(2, 2)).toEqual([2, 4])
+    const three = toneChoices(1, 3)
+    expect(three).toHaveLength(3)
+    expect(three).toContain(1)
+    expect(toneChoices(2, 4)).toEqual([1, 2, 3, 4])
+  })
+  it('ưu tiên từ đã học: nguồn đứng trước được lấy trước', () => {
+    const learned = [w('妈', 'mā', true)]
+    const qs = toneQuestions([learned, [w('马', 'mǎ'), w('妈', 'mā', true)]], 1)
+    expect(qs.map((q) => q.kind === 'tone' && q.word.word)).toEqual(['妈'])
   })
 })
 
@@ -56,6 +77,10 @@ describe('nối chữ', () => {
   })
   it('từ mở đầu luôn nối được; mèo chỉ đáp từ còn nối tiếp được', () => {
     expect(continuations(chainStart([], pool)!, pool).length).toBeGreaterThan(0)
+    // Có từ đã học nối được thì mèo/đáp án ưu tiên từ đó
+    const mixed = [w('学生'), w('生日'), w('生活', 'x', true), w('日本'), w('活动'), w('动物'), w('老师'), w('朋友'), w('电话')]
+    const q = chainQuestion(mixed[0], mixed) as Extract<Question, { kind: 'chain' }>
+    expect(q.options.find((o) => o.word.startsWith('生'))?.word).toBe('生活')
     expect(catReply(pool[0], pool, new Set(['学生']))?.word).toBe('生日')
     expect(catReply(pool[2], pool, new Set(['日本']))).toBeNull()
   })

@@ -7,9 +7,12 @@ import { THEME_IDS, type ThemeId } from '@/features/topics/themes'
 import { splitTone } from '@/lib/chinese'
 import { shuffle } from '@/features/study/distractors'
 
-export type StageKind = 'tone' | 'chain' | 'boss'
+export type StageKind = 'lesson' | 'tone' | 'chain' | 'boss'
 /** Các màn trong một vùng, theo thứ tự; màn cuối luôn là trùm */
 export const REGION_STAGES: readonly StageKind[] = ['tone', 'chain', 'tone', 'chain', 'boss']
+/** Vùng đầu mở bằng màn dạy thanh điệu (không chấm điểm) */
+const FIRST_REGION: readonly StageKind[] = ['lesson', ...REGION_STAGES]
+export const stagesOf = (regionIdx: number) => (regionIdx === 0 ? FIRST_REGION : REGION_STAGES)
 export const STAGE_QUESTIONS = 10
 export const PLAYER_HP = 5
 
@@ -19,14 +22,14 @@ export const stageKey = (region: ThemeId, stage: number) => `${region}:${stage}`
 
 export function isUnlocked(progress: Progress, regionIdx: number, stageIdx: number): boolean {
   if (regionIdx === 0 && stageIdx === 0) return true
-  const [r, s] = stageIdx > 0 ? [regionIdx, stageIdx - 1] : [regionIdx - 1, REGION_STAGES.length - 1]
+  const [r, s] = stageIdx > 0 ? [regionIdx, stageIdx - 1] : [regionIdx - 1, stagesOf(regionIdx - 1).length - 1]
   return (progress[stageKey(THEME_IDS[r], s)] ?? 0) > 0
 }
 
 /** Màn xa nhất đang mở (để mèo đứng trên bản đồ) */
 export function frontier(progress: Progress): { region: number; stage: number } {
   let last = { region: 0, stage: 0 }
-  THEME_IDS.forEach((_, r) => REGION_STAGES.forEach((__, s) => isUnlocked(progress, r, s) && (last = { region: r, stage: s })))
+  THEME_IDS.forEach((_, r) => stagesOf(r).forEach((__, s) => isUnlocked(progress, r, s) && (last = { region: r, stage: s })))
   return last
 }
 
@@ -44,11 +47,32 @@ export function bossStars(won: boolean, hpLeft: number): number {
 
 export const bossHp = (regionIdx: number) => 5 + Math.floor(regionIdx / 4)
 
+const PROGRESS_KEY = 'vm-journey-progress'
+// shortcut: tiến độ chỉ lưu trên máy này (localStorage), chưa đồng bộ; chuyển vào db.settings nếu cần đồng bộ
+export function loadProgress(): Progress {
+  try {
+    return JSON.parse(localStorage.getItem(PROGRESS_KEY) ?? '{}')
+  } catch {
+    return {}
+  }
+}
+export function storeProgress(p: Progress) {
+  try {
+    localStorage.setItem(PROGRESS_KEY, JSON.stringify(p))
+  } catch {
+    /* không lưu được thì vẫn chơi được */
+  }
+}
+
+/** Từ đã học (đã vào lịch ôn) được ưu tiên; thiếu thì bù từ chưa học */
+export const isLearned = (w: WordCard) => !!w.srs
+const preferLearned = (ws: WordCard[]) => (ws.some(isLearned) ? ws.filter(isLearned) : ws)
+
 // ───────────── Câu hỏi ─────────────
 
 export type Tone = 1 | 2 | 3 | 4
 export type Question =
-  | { kind: 'tone'; word: WordCard; tone: Tone }
+  | { kind: 'tone'; word: WordCard; tone: Tone; choices: Tone[] }
   | { kind: 'chain'; from: WordCard; options: WordCard[]; answerId: string }
 
 const han = (s: string) => [...s].filter((c) => /\p{Script=Han}/u.test(c))
@@ -75,11 +99,23 @@ export function toneCandidates(pool: WordCard[]): { word: WordCard; tone: Tone }
   return out
 }
 
-export function toneQuestions(regionWords: WordCard[], pool: WordCard[], n: number, rng: () => number = Math.random): Question[] {
-  // Vùng ít chữ đơn thì bù bằng chữ của cả kho
-  const own = shuffle(toneCandidates(regionWords), rng)
-  const extra = shuffle(toneCandidates(pool), rng).filter((c) => !own.some((x) => x.word.word === c.word.word))
-  return [...own, ...extra].slice(0, n).map((c) => ({ kind: 'tone', ...c }))
+/** Dễ trước khó sau: 2 vùng đầu chọn 1 trong 2 thanh, 2 vùng sau 1 trong 3, từ đó đủ 4 */
+export const choiceCount = (regionIdx: number) => (regionIdx < 2 ? 2 : regionIdx < 4 ? 3 : 4)
+/** Thanh dễ phân biệt nhất với từng thanh (dùng khi chỉ có 2 lựa chọn) */
+const CONTRAST: Record<Tone, Tone> = { 1: 4, 2: 4, 3: 1, 4: 1 }
+
+export function toneChoices(tone: Tone, count: number, rng: () => number = Math.random): Tone[] {
+  if (count >= 4) return [1, 2, 3, 4]
+  const picked = new Set<Tone>([tone, CONTRAST[tone]])
+  for (const t of shuffle([1, 2, 3, 4] as Tone[], rng)) if (picked.size < count) picked.add(t)
+  return [...picked].sort()
+}
+
+/** lists: các nguồn chữ theo thứ tự ưu tiên (vd. từ đã học của vùng → từ đã học → cả vùng → cả kho) */
+export function toneQuestions(lists: WordCard[][], n: number, choices = 4, rng: () => number = Math.random): Question[] {
+  const out: { word: WordCard; tone: Tone }[] = []
+  for (const list of lists) for (const c of shuffle(toneCandidates(list), rng)) if (out.length < n && !out.some((x) => x.word.word === c.word.word)) out.push(c)
+  return out.map((c) => ({ kind: 'tone', ...c, choices: toneChoices(c.tone, choices, rng) }))
 }
 
 /** Các từ nối được sau `from` (bắt đầu bằng chữ cuối của nó), khác mặt chữ, chưa dùng */
@@ -91,7 +127,7 @@ export function continuations(from: WordCard, pool: WordCard[], used: ReadonlySe
 
 /** Câu hỏi nối chữ: 1 đáp án nối được + 3 từ không bắt đầu bằng chữ đó. null nếu không nối được. */
 export function chainQuestion(from: WordCard, pool: WordCard[], used: ReadonlySet<string> = new Set(), rng: () => number = Math.random): Question | null {
-  const nexts = continuations(from, pool, used)
+  const nexts = preferLearned(continuations(from, pool, used))
   if (!nexts.length) return null
   const answer = nexts[Math.floor(rng() * nexts.length)]
   const c = last(from)
@@ -105,8 +141,8 @@ export function chainQuestion(from: WordCard, pool: WordCard[], used: ReadonlySe
 }
 
 /** Từ mở đầu cho lượt nối: ưu tiên từ của vùng có thể nối tiếp */
-export function chainStart(regionWords: WordCard[], pool: WordCard[], used: ReadonlySet<string> = new Set(), rng: () => number = Math.random): WordCard | null {
-  for (const list of [regionWords, pool]) {
+export function chainStart(lists: WordCard[][], pool: WordCard[], used: ReadonlySet<string> = new Set(), rng: () => number = Math.random): WordCard | null {
+  for (const list of [...lists, pool]) {
     const ok = shuffle(list.filter((w) => han(w.word).length > 1 && !used.has(w.word)), rng).find((w) => continuations(w, pool, used).length > 0)
     if (ok) return ok
   }
@@ -115,7 +151,7 @@ export function chainStart(regionWords: WordCard[], pool: WordCard[], used: Read
 
 /** Lượt của mèo: nối tiếp từ người chơi vừa chọn; null = mèo bí */
 export function catReply(word: WordCard, pool: WordCard[], used: ReadonlySet<string>, rng: () => number = Math.random): WordCard | null {
-  const nexts = continuations(word, pool, used).filter((w) => continuations(w, pool, new Set([...used, w.word, word.word])).length > 0)
+  const nexts = preferLearned(continuations(word, pool, used).filter((w) => continuations(w, pool, new Set([...used, w.word, word.word])).length > 0))
   return nexts.length ? nexts[Math.floor(rng() * nexts.length)] : null
 }
 
