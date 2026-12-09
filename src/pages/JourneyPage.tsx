@@ -571,9 +571,17 @@ function PreviewCards({ words, studyHref, onFinish }: { words: WordCard[]; study
         <Link to={studyHref}>
           <Button variant="secondary">Học thật các từ này</Button>
         </Link>
-        <Button onClick={onFinish} disabled={seen < words.length}>
-          {seen < words.length ? `Xem thêm ${words.length - seen} thẻ` : 'Xem xong, vào chơi!'}
-        </Button>
+        {seen < words.length ? (
+          <>
+            <Button variant="secondary" onClick={() => go(Math.min(seen, words.length - 1))}>
+              Xem thêm {words.length - seen} thẻ
+            </Button>
+            {/* Đã biết các từ này thì không bắt xem hết */}
+            <Button onClick={onFinish}>Đi tiếp</Button>
+          </>
+        ) : (
+          <Button onClick={onFinish}>Xem xong, vào chơi!</Button>
+        )}
       </div>
     </div>
   )
