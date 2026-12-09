@@ -269,10 +269,9 @@ export default function HomePage() {
       <Ladder dist={stats.ladder} suggestPlacement={!stats.placed && !settings.placementAt} />
 
       <h2 className="mt-8 mb-3 font-display text-xl">Đổi gió vài phút</h2>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <Quick to="/learn/hangman" icon={<Cat />} title="Mèo leo thang" sub="Đoán từ, cứu mèo" tone="bg-sun-300 text-ink-950" />
         <Quick to="/learn/match" icon={<Puzzle />} title="Ghép cặp" sub="Đua với đồng hồ" tone="bg-jade-300 text-ink-950" />
-        <Quick to="/learn/dialogues" icon={<MessagesSquare />} title="Hội thoại" sub="Đóng vai, nói thật" tone="bg-brand-200 text-ink-950" />
         <Quick to="/learn/hands-free" icon={<Headphones />} title="Nghe rảnh tay" sub="Vừa nghe vừa làm việc" tone="bg-sun-300 text-ink-950" />
         <Quick to="/learn/free-speaking" icon={<Mic />} title="Nói với AI" sub="Tự đặt câu, AI sửa" tone="bg-seal-200 text-ink-950" />
       </div>

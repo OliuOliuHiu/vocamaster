@@ -12,7 +12,7 @@ import { ThemeIcon } from '@/features/topics/ThemeIcon'
 
 const LANG_LABEL: Record<Language, string> = { en: 'Tiếng Anh', zh: 'Tiếng Trung' }
 
-/** Khám phá 12 chủ đề: chọn ngôn ngữ, cấp, rồi chủ đề. Số liệu lấy từ các bộ đang bật. */
+/** Khám phá các chủ đề: chọn ngôn ngữ, cấp, rồi chủ đề. Số liệu lấy từ các bộ đang bật. */
 export default function TopicsPage() {
   const settings = useSettings()
   const choice = settings.topicChoice

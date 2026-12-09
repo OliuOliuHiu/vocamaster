@@ -1,4 +1,4 @@
-import { BriefcaseBusiness, Cpu, GraduationCap, Handshake, HeartPulse, House, Leaf, Palette, Plane, ShoppingBag, Users, UtensilsCrossed, type LucideIcon } from 'lucide-react'
+import { BriefcaseBusiness, CalendarClock, Cpu, Dumbbell, FlaskConical, GraduationCap, Handshake, HeartPulse, House, Landmark, Leaf, MapPin, Palette, Plane, ShoppingBag, Smile, UserRound, Users, UtensilsCrossed, type LucideIcon } from 'lucide-react'
 import { cx } from '@/components/ui'
 import type { ThemeId } from './themes'
 
@@ -15,6 +15,13 @@ const ICON: Record<ThemeId, LucideIcon> = {
   leisure: Palette,
   nature: Leaf,
   tech: Cpu,
+  people: UserRound,
+  time: CalendarClock,
+  places: MapPin,
+  emotions: Smile,
+  sports: Dumbbell,
+  society: Landmark,
+  science: FlaskConical,
 }
 
 /** Màu nền ô biểu tượng, xoay vòng theo bảng màu của app */
@@ -31,6 +38,13 @@ const TONE: Record<ThemeId, string> = {
   leisure: 'bg-sun-300',
   nature: 'bg-jade-300',
   tech: 'bg-seal-200',
+  people: 'bg-jade-300',
+  time: 'bg-sun-300',
+  places: 'bg-jade-300',
+  emotions: 'bg-sun-300',
+  sports: 'bg-seal-200',
+  society: 'bg-brand-200',
+  science: 'bg-jade-300',
 }
 
 export function ThemeIcon({ theme, size = 'md', muted }: { theme: ThemeId; size?: 'md' | 'lg'; muted?: boolean }) {

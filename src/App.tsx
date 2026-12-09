@@ -12,8 +12,6 @@ const DataDecksPage = lazy(() => import('@/pages/DataDecksPage'))
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'))
 const LearnPage = lazy(() => import('@/pages/LearnPage'))
 const SessionPage = lazy(() => import('@/features/study/SessionPage'))
-const DialoguesPage = lazy(() => import('@/pages/DialoguesPage'))
-const DialoguePage = lazy(() => import('@/pages/DialoguePage'))
 const HandsFreePage = lazy(() => import('@/pages/HandsFreePage'))
 const AddPage = lazy(() => import('@/pages/AddPage'))
 const ApiKeysPage = lazy(() => import('@/pages/ApiKeysPage'))
@@ -43,8 +41,6 @@ const router = createBrowserRouter([
       { path: '/learn', element: <LearnPage /> },
       { path: '/learn/topics', element: <TopicsPage /> },
       { path: '/learn/topics/:theme', element: <TopicDetailPage /> },
-      { path: '/learn/dialogues', element: <DialoguesPage /> },
-      { path: '/learn/dialogues/:id', element: <DialoguePage /> },
       { path: '/learn/hands-free', element: <HandsFreePage /> },
       { path: '/learn/match', element: <MatchGamePage /> },
       { path: '/learn/hangman', element: <HangmanPage /> },

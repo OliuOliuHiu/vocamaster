@@ -5,7 +5,6 @@
 const PATHS: [string, string][] = [
   ['/hoc/phien', '/learn/session'],
   ['/hoc/chu-de', '/learn/topics'],
-  ['/hoc/hoi-thoai', '/learn/dialogues'],
   ['/hoc/ranh-tay', '/learn/hands-free'],
   ['/hoc/ghep-cap', '/learn/match'],
   ['/hoc/kiem-tra', '/learn/placement'],

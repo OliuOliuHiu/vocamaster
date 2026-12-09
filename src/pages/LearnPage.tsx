@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { Cat, LayoutGrid, Check, ChevronRight, ClipboardCheck, Flame, Headphones, Keyboard, MessagesSquare, Mic, PenLine, Play, Puzzle, RotateCcw, Sparkles, Star } from 'lucide-react'
+import { Cat, LayoutGrid, Check, ChevronRight, ClipboardCheck, Flame, Headphones, Keyboard, Mic, PenLine, Play, Puzzle, RotateCcw, Sparkles, Star } from 'lucide-react'
 import { leechCards, starredCards } from '@/features/study/store'
 import { db } from '@/db/db'
 import { isCompanionDeck } from '@/db/deckScope'
@@ -147,7 +147,7 @@ export default function LearnPage() {
       <section className="mb-5">
         <h2 className="mb-2.5 font-display text-xl">Học theo chủ đề</h2>
         <div className="grid gap-3 sm:grid-cols-2">
-          <ModeRow to="/learn/topics" icon={<LayoutGrid className="size-5" />} tone="amber" title="Khám phá 12 chủ đề" sub="Chọn ngôn ngữ, cấp độ và chủ đề để học từ mới" />
+          <ModeRow to="/learn/topics" icon={<LayoutGrid className="size-5" />} tone="amber" title="Khám phá 19 chủ đề" sub="Chọn ngôn ngữ, cấp độ và chủ đề để học từ mới" />
           {settings.topicChoice?.theme && (
             <Link
               to={topicDetailHref({ theme: settings.topicChoice.theme, language: settings.topicChoice.language, level: settings.topicChoice.level })}
@@ -180,7 +180,6 @@ export default function LearnPage() {
       ) : null}
 
       <ModeGroup title="Luyện thêm">
-        <ModeRow to="/learn/dialogues" icon={<MessagesSquare className="size-5" />} title="Hội thoại mini" sub="Nghe cả đoạn rồi đóng vai, nói và được chấm điểm" />
         <ModeRow to="/learn/match" icon={<Puzzle className="size-5" />} tone="jade" title="Ghép cặp" sub="Ghép từ với nghĩa, đếm giờ, phá kỷ lục" />
         <ModeRow to="/learn/hangman" icon={<Cat className="size-5" />} tone="amber" title="Mèo leo thang" sub="Nhìn nghĩa, đánh vần từ tiếng Anh trước khi thang gãy" />
         <ModeRow to="/learn/writing" icon={<PenLine className="size-5" />} tone="seal" title="Luyện viết chữ Hán" sub="Nhìn nghĩa tiếng Việt, tự viết tay chữ Hán hoặc cả câu" />

@@ -14,7 +14,7 @@ import { useSettings } from '@/lib/settings'
 import { useState as useStateAlias } from 'react'
 import { posLabel } from '@/lib/pos'
 import { THEMES, isThemeId, themesOf } from '@/features/topics/themes'
-import { Badge, Button, Card, EmptyState, PageHeader, cx, inputClass, selectClass } from '@/components/ui'
+import { Badge, Button, EmptyState, PageHeader, cx, inputClass, selectClass } from '@/components/ui'
 import { useDefaultLanguage } from '@/hooks/useDefaultLanguage'
 import { DeckFilter, MoveBar, SelectMark, SelectToggle } from '@/features/manage/BulkMove'
 
@@ -91,7 +91,7 @@ function WordList({ lang }: { lang: Language }) {
   const [query, setQuery] = useState('')
   const [level, setLevel] = useState('all')
   const [filter, setFilter] = useState<WordFilter>('all')
-  /** Lọc theo 12 chủ đề; 'none' = chưa thuộc chủ đề nào */
+  /** Lọc theo chủ đề; 'none' = chưa thuộc chủ đề nào */
   const [theme, setTheme] = useState('all')
   const [limit, setLimit] = useState(PAGE)
   const [deck, setDeck] = useState('all')
@@ -233,10 +233,6 @@ function SentenceList({ lang }: { lang: Language }) {
     const scope = await deckScope()
     return (await db.sentences.where('language').equals(lang).toArray()).filter(scope.hasSentence)
   }, [lang])
-  const dialogue = useLiveQuery(
-    () => (situation === 'all' ? undefined : db.dialogues.get(`d-${lang}-${situation}`)),
-    [lang, situation],
-  )
   const situations = useMemo(() => [...new Set((sentences ?? []).flatMap((s) => (s.situation ? [s.situation] : [])))], [sentences])
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -274,27 +270,6 @@ function SentenceList({ lang }: { lang: Language }) {
         <SelectToggle active={sel.active} onClick={sel.toggleMode} />
       </div>
       {sel.notice && <p className="mb-3 rounded-xl bg-jade-100 px-3 py-2 text-sm text-jade-700 dark:bg-jade-500/15 dark:text-jade-300" role="status">{sel.notice}</p>}
-
-      {dialogue && !sel.active && (
-        <Card className="mb-5 bg-brand-50/60 dark:bg-brand-500/5">
-          <h3 className="mb-3 flex items-center gap-2 font-semibold">
-            <MessagesSquare className="size-4 text-brand-500" /> Hội thoại mini: {dialogue.title}
-          </h3>
-          <ol className="space-y-3">
-            {dialogue.lines.map((l, i) => (
-              <li key={i} className={cx('flex flex-col', i % 2 === 1 && 'items-end text-right')}>
-                <span className="text-xs font-medium text-ink-500">{l.speaker}</span>
-                <span className={cx('rounded-2xl px-3 py-2', i % 2 === 1 ? 'bg-brand-50 dark:bg-brand-500/15' : 'bg-white dark:bg-ink-800')}>
-                  <span className={cx('block leading-loose', lang === 'zh' && 'text-lg')}>
-                    <InteractiveText text={l.text} language={lang} />
-                  </span>
-                </span>
-                <span className="mt-1 text-sm text-ink-500">{l.vi}</span>
-              </li>
-            ))}
-          </ol>
-        </Card>
-      )}
 
       <ul className="space-y-2">
         {filtered.map((s) => (
