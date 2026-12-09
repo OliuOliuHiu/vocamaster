@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { BookText, MessagesSquare, Pencil, Search, Star } from 'lucide-react'
 import { db } from '@/db/db'
+import { deckScope } from '@/db/deckScope'
 import { SITUATION_TITLES } from '@/db/cards'
 import type { Language, SentenceCard, WordCard } from '@/db/types'
 import { STATUS_LABEL, isLeech, sentenceStatus, wordStatus, type CardStatus } from '@/lib/status'
@@ -95,7 +96,11 @@ function WordList({ lang }: { lang: Language }) {
   const [limit, setLimit] = useState(PAGE)
   const [deck, setDeck] = useState('all')
   const sel = useSelection()
-  const words = useLiveQuery(() => db.words.where('language').equals(lang).toArray(), [lang])
+  // Chỉ thẻ thuộc bộ đang bật; liveQuery theo dõi cả bảng decks nên bật/tắt bộ là cập nhật ngay
+  const words = useLiveQuery(async () => {
+    const scope = await deckScope()
+    return (await db.words.where('language').equals(lang).toArray()).filter(scope.hasWord)
+  }, [lang])
 
   const settings = useSettings()
   const { hskSystem } = settings
@@ -224,7 +229,10 @@ function SentenceList({ lang }: { lang: Language }) {
   const [query, setQuery] = useState('')
   const [deck, setDeck] = useState('all')
   const sel = useSelection()
-  const sentences = useLiveQuery(() => db.sentences.where('language').equals(lang).toArray(), [lang])
+  const sentences = useLiveQuery(async () => {
+    const scope = await deckScope()
+    return (await db.sentences.where('language').equals(lang).toArray()).filter(scope.hasSentence)
+  }, [lang])
   const dialogue = useLiveQuery(
     () => (situation === 'all' ? undefined : db.dialogues.get(`d-${lang}-${situation}`)),
     [lang, situation],
