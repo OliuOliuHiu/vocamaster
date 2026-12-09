@@ -19,6 +19,8 @@ export interface AppSettings {
   speakingThreshold: number
   forceRetry: boolean
   soundEffects: boolean
+  /** Mèo trong Hành trình cà khịa khi chơi dở (tắt = mèo hiền, chỉ động viên) */
+  catSass: boolean
   /** Lưu cục bộ trong IndexedDB của trình duyệt này */
   apiKeys: { claude?: string; openai?: string; gemini?: string; unsplash?: string; pexels?: string; pixabay?: string }
   aiModel: string
@@ -65,6 +67,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   speakingThreshold: 0.8,
   forceRetry: true,
   soundEffects: true,
+  catSass: true,
   apiKeys: {},
   aiModel: 'claude-sonnet-5-5',
   showPinyin: true,

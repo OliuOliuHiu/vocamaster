@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { Cat, LayoutGrid, Check, ChevronRight, ClipboardCheck, Flame, Headphones, Keyboard, Mic, PenLine, Play, Puzzle, RotateCcw, Sparkles, Star } from 'lucide-react'
+import { Cat, Map as MapIcon, LayoutGrid, Check, ChevronRight, ClipboardCheck, Flame, Headphones, Keyboard, Mic, PenLine, Play, Puzzle, RotateCcw, Sparkles, Star } from 'lucide-react'
 import { leechCards, starredCards } from '@/features/study/store'
 import { db } from '@/db/db'
 import { isCompanionDeck } from '@/db/deckScope'
@@ -180,6 +180,7 @@ export default function LearnPage() {
       ) : null}
 
       <ModeGroup title="Luyện thêm">
+        <ModeRow to="/learn/journey" icon={<MapIcon className="size-5" />} tone="seal" title="Hành trình chữ Hán" sub="Đi 19 vùng cùng mèo: nghe thanh điệu, nối chữ, đánh trùm" />
         <ModeRow to="/learn/match" icon={<Puzzle className="size-5" />} tone="jade" title="Ghép cặp" sub="Ghép từ với nghĩa, đếm giờ, phá kỷ lục" />
         <ModeRow to="/learn/hangman" icon={<Cat className="size-5" />} tone="amber" title="Mèo leo thang" sub="Nhìn nghĩa, đánh vần từ tiếng Anh trước khi thang gãy" />
         <ModeRow to="/learn/writing" icon={<PenLine className="size-5" />} tone="seal" title="Luyện viết chữ Hán" sub="Nhìn nghĩa tiếng Việt, tự viết tay chữ Hán hoặc cả câu" />
