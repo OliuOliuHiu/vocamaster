@@ -8,7 +8,7 @@ import { isCompanionDeck } from '@/db/deckScope'
 import { getDailyCounts, type DailyCounts } from '@/features/study/store'
 import { useSettings } from '@/lib/settings'
 import { Kbd } from '@/features/study/Exercises'
-import { frontier, loadProgress } from '@/features/journey/journey'
+import { frontier, loadLevel, loadProgress } from '@/features/journey/journey'
 import { Mascot } from '@/components/Mascot'
 import { Button, Card, EmptyState, PageHeader, cx, selectClass } from '@/components/ui'
 import { THEMES, themeById } from '@/features/topics/themes'
@@ -226,7 +226,8 @@ export default function LearnPage() {
 
 /** Hành trình: thẻ lớn riêng, hiện tiến độ để có cớ quay lại đi tiếp */
 function JourneyCard() {
-  const progress = loadProgress()
+  const level = loadLevel()
+  const progress = loadProgress(level)
   const front = frontier(progress)
   const stars = Object.values(progress).reduce((a, b) => a + b, 0)
   const started = Object.keys(progress).length > 0
@@ -239,10 +240,10 @@ function JourneyCard() {
             <MapIcon className="size-3.5" aria-hidden /> Hành trình chữ Hán
           </span>
           <span className="block font-display text-xl leading-tight">
-            {started ? `Vùng ${front.region + 1}/${THEMES.length} · ${THEMES[front.region].title}` : 'Lên đường cùng mèo'}
+            {started ? `${level.replace('HSK', 'HSK ')} · Vùng ${front.region + 1}/${THEMES.length} · ${THEMES[front.region].title}` : 'Lên đường cùng mèo'}
           </span>
           <span className="block text-sm text-ink-600 dark:text-ink-400">
-            {started ? `${stars} ★ · nghe thanh điệu, nối chữ, đánh trùm` : '19 vùng: nghe thanh điệu, nối chữ, đánh trùm. Chơi cho vui!'}
+            {started ? `${stars} ★ · nghe thanh điệu, nối chữ, đánh trùm` : 'Chọn cấp HSK, đi 19 vùng: xem thẻ, nghe thanh điệu, nối chữ, đánh trùm.'}
           </span>
         </span>
         <ChevronRight className="size-5 shrink-0 text-ink-500" aria-hidden />

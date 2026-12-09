@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { WordCard } from '@/db/types'
 import { THEME_IDS } from '@/features/topics/themes'
-import { bossStars, catReply, chainQuestion, chainStart, choiceCount, continuations, frontier, isUnlocked, stageKey, stageStars, stagesOf, toneCandidates, toneChoices, toneQuestions, type Question } from './journey'
+import { bossStars, catReply, chainQuestion, chainStart, choiceCount, continuations, frontier, isUnlocked, levelPool, previewWords, stageKey, stageStars, stagesOf, toneCandidates, toneChoices, toneQuestions, type Question } from './journey'
 import { BOSS, catLine } from './roast'
 
 const now = new Date()
@@ -18,9 +18,10 @@ describe('mở khóa và sao', () => {
     expect(isUnlocked({}, 0, 0)).toBe(true)
     expect(isUnlocked({}, 0, 1)).toBe(false)
     expect(isUnlocked({ [stageKey(THEME_IDS[0], 0)]: 1 }, 0, 1)).toBe(true)
-    // Vùng đầu mở bằng màn dạy; trùm là màn cuối của vùng
-    expect(stagesOf(0)[0]).toBe('lesson')
-    expect(stagesOf(1)[0]).toBe('tone')
+    // Vùng đầu mở bằng màn dạy + xem thẻ; vùng sau mở bằng xem thẻ; trùm là màn cuối
+    expect(stagesOf(0).slice(0, 2)).toEqual(['lesson', 'preview'])
+    expect(stagesOf(1)[0]).toBe('preview')
+    expect(stagesOf(1).at(-1)).toBe('boss')
     const boss = stagesOf(0).length - 1
     expect(isUnlocked({ [stageKey(THEME_IDS[0], boss - 1)]: 3 }, 1, 0)).toBe(false)
     expect(isUnlocked({ [stageKey(THEME_IDS[0], boss)]: 2 }, 1, 0)).toBe(true)
@@ -41,6 +42,20 @@ describe('câu hỏi thanh điệu', () => {
     const qs = toneQuestions([[w('妈', 'mā')], [w('妈', 'mā'), w('马', 'mǎ'), w('骂', 'mà')]], 10)
     expect(qs).toHaveLength(3)
     expect(new Set(qs.map((q) => q.kind === 'tone' && q.word.word)).size).toBe(3)
+  })
+})
+
+describe('cấp HSK', () => {
+  it('kho một cấp gồm cấp đó và các cấp dưới, bỏ từ trong Inbox và tiếng Anh', () => {
+    const at = (word: string, level: string, extra: Partial<WordCard> = {}) => ({ ...w(word), level, ...extra }) as WordCard
+    const words = [at('一', 'HSK1'), at('二', 'HSK2'), at('三', 'HSK3'), at('四', 'HSK1', { inbox: true }), at('five', 'A2', { language: 'en' })]
+    expect(levelPool(words, 'HSK2').map((x) => x.word)).toEqual(['一', '二'])
+  })
+  it('xem trước: từ chưa học trước, phổ biến trước', () => {
+    const a = { ...w('甲'), frequencyRank: 50 } as WordCard
+    const b = { ...w('乙', 'x', true), frequencyRank: 1 } as WordCard
+    const c = { ...w('丙'), frequencyRank: 10 } as WordCard
+    expect(previewWords([a, b, c]).map((x) => x.word)).toEqual(['丙', '甲', '乙'])
   })
 })
 

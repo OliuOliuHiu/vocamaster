@@ -7,12 +7,14 @@ import { THEME_IDS, type ThemeId } from '@/features/topics/themes'
 import { splitTone } from '@/lib/chinese'
 import { shuffle } from '@/features/study/distractors'
 
-export type StageKind = 'lesson' | 'tone' | 'chain' | 'boss'
+export type StageKind = 'preview' | 'lesson' | 'tone' | 'chain' | 'boss'
 /** Các màn trong một vùng, theo thứ tự; màn cuối luôn là trùm */
 export const REGION_STAGES: readonly StageKind[] = ['tone', 'chain', 'tone', 'chain', 'boss']
-/** Vùng đầu mở bằng màn dạy thanh điệu (không chấm điểm) */
-const FIRST_REGION: readonly StageKind[] = ['lesson', ...REGION_STAGES]
-export const stagesOf = (regionIdx: number) => (regionIdx === 0 ? FIRST_REGION : REGION_STAGES)
+/** Mỗi vùng mở bằng màn xem thẻ từ của vùng; vùng đầu thêm màn dạy thanh điệu. Hai màn này không chấm điểm. */
+const FIRST_REGION: readonly StageKind[] = ['lesson', 'preview', ...REGION_STAGES]
+const OTHER_REGION: readonly StageKind[] = ['preview', ...REGION_STAGES]
+export const stagesOf = (regionIdx: number) => (regionIdx === 0 ? FIRST_REGION : OTHER_REGION)
+export const isScored = (k: StageKind) => k !== 'lesson' && k !== 'preview'
 export const STAGE_QUESTIONS = 10
 export const PLAYER_HP = 5
 
@@ -47,21 +49,45 @@ export function bossStars(won: boolean, hpLeft: number): number {
 
 export const bossHp = (regionIdx: number) => 5 + Math.floor(regionIdx / 4)
 
-const PROGRESS_KEY = 'vm-journey-progress'
+/** Mỗi cấp HSK là một hành trình riêng, tiến độ riêng */
+export const JOURNEY_LEVELS = ['HSK1', 'HSK2', 'HSK3', 'HSK4'] as const
+export type JourneyLevel = (typeof JOURNEY_LEVELS)[number]
+const LEVEL_KEY = 'vm-journey-level'
+const progressKey = (level: JourneyLevel) => `vm-journey-progress:${level}`
+
 // shortcut: tiến độ chỉ lưu trên máy này (localStorage), chưa đồng bộ; chuyển vào db.settings nếu cần đồng bộ
-export function loadProgress(): Progress {
+function readJson<T>(key: string, fallback: T): T {
   try {
-    return JSON.parse(localStorage.getItem(PROGRESS_KEY) ?? '{}')
+    return (JSON.parse(localStorage.getItem(key) ?? 'null') as T) ?? fallback
   } catch {
-    return {}
+    return fallback
   }
 }
-export function storeProgress(p: Progress) {
+function writeJson(key: string, value: unknown) {
   try {
-    localStorage.setItem(PROGRESS_KEY, JSON.stringify(p))
+    localStorage.setItem(key, JSON.stringify(value))
   } catch {
     /* không lưu được thì vẫn chơi được */
   }
+}
+export const loadProgress = (level: JourneyLevel): Progress => readJson(progressKey(level), {})
+export const storeProgress = (level: JourneyLevel, p: Progress) => writeJson(progressKey(level), p)
+export function loadLevel(): JourneyLevel {
+  const l = readJson<string>(LEVEL_KEY, 'HSK1')
+  return (JOURNEY_LEVELS as readonly string[]).includes(l) ? (l as JourneyLevel) : 'HSK1'
+}
+export const storeLevel = (level: JourneyLevel) => writeJson(LEVEL_KEY, level)
+
+/** Kho từ cho hành trình một cấp: từ tiếng Trung của cấp đó và các cấp dưới (để nối chữ có đủ từ) */
+export function levelPool(words: WordCard[], level: JourneyLevel): WordCard[] {
+  const max = JOURNEY_LEVELS.indexOf(level)
+  return words.filter((w) => w.language === 'zh' && !w.inbox && JOURNEY_LEVELS.indexOf(w.level as JourneyLevel) >= 0 && JOURNEY_LEVELS.indexOf(w.level as JourneyLevel) <= max)
+}
+
+/** Thẻ xem trước của một vùng: từ chưa học trước, từ phổ biến trước */
+export function previewWords(regionWords: WordCard[], n = 12): WordCard[] {
+  const rank = (w: WordCard) => (w.srs ? 1 : 0) * 1e9 + (w.frequencyRank ?? 1e8)
+  return [...regionWords].sort((a, b) => rank(a) - rank(b)).slice(0, n)
 }
 
 /** Từ đã học (đã vào lịch ôn) được ưu tiên; thiếu thì bù từ chưa học */
