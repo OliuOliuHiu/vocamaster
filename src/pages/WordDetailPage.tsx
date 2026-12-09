@@ -177,7 +177,12 @@ export default function WordDetailPage() {
           {word.collocations && word.collocations.length > 0 && (
             <p className="text-sm">
               <span className="text-ink-500">Cụm từ hay gặp: </span>
-              {word.collocations.map((c) => `${c.text} (${c.vi})`).join(' · ')}
+              {word.collocations.map((c, i) => (
+                <span key={c.text}>
+                  {i > 0 && ' · '}
+                  {c.text} {word.language === 'zh' && <ViReading text={c.text} />} ({c.vi})
+                </span>
+              ))}
             </p>
           )}
           {word.wordFamily && word.wordFamily.length > 0 && (

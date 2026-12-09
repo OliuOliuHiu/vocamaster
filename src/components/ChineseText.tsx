@@ -5,13 +5,18 @@ import { viReading } from '@/lib/viReading'
 import type { RadicalBreakdown } from '@/lib/data-schema'
 import { cx } from './ui'
 
-/** Phiên âm kiểu Việt cạnh pinyin (bật/tắt trong Cài đặt → Tiếng Trung) */
-export function ViReading({ pinyin, className }: { pinyin?: string; className?: string }) {
+/**
+ * Phiên âm kiểu Việt cạnh pinyin (bật/tắt trong Cài đặt → Tiếng Trung).
+ * Không có sẵn pinyin (vd. cụm từ hay dùng) thì đưa `text` chữ Hán, pinyin tính bằng pinyin-pro.
+ */
+export function ViReading({ pinyin, text, className }: { pinyin?: string; text?: string; className?: string }) {
   const settings = useSettings()
-  if (!settings.showViReading || !pinyin) return null
+  const readings = useCharReadings(!pinyin && text ? text : '')
+  const py = pinyin || readings?.map((r) => r.py).join(' ')
+  if (!settings.showViReading || !py?.trim()) return null
   return (
     <span className={cx('text-ink-500 italic', className)} title="Đọc gần đúng kiểu Việt">
-      {viReading(pinyin)}
+      {viReading(py)}
     </span>
   )
 }

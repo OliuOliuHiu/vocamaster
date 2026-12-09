@@ -461,7 +461,10 @@ export function WordFace({ word, example, onSay }: { word: WordCard; example?: E
                   className="flex w-full items-center gap-2 rounded-xl bg-ink-50 px-3 py-1.5 text-left transition hover:bg-ink-100 dark:bg-ink-800/60 dark:hover:bg-ink-800"
                 >
                   <Volume2 className="size-3.5 shrink-0 text-brand-500" aria-hidden />
-                  <ChineseText text={c.text} ruby className="text-lg" />
+                  <span className="flex flex-col">
+                    <ChineseText text={c.text} ruby className="text-lg" />
+                    <ViReading text={c.text} className="text-xs" />
+                  </span>
                   <span className="min-w-0 flex-1 text-sm text-ink-600 dark:text-ink-300">{c.vi}</span>
                 </button>
               </li>
