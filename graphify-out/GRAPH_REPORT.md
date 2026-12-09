@@ -1,17 +1,17 @@
 # Graph Report - vol_app  (2026-12-09)
 
 ## Corpus Check
-- 707 files · ~4,846,850 words
+- 707 files · ~4,846,974 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 15 file(s) not represented in the graph (top: (none) 10, .example 1, .prod 1)
 
 ## Summary
-- 1787 nodes · 6189 edges · 76 communities (72 shown, 4 thin omitted)
-- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 68 edges (avg confidence: 0.89)
+- 1787 nodes · 6191 edges · 75 communities (71 shown, 4 thin omitted)
+- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 66 edges (avg confidence: 0.89)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `4358ca54`
+- Built from commit: `1294e9ae`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -73,14 +73,13 @@
 - add/store.ts
 - keywords.ts
 - Rà soát câu ví dụ (cập nhật 2026-11-15)
-- LookupProvider.tsx
 - vercel.json
 - plan.ts
 - tsconfig.json
 - CLAUDE.md
 - dev-entrypoint.sh
 - resilience.test.ts
-- apiKeyCheck.ts
+- settings.ts
 - comprehensible.ts
 - SpeechNotice.tsx
 - english.ts
@@ -108,27 +107,27 @@
 ## Surprising Connections (you probably didn't know these)
 - `Task 1: Game logic` --references--> `WordCard`  [INFERRED]
   docs/superpowers/plans/2026-11-30-hangman-game.md → src/db/types.ts
-- `Task 2: Hangman page and route` --references--> `isLeech()`  [INFERRED]
-  docs/superpowers/plans/2026-11-30-hangman-game.md → src/lib/status.ts
+- `Thiết kế` --references--> `useSpeak()`  [INFERRED]
+  docs/superpowers/specs/2026-11-30-hangman-design.md → src/hooks/useSpeak.ts
 - `Review Focus` --references--> `useKeys()`  [INFERRED]
   docs/superpowers/plans/2026-11-30-hangman-game.md → src/hooks/useKeys.ts
 - `Thiết kế` --references--> `useKeys()`  [INFERRED]
   docs/superpowers/specs/2026-11-30-hangman-design.md → src/hooks/useKeys.ts
-- `Task 2: Hangman page and route` --references--> `guessWord()`  [INFERRED]
-  docs/superpowers/plans/2026-11-30-hangman-game.md → src/features/games/hangman.ts
+- `Task 1: Game logic` --references--> `meaningOf()`  [INFERRED]
+  docs/superpowers/plans/2026-11-30-hangman-game.md → src/features/study/spec.ts
 
 ## Import Cycles
 - 2-file cycle: `src/components/Mascot.tsx -> src/components/ui.tsx -> src/components/Mascot.tsx`
 
-## Communities (76 total, 4 thin omitted)
+## Communities (75 total, 4 thin omitted)
 
 ### Community 0 - "TopicDetailPage.tsx"
 Cohesion: 0.14
 Nodes (14): errText(), initSync(), listeners, logout(), setStatus(), status, stop(), SyncDB (+6 more)
 
 ### Community 1 - "types.ts"
-Cohesion: 0.17
-Nodes (16): vitest, findExistingWord(), lookupWord(), clean(), shortViMeaning(), SKIP, appLevel(), cache (+8 more)
+Cohesion: 0.11
+Nodes (28): vitest, aiPatch(), AiWordInfo, emptyDraft(), prefillWord(), resolveEnglishBase(), run, swimming (+20 more)
 
 ### Community 2 - "study/store.ts"
 Cohesion: 0.15
@@ -208,7 +207,7 @@ Nodes (27): log(), readLines(), buildCedict(), buildChinese(), buildCvdictCompac
 
 ### Community 21 - "LibraryPage.tsx"
 Cohesion: 0.07
-Nodes (57): SITUATION_TITLES, DeckScope, deckScope(), isCompanionDeck(), DeckFilter(), SelectMark(), SelectToggle(), isNewWord() (+49 more)
+Nodes (56): SITUATION_TITLES, DeckScope, deckScope(), isCompanionDeck(), DeckFilter(), SelectMark(), SelectToggle(), isNewWord() (+48 more)
 
 ### Community 22 - "package.json"
 Cohesion: 0.08
@@ -219,8 +218,8 @@ Cohesion: 0.15
 Nodes (21): gatherExamples(), norm(), now, isHan(), containsEnglishWord(), englishMatchPatterns(), tokenizeEnglish(), buildSentenceIndex() (+13 more)
 
 ### Community 24 - "useSettings"
-Cohesion: 0.16
-Nodes (28): dexie-react-hooks, CharReading, ChineseChars(), ChineseText(), HanVietLine(), PinyinFn, RadicalChips(), TONE_CLASS (+20 more)
+Cohesion: 0.20
+Nodes (24): CharReading, ChineseChars(), ChineseText(), HanVietLine(), PinyinFn, RadicalChips(), TONE_CLASS, useCharReadings() (+16 more)
 
 ### Community 25 - "SpeechPractice.tsx"
 Cohesion: 0.07
@@ -235,8 +234,8 @@ Cohesion: 0.12
 Nodes (30): WordTarget, buildSentenceSpec(), buildSpec(), buildWordSpec(), cap(), capabilities(), choice(), ChoiceOption (+22 more)
 
 ### Community 28 - "InboxPanel.tsx"
-Cohesion: 0.17
-Nodes (26): fake-indexeddb, Badge(), aiPatch(), AiWordInfo, emptyDraft(), prefillWord(), resolveEnglishBase(), run (+18 more)
+Cohesion: 0.19
+Nodes (23): DeckSelect(), deckTitleOf(), ensureDefaultDeck(), readLast(), useDeckChoice(), userWordDeck(), Field(), SuggestBadge() (+15 more)
 
 ### Community 29 - "validate.ts"
 Cohesion: 0.13
@@ -275,8 +274,8 @@ Cohesion: 0.29
 Nodes (14): buildIcs(), isReminderDue(), localDayKey(), pad(), parseTime(), ReminderSettings(), toggle(), checkNow() (+6 more)
 
 ### Community 38 - "ImagePicker.tsx"
-Cohesion: 0.12
-Nodes (28): StoredImage(), ImageRef, ImagePicker(), KEY_HELP, PendingImage, Field(), WordEditor(), EmojiData (+20 more)
+Cohesion: 0.11
+Nodes (30): ImageRef, ImagePicker(), InlineImageKey(), submit(), KEY_HELP, PendingImage, Field(), WordEditor() (+22 more)
 
 ### Community 39 - "VocaMaster"
 Cohesion: 0.14
@@ -339,8 +338,8 @@ Cohesion: 0.14
 Nodes (20): dexie, NEW_STUDY_STATE, VocaDB, Fetcher, Deck, Dialogue, DialogueLine, ReviewLog (+12 more)
 
 ### Community 54 - "add/store.ts"
-Cohesion: 0.18
-Nodes (21): db, Register, SentenceSource, enrichWordWithAi(), addInboxSentence(), approveSentence(), deleteSentence(), ensureDeck() (+13 more)
+Cohesion: 0.17
+Nodes (22): fake-indexeddb, db, Register, SentenceSource, enrichWordWithAi(), addInboxSentence(), approveSentence(), deleteSentence() (+14 more)
 
 ### Community 55 - "keywords.ts"
 Cohesion: 0.36
@@ -349,10 +348,6 @@ Nodes (5): Highlighted(), SentenceKeyword, escapeRegExp(), Span, splitBySpans()
 ### Community 56 - "Rà soát câu ví dụ (cập nhật 2026-11-15)"
 Cohesion: 0.40
 Nodes (4): Giới hạn, Rà soát câu ví dụ (cập nhật 2026-11-15), Trường gốc đã sửa theo yêu cầu (data/overrides/fields.json), Đã làm
-
-### Community 57 - "LookupProvider.tsx"
-Cohesion: 0.29
-Nodes (10): DeckSelect(), deckTitleOf(), ensureDefaultDeck(), readLast(), useDeckChoice(), userWordDeck(), LookupResult, LookupContext (+2 more)
 
 ### Community 58 - "vercel.json"
 Cohesion: 0.40
@@ -366,9 +361,9 @@ Nodes (5): ManifestDeck, levelLadder(), ORDER, starterPlan(), decks
 Cohesion: 0.13
 Nodes (17): food, ACTIVE_SESSION_KEY, chain, clearActiveSession(), dayOf(), enqueue(), loadActiveSession(), peekActiveSession() (+9 more)
 
-### Community 64 - "apiKeyCheck.ts"
-Cohesion: 0.32
-Nodes (5): InlineImageKey(), submit(), checkApiKey(), KeyName, LABEL
+### Community 64 - "settings.ts"
+Cohesion: 0.20
+Nodes (8): dexie-react-hooks, TopicChoice, KeyName, LABEL, AppSettings, emit(), listeners, optimistic
 
 ### Community 65 - "comprehensible.ts"
 Cohesion: 0.50
@@ -418,17 +413,17 @@ Nodes (4): buildQueue(), mixByRatio(), reinsertOffset(), spread()
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `cx()` connect `cx` to `SettingsPage.tsx`, `manage/store.ts`, `JourneyPage.tsx`, `ladder.ts`, `HomePage.tsx`, `BackupPage.tsx`, `LibraryPage.tsx`, `useSettings`, `SpeechPractice.tsx`, `InboxPanel.tsx`, `HangmanPage.tsx`, `ui.tsx`, `SessionPage`, `HandsFreePage.tsx`, `WordComposer.tsx`, `Importers.tsx`, `useStudyReminder.ts`, `ImagePicker.tsx`, `chinese.ts`, `WordCard`, `DataDecksPage.tsx`, `LookupProvider.tsx`, `apiKeyCheck.ts`, `SpeechNotice.tsx`, `Button`, `SyncWelcome.tsx`?**
+- **Why does `Language` connect `types.ts` to `types.ts`, `study/store.ts`, `SettingsPage.tsx`, `ai.ts`, `data-schema.ts`, `manage/store.ts`, `ladder.ts`, `importer.ts`, `backup.ts`, `scripts/enrich.ts`, `LibraryPage.tsx`, `lib/examples.ts`, `useSettings`, `SpeechPractice.tsx`, `spec.ts`, `InboxPanel.tsx`, `validate.ts`, `HangmanPage.tsx`, `ui.tsx`, `HandsFreePage.tsx`, `WordComposer.tsx`, `Importers.tsx`, `useSpeechCapture.ts`, `DataDecksPage.tsx`, `add/store.ts`, `keywords.ts`, `plan.ts`, `settings.ts`, `comprehensible.ts`, `SpeechNotice.tsx`?**
   _High betweenness centrality (0.062) - this node is a cross-community bridge._
 - **What connects `./tsconfig.app.json` to the rest of the system?**
   _1 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `TopicDetailPage.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.1368421052631579 - nodes in this community are weakly interconnected._
-- **Why does `Language` connect `types.ts` to `types.ts`, `study/store.ts`, `SettingsPage.tsx`, `ai.ts`, `data-schema.ts`, `manage/store.ts`, `ladder.ts`, `importer.ts`, `backup.ts`, `scripts/enrich.ts`, `LibraryPage.tsx`, `lib/examples.ts`, `useSettings`, `SpeechPractice.tsx`, `spec.ts`, `InboxPanel.tsx`, `validate.ts`, `HangmanPage.tsx`, `ui.tsx`, `HandsFreePage.tsx`, `WordComposer.tsx`, `Importers.tsx`, `useSpeechCapture.ts`, `DataDecksPage.tsx`, `add/store.ts`, `keywords.ts`, `LookupProvider.tsx`, `plan.ts`, `comprehensible.ts`, `SpeechNotice.tsx`?**
-  _High betweenness centrality (0.057) - this node is a cross-community bridge._
+- **Why does `vitest` connect `types.ts` to `study/store.ts`, `SettingsPage.tsx`, `ai.ts`, `manage/store.ts`, `JourneyPage.tsx`, `ladder.ts`, `importer.ts`, `backup.ts`, `HomePage.tsx`, `LibraryPage.tsx`, `BackupPage.tsx`, `PlacementQuiz.tsx`, `LibraryPage.tsx`, `package.json`, `lib/examples.ts`, `SpeechPractice.tsx`, `spec.ts`, `validate.ts`, `HangmanPage.tsx`, `ui.tsx`, `SessionPage`, `WordComposer.tsx`, `Importers.tsx`, `useStudyReminder.ts`, `ImagePicker.tsx`, `useSpeechCapture.ts`, `ActiveClock`, `chinese.ts`, `WordCard`, `viReading.ts`, `types.ts`, `add/store.ts`, `keywords.ts`, `plan.ts`, `resilience.test.ts`, `settings.ts`, `comprehensible.ts`, `starter.ts`, `queue.ts`?**
+  _High betweenness centrality (0.054) - this node is a cross-community bridge._
+- **Should `types.ts` be split into smaller, more focused modules?**
+  _Cohesion score 0.11428571428571428 - nodes in this community are weakly interconnected._
+- **Why does `cx()` connect `cx` to `SettingsPage.tsx`, `manage/store.ts`, `JourneyPage.tsx`, `ladder.ts`, `HomePage.tsx`, `BackupPage.tsx`, `LibraryPage.tsx`, `useSettings`, `SpeechPractice.tsx`, `InboxPanel.tsx`, `HangmanPage.tsx`, `ui.tsx`, `SessionPage`, `HandsFreePage.tsx`, `WordComposer.tsx`, `Importers.tsx`, `useStudyReminder.ts`, `ImagePicker.tsx`, `chinese.ts`, `WordCard`, `DataDecksPage.tsx`, `SpeechNotice.tsx`, `Button`, `SyncWelcome.tsx`?**
+  _High betweenness centrality (0.042) - this node is a cross-community bridge._
 - **Should `study/store.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.14583333333333334 - nodes in this community are weakly interconnected._
-- **Why does `react` connect `Importers.tsx` to `dependencies`, `SettingsPage.tsx`, `manage/store.ts`, `JourneyPage.tsx`, `ladder.ts`, `HomePage.tsx`, `BackupPage.tsx`, `PlacementQuiz.tsx`, `LibraryPage.tsx`, `package.json`, `useSettings`, `SpeechPractice.tsx`, `InboxPanel.tsx`, `HangmanPage.tsx`, `ui.tsx`, `HandsFreePage.tsx`, `WordComposer.tsx`, `useStudyReminder.ts`, `ImagePicker.tsx`, `useSpeechCapture.ts`, `ActiveClock`, `WordCard`, `DataDecksPage.tsx`, `LookupProvider.tsx`, `SpeechNotice.tsx`, `App.tsx`, `Button`, `SyncWelcome.tsx`?**
-  _High betweenness centrality (0.044) - this node is a cross-community bridge._
-- **Should `dependencies` be split into smaller, more focused modules?**
-  _Cohesion score 0.09523809523809523 - nodes in this community are weakly interconnected._
