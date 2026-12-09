@@ -1,8 +1,25 @@
 import { useEffect, useState } from 'react'
 import { splitTone } from '@/lib/chinese'
 import { useSettings } from '@/lib/settings'
+import { viReading } from '@/lib/viReading'
 import type { RadicalBreakdown } from '@/lib/data-schema'
 import { cx } from './ui'
+
+/**
+ * Phiên âm kiểu Việt cạnh pinyin (bật/tắt trong Cài đặt → Tiếng Trung).
+ * Không có sẵn pinyin (vd. cụm từ hay dùng) thì đưa `text` chữ Hán, pinyin tính bằng pinyin-pro.
+ */
+export function ViReading({ pinyin, text, className }: { pinyin?: string; text?: string; className?: string }) {
+  const settings = useSettings()
+  const readings = useCharReadings(!pinyin && text ? text : '')
+  const py = pinyin || readings?.map((r) => r.py).join(' ')
+  if (!settings.showViReading || !py?.trim()) return null
+  return (
+    <span className={cx('text-ink-500 italic', className)} title="Đọc gần đúng kiểu Việt">
+      {viReading(py)}
+    </span>
+  )
+}
 
 /** Màu thanh điệu: 1 đỏ, 2 cam, 3 xanh lá, 4 xanh dương, nhẹ xám. */
 export const TONE_CLASS: Record<number, string> = {

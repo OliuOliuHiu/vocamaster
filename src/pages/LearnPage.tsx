@@ -1,21 +1,24 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { Cat, LayoutGrid, Check, ChevronRight, ClipboardCheck, Flame, Headphones, Keyboard, MessagesSquare, Mic, PenLine, Play, Puzzle, RotateCcw, Sparkles, Star } from 'lucide-react'
+import { Cat, Map as MapIcon, LayoutGrid, Check, ChevronRight, ClipboardCheck, Flame, Headphones, Keyboard, Mic, PenLine, Play, Puzzle, RotateCcw, Sparkles, Star } from 'lucide-react'
 import { leechCards, starredCards } from '@/features/study/store'
 import { db } from '@/db/db'
 import { isCompanionDeck } from '@/db/deckScope'
 import { getDailyCounts, type DailyCounts } from '@/features/study/store'
 import { useSettings } from '@/lib/settings'
 import { Kbd } from '@/features/study/Exercises'
+import { frontier, loadLevel, loadProgress } from '@/features/journey/journey'
+import { Mascot } from '@/components/Mascot'
 import { Button, Card, EmptyState, PageHeader, cx, selectClass } from '@/components/ui'
-import { themeById } from '@/features/topics/themes'
+import { THEMES, themeById } from '@/features/topics/themes'
 import { topicDetailHref } from '@/features/topics/links'
 import { ThemeIcon } from '@/features/topics/ThemeIcon'
 
 export default function LearnPage() {
   const settings = useSettings()
   const decks = useLiveQuery(() => db.decks.toArray(), [])
+  const hasZh = !!decks?.some((d) => d.enabled && d.language === 'zh')
   const [deckId, setDeckId] = useState('')
   const [counts, setCounts] = useState<DailyCounts | null>(null)
   /** Thẻ mới còn lấy được khi học thêm ngoài mức tối đa hôm nay */
@@ -147,7 +150,7 @@ export default function LearnPage() {
       <section className="mb-5">
         <h2 className="mb-2.5 font-display text-xl">Học theo chủ đề</h2>
         <div className="grid gap-3 sm:grid-cols-2">
-          <ModeRow to="/learn/topics" icon={<LayoutGrid className="size-5" />} tone="amber" title="Khám phá 12 chủ đề" sub="Chọn ngôn ngữ, cấp độ và chủ đề để học từ mới" />
+          <ModeRow to="/learn/topics" icon={<LayoutGrid className="size-5" />} tone="amber" title="Khám phá 19 chủ đề" sub="Chọn ngôn ngữ, cấp độ và chủ đề để học từ mới" />
           {settings.topicChoice?.theme && (
             <Link
               to={topicDetailHref({ theme: settings.topicChoice.theme, language: settings.topicChoice.language, level: settings.topicChoice.level })}
@@ -179,11 +182,15 @@ export default function LearnPage() {
         </ModeGroup>
       ) : null}
 
-      <ModeGroup title="Luyện thêm">
-        <ModeRow to="/learn/dialogues" icon={<MessagesSquare className="size-5" />} title="Hội thoại mini" sub="Nghe cả đoạn rồi đóng vai, nói và được chấm điểm" />
+      {hasZh ? <JourneyCard /> : null}
+
+      <ModeGroup title="Trò chơi nhanh">
         <ModeRow to="/learn/match" icon={<Puzzle className="size-5" />} tone="jade" title="Ghép cặp" sub="Ghép từ với nghĩa, đếm giờ, phá kỷ lục" />
-        <ModeRow to="/learn/hangman" icon={<Cat className="size-5" />} tone="amber" title="Mèo leo thang" sub="Nhìn nghĩa, đánh vần từ tiếng Anh trước khi thang gãy" />
-        <ModeRow to="/learn/writing" icon={<PenLine className="size-5" />} tone="seal" title="Luyện viết chữ Hán" sub="Nhìn nghĩa tiếng Việt, tự viết tay chữ Hán hoặc cả câu" />
+        <ModeRow to="/learn/hangman" icon={<Cat className="size-5" />} tone="amber" title="Mèo leo thang" sub="Tiếng Anh · nhìn nghĩa, đánh vần trước khi thang gãy" />
+        <ModeRow to="/learn/writing" icon={<PenLine className="size-5" />} tone="seal" title="Luyện viết chữ Hán" sub="Tiếng Trung · nhìn nghĩa, tự viết tay chữ Hán hoặc cả câu" />
+      </ModeGroup>
+
+      <ModeGroup title="Luyện nghe nói">
         <ModeRow to="/learn/hands-free" icon={<Headphones className="size-5" />} tone="amber" title="Nghe rảnh tay" sub="Câu → dừng tự dịch → nghĩa → câu chậm" />
         <ModeRow to="/learn/free-speaking" icon={<Mic className="size-5" />} tone="seal" title="Nói tự do với AI" sub="Tự đặt câu với từ vừa học, AI sửa ngữ pháp" />
       </ModeGroup>
@@ -214,6 +221,34 @@ export default function LearnPage() {
         </ul>
       </Card>
     </>
+  )
+}
+
+/** Hành trình: thẻ lớn riêng, hiện tiến độ để có cớ quay lại đi tiếp */
+function JourneyCard() {
+  const level = loadLevel()
+  const progress = loadProgress(level)
+  const front = frontier(progress)
+  const stars = Object.values(progress).reduce((a, b) => a + b, 0)
+  const started = Object.keys(progress).length > 0
+  return (
+    <section className="mb-5">
+      <Link to="/learn/journey" className="pressable flex items-center gap-4 rounded-[1.375rem] bg-seal-100 px-5 py-4 hover:-translate-y-0.5 dark:bg-seal-500/15">
+        <Mascot name="happy" motion="float" className="w-20 shrink-0" />
+        <span className="min-w-0 flex-1">
+          <span className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-seal-700 uppercase dark:text-seal-300">
+            <MapIcon className="size-3.5" aria-hidden /> Hành trình chữ Hán
+          </span>
+          <span className="block font-display text-xl leading-tight">
+            {started ? `${level.replace('HSK', 'HSK ')} · Vùng ${front.region + 1}/${THEMES.length} · ${THEMES[front.region].title}` : 'Lên đường cùng mèo'}
+          </span>
+          <span className="block text-sm text-ink-600 dark:text-ink-400">
+            {started ? `${stars} ★ · nghe thanh điệu, nối chữ, đánh trùm` : 'Chọn cấp HSK, đi 19 vùng: xem thẻ, nghe thanh điệu, nối chữ, đánh trùm.'}
+          </span>
+        </span>
+        <ChevronRight className="size-5 shrink-0 text-ink-500" aria-hidden />
+      </Link>
+    </section>
   )
 }
 

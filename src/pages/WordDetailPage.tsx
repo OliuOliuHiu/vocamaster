@@ -10,7 +10,7 @@ import { aiAccess } from '@/lib/ai'
 import { useSettings } from '@/lib/settings'
 import { enrichWordWithAi } from '@/features/add/enrich'
 import { SentenceItem } from './LibraryPage'
-import { ChineseText, HanVietLine, RadicalChips } from '@/components/ChineseText'
+import { ChineseText, HanVietLine, RadicalChips, ViReading } from '@/components/ChineseText'
 import { InteractiveText } from '@/components/InteractiveText'
 import { CopybookWord } from '@/components/Notebook'
 import { StrokeOrder, WritingQuiz } from '@/features/chinese/HanziWriterViews'
@@ -83,6 +83,7 @@ export default function WordDetailPage() {
               </h1>
               {!zh && word.ipa && <span className="text-lg text-ink-500">{word.ipa}</span>}
               {zh && !settings.showPinyin && word.pinyin && <span className="text-xl text-ink-500">{word.pinyin}</span>}
+              {zh && <ViReading pinyin={word.pinyin} className="text-xl" />}
               <button onClick={() => say(word.word, word.language)} className="mb-1 rounded-full bg-brand-50 p-2 text-brand-600 dark:bg-brand-500/15" aria-label="Nghe phát âm">
                 <Volume2 className="size-5" />
               </button>
@@ -176,7 +177,12 @@ export default function WordDetailPage() {
           {word.collocations && word.collocations.length > 0 && (
             <p className="text-sm">
               <span className="text-ink-500">Cụm từ hay gặp: </span>
-              {word.collocations.map((c) => `${c.text} (${c.vi})`).join(' · ')}
+              {word.collocations.map((c, i) => (
+                <span key={c.text}>
+                  {i > 0 && ' · '}
+                  {c.text} {word.language === 'zh' && <ViReading text={c.text} />} ({c.vi})
+                </span>
+              ))}
             </p>
           )}
           {word.wordFamily && word.wordFamily.length > 0 && (
@@ -240,6 +246,7 @@ export default function WordDetailPage() {
               </button>
             </p>
             {ex.pinyin && !settings.showPinyin && <p className="text-sm text-ink-500">{ex.pinyin}</p>}
+            {word.language === 'zh' && <ViReading pinyin={ex.pinyin} className="block text-sm" />}
             <p className="mt-1 text-ink-600 dark:text-ink-300">{ex.vi || <span className="text-ink-400">{ex.en}</span>}</p>
             <p className="mt-1 text-xs text-ink-400">
               {SOURCE_LABEL[ex.source]}

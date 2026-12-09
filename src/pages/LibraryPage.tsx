@@ -3,17 +3,18 @@ import { Link, useSearchParams } from 'react-router'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { BookText, MessagesSquare, Pencil, Search, Star } from 'lucide-react'
 import { db } from '@/db/db'
+import { deckScope } from '@/db/deckScope'
 import { SITUATION_TITLES } from '@/db/cards'
 import type { Language, SentenceCard, WordCard } from '@/db/types'
 import { STATUS_LABEL, isLeech, sentenceStatus, wordStatus, type CardStatus } from '@/lib/status'
 import { InteractiveText } from '@/components/InteractiveText'
-import { ChineseText } from '@/components/ChineseText'
+import { ChineseText, ViReading } from '@/components/ChineseText'
 import { SentenceEditor } from '@/features/manage/SentenceEditor'
 import { useSettings } from '@/lib/settings'
 import { useState as useStateAlias } from 'react'
 import { posLabel } from '@/lib/pos'
 import { THEMES, isThemeId, themesOf } from '@/features/topics/themes'
-import { Badge, Button, Card, EmptyState, PageHeader, cx, inputClass, selectClass } from '@/components/ui'
+import { Badge, Button, EmptyState, PageHeader, cx, inputClass, selectClass } from '@/components/ui'
 import { useDefaultLanguage } from '@/hooks/useDefaultLanguage'
 import { DeckFilter, MoveBar, SelectMark, SelectToggle } from '@/features/manage/BulkMove'
 
@@ -90,12 +91,16 @@ function WordList({ lang }: { lang: Language }) {
   const [query, setQuery] = useState('')
   const [level, setLevel] = useState('all')
   const [filter, setFilter] = useState<WordFilter>('all')
-  /** Lọc theo 12 chủ đề; 'none' = chưa thuộc chủ đề nào */
+  /** Lọc theo chủ đề; 'none' = chưa thuộc chủ đề nào */
   const [theme, setTheme] = useState('all')
   const [limit, setLimit] = useState(PAGE)
   const [deck, setDeck] = useState('all')
   const sel = useSelection()
-  const words = useLiveQuery(() => db.words.where('language').equals(lang).toArray(), [lang])
+  // Chỉ thẻ thuộc bộ đang bật; liveQuery theo dõi cả bảng decks nên bật/tắt bộ là cập nhật ngay
+  const words = useLiveQuery(async () => {
+    const scope = await deckScope()
+    return (await db.words.where('language').equals(lang).toArray()).filter(scope.hasWord)
+  }, [lang])
 
   const settings = useSettings()
   const { hskSystem } = settings
@@ -192,6 +197,7 @@ function WordList({ lang }: { lang: Language }) {
                 <span className="flex items-baseline gap-2">
                   <span className={cx('truncate font-semibold', lang === 'zh' && 'text-lg')}>{lang === 'zh' ? <ChineseText text={w.word} ruby={false} /> : w.word}</span>
                   {w.pinyin && <span className="truncate text-sm text-ink-500">{w.pinyin}</span>}
+                  <ViReading pinyin={w.pinyin} className="truncate text-sm" />
                   {duplicated.has(w.word) && w.pos.length > 0 && <span className="shrink-0 text-xs text-ink-400 italic">{posLabel(w.pos.slice(0, 1), w.language)}</span>}
                   {w.starred && <Star className="size-3.5 shrink-0 fill-amber-400 text-amber-400" aria-label="Đã ghim" />}
                 </span>
@@ -224,11 +230,10 @@ function SentenceList({ lang }: { lang: Language }) {
   const [query, setQuery] = useState('')
   const [deck, setDeck] = useState('all')
   const sel = useSelection()
-  const sentences = useLiveQuery(() => db.sentences.where('language').equals(lang).toArray(), [lang])
-  const dialogue = useLiveQuery(
-    () => (situation === 'all' ? undefined : db.dialogues.get(`d-${lang}-${situation}`)),
-    [lang, situation],
-  )
+  const sentences = useLiveQuery(async () => {
+    const scope = await deckScope()
+    return (await db.sentences.where('language').equals(lang).toArray()).filter(scope.hasSentence)
+  }, [lang])
   const situations = useMemo(() => [...new Set((sentences ?? []).flatMap((s) => (s.situation ? [s.situation] : [])))], [sentences])
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -267,27 +272,6 @@ function SentenceList({ lang }: { lang: Language }) {
       </div>
       {sel.notice && <p className="mb-3 rounded-xl bg-jade-100 px-3 py-2 text-sm text-jade-700 dark:bg-jade-500/15 dark:text-jade-300" role="status">{sel.notice}</p>}
 
-      {dialogue && !sel.active && (
-        <Card className="mb-5 bg-brand-50/60 dark:bg-brand-500/5">
-          <h3 className="mb-3 flex items-center gap-2 font-semibold">
-            <MessagesSquare className="size-4 text-brand-500" /> Hội thoại mini: {dialogue.title}
-          </h3>
-          <ol className="space-y-3">
-            {dialogue.lines.map((l, i) => (
-              <li key={i} className={cx('flex flex-col', i % 2 === 1 && 'items-end text-right')}>
-                <span className="text-xs font-medium text-ink-500">{l.speaker}</span>
-                <span className={cx('rounded-2xl px-3 py-2', i % 2 === 1 ? 'bg-brand-50 dark:bg-brand-500/15' : 'bg-white dark:bg-ink-800')}>
-                  <span className={cx('block leading-loose', lang === 'zh' && 'text-lg')}>
-                    <InteractiveText text={l.text} language={lang} />
-                  </span>
-                </span>
-                <span className="mt-1 text-sm text-ink-500">{l.vi}</span>
-              </li>
-            ))}
-          </ol>
-        </Card>
-      )}
-
       <ul className="space-y-2">
         {filtered.map((s) => (
           <SentenceItem key={s.id} s={s} select={sel.active ? { checked: sel.has(s.id), onToggle: () => sel.toggle(s.id) } : undefined} />
@@ -323,6 +307,7 @@ export function SentenceItem({ s, select }: { s: SentenceCard; select?: { checke
         </button>}
       </div>
       {s.pinyin && !settings.showPinyin && <p className="text-sm text-ink-500">{s.pinyin}</p>}
+      {s.language === 'zh' && <ViReading pinyin={s.pinyin} className="block text-sm" />}
       <p className="mt-1 text-ink-600 dark:text-ink-300">{s.translationVi}</p>
       {s.usageNote && <p className="mt-1 text-sm text-ink-500">💡 {s.usageNote}</p>}
       <div className="mt-2 flex flex-wrap gap-1.5">

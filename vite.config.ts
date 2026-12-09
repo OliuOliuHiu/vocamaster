@@ -18,7 +18,7 @@ export default defineConfig({
     ...(useHttps ? [basicSsl({ name: 'vocamaster-dev' })] : []),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
+      includeAssets: ['favicon.png', 'apple-touch-icon.png'],
       manifest: {
         name: 'VocaMaster — học từ vựng Anh, Trung',
         short_name: 'VocaMaster',

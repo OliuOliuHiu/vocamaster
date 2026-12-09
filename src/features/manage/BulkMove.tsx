@@ -27,7 +27,11 @@ function useDecks(table: Table, language: Language) {
 
 /** Ô lọc "Bộ" cho danh sách thẻ */
 export function DeckFilter({ table, language, value, onChange }: { table: Table; language: Language; value: string; onChange: (id: string) => void }) {
-  const { mine, builtin } = useDecks(table, language)
+  // Kho chỉ hiện bộ đang bật → ô lọc cũng chỉ liệt kê bộ đang bật
+  const on = (d: Deck) => d.enabled !== false
+  const decks = useDecks(table, language)
+  const mine = decks.mine.filter(on)
+  const builtin = decks.builtin.filter(on)
   return (
     <select className={cx(selectClass, 'w-full min-w-0')} value={value} onChange={(e) => onChange(e.target.value)} aria-label="Bộ">
       <option value="all">Mọi bộ</option>

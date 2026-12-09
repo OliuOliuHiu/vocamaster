@@ -1,5 +1,5 @@
 /**
- * 12 chủ đề lớn cho người học — một lớp phân nhóm đặt LÊN TRÊN nhãn `topic` gốc của dữ liệu
+ * 19 chủ đề cho người học cho người học — một lớp phân nhóm đặt LÊN TRÊN nhãn `topic` gốc của dữ liệu
  * (22 nhãn chi tiết, giữ nguyên). Chủ đề tính lúc chạy từ nhãn gốc + override theo ID mục từ,
  * không lưu vào thẻ, không tạo deck hay bản sao: một mục từ ở nhiều chủ đề vẫn là một thẻ,
  * một lịch FSRS.
@@ -11,17 +11,24 @@ import { THEME_OVERRIDES } from './overrides'
 
 export const THEMES = [
   { id: 'self', title: 'Làm quen & bản thân', description: 'Chào hỏi, giới thiệu, thông tin cá nhân.' },
+  { id: 'people', title: 'Con người & tính cách', description: 'Ngoại hình, tính cách, các kiểu người quanh ta.' },
   { id: 'family', title: 'Gia đình & các mối quan hệ', description: 'Người thân, bạn bè, quan hệ giữa người với người.' },
-  { id: 'home', title: 'Nhà ở & sinh hoạt', description: 'Nhà cửa, đồ dùng, việc nhà, thời gian và thói quen.' },
+  { id: 'home', title: 'Nhà ở & sinh hoạt', description: 'Nhà cửa, đồ dùng, việc nhà, thói quen hằng ngày.' },
+  { id: 'time', title: 'Thời gian & lịch', description: 'Giờ giấc, ngày tháng, mùa, lịch hẹn.' },
   { id: 'food', title: 'Ăn uống', description: 'Đồ ăn, đồ uống, gọi món, nấu ăn.' },
   { id: 'shopping', title: 'Mua sắm & tiền bạc', description: 'Giá cả, số lượng, thanh toán, đổi trả, chi tiêu.' },
-  { id: 'travel', title: 'Đi lại & du lịch', description: 'Địa điểm, hỏi đường, phương tiện, lưu trú, lịch trình.' },
-  { id: 'health', title: 'Sức khỏe & cảm xúc', description: 'Cơ thể, triệu chứng, khám bệnh, tâm trạng.' },
+  { id: 'travel', title: 'Đi lại & du lịch', description: 'Hỏi đường, phương tiện, lưu trú, lịch trình.' },
+  { id: 'places', title: 'Địa điểm & thành phố', description: 'Nơi chốn, phương hướng, công trình, đất nước.' },
+  { id: 'health', title: 'Cơ thể & sức khỏe', description: 'Bộ phận cơ thể, triệu chứng, khám bệnh.' },
+  { id: 'emotions', title: 'Cảm xúc & tâm trạng', description: 'Vui, buồn, lo lắng, cách nói cảm xúc.' },
   { id: 'study', title: 'Học tập', description: 'Trường lớp, học hành, thi cử, trao đổi kiến thức.' },
   { id: 'work', title: 'Công việc', description: 'Nghề nghiệp, nhiệm vụ, email, họp, phỏng vấn.' },
-  { id: 'leisure', title: 'Sở thích & giải trí', description: 'Thể thao, phim, âm nhạc, nghệ thuật.' },
+  { id: 'leisure', title: 'Nghệ thuật & giải trí', description: 'Phim, âm nhạc, sách, nghệ thuật, truyền thông.' },
+  { id: 'sports', title: 'Thể thao & sở thích', description: 'Môn thể thao, vận động, thú vui lúc rảnh.' },
   { id: 'nature', title: 'Thiên nhiên & môi trường', description: 'Thời tiết, động vật, thiên nhiên, môi trường.' },
-  { id: 'tech', title: 'Công nghệ & xã hội', description: 'Thiết bị, internet, truyền thông, khoa học, vấn đề xã hội.' },
+  { id: 'tech', title: 'Công nghệ', description: 'Thiết bị, internet, máy tính, mạng xã hội.' },
+  { id: 'society', title: 'Xã hội & đời sống', description: 'Luật lệ, chính trị, tin tức, vấn đề xã hội.' },
+  { id: 'science', title: 'Khoa học', description: 'Khoa học tự nhiên, nghiên cứu, con số và đo lường.' },
 ] as const
 
 export type ThemeId = (typeof THEMES)[number]['id']
@@ -43,24 +50,24 @@ export function themeById(id: ThemeId): Theme {
  */
 export const LABEL_THEME: Record<string, ThemeId | null> = {
   greetings: 'self',
-  people: 'self',
+  people: 'people',
   family: 'family',
   home: 'home',
-  time: 'home',
+  time: 'time',
   'food-drink': 'food',
   'shopping-money': 'shopping',
   'travel-transport': 'travel',
-  places: 'travel',
+  places: 'places',
   'body-health': 'health',
-  emotions: 'health',
+  emotions: 'emotions',
   education: 'study',
   work: 'work',
   'arts-media': 'leisure',
-  'sports-hobbies': 'leisure',
+  'sports-hobbies': 'sports',
   'nature-weather': 'nature',
   technology: 'tech',
-  society: 'tech',
-  science: 'tech',
+  society: 'society',
+  science: 'science',
   communication: null,
   abstract: null,
   'function-words': null,

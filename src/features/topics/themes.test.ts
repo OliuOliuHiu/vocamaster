@@ -8,10 +8,10 @@ const FILES = ['en/A2', 'en/B1', 'en/B2', 'en/C1', 'zh/hsk1', 'zh/hsk2', 'zh/hsk
 const data = FILES.flatMap((f) => JSON.parse(readFileSync(`public/data/${f}.json`, 'utf8')) as { id: string; topic?: string; word: string }[])
 const byId = new Map(data.map((e) => [e.id, e]))
 
-describe('12 chủ đề', () => {
-  it('đủ 12 chủ đề, khóa không trùng', () => {
-    expect(THEMES).toHaveLength(12)
-    expect(new Set(THEME_IDS).size).toBe(12)
+describe('19 chủ đề', () => {
+  it('đủ 19 chủ đề, khóa không trùng', () => {
+    expect(THEMES).toHaveLength(19)
+    expect(new Set(THEME_IDS).size).toBe(19)
   })
 
   it('mọi nhãn gốc đều có quy tắc (gom vào một chủ đề hoặc cố ý để trống)', () => {
@@ -21,8 +21,8 @@ describe('12 chủ đề', () => {
 
   it('theo nhãn gốc khi không có override', () => {
     expect(themesOf({ id: 'x', topic: 'food-drink' })).toEqual(['food'])
-    expect(themesOf({ id: 'x', topic: 'time' })).toEqual(['home'])
-    expect(themesOf({ id: 'x', topic: 'science' })).toEqual(['tech'])
+    expect(themesOf({ id: 'x', topic: 'time' })).toEqual(['time'])
+    expect(themesOf({ id: 'x', topic: 'science' })).toEqual(['science'])
   })
 
   it('nhãn rộng và từ không nhãn không bị gom tùy tiện', () => {
@@ -52,11 +52,11 @@ describe('override theo ID', () => {
     expect(themesOf(byId.get('zh-食堂')!)).toEqual(['food', 'study'])
   })
 
-  it('hư từ chỉ vị trí (nhãn places) không bị coi là chủ đề Đi lại', () => {
+  it('hư từ chỉ vị trí (nhãn places) không bị coi là chủ đề Địa điểm', () => {
     expect(byId.get('zh-在')?.topic).toBe('places')
     expect(themesOf(byId.get('zh-在')!)).toEqual([])
-    // Còn từ chỉ phương hướng dùng khi hỏi đường thì vẫn ở Đi lại
-    expect(themesOf(byId.get('zh-左边')!)).toEqual(['travel'])
+    // Còn từ chỉ phương hướng thì ở Địa điểm
+    expect(themesOf(byId.get('zh-左边')!)).toEqual(['places'])
   })
 
   it('cùng mặt chữ khác từ loại là hai mục riêng, phân loại riêng', () => {
@@ -67,7 +67,7 @@ describe('override theo ID', () => {
 })
 
 describe('độ phủ dữ liệu', () => {
-  it('mỗi cấp có ít nhất 8/12 chủ đề có từ, và đa số từ được phân nhóm', () => {
+  it('mỗi cấp có ít nhất 8/19 chủ đề có từ, và đa số từ được phân nhóm', () => {
     const levels = new Map<string, { id: string; topic?: string; level?: string }[]>()
     for (const e of data as { id: string; topic?: string; level?: string }[]) {
       if (!e.level || ['HSK5', 'HSK6', 'HSK7-9'].includes(e.level)) continue

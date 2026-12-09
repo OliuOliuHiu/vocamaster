@@ -180,6 +180,7 @@ export default function SettingsPage() {
             </div>
             <Toggle label="Âm thanh khi đúng / sai" checked={s.soundEffects} onChange={(v) => set({ soundEffects: v })} />
             <Toggle label="Emoji minh họa cạnh từ" hint="Gán tự động, đôi khi lạc nghĩa." checked={s.showEmoji} onChange={(v) => set({ showEmoji: v })} />
+            <Toggle label="Mèo hỗn trong Hành trình" hint="Chơi dở là mèo cà khịa. Tắt để mèo chỉ động viên." checked={s.catSass} onChange={(v) => set({ catSass: v })} />
 
             <details className="group rounded-xl bg-ink-50 ring-1 ring-ink-200/70 dark:bg-ink-800/40 dark:ring-ink-800">
               <summary className="flex cursor-pointer list-none items-center justify-between px-3 py-2.5 text-sm font-medium [&::-webkit-details-marker]:hidden">
@@ -245,6 +246,7 @@ export default function SettingsPage() {
               <ChineseText text="我觉得还可以" />
             </p>
             <Toggle label="Pinyin trên chữ" checked={s.showPinyin} onChange={(v) => set({ showPinyin: v })} />
+            <Toggle label="Phiên âm kiểu Việt (对不起 → tuầy bu chỉ)" hint="Gần đúng, giúp người mới đọc. Thanh 2 = sắc · 3 = hỏi · 4 = huyền." checked={s.showViReading} onChange={(v) => set({ showViReading: v })} />
             <label className="block text-sm">
               Luyện viết tay chữ Hán
               <select
