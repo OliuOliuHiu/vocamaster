@@ -246,6 +246,7 @@ export default function SettingsPage() {
               <ChineseText text="我觉得还可以" />
             </p>
             <Toggle label="Pinyin trên chữ" checked={s.showPinyin} onChange={(v) => set({ showPinyin: v })} />
+            <Toggle label="Phiên âm kiểu Việt (对不起 → tuầy bu chỉ)" hint="Gần đúng, giúp người mới đọc. Thanh 2 = sắc · 3 = hỏi · 4 = huyền." checked={s.showViReading} onChange={(v) => set({ showViReading: v })} />
             <label className="block text-sm">
               Luyện viết tay chữ Hán
               <select

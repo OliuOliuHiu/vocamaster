@@ -5,6 +5,7 @@ import { ArrowLeft, BookOpen, ChevronLeft, ChevronRight, Crown, GraduationCap, H
 import { db } from '@/db/db'
 import { topicSessionHref } from '@/features/topics/links'
 import { FlipCard } from '@/components/FlipCard'
+import { ViReading } from '@/components/ChineseText'
 import type { WordCard } from '@/db/types'
 import { THEMES, THEME_IDS, inTheme } from '@/features/topics/themes'
 import { ThemeIcon } from '@/features/topics/ThemeIcon'
@@ -391,6 +392,7 @@ function ToneView({ q, picked, onPick, onReplay }: { q: Extract<Question, { kind
         <p className="text-center">
           <span className="font-zh text-5xl">{q.word.word}</span>
           <span className="block text-lg">{q.word.pinyin}</span>
+          <ViReading pinyin={q.word.pinyin} className="block" />
           <span className="block text-sm text-ink-500">{q.word.meaningVi}</span>
         </p>
       )}
@@ -428,6 +430,7 @@ function ChainView({ q, picked, onPick, onReplay }: { q: Extract<Question, { kin
       <button onClick={onReplay} className="text-center" aria-label={`Nghe ${q.from.word}`}>
         <span className="font-zh text-5xl">{q.from.word}</span>
         <span className="block text-lg">{q.from.pinyin}</span>
+        <ViReading pinyin={q.from.pinyin} className="block" />
         <span className="block text-sm text-ink-500">{q.from.meaningVi}</span>
       </button>
       <p className="text-sm">
@@ -448,7 +451,7 @@ function ChainView({ q, picked, onPick, onReplay }: { q: Extract<Question, { kin
             <span className="font-zh text-2xl">{o.word}</span>
             {picked && (
               <span className="block text-xs text-ink-600">
-                {o.pinyin} · {o.meaningVi}
+                {o.pinyin} <ViReading pinyin={o.pinyin} /> · {o.meaningVi}
               </span>
             )}
           </button>
@@ -546,6 +549,7 @@ function PreviewCards({ words, studyHref, onFinish }: { words: WordCard[]; study
             <Card className="flex min-h-48 flex-col items-center justify-center gap-1 text-center">
               <span className="font-zh text-4xl">{w.word}</span>
               <span className="text-lg">{w.pinyin}</span>
+              <ViReading pinyin={w.pinyin} />
               <span className="font-semibold">{w.meaningVi}</span>
               {w.hanViet && <span className="text-sm text-ink-500">Hán Việt: {w.hanViet}</span>}
             </Card>

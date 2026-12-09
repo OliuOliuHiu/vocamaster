@@ -8,7 +8,7 @@ import type { Language } from '@/lib/data-schema'
 import type { SentenceCard, WordCard } from '@/db/types'
 import { Badge, Button, StickyActions, cx, inputClass } from '@/components/ui'
 import { InteractiveText } from '@/components/InteractiveText'
-import { ChineseText, HanVietLine, RadicalChips } from '@/components/ChineseText'
+import { ChineseText, HanVietLine, RadicalChips, ViReading } from '@/components/ChineseText'
 import { WordGloss } from '@/components/WordGloss'
 import { StoredImage } from '@/components/StoredImage'
 import { posLabel } from '@/lib/pos'
@@ -440,6 +440,7 @@ export function WordFace({ word, example, onSay }: { word: WordCard; example?: E
       </div>
       <p className="text-lg text-ink-500">
         {zh ? (settings.showPinyin ? '' : word.pinyin) : word.ipa}
+        {zh && <ViReading pinyin={word.pinyin} className="ml-2" />}
         {word.pos.length > 0 && <span className="ml-2 text-sm">({posLabel(word.pos, word.language)})</span>}
       </p>
       {zh && <HanVietLine word={word.word} hanViet={word.hanViet} radicals={word.radicals} />}

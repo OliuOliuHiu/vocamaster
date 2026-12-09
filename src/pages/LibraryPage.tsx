@@ -8,7 +8,7 @@ import { SITUATION_TITLES } from '@/db/cards'
 import type { Language, SentenceCard, WordCard } from '@/db/types'
 import { STATUS_LABEL, isLeech, sentenceStatus, wordStatus, type CardStatus } from '@/lib/status'
 import { InteractiveText } from '@/components/InteractiveText'
-import { ChineseText } from '@/components/ChineseText'
+import { ChineseText, ViReading } from '@/components/ChineseText'
 import { SentenceEditor } from '@/features/manage/SentenceEditor'
 import { useSettings } from '@/lib/settings'
 import { useState as useStateAlias } from 'react'
@@ -197,6 +197,7 @@ function WordList({ lang }: { lang: Language }) {
                 <span className="flex items-baseline gap-2">
                   <span className={cx('truncate font-semibold', lang === 'zh' && 'text-lg')}>{lang === 'zh' ? <ChineseText text={w.word} ruby={false} /> : w.word}</span>
                   {w.pinyin && <span className="truncate text-sm text-ink-500">{w.pinyin}</span>}
+                  <ViReading pinyin={w.pinyin} className="truncate text-sm" />
                   {duplicated.has(w.word) && w.pos.length > 0 && <span className="shrink-0 text-xs text-ink-400 italic">{posLabel(w.pos.slice(0, 1), w.language)}</span>}
                   {w.starred && <Star className="size-3.5 shrink-0 fill-amber-400 text-amber-400" aria-label="Đã ghim" />}
                 </span>

@@ -28,6 +28,8 @@ export interface AppSettings {
   showPinyin: boolean
   toneColors: boolean
   showHanViet: boolean
+  /** Phiên âm kiểu Việt cạnh pinyin ("tuầy bu chỉ"), gần đúng, cho người mới */
+  showViReading: boolean
   /** Luyện viết tay chữ Hán: tô nét khi gặp chữ mới, rồi tự viết lại. Mặc định chỉ HSK 1–2 */
   handwriting: 'hsk12' | 'all' | 'off'
   /** Hệ cấp HSK dùng để phân loại trong Kho */
@@ -73,6 +75,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   showPinyin: true,
   toneColors: true,
   showHanViet: true,
+  showViReading: true,
   hskSystem: '3.0',
   handwriting: 'hsk12',
   // Emoji tự gán đôi khi lạc nghĩa (vd. "last" → 🔚) nên mặc định tắt; ai thích thì bật trong Cài đặt

@@ -10,7 +10,7 @@ import { aiAccess } from '@/lib/ai'
 import { useSettings } from '@/lib/settings'
 import { enrichWordWithAi } from '@/features/add/enrich'
 import { SentenceItem } from './LibraryPage'
-import { ChineseText, HanVietLine, RadicalChips } from '@/components/ChineseText'
+import { ChineseText, HanVietLine, RadicalChips, ViReading } from '@/components/ChineseText'
 import { InteractiveText } from '@/components/InteractiveText'
 import { CopybookWord } from '@/components/Notebook'
 import { StrokeOrder, WritingQuiz } from '@/features/chinese/HanziWriterViews'
@@ -83,6 +83,7 @@ export default function WordDetailPage() {
               </h1>
               {!zh && word.ipa && <span className="text-lg text-ink-500">{word.ipa}</span>}
               {zh && !settings.showPinyin && word.pinyin && <span className="text-xl text-ink-500">{word.pinyin}</span>}
+              {zh && <ViReading pinyin={word.pinyin} className="text-xl" />}
               <button onClick={() => say(word.word, word.language)} className="mb-1 rounded-full bg-brand-50 p-2 text-brand-600 dark:bg-brand-500/15" aria-label="Nghe phát âm">
                 <Volume2 className="size-5" />
               </button>
