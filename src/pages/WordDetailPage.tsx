@@ -241,6 +241,7 @@ export default function WordDetailPage() {
               </button>
             </p>
             {ex.pinyin && !settings.showPinyin && <p className="text-sm text-ink-500">{ex.pinyin}</p>}
+            {word.language === 'zh' && <ViReading pinyin={ex.pinyin} className="block text-sm" />}
             <p className="mt-1 text-ink-600 dark:text-ink-300">{ex.vi || <span className="text-ink-400">{ex.en}</span>}</p>
             <p className="mt-1 text-xs text-ink-400">
               {SOURCE_LABEL[ex.source]}

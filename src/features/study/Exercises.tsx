@@ -479,6 +479,7 @@ export function WordFace({ word, example, onSay }: { word: WordCard; example?: E
             <InteractiveText text={example.text} language={word.language} tappable={false} />
           </p>
           {example.pinyin && !settings.showPinyin && <p className="text-sm text-ink-500">{example.pinyin}</p>}
+          {zh && <ViReading pinyin={example.pinyin} className="block text-sm" />}
           <p className="text-ink-600 dark:text-ink-300">{example.vi}</p>
         </button>
       )}
@@ -500,6 +501,7 @@ export function SentenceFace({ sentence, onSay }: { sentence: SentenceCard; onSa
         <AudioButton onClick={() => onSay(sentence.text)} />
       </div>
       {sentence.pinyin && !settings.showPinyin && <p className="text-lg text-ink-500">{sentence.pinyin}</p>}
+      {sentence.language === 'zh' && <ViReading pinyin={sentence.pinyin} className="block text-lg" />}
       <p className="text-xl">{sentence.translationVi}</p>
       {sentence.language === 'zh' && <WordGloss text={sentence.text} highlight={sentence.keywords[0]?.text} />}
       {sentence.usageNote && <p className="max-w-lg rounded-2xl bg-sun-100 px-4 py-2 text-sm dark:bg-sun-500/10">💡 {sentence.usageNote}</p>}

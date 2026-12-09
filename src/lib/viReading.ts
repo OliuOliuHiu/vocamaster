@@ -92,12 +92,21 @@ function syllableVi(pinyinSyllable: string): string {
   return placeTone(vi, tone)
 }
 
+/** Cả từ hoặc cả câu: dấu câu giữ nguyên, dính vào âm tiết đứng trước */
 export function viReading(pinyin: string): string {
   return pinyin
     .trim()
     .split(/\s+/)
-    .flatMap(splitSyllables)
-    .filter((s) => /\p{L}/u.test(s))
-    .map(syllableVi)
+    .map((token) => {
+      let out = ''
+      let prevSyllable = false
+      for (const piece of splitSyllables(token)) {
+        const syllable = /\p{L}/u.test(piece)
+        out += syllable ? (prevSyllable ? ' ' : '') + syllableVi(piece) : piece
+        prevSyllable = syllable
+      }
+      return out
+    })
+    .filter(Boolean)
     .join(' ')
 }

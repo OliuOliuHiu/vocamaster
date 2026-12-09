@@ -307,6 +307,7 @@ export function SentenceItem({ s, select }: { s: SentenceCard; select?: { checke
         </button>}
       </div>
       {s.pinyin && !settings.showPinyin && <p className="text-sm text-ink-500">{s.pinyin}</p>}
+      {s.language === 'zh' && <ViReading pinyin={s.pinyin} className="block text-sm" />}
       <p className="mt-1 text-ink-600 dark:text-ink-300">{s.translationVi}</p>
       {s.usageNote && <p className="mt-1 text-sm text-ink-500">💡 {s.usageNote}</p>}
       <div className="mt-2 flex flex-wrap gap-1.5">

@@ -21,6 +21,10 @@ describe('viReading', () => {
     expect(viReading('qún')).toBe('chuýn')
     expect(viReading('yī diǎn r')).toBe('i tiển ơ')
   })
+  it('cả câu: giữ dấu câu, chữ hoa', () => {
+    expect(viReading('Duì bu qǐ, wǒ lái wǎn le。')).toBe('tuầy bu chỉ, ủa lái oản lưa。')
+    expect(viReading('zhè shì wǒ de shǒu jī。')).toBe('trừa sừ ủa tưa sẩu chi。')
+  })
   it('tách cụm pinyin viết liền, n/ng không nuốt nguyên âm sau', () => {
     expect(splitSyllables('bùnéng')).toEqual(['bù', 'néng'])
     expect(splitSyllables('xiānsheng')).toEqual(['xiān', 'sheng'])
