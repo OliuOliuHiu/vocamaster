@@ -1,6 +1,7 @@
 /** Tải bộ dữ liệu từ public/data và ghi vào IndexedDB. */
 import type { Language, WordEntry } from '@/lib/data-schema'
 import { englishLemmaCandidates } from '@/lib/english'
+import { rememberLanguage } from '@/lib/lastLanguage'
 import { db as defaultDb, type VocaDB } from './db'
 import {
   SENTENCE_PERSONAL_FIELDS,
@@ -222,5 +223,8 @@ export async function relinkSentences(language: Language, db: VocaDB = defaultDb
 
 /** Bật/tắt bộ: tắt chỉ loại khỏi phiên học, không xóa tiến độ. */
 export async function setDeckEnabled(deckId: string, enabled: boolean, db: VocaDB = defaultDb) {
+  // Vừa bật bộ ngôn ngữ nào → Kho/Luyện mở ngôn ngữ đó trước
+  const deck = enabled ? await db.decks.get(deckId) : undefined
+  if (deck) rememberLanguage(deck.language)
   await db.decks.update(deckId, { enabled })
 }

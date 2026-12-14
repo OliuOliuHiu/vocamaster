@@ -1,3 +1,4 @@
+import { rememberLanguage } from '@/lib/lastLanguage'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { useLiveQuery } from 'dexie-react-hooks'
@@ -53,7 +54,7 @@ export default function DataDecksPage() {
   }
 
   const importWords = (meta: ManifestDeck) =>
-    run(wordDeckId(meta), (onProgress) => importWordDeck(meta, manifest!.generatedAt, { onProgress }))
+    run(wordDeckId(meta), (onProgress) => (rememberLanguage(meta.language), importWordDeck(meta, manifest!.generatedAt, { onProgress })))
   const importSit = (lang: Language) => run(situationDeckId(lang), () => importSituations(lang))
 
   return (

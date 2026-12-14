@@ -1,3 +1,4 @@
+import { rememberLanguage } from '@/lib/lastLanguage'
 import { Mascot } from '@/components/Mascot'
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
@@ -49,6 +50,7 @@ export default function OnboardingPage() {
   async function importDeck(meta: ManifestDeck) {
     setLoadingLabel(`Đang tải ${deckTitle(meta)}…`)
     setProgress(0)
+    rememberLanguage(meta.language)
     await importWordDeck(meta, manifest!.generatedAt, { onProgress: setProgress })
     return deckTitle(meta)
   }

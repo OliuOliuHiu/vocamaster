@@ -5,6 +5,7 @@ import { relinkSentences } from '@/db/importer'
 import type { ImageRef, Language, Register, SentenceKeyword, SentenceSource, WordCard } from '@/db/types'
 import type { Level } from '@/lib/data-schema'
 import { findKeywordSpan } from '@/lib/keywords'
+import { rememberLanguage } from '@/lib/lastLanguage'
 import { buildSentenceIndex, type SentenceIndex } from '@/lib/examples'
 import type { ExampleOption } from './examples'
 
@@ -97,6 +98,8 @@ const VI_SOURCE: Partial<Record<SuggestSource, 'cvdict' | 'ai'>> = { dict: 'cvdi
 export async function saveUserWord(draft: WordDraft, examples: ExampleOption[], opts: { inbox?: boolean; existingId?: string; deckId?: string } = {}): Promise<string> {
   const now = new Date()
   const lang = draft.language
+  // Vừa thêm từ ngôn ngữ nào → mở Kho thấy ngay từ đó
+  rememberLanguage(lang)
   const id = opts.existingId ?? draft.builtinId ?? uid(`u-${lang}`)
   const previous = await db.words.get(id)
   // Tiếng Trung: câu ví dụ cần pinyin để hiện khi học
