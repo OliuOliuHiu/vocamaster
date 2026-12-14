@@ -11,7 +11,7 @@ export const STATUS_LABEL: Record<CardStatus, string> = {
 }
 
 /** Số lần quên từ ngưỡng này trở lên → "hay quên". */
-export const LEECH_LAPSES = 4
+export const LEECH_LAPSES = 3
 
 export function wordStatus(card: Pick<WordCard, keyof StudyState | 'mastery'>): CardStatus {
   if (card.knownAt) return 'known'

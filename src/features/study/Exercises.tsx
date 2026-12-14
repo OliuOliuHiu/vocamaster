@@ -528,6 +528,7 @@ export function IntroExercise({
   canListen = true,
   trace = [],
   onTraced,
+  onKnown,
 }: BaseProps & {
   spec: IntroSpec
   card: StudyCard
@@ -536,6 +537,8 @@ export function IntroExercise({
   /** Chữ Hán gặp lần đầu: tập tô trước khi sang phần kiểm tra */
   trace?: string[]
   onTraced?: (chars: string[]) => void
+  /** Người học đã biết từ này: đánh dấu "đã biết", bỏ qua không học */
+  onKnown?: () => void
 }) {
   const [step, setStep] = useState<'guess' | 'study' | 'trace' | 'quiz'>(spec.guess ? 'guess' : 'study')
   /** Kết quả đoán nghĩa qua Hán Việt (null = chưa đoán / không có bước đoán) */
@@ -611,6 +614,11 @@ export function IntroExercise({
         <Button onClick={next} className="w-full px-8 sm:w-auto">
           <Check className="size-4" /> {canListen ? 'Tôi đã nói theo' : 'Tôi đã đọc to'}<span className="hidden sm:inline"> (Space)</span>
         </Button>
+        {onKnown && !answered && (
+          <button type="button" onClick={onKnown} className="text-sm font-semibold text-ink-500 underline-offset-2 hover:text-brand-700 hover:underline dark:hover:text-brand-300">
+            Tôi biết từ này rồi, bỏ qua
+          </button>
+        )}
       </StickyActions>
     </div>
   )

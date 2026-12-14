@@ -179,6 +179,12 @@ export default function SettingsPage() {
               </p>
             </div>
             <Toggle label="Âm thanh khi đúng / sai" checked={s.soundEffects} onChange={(v) => set({ soundEffects: v })} />
+            <Toggle
+              label="Tự sang thẻ khi trả lời đúng"
+              hint="Chờ 3 giây rồi sang thẻ với mức gợi ý; trong lúc chờ vẫn bấm Quên / Khó được nếu đoán may. Trả lời sai thì luôn chờ bạn tự chọn."
+              checked={s.autoAdvance}
+              onChange={(v) => set({ autoAdvance: v })}
+            />
             <Toggle label="Emoji minh họa cạnh từ" hint="Gán tự động, đôi khi lạc nghĩa." checked={s.showEmoji} onChange={(v) => set({ showEmoji: v })} />
             <Toggle label="Mèo hỗn trong Hành trình" hint="Chơi dở là mèo cà khịa. Tắt để mèo chỉ động viên." checked={s.catSass} onChange={(v) => set({ catSass: v })} />
 

@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { Check, Loader2, PauseCircle, RotateCcw, ShieldCheck, Trash2 } from 'lucide-react'
+import { Check, Loader2, PauseCircle, RotateCcw, ShieldCheck, Sparkles, Trash2 } from 'lucide-react'
 import { db } from '@/db/db'
 import type { ImageRef, WordCard } from '@/db/types'
 import { storeImage } from '@/lib/images'
@@ -9,6 +9,8 @@ import { emojiKeywords } from '@/lib/emoji'
 import { ImagePicker, type ImageChoice } from '@/features/add/ImagePicker'
 import { Button, Card, cx, inputClass, selectClass } from '@/components/ui'
 import { deleteWord, moveToDeck, resetProgress, updateWord } from './store'
+import { useSettings } from '@/lib/settings'
+import { aiAccess, aiWordInfo, type AiWordInfo } from '@/lib/ai'
 
 export function WordEditor({ card, onClose }: { card: WordCard; onClose: () => void }) {
   const navigate = useNavigate()
@@ -23,6 +25,39 @@ export function WordEditor({ card, onClose }: { card: WordCard; onClose: () => v
   const [image, setImage] = useState<ImageChoice>({ emoji: card.emoji, stored: card.image, noImage: !!card.isAbstract })
   const [saving, setSaving] = useState(false)
   const [confirmDelete, setConfirmDelete] = useState(false)
+  const ai = aiAccess(useSettings())
+  /** Đề xuất của AI: chỉ hiện cạnh từng ô, người học chọn ô nào dùng; chưa ghi gì cho tới khi bấm Lưu */
+  const [suggest, setSuggest] = useState<AiWordInfo | null>(null)
+  const [asking, setAsking] = useState(false)
+  const [aiError, setAiError] = useState<string | null>(null)
+  const askAi = async () => {
+    if (!ai) return
+    setAsking(true)
+    setAiError(null)
+    try {
+      setSuggest(await aiWordInfo(ai.key, ai.model, { word: card.word, language: card.language, pinyin: card.pinyin }))
+    } catch (e) {
+      setAiError((e as Error).message)
+    } finally {
+      setAsking(false)
+    }
+  }
+  const isZh = card.language === 'zh'
+  /** Các ô AI có đề xuất khác với giá trị đang gõ */
+  const offers = suggest
+    ? ([
+        ['meaningVi', suggest.meaningVi, meaningVi, setMeaningVi],
+        ['ipa', isZh ? '' : suggest.ipa, ipa, setIpa],
+        ['hanViet', isZh ? suggest.hanViet : '', hanViet, setHanViet],
+        ['usageNote', suggest.usageNote, usageNote, setUsageNote],
+      ] as const).filter(([, v, cur]) => v.trim() && v.trim() !== cur.trim())
+    : []
+  const offerOf = (key: string) => offers.find(([k]) => k === key)
+  const emojiOffer = suggest?.emoji && suggest.emoji !== image.emoji ? suggest.emoji : undefined
+  const useAll = () => {
+    for (const [, v, , setter] of offers) setter(v.trim())
+    if (emojiOffer) setImage({ ...image, emoji: emojiOffer })
+  }
 
   const save = async () => {
     setSaving(true)
@@ -33,6 +68,8 @@ export function WordEditor({ card, onClose }: { card: WordCard; onClose: () => v
       if (JSON.stringify(v ?? null) !== JSON.stringify(card[k] ?? null)) patch[k] = v
     }
     set('meaningVi', meaningVi.trim() || undefined)
+    // Nguồn nghĩa: lấy đúng đề xuất AI → 'ai'; tự gõ → 'user' (Làm giàu bằng AI sau này không ghi đè)
+    if (patch.meaningVi) patch.meaningViSource = suggest && patch.meaningVi === suggest.meaningVi.trim() ? 'ai' : 'user'
     set('usageNote', usageNote.trim() || undefined)
     set('mnemonic', mnemonic.trim() || undefined)
     if (card.language === 'zh') {
@@ -51,13 +88,39 @@ export function WordEditor({ card, onClose }: { card: WordCard; onClose: () => v
 
   return (
     <Card className="mb-5 space-y-4">
-      <h2 className="font-semibold">Sửa thẻ “{card.word}”</h2>
-      <Field label="Nghĩa tiếng Việt" value={meaningVi} onChange={setMeaningVi} />
-      <div className="grid gap-3 sm:grid-cols-2">
-        <Field label={card.language === 'zh' ? 'Pinyin' : 'Phiên âm IPA'} value={ipa} onChange={setIpa} />
-        {card.language === 'zh' && <Field label="Hán Việt" value={hanViet} onChange={setHanViet} />}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="font-semibold">Sửa thẻ “{card.word}”</h2>
+        {ai ? (
+          <Button type="button" variant="secondary" className="px-3 py-1.5 text-sm" onClick={askAi} disabled={asking} title="AI đề xuất cho từng ô — bạn chọn ô nào dùng, chưa lưu gì cho tới khi bấm Lưu">
+            {asking ? <Loader2 className="size-4 animate-spin" /> : <Sparkles className="size-4" />} {suggest ? 'Đề xuất lại' : 'Đề xuất của AI'}
+          </Button>
+        ) : (
+          <Link to="/settings/api-keys" className="text-sm text-brand-600 hover:underline">
+            Thêm API key AI để AI đề xuất
+          </Link>
+        )}
       </div>
-      <Field label="Ghi chú cách dùng" value={usageNote} onChange={setUsageNote} />
+      {aiError && <p className="text-sm text-rose-600">AI chưa trả lời được: {aiError}</p>}
+      {suggest && (
+        <p className="flex flex-wrap items-center gap-2 text-xs text-ink-500">
+          {offers.length || emojiOffer ? (
+            <>
+              AI đề xuất cho {offers.length + (emojiOffer ? 1 : 0)} ô bên dưới. Bấm “Dùng” ở ô bạn muốn, rồi Lưu.
+              <button type="button" onClick={useAll} className="font-semibold text-brand-700 hover:underline dark:text-brand-300">
+                Dùng tất cả
+              </button>
+            </>
+          ) : (
+            'Đề xuất của AI giống hệt nội dung hiện tại.'
+          )}
+        </p>
+      )}
+      <Field label="Nghĩa tiếng Việt" value={meaningVi} onChange={setMeaningVi} offer={offerOf('meaningVi')?.[1]} />
+      <div className="grid gap-3 sm:grid-cols-2">
+        <Field label={isZh ? 'Pinyin' : 'Phiên âm IPA'} value={ipa} onChange={setIpa} offer={offerOf('ipa')?.[1]} />
+        {isZh && <Field label="Hán Việt" value={hanViet} onChange={setHanViet} offer={offerOf('hanViet')?.[1]} />}
+      </div>
+      <Field label="Ghi chú cách dùng" value={usageNote} onChange={setUsageNote} offer={offerOf('usageNote')?.[1]} />
       <Field label="Mẹo nhớ của bạn" value={mnemonic} onChange={setMnemonic} placeholder="vd. afford ≈ “ơ, phố” — ra phố mua sắm cần đủ tiền" />
       <div className="grid gap-3 sm:grid-cols-2">
         <Field label="Tag (phân cách bằng dấu phẩy)" value={tags} onChange={setTags} />
@@ -74,6 +137,7 @@ export function WordEditor({ card, onClose }: { card: WordCard; onClose: () => v
       </div>
       <div>
         <p className="mb-2 text-sm font-medium text-ink-500">Hình ảnh</p>
+        {emojiOffer && <Offer value={emojiOffer} onUse={() => setImage({ ...image, emoji: emojiOffer })} label="Emoji" />}
         <ImagePicker query={card.language === 'en' ? card.word : (card.meaningEn[0]?.split(/[;,(]/)[0] ?? card.word)} keywords={emojiKeywords(card.language === 'en' ? card.word : '', ...card.meaningEn.slice(0, 2))} value={image} onChange={setImage} />
       </div>
 
@@ -122,11 +186,30 @@ export function WordEditor({ card, onClose }: { card: WordCard; onClose: () => v
   )
 }
 
-function Field({ label, value, onChange, placeholder }: { label: string; value: string; onChange: (v: string) => void; placeholder?: string }) {
+function Field({ label, value, onChange, placeholder, offer }: { label: string; value: string; onChange: (v: string) => void; placeholder?: string; offer?: string }) {
   return (
-    <label className="block text-sm">
-      <span className="mb-1 block font-medium text-ink-500">{label}</span>
-      <input className={inputClass} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} />
-    </label>
+    <div className="text-sm">
+      <label className="block">
+        <span className="mb-1 block font-medium text-ink-500">{label}</span>
+        <input className={inputClass} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} />
+      </label>
+      {offer && <Offer value={offer} onUse={() => onChange(offer.trim())} />}
+    </div>
+  )
+}
+
+/** Một đề xuất của AI dưới ô: xem trước, bấm "Dùng" mới thay vào ô (vẫn sửa tiếp được) */
+function Offer({ value, onUse, label = 'AI' }: { value: string; onUse: () => void; label?: string }) {
+  return (
+    <div className="mt-1.5 mb-2 flex items-start gap-2 rounded-lg bg-sun-100 px-2.5 py-1.5 text-sm dark:bg-sun-500/10">
+      <Sparkles className="mt-0.5 size-3.5 shrink-0 text-sun-600" aria-hidden />
+      <span className="min-w-0 flex-1">
+        <span className="font-semibold">{label}: </span>
+        {value}
+      </span>
+      <button type="button" onClick={onUse} className="shrink-0 font-semibold text-brand-700 hover:underline dark:text-brand-300">
+        Dùng
+      </button>
+    </div>
   )
 }

@@ -138,8 +138,9 @@ function WordList({ lang }: { lang: Language }) {
 
   return (
     <>
-      <div className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-[minmax(0,1fr)_auto_auto_auto_auto]">
-        <div className="relative col-span-2 sm:col-span-1">
+      {/* Ô tìm luôn rộng tối thiểu 14rem (như tab Câu); màn vừa thì ô tìm chiếm cả hàng, 4 bộ lọc xuống hàng dưới */}
+      <div className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-[minmax(14rem,1fr)_auto_auto_auto_auto]">
+        <div className="relative col-span-2 sm:col-span-4 lg:col-span-1">
           <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-400" />
           <input
             className={cx(inputClass, 'pl-9')}

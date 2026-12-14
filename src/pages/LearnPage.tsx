@@ -7,6 +7,7 @@ import { db } from '@/db/db'
 import { isCompanionDeck } from '@/db/deckScope'
 import { getDailyCounts, type DailyCounts } from '@/features/study/store'
 import { useSettings } from '@/lib/settings'
+import { LEECH_LAPSES } from '@/lib/status'
 import { Kbd } from '@/features/study/Exercises'
 import { frontier, loadLevel, loadProgress } from '@/features/journey/journey'
 import { Mascot } from '@/components/Mascot'
@@ -188,7 +189,7 @@ export default function LearnPage() {
       {(leech || starred) ? (
         <ModeGroup title="Ôn có chủ đích">
           {!!leech && (
-            <ModeRow to="/learn/session?mode=leech" icon={<Flame className="size-5" />} tone="seal" title={`Ôn thẻ hay quên (${leech})`} sub="Luyện riêng những thẻ bạn quên từ 2 lần trở lên" />
+            <ModeRow to="/learn/session?mode=leech" icon={<Flame className="size-5" />} tone="seal" title={`Ôn thẻ hay quên (${leech})`} sub={`Luyện riêng những thẻ bạn quên từ ${LEECH_LAPSES} lần trở lên`} />
           )}
           {!!starred && (
             <ModeRow to="/learn/session?mode=starred" icon={<Star className="size-5" />} tone="amber" title={`Ôn từ đã ghim (${starred})`} sub="Ôn riêng những từ bạn tự chọn, vd. trước khi đi thi" />

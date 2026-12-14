@@ -60,7 +60,8 @@ interface Current {
 }
 
 /** Trả lời đúng (không phải tự chấm/bài nói) thì tự sang thẻ sau chừng này ms. */
-const AUTO_ADVANCE_MS = 1300
+/** Đủ thời gian để đọc lại đáp án và đổi mức chấm (vd. đoán may thì bấm Quên/Khó) */
+const AUTO_ADVANCE_MS = 3000
 
 type Pools = Awaited<ReturnType<typeof loadPools>>
 const MAX_RESHOW = 3
@@ -300,6 +301,23 @@ export default function SessionPage() {
     setResult({ r, suggested })
   }
 
+  /** Từ mới mà người học đã biết: đánh dấu "đã biết" rồi sang thẻ tiếp. Không ghi lượt học nên không tính vào số từ mới hôm nay. */
+  const onKnown = async () => {
+    if (!current || current.sc.cardType !== 'word' || result || saving || !queue) return
+    setSaving(true)
+    try {
+      await db.words.update(current.sc.card.id, { knownAt: new Date(), updatedAt: new Date() })
+      pools.current.get(current.sc.card.language)?.known.add(current.sc.card.word)
+      setNotice(`Đã đánh dấu “${current.sc.card.word}” là đã biết. Bấm nhầm thì bỏ đánh dấu trong Kho.`)
+      if (!current.item.added) setBaseDone((d) => d + 1)
+      setPos(pos + 1)
+    } catch (e) {
+      setError(`Không lưu được: ${(e as Error).message}`)
+    } finally {
+      setSaving(false)
+    }
+  }
+
   const onRate = async (rating: Rating) => {
     if (!current || !result || saving || !queue) return
     cancelAuto()
@@ -394,6 +412,8 @@ export default function SessionPage() {
     if (!result) return
     const { r } = result
     // Bài viết chữ: để người học tự luyện viết thêm bao lâu tùy thích, không tự chuyển thẻ
+    // Tắt trong Cài đặt → luôn chờ người học tự chấm
+    if (!settingsRef.current.autoAdvance) return
     if (!r.correct || r.near || r.selfRated || r.speechScore !== undefined || current?.kind === 'write-hanzi') return
     setAutoNext(true)
     autoTimer.current = setTimeout(() => {
@@ -514,7 +534,9 @@ export default function SessionPage() {
         <Card className="relative overflow-hidden !p-0">
           <CardHeader current={current} />
           <div className="px-5 pt-7 pb-8 md:px-10 md:pt-9 md:pb-11">
-          {spec.kind === 'intro' && <IntroExercise {...common} spec={spec} card={sc} example={current.example} canListen={current.canListen} trace={current.trace} onTraced={onTraced} />}
+          {spec.kind === 'intro' && <IntroExercise {...common} spec={spec} card={sc} example={current.example} canListen={current.canListen} trace={current.trace} onTraced={onTraced}
+            // Chỉ từ thật sự mới (chưa vào lịch ôn), ngoài chế độ Ôn ngay
+            onKnown={sc.cardType === 'word' && !sc.card.srs && !practice ? onKnown : undefined} />}
           {(spec.kind === 'choose-meaning' ||
             spec.kind === 'listen-choose-meaning' ||
             spec.kind === 'image-choose-word' ||
