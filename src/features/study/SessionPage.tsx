@@ -60,7 +60,8 @@ interface Current {
 }
 
 /** Trả lời đúng (không phải tự chấm/bài nói) thì tự sang thẻ sau chừng này ms. */
-const AUTO_ADVANCE_MS = 1300
+/** Đủ thời gian để đọc lại đáp án và đổi mức chấm (vd. đoán may thì bấm Quên/Khó) */
+const AUTO_ADVANCE_MS = 3000
 
 type Pools = Awaited<ReturnType<typeof loadPools>>
 const MAX_RESHOW = 3
@@ -411,6 +412,8 @@ export default function SessionPage() {
     if (!result) return
     const { r } = result
     // Bài viết chữ: để người học tự luyện viết thêm bao lâu tùy thích, không tự chuyển thẻ
+    // Tắt trong Cài đặt → luôn chờ người học tự chấm
+    if (!settingsRef.current.autoAdvance) return
     if (!r.correct || r.near || r.selfRated || r.speechScore !== undefined || current?.kind === 'write-hanzi') return
     setAutoNext(true)
     autoTimer.current = setTimeout(() => {

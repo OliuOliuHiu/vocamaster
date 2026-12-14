@@ -19,6 +19,8 @@ export interface AppSettings {
   speakingThreshold: number
   forceRetry: boolean
   soundEffects: boolean
+  /** Trả lời đúng thì tự sang thẻ sau ít giây với mức gợi ý (sai thì luôn chờ người học tự chấm) */
+  autoAdvance: boolean
   /** Mèo trong Hành trình cà khịa khi chơi dở (tắt = mèo hiền, chỉ động viên) */
   catSass: boolean
   /** Lưu cục bộ trong IndexedDB của trình duyệt này */
@@ -73,6 +75,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   speakingThreshold: 0.8,
   forceRetry: true,
   soundEffects: true,
+  autoAdvance: true,
   catSass: true,
   apiKeys: {},
   aiModel: 'claude-sonnet-5-5',
