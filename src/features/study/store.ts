@@ -4,6 +4,7 @@ import { deckScope, type DeckScope } from '@/db/deckScope'
 import { NEW_STUDY_STATE, companionContent } from '@/db/cards'
 import type { CardType, Language, LadderLevel, ReviewLog, SentenceCard, WordCard } from '@/db/types'
 import { levelRank } from '@/lib/data-schema'
+import { LEECH_LAPSES } from '@/lib/status'
 import { getSettings, saveSettings, type AppSettings } from '@/lib/settings'
 import { dayKey } from '@/features/stats/stats'
 import { byRisk, dailyReviewCapacity, isComeback, rampFactor, rampLimit } from './comeback'
@@ -261,11 +262,11 @@ export async function getDailyCounts(opts: SessionOptions = {}): Promise<DailyCo
 
 const MAX_DUE = 200
 
-/** Thẻ hay quên (từ và câu, ở bộ đang bật), quên nhiều nhất trước. */
+/** Thẻ hay quên (quên ≥ LEECH_LAPSES lần, ở bộ đang bật), quên nhiều nhất trước — cùng mức với bộ lọc "Hay quên" trong Kho. */
 export async function leechCards(limit = 30) {
   const enabled = await enabledDeckIds()
   const pick = <T extends { srs: { lapses: number } | null; suspended?: boolean }>(list: T[], inScope: (c: T) => boolean) =>
-    list.filter((c) => c.srs && c.srs.lapses >= 2 && inScope(c) && !c.suspended).sort((a, b) => b.srs!.lapses - a.srs!.lapses)
+    list.filter((c) => c.srs && c.srs.lapses >= LEECH_LAPSES && inScope(c) && !c.suspended).sort((a, b) => b.srs!.lapses - a.srs!.lapses)
   const words = pick(await db.words.toArray(), enabled.hasWord)
   const sentences = pick(await db.sentences.filter((s) => s.status === 'active').toArray(), enabled.hasSentence)
   return { words: words.slice(0, limit), sentences: sentences.slice(0, limit) }

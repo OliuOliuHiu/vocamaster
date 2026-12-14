@@ -25,8 +25,9 @@ describe('sentenceStatus', () => {
 })
 
 describe('isLeech', () => {
-  it('hay quên khi lapses ≥ 4', () => {
-    expect(isLeech({ ...base, srs: { ...createEmptyCard(), lapses: 4 } })).toBe(true)
+  it('hay quên khi lapses ≥ 3', () => {
+    expect(isLeech({ ...base, srs: { ...createEmptyCard(), lapses: 3 } })).toBe(true)
+    expect(isLeech({ ...base, srs: { ...createEmptyCard(), lapses: 2 } })).toBe(false)
     expect(isLeech(base)).toBe(false)
   })
 })

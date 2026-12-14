@@ -54,11 +54,11 @@ describe('phiên học', () => {
     expect((await getDailyCounts({ deckId: 'en-A2' })).newWordsLeft).toBe(5)
   })
 
-  it('ôn thẻ hay quên: lấy thẻ quên ≥ 2 lần, quên nhiều nhất trước, không cần đến hạn', async () => {
+  it('ôn thẻ hay quên: lấy thẻ quên ≥ 3 lần, quên nhiều nhất trước, không cần đến hạn', async () => {
     const far = new Date(Date.now() + 30 * 86400_000)
-    await db.words.update('en-w1-v', { srs: { ...createEmptyCard(), lapses: 2, due: far }, due: far })
+    await db.words.update('en-w1-v', { srs: { ...createEmptyCard(), lapses: 3, due: far }, due: far })
     await db.words.update('en-w2-v', { srs: { ...createEmptyCard(), lapses: 5, due: far }, due: far })
-    await db.words.update('en-w3-v', { srs: { ...createEmptyCard(), lapses: 1, due: far }, due: far })
+    await db.words.update('en-w3-v', { srs: { ...createEmptyCard(), lapses: 2, due: far }, due: far })
     expect((await leechCards()).words.map((w) => w.id)).toEqual(['en-w2-v', 'en-w1-v'])
     expect((await buildSessionQueue({ leech: true })).map((q) => q.id)).toEqual(['en-w2-v', 'en-w1-v'])
   })
