@@ -4,7 +4,9 @@ import { deckScope, type DeckScope } from '@/db/deckScope'
 import { NEW_STUDY_STATE, companionContent } from '@/db/cards'
 import type { CardType, Language, LadderLevel, ReviewLog, SentenceCard, WordCard } from '@/db/types'
 import { levelRank } from '@/lib/data-schema'
-import { getSettings, type AppSettings } from '@/lib/settings'
+import { getSettings, saveSettings, type AppSettings } from '@/lib/settings'
+import { dayKey } from '@/features/stats/stats'
+import { byRisk, dailyReviewCapacity, isComeback, rampFactor, rampLimit } from './comeback'
 import { applyLadder, type ExerciseKind, type LadderResult, type Rating } from './ladder'
 import { reviewCard } from './fsrs'
 import { buildQueue, mixByRatio, type QueueItem } from './queue'
@@ -46,6 +48,12 @@ export interface DailyCounts {
   goal: DailyGoal
   /** Phiên kế tiếp nếu bấm học ngay: lượng bài vừa với thời gian còn lại */
   plan: { due: number; newWords: number; newSentences: number; minutes: number }
+  /** Quay lại nhẹ nhàng: bài ôn tồn quá mức một ngày → tạm dừng thẻ mới, ôn thẻ sắp quên trước */
+  comeback: boolean
+  /** Số lượt ôn kể từ khi quay lại (đợt tồn đọng hiện tại); 0 khi không ở chế độ quay lại */
+  reviewedSinceReturn: number
+  /** Số từ mới tối đa hôm nay sau khi tăng dần trở lại (bằng newWordsPerDay khi bình thường) */
+  newWordsCap: number
 }
 
 const enabledDeckIds = (deckId?: string) => deckScope(deckId)
@@ -148,12 +156,38 @@ export interface SessionOptions {
   now?: Date
 }
 
+/** Học theo bộ / học thêm là người học chủ động chọn: không áp quay lại nhẹ nhàng. */
+const isDailyPlan = (opts: SessionOptions) => !opts.deckId && !opts.extra
+
+/**
+ * Trạng thái quay lại nhẹ nhàng của phiên hằng ngày.
+ * ramp: hệ số thẻ mới hôm nay (0 = tạm dừng vì còn tồn, <1 = vừa hết tồn nên tăng dần, 1 = bình thường).
+ */
+async function comebackState(due: Due, pace: Pace, settings: AppSettings, now: Date, opts: SessionOptions, record = false) {
+  if (!isDailyPlan(opts)) return { active: false, ramp: 1, reviewedSinceReturn: 0 }
+  const active = isComeback(due.words.length + due.sentences.length, dailyReviewCapacity(settings.dailyMinutes, pace))
+  const today = dayKey(now)
+  // Chỉ ghi khi thật sự dựng phiên: getDailyCounts chạy trong liveQuery (chỉ được đọc)
+  if (record && active && (settings.comebackDay !== today || !settings.comebackSince)) {
+    await saveSettings({ comebackDay: today, comebackSince: settings.comebackSince ?? today })
+  }
+  if (record && !active && settings.comebackSince) await saveSettings({ comebackSince: undefined })
+  // Số lượt ôn kể từ ngày bắt đầu đợt tồn: chỉ tăng, không bao giờ chạy lùi như "còn X thẻ"
+  let reviewedSinceReturn = 0
+  if (active && settings.comebackSince) {
+    const [y, m, d] = settings.comebackSince.split('-').map(Number)
+    const logs = await db.reviews.where('at').aboveOrEqual(new Date(y, m - 1, d)).toArray()
+    reviewedSinceReturn = logs.filter((l) => l.exercise !== 'intro' && !l.viaSentenceId).length
+  }
+  return { active, ramp: active ? 0 : rampFactor(settings.comebackDay, now), reviewedSinceReturn }
+}
+
 /** Số thẻ mới được lấy: phiên hằng ngày trừ phần đã học hôm nay; học theo bộ/học thêm thì đủ một lượt. */
-function newLimits(settings: AppSettings, today: { words: number; sentences: number }, opts: SessionOptions) {
-  if (opts.deckId || opts.extra) return { words: settings.newWordsPerDay, sentences: settings.newSentencesPerDay }
+function newLimits(settings: AppSettings, today: { words: number; sentences: number }, opts: SessionOptions, ramp = 1) {
+  if (!isDailyPlan(opts)) return { words: settings.newWordsPerDay, sentences: settings.newSentencesPerDay }
   return {
-    words: Math.max(0, settings.newWordsPerDay - today.words),
-    sentences: Math.max(0, settings.newSentencesPerDay - today.sentences),
+    words: Math.max(0, rampLimit(settings.newWordsPerDay, ramp) - today.words),
+    sentences: Math.max(0, rampLimit(settings.newSentencesPerDay, ramp) - today.sentences),
   }
 }
 
@@ -171,12 +205,18 @@ type Due = Awaited<ReturnType<typeof dueCards>>
 type Fresh = Awaited<ReturnType<typeof newCards>>
 type Candidate = { cardType: CardType; id: string; due?: Date }
 
-/** Chọn bài vừa với thời gian: thẻ đến hạn (quá hạn lâu nhất trước, cả từ lẫn câu), rồi thẻ mới. */
-function planSession(due: Due, fresh: Fresh, budgetSec: number, pace: Pace, wordRatio: number) {
-  const dueAll: Candidate[] = [
-    ...due.words.map((w) => ({ cardType: 'word' as const, id: w.id, due: w.due })),
-    ...due.sentences.map((x) => ({ cardType: 'sentence' as const, id: x.id, due: x.due })),
-  ].sort((a, b) => (a.due?.getTime() ?? 0) - (b.due?.getTime() ?? 0))
+/**
+ * Chọn bài vừa với thời gian: thẻ đến hạn (quá hạn lâu nhất trước, cả từ lẫn câu), rồi thẻ mới.
+ * riskFirst (quay lại nhẹ nhàng): thẻ sắp quên nhất trước, thẻ đã nhớ chắc để sau.
+ */
+function planSession(due: Due, fresh: Fresh, budgetSec: number, pace: Pace, wordRatio: number, riskFirst?: Date) {
+  const all = [
+    ...due.words.map((w) => ({ cardType: 'word' as const, id: w.id, due: w.due, srs: w.srs })),
+    ...due.sentences.map((x) => ({ cardType: 'sentence' as const, id: x.id, due: x.due, srs: x.srs })),
+  ]
+  const dueAll: Candidate[] = (riskFirst ? byRisk(all, riskFirst) : all.sort((a, b) => (a.due?.getTime() ?? 0) - (b.due?.getTime() ?? 0))).map(
+    ({ cardType, id, due }) => ({ cardType, id, due }),
+  )
   const freshAll = mixByRatio<{ card: Candidate; kind: 'word' | 'sentence' }>(
     fresh.words.map((w) => ({ card: { cardType: 'word' as const, id: w.id } as Candidate, kind: 'word' as const })),
     fresh.sentences.map((x) => ({ card: { cardType: 'sentence' as const, id: x.id } as Candidate, kind: 'sentence' as const })),
@@ -191,12 +231,16 @@ export async function getDailyCounts(opts: SessionOptions = {}): Promise<DailyCo
   const enabled = await enabledDeckIds(opts.deckId)
   const today = await introducedToday(now)
   const due = await dueCards(enabled, now, opts.topic?.language)
-  const limits = newLimits(settings, today, opts)
-  const fresh = await newCards(enabled, limits.words, limits.sentences, opts.topic, !settings.skipFoundation)
   const clock = await studyClock(now)
+  const comeback = await comebackState(due, clock.pace, settings, now, opts)
+  const limits = newLimits(settings, today, opts, comeback.ramp)
+  const fresh = await newCards(enabled, limits.words, limits.sentences, opts.topic, !settings.skipFoundation)
   const goal = dailyGoal(clock.studiedSec, settings.dailyMinutes)
-  const plan = planSession(due, fresh, sessionBudgetSec(goal), clock.pace, settings.wordRatio)
+  const plan = planSession(due, fresh, sessionBudgetSec(goal), clock.pace, settings.wordRatio, comeback.active ? now : undefined)
   return {
+    comeback: comeback.active,
+    reviewedSinceReturn: comeback.reviewedSinceReturn,
+    newWordsCap: isDailyPlan(opts) ? rampLimit(settings.newWordsPerDay, comeback.ramp) : settings.newWordsPerDay,
     goal,
     plan: {
       due: plan.due.length,
@@ -262,12 +306,13 @@ export async function buildSessionQueue(opts: SessionOptions = {}): Promise<Queu
   const enabled = await enabledDeckIds(opts.deckId)
   const today = await introducedToday(now)
   const due = await dueCards(enabled, now, opts.topic?.language)
-  const limits = newLimits(settings, today, opts)
-  const fresh = await newCards(enabled, limits.words, limits.sentences, opts.topic, !settings.skipFoundation)
   const clock = await studyClock(now)
+  const comeback = await comebackState(due, clock.pace, settings, now, opts, true)
+  const limits = newLimits(settings, today, opts, comeback.ramp)
+  const fresh = await newCards(enabled, limits.words, limits.sentences, opts.topic, !settings.skipFoundation)
   const budget = opts.budgetSec ?? sessionBudgetSec(dailyGoal(clock.studiedSec, settings.dailyMinutes))
   // Số từ/câu mới mỗi ngày chỉ là mức tối đa: lượng bài thật do thời gian quyết định
-  const plan = planSession(due, fresh, budget, clock.pace, settings.wordRatio)
+  const plan = planSession(due, fresh, budget, clock.pace, settings.wordRatio, comeback.active ? now : undefined)
   const ids = (list: Candidate[], t: CardType) => list.filter((c) => c.cardType === t).map((c) => c.id)
   const freshPicked = plan.fresh.map((f) => f.card)
   return buildQueue({

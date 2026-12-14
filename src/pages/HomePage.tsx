@@ -45,6 +45,7 @@ export default function HomePage() {
     const estimate = daily?.plan.minutes ?? 0
     return {
       decks: decks.length, words, sentences, inbox, due, ladder, newLeft, minutesToday, estimate, placed, goalReached, extraLeft, remainingMin,
+      comeback: !!daily?.comeback, reviewedSinceReturn: daily?.reviewedSinceReturn ?? 0, planDue: daily?.plan.due ?? 0, newWordsCap: daily?.newWordsCap,
       newWordsLeft: daily?.newWordsLeft ?? 0, newSentencesLeft: daily?.newSentencesLeft ?? 0,
       // Từ/câu mới hôm nay: getDailyCounts đã đếm bằng truy vấn theo khoảng thời gian (chỉ log hôm nay)
       newWords: daily?.newWordsToday ?? 0, newSentences: daily?.newSentencesToday ?? 0,
@@ -149,11 +150,13 @@ export default function HomePage() {
           <div>
             <p className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-sm font-semibold">
               {goalDone && <Check className="size-4" strokeWidth={3} aria-hidden />}
-              {goalDone ? 'Đã đạt mục tiêu hôm nay' : stats.due > 0 ? 'Thẻ cần ôn hôm nay' : newLeft > 0 ? 'Thẻ mới đang chờ' : 'Hôm nay'}
+              {goalDone ? 'Đã đạt mục tiêu hôm nay' : stats.comeback ? 'Chào mừng bạn quay lại!' : stats.due > 0 ? 'Thẻ cần ôn hôm nay' : newLeft > 0 ? 'Thẻ mới đang chờ' : 'Hôm nay'}
             </p>
             <p className="mt-3 font-display text-[5.5rem] leading-[0.9] tabular-nums md:text-[7.5rem]">
               {goalDone ? (
                 <span className="text-6xl md:text-7xl">{stats.minutesToday} phút</span>
+              ) : stats.comeback ? (
+                stats.planDue
               ) : stats.due > 0 ? (
                 stats.due.toLocaleString('vi-VN')
               ) : newLeft > 0 ? (
@@ -167,7 +170,9 @@ export default function HomePage() {
                 ? allDone
                   ? 'Đã ôn hết thẻ đến hạn và đủ số từ mới tối đa hôm nay.'
                   : `Còn ${[stats.due && `${stats.due.toLocaleString('vi-VN')} thẻ đến hạn`, newLeft && `${newLeft} thẻ mới`].filter(Boolean).join(' và ')}. Học tiếp nếu bạn muốn.`
-                : stats.due > 0
+                : stats.comeback
+                  ? `${stats.reviewedSinceReturn > 0 ? `Bạn đã ôn ${stats.reviewedSinceReturn} thẻ kể từ khi quay lại. ` : ''}Hôm nay chỉ cần ôn ${stats.planDue} thẻ dễ quên nhất, khoảng ${stats.estimate} phút. Phần còn lại (${(stats.due - stats.planDue).toLocaleString('vi-VN')} thẻ) chia cho những ngày sau; tạm nghỉ từ mới để ôn từ cũ trước.`
+                  : stats.due > 0
                   ? `Còn khoảng ${stats.remainingMin} phút tới mục tiêu. Ôn ngay lúc sắp quên là lúc trí nhớ được củng cố mạnh nhất.`
                   : newLeft > 0
                     ? `Đã ôn hết thẻ đến hạn. Còn ${[stats.newWordsLeft && `${stats.newWordsLeft} từ mới`, stats.newSentencesLeft && `${stats.newSentencesLeft} câu mới`].filter(Boolean).join(' và ')} trong mức tối đa hôm nay.`
@@ -251,7 +256,7 @@ export default function HomePage() {
             </span>
           </Ring>
           <div className="min-w-0 flex-1 space-y-3.5">
-            <Goal label="Từ mới (tối đa)" value={stats.newWords} target={settings.newWordsPerDay} />
+            <Goal label="Từ mới (tối đa)" value={stats.newWords} target={stats.newWordsCap ?? settings.newWordsPerDay} />
             {stats.sentences > 0 ? (
               <Goal label="Câu mới (tối đa)" value={stats.newSentences} target={settings.newSentencesPerDay} />
             ) : (

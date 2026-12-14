@@ -16,6 +16,7 @@ import { posLabel } from '@/lib/pos'
 import { THEMES, isThemeId, themesOf } from '@/features/topics/themes'
 import { Badge, Button, EmptyState, PageHeader, cx, inputClass, selectClass } from '@/components/ui'
 import { useDefaultLanguage } from '@/hooks/useDefaultLanguage'
+import { rememberLanguage } from '@/lib/lastLanguage'
 import { DeckFilter, MoveBar, SelectMark, SelectToggle } from '@/features/manage/BulkMove'
 
 const PAGE = 60
@@ -51,7 +52,7 @@ export default function LibraryPage() {
             Câu
           </TabButton>
         </div>
-        <select className={cx(selectClass, 'shrink-0')} value={lang} onChange={(e) => set('lang', e.target.value)} aria-label="Ngôn ngữ">
+        <select className={cx(selectClass, 'shrink-0')} value={lang} onChange={(e) => (rememberLanguage(e.target.value as Language), set('lang', e.target.value))} aria-label="Ngôn ngữ">
           <option value="en">Tiếng Anh</option>
           <option value="zh">Tiếng Trung</option>
         </select>

@@ -57,6 +57,7 @@ export default function LearnPage() {
   // Bộ hệ thống “Câu ví dụ của từ” không hiện: thẻ câu đi kèm học theo bộ của từ
   const enabled = (decks ?? []).filter((d) => d.enabled && !isCompanionDeck(d.id))
   const goal = counts?.goal
+  const comeback = !!counts?.comeback
   const studiedMin = goal ? Math.floor(goal.studiedSec / 60) : 0
 
   return (
@@ -86,13 +87,20 @@ export default function LearnPage() {
           </p>
         )}
 
+        {counts && <StudyNote counts={counts} due={due} perDay={settings.newWordsPerDay} />}
+
         <div className="mt-5 grid grid-cols-2 gap-3">
           <div className="rounded-2xl border-[1.5px] border-edge bg-brand-100 p-4 dark:bg-brand-500/15">
             <p className="flex items-center gap-1.5 text-sm font-semibold text-ink-700 dark:text-ink-300">
-              <RotateCcw className="size-4" /> Cần ôn
+              <RotateCcw className="size-4" /> {comeback ? 'Ôn hôm nay' : 'Cần ôn'}
             </p>
-            <p className="mt-1 font-display text-6xl leading-none tabular-nums">{due}</p>
-            {counts && <p className="mt-2 text-xs font-medium text-ink-600 dark:text-ink-400">{counts.dueWords} từ · {counts.dueSentences} câu</p>}
+            {/* Quay lại nhẹ nhàng: chỉ hiện phần ôn hôm nay, không dọa bằng cả đống tồn */}
+            <p className="mt-1 font-display text-6xl leading-none tabular-nums">{comeback ? counts.plan.due : due}</p>
+            {counts && (
+              <p className="mt-2 text-xs font-medium text-ink-600 dark:text-ink-400">
+                {comeback ? `còn ${due - counts.plan.due} thẻ để những ngày sau` : `${counts.dueWords} từ · ${counts.dueSentences} câu`}
+              </p>
+            )}
           </div>
           <div className="rounded-2xl border-[1.5px] border-edge bg-sun-200 p-4 dark:bg-sun-500/15">
             <p className="flex items-center gap-1.5 text-sm font-semibold text-ink-700 dark:text-ink-300">
@@ -101,8 +109,14 @@ export default function LearnPage() {
             <p className="mt-1 font-display text-6xl leading-none tabular-nums">{fresh}</p>
             {counts && (
               <p className="mt-2 text-xs font-medium text-ink-600 dark:text-ink-400">
-                {counts.newWordsLeft} từ · {counts.newSentencesLeft} câu
-                <span className="block">đã học {counts.newWordsToday}/{settings.newWordsPerDay} từ hôm nay</span>
+                {comeback ? (
+                  'Tạm nghỉ để ôn bài cũ trước'
+                ) : (
+                  <>
+                    {counts.newWordsLeft} từ · {counts.newSentencesLeft} câu
+                    <span className="block">đã học {counts.newWordsToday}/{counts.newWordsCap} từ hôm nay</span>
+                  </>
+                )}
               </p>
             )}
           </div>
@@ -221,6 +235,29 @@ export default function LearnPage() {
         </ul>
       </Card>
     </>
+  )
+}
+
+/** Giải thích vì sao hôm nay ít/không có từ mới: quay lại sau khi nghỉ, đang tăng dần lại, hoặc ôn đã chiếm hết giờ. */
+function StudyNote({ counts, due, perDay }: { counts: DailyCounts; due: number; perDay: number }) {
+  let title = ''
+  let body = ''
+  if (counts.comeback) {
+    title = 'Chào mừng bạn quay lại!'
+    body = `Bài ôn dồn lại ${due} thẻ. Hôm nay mình chỉ ôn ${counts.plan.due} thẻ dễ quên nhất, khoảng ${counts.plan.minutes} phút; phần còn lại chia cho những ngày sau. Tạm nghỉ từ mới để ôn lại từ cũ trước nhé.`
+    if (counts.reviewedSinceReturn > 0) body = `Bạn đã ôn ${counts.reviewedSinceReturn} thẻ kể từ khi quay lại, tiếp tục nhé! ${body}`
+  } else if (counts.newWordsCap < perDay) {
+    title = 'Đã ôn xong phần tồn'
+    body = `Từ mới quay lại từ từ: hôm nay tối đa ${counts.newWordsCap} từ, vài ngày nữa về lại ${perDay} từ mỗi ngày.`
+  } else if (!counts.goal.reached && counts.plan.due > 0 && counts.plan.newWords === 0 && counts.newWordsLeft > 0) {
+    body = 'Bài ôn đã chiếm hết thời gian hôm nay nên chưa có từ mới. Ôn xong mà muốn học tiếp thì bấm “Học tiếp”.'
+  }
+  if (!body) return null
+  return (
+    <div className="mt-4 rounded-xl border-[1.5px] border-edge bg-sun-100 px-3 py-2.5 text-sm text-ink-800 dark:bg-sun-500/10 dark:text-sun-100">
+      {title && <p className="font-semibold">{title}</p>}
+      <p>{body}</p>
+    </div>
   )
 }
 
