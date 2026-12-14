@@ -6,7 +6,8 @@ import type { WordEntry } from '@/lib/data-schema'
 import { buildSessionQueue, getDailyCounts, leechCards, loadStudyCard, promoteCard, recordAnswer } from './store'
 import { statsFor, topicOverview } from '@/features/topics/store'
 import { createEmptyCard } from 'ts-fsrs'
-import { saveSettings } from '@/lib/settings'
+import { getSettings, saveSettings } from '@/lib/settings'
+import { dayKey } from '@/features/stats/stats'
 
 const entry = (i: number, over: Partial<WordEntry> = {}): WordEntry => ({
   id: `en-w${i}-v`,
@@ -217,6 +218,68 @@ describe('chia phiên theo thời gian', () => {
     await saveSettings({ dailyMinutes: 1 })
     const items = Array.from({ length: 12 }, (_, i) => ({ cardType: 'word' as const, id: `en-w${i + 1}-v` }))
     expect(await buildSessionQueue({ items })).toHaveLength(12)
+  })
+})
+
+describe('quay lại nhẹ nhàng', () => {
+  const ago = (days: number) => new Date(Date.now() - days * 86400_000)
+  /** Thẻ đến hạn từ hôm qua, độ bền `stability` ngày, ôn lần cuối `lastDays` ngày trước */
+  const dueWord = (i: number, stability: number, lastDays: number) =>
+    db.words.update(`en-w${i}-v`, { srs: { ...createEmptyCard(ago(lastDays)), reps: 3, state: 2, stability, difficulty: 5, last_review: ago(lastDays), due: ago(1) }, due: ago(1), ladderLevel: 2 })
+
+  it('ít bài tồn (học ngày 1, nghỉ 1 ngày): học bình thường, vẫn có từ mới', async () => {
+    await saveSettings({ dailyMinutes: 10, newWordsPerDay: 5 })
+    for (let i = 1; i <= 5; i++) await dueWord(i, 1, 2)
+    const counts = await getDailyCounts()
+    expect(counts.comeback).toBe(false)
+    expect(counts.newWordsCap).toBe(5)
+    expect(counts.plan.newWords).toBeGreaterThan(0)
+  })
+
+  it('tồn nhiều hơn mức một ngày: tạm dừng từ mới, ôn thẻ sắp quên trước, ghi nhận ngày tồn', async () => {
+    // 1 phút ≈ 4 thẻ ôn; 8 thẻ đến hạn là quá mức một ngày
+    await saveSettings({ dailyMinutes: 1, newWordsPerDay: 5 })
+    for (let i = 1; i <= 7; i++) await dueWord(i, 30, 31) // nhớ chắc, trễ 1 ngày
+    await dueWord(8, 1, 4) // mới học, trễ 3 ngày → sắp quên nhất
+    const counts = await getDailyCounts()
+    expect(counts.comeback).toBe(true)
+    expect(counts.newWordsLeft).toBe(0)
+    expect(counts.plan.newWords).toBe(0)
+    expect((await getSettings()).comebackDay).toBeUndefined() // xem số liệu không ghi gì
+    const q = await buildSessionQueue()
+    expect(q.every((i) => !i.isNew)).toBe(true)
+    expect(q[0].id).toBe('en-w8-v')
+    expect((await getSettings()).comebackDay).toBe(dayKey(new Date()))
+    expect((await getSettings()).comebackSince).toBe(dayKey(new Date()))
+
+    // Ôn 1 thẻ: số "đã ôn kể từ khi quay lại" chỉ tăng, dù vẫn còn tồn
+    expect((await getDailyCounts()).reviewedSinceReturn).toBe(0)
+    await recordAnswer({ item: q[0], card: (await loadStudyCard(q[0]))!, kind: 'choose-meaning', rating: 3, correct: true, ms: 8000 })
+    const after = await getDailyCounts()
+    expect(after.comeback).toBe(true)
+    expect(after.reviewedSinceReturn).toBe(1)
+
+    // Hết tồn: dựng phiên mới thì đợt quay lại kết thúc
+    await saveSettings({ dailyMinutes: 30 })
+    await buildSessionQueue()
+    expect((await getSettings()).comebackSince).toBeUndefined()
+  })
+
+  it('học theo bộ không bị chặn từ mới dù đang tồn', async () => {
+    await saveSettings({ dailyMinutes: 1, newWordsPerDay: 5 })
+    for (let i = 1; i <= 8; i++) await dueWord(i, 30, 31)
+    expect((await getDailyCounts({ deckId: 'en-A2' })).newWordsLeft).toBe(5)
+  })
+
+  it('hết tồn: từ mới quay lại từ từ (40% → 60% → bình thường)', async () => {
+    const yesterday = dayKey(ago(1))
+    await saveSettings({ dailyMinutes: 30, newWordsPerDay: 5, comebackDay: yesterday })
+    expect((await getDailyCounts()).newWordsCap).toBe(2)
+    expect((await buildSessionQueue()).filter((i) => i.isNew)).toHaveLength(2)
+    await saveSettings({ comebackDay: dayKey(ago(2)) })
+    expect((await getDailyCounts()).newWordsCap).toBe(3)
+    await saveSettings({ comebackDay: dayKey(ago(3)) })
+    expect((await getDailyCounts()).newWordsCap).toBe(5)
   })
 })
 

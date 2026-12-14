@@ -53,6 +53,10 @@ export interface AppSettings {
   lastBackupKind?: 'folder' | 'download'
   /** Người dùng đã bỏ qua lời nhắc thiết lập sao lưu */
   backupNudgeDismissed?: boolean
+  /** Ngày gần nhất (dayKey) bài ôn còn tồn quá mức một ngày — để thẻ mới quay lại từ từ */
+  comebackDay?: string
+  /** Ngày bắt đầu đợt tồn đọng hiện tại (dayKey) — để đếm "đã ôn X thẻ kể từ khi quay lại"; hết tồn thì xóa */
+  comebackSince?: string
 }
 
 export const DEFAULT_SETTINGS: AppSettings = {

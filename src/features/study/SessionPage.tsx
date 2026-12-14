@@ -797,7 +797,7 @@ function SessionDone({
         <p className="text-ink-500">
           {topicExhausted
             ? `Chủ đề ${topicName} không còn từ mới học được ngay (đã học/đã biết hết, hoặc các từ còn lại đang tạm ngưng).`
-            : `Hôm nay đã học đủ ${settings.newWordsPerDay} từ mới tối đa; chủ đề ${topicName} còn ${counts.newWordsAvailable} từ chưa học.`}{' '}
+            : `Hôm nay đã học đủ ${counts.newWordsCap} từ mới tối đa; chủ đề ${topicName} còn ${counts.newWordsAvailable} từ chưa học.`}{' '}
           Không có thẻ {topic.language === 'zh' ? 'tiếng Trung' : 'tiếng Anh'} nào đến hạn ôn lúc này.
         </p>
         <div className="flex flex-wrap justify-center gap-2">
@@ -822,7 +822,7 @@ function SessionDone({
         <Mascot name="cool" motion="hop" className="w-40" />
         <h1 className="text-4xl text-balance">Đã ôn hết thẻ đến hạn.</h1>
         <p className="text-ink-500">
-          Không còn thẻ đến hạn, và hôm nay đã học đủ số từ, câu mới tối đa ({settings.newWordsPerDay} từ, {settings.newSentencesPerDay} câu).
+          Không còn thẻ đến hạn, và hôm nay đã học đủ số từ, câu mới tối đa ({counts?.newWordsCap ?? settings.newWordsPerDay} từ, {settings.newSentencesPerDay} câu).
           {counts && (goalDone ? ' Bạn cũng đã đạt mục tiêu thời gian hôm nay.' : ` Hôm nay bạn đã học ${minutes}/${settings.dailyMinutes} phút.`)}
         </p>
         <div className="flex gap-2">
