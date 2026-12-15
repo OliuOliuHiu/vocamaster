@@ -134,7 +134,7 @@ describe('dữ liệu chép chính tả', () => {
         // Mỗi âm tiết phải là một cách đọc của đúng chữ đó (chữ đa âm: 地 de/dì, 得 de/dé/děi…)
         const wrong = han
           .map((c, i) => [c, syl[i]] as const)
-          .filter(([c, s]) => !pinyin(c, { multiple: true, type: 'array', toneType: 'none' }).includes(pinyinToneless(s ?? '')))
+          .filter(([c, s]) => !pinyin(c, { multiple: true, type: 'array', toneType: 'none' }).map(pinyinToneless).includes(pinyinToneless(s ?? '')))
         expect(wrong, `pinyin không phải cách đọc của chữ ở “${line.text}”`).toEqual([])
       } else {
         expect(line.pinyin, 'tiếng Anh không có pinyin').toBeUndefined()
