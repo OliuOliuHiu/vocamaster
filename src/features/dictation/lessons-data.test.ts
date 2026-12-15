@@ -2,7 +2,7 @@
  * Kiểm tra tự động mọi bài chép chính tả trong public/data/dictation (chạy cùng `make test`).
  *  - đúng schema, id không trùng, id khớp ngôn ngữ + cấp
  *  - phần bị che (blank) nằm trong câu
- *  - tiếng Trung: mỗi chữ Hán đúng một âm tiết pinyin, và pinyin khớp pinyin-pro (bỏ thanh)
+ *  - tiếng Trung: mỗi chữ Hán đúng một âm tiết pinyin, và âm tiết đó là một cách đọc của chữ (bỏ thanh)
  *  - độ phủ từ vựng: ≥ 90% chữ/từ không vượt cấp của bài (bỏ qua tên riêng)
  *    Tiếng Trung: tách tham lam theo danh sách HSK đến cấp bài. Tiếng Anh: từ thuộc danh sách cấp cao hơn là vượt cấp.
  *    Chỉ cảnh báo với tiếng Anh và cấp chưa đủ danh sách (HSK5–6). Xem cảnh báo khi viết bài mới.
@@ -131,9 +131,11 @@ describe('dữ liệu chép chính tả', () => {
         const han = [...line.text].filter(isHan)
         const syl = (line.pinyin ?? '').split(/\s+/).filter(Boolean)
         expect(syl.length, `số âm tiết ≠ số chữ Hán: ${line.text}`).toBe(han.length)
-        const auto = pinyin(han.join(''), { toneType: 'none', type: 'array' })
-        const diff = syl.map((s, i) => [pinyinToneless(s), pinyinToneless(auto[i] ?? '')]).filter(([a, b]) => a !== b)
-        expect(diff, `pinyin khác pinyin-pro ở “${line.text}”`).toEqual([])
+        // Mỗi âm tiết phải là một cách đọc của đúng chữ đó (chữ đa âm: 地 de/dì, 得 de/dé/děi…)
+        const wrong = han
+          .map((c, i) => [c, syl[i]] as const)
+          .filter(([c, s]) => !pinyin(c, { multiple: true, type: 'array', toneType: 'none' }).includes(pinyinToneless(s ?? '')))
+        expect(wrong, `pinyin không phải cách đọc của chữ ở “${line.text}”`).toEqual([])
       } else {
         expect(line.pinyin, 'tiếng Anh không có pinyin').toBeUndefined()
       }

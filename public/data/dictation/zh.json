@@ -10,27 +10,131 @@
       "title": "认识新同学",
       "titleVi": "Làm quen bạn học mới",
       "vocab": [
-        { "word": "名字", "reading": "míngzi", "vi": "tên" },
-        { "word": "学生", "reading": "xuésheng", "vi": "học sinh, sinh viên" },
-        { "word": "同学", "reading": "tóngxué", "vi": "bạn học" },
-        { "word": "明天", "reading": "míngtiān", "vi": "ngày mai" }
+        {
+          "word": "名字",
+          "reading": "míngzi",
+          "vi": "tên"
+        },
+        {
+          "word": "学生",
+          "reading": "xuésheng",
+          "vi": "học sinh, sinh viên"
+        },
+        {
+          "word": "同学",
+          "reading": "tóngxué",
+          "vi": "bạn học"
+        },
+        {
+          "word": "明天",
+          "reading": "míngtiān",
+          "vi": "ngày mai"
+        }
       ],
-      "names": ["王小月", "李大明", "越南"],
+      "names": [
+        "王小月",
+        "李大明",
+        "越南"
+      ],
       "lines": [
-        { "speaker": "A", "text": "你好！你叫什么名字？", "pinyin": "nǐ hǎo nǐ jiào shén me míng zi", "vi": "Xin chào! Bạn tên là gì?", "blank": "名字" },
-        { "speaker": "B", "text": "我叫王小月。你呢？", "pinyin": "wǒ jiào wáng xiǎo yuè nǐ ne", "vi": "Mình tên là Vương Tiểu Nguyệt. Còn bạn?", "blank": "叫" },
-        { "speaker": "A", "text": "我叫李大明。", "pinyin": "wǒ jiào lǐ dà míng", "vi": "Mình tên là Lý Đại Minh.", "blank": "我" },
-        { "speaker": "B", "text": "你是哪国人？", "pinyin": "nǐ shì nǎ guó rén", "vi": "Bạn là người nước nào?", "blank": "哪国" },
-        { "speaker": "A", "text": "我是中国人。你呢？", "pinyin": "wǒ shì zhōng guó rén nǐ ne", "vi": "Mình là người Trung Quốc. Còn bạn?", "blank": "中国人" },
-        { "speaker": "B", "text": "我是越南人。", "pinyin": "wǒ shì yuè nán rén", "vi": "Mình là người Việt Nam.", "blank": "是" },
-        { "speaker": "A", "text": "你在这里学汉语吗？", "pinyin": "nǐ zài zhè lǐ xué hàn yǔ ma", "vi": "Bạn học tiếng Trung ở đây à?", "blank": "汉语" },
-        { "speaker": "B", "text": "对，我是这里的学生。", "pinyin": "duì wǒ shì zhè lǐ de xué sheng", "vi": "Đúng vậy, mình là sinh viên ở đây.", "blank": "学生" },
-        { "speaker": "A", "text": "我也是学生。", "pinyin": "wǒ yě shì xué sheng", "vi": "Mình cũng là sinh viên.", "blank": "也" },
-        { "speaker": "B", "text": "太好了！我们是同学。", "pinyin": "tài hǎo le wǒ men shì tóng xué", "vi": "Tốt quá! Chúng mình là bạn học.", "blank": "同学" },
-        { "speaker": "A", "text": "你家在哪里？", "pinyin": "nǐ jiā zài nǎ lǐ", "vi": "Nhà bạn ở đâu?", "blank": "家" },
-        { "speaker": "B", "text": "我家在学校后面。", "pinyin": "wǒ jiā zài xué xiào hòu miàn", "vi": "Nhà mình ở phía sau trường.", "blank": "后面" },
-        { "speaker": "A", "text": "好，明天见！", "pinyin": "hǎo míng tiān jiàn", "vi": "Được, mai gặp nhé!", "blank": "明天" },
-        { "speaker": "B", "text": "明天见！", "pinyin": "míng tiān jiàn", "vi": "Mai gặp!", "blank": "见" }
+        {
+          "speaker": "A",
+          "text": "你好！你叫什么名字？",
+          "pinyin": "nǐ hǎo nǐ jiào shén me míng zi",
+          "vi": "Xin chào! Bạn tên là gì?",
+          "blank": "名字"
+        },
+        {
+          "speaker": "B",
+          "text": "我叫王小月。你呢？",
+          "pinyin": "wǒ jiào wáng xiǎo yuè nǐ ne",
+          "vi": "Mình tên là Vương Tiểu Nguyệt. Còn bạn?",
+          "blank": "叫"
+        },
+        {
+          "speaker": "A",
+          "text": "我叫李大明。",
+          "pinyin": "wǒ jiào lǐ dà míng",
+          "vi": "Mình tên là Lý Đại Minh.",
+          "blank": "我"
+        },
+        {
+          "speaker": "B",
+          "text": "你是哪国人？",
+          "pinyin": "nǐ shì nǎ guó rén",
+          "vi": "Bạn là người nước nào?",
+          "blank": "哪国"
+        },
+        {
+          "speaker": "A",
+          "text": "我是中国人。你呢？",
+          "pinyin": "wǒ shì zhōng guó rén nǐ ne",
+          "vi": "Mình là người Trung Quốc. Còn bạn?",
+          "blank": "中国人"
+        },
+        {
+          "speaker": "B",
+          "text": "我是越南人。",
+          "pinyin": "wǒ shì yuè nán rén",
+          "vi": "Mình là người Việt Nam.",
+          "blank": "是"
+        },
+        {
+          "speaker": "A",
+          "text": "你在这里学汉语吗？",
+          "pinyin": "nǐ zài zhè lǐ xué hàn yǔ ma",
+          "vi": "Bạn học tiếng Trung ở đây à?",
+          "blank": "汉语"
+        },
+        {
+          "speaker": "B",
+          "text": "对，我是这里的学生。",
+          "pinyin": "duì wǒ shì zhè lǐ de xué sheng",
+          "vi": "Đúng vậy, mình là sinh viên ở đây.",
+          "blank": "学生"
+        },
+        {
+          "speaker": "A",
+          "text": "我也是学生。",
+          "pinyin": "wǒ yě shì xué sheng",
+          "vi": "Mình cũng là sinh viên.",
+          "blank": "也"
+        },
+        {
+          "speaker": "B",
+          "text": "太好了！我们是同学。",
+          "pinyin": "tài hǎo le wǒ men shì tóng xué",
+          "vi": "Tốt quá! Chúng mình là bạn học.",
+          "blank": "同学"
+        },
+        {
+          "speaker": "A",
+          "text": "你家在哪里？",
+          "pinyin": "nǐ jiā zài nǎ lǐ",
+          "vi": "Nhà bạn ở đâu?",
+          "blank": "家"
+        },
+        {
+          "speaker": "B",
+          "text": "我家在学校后面。",
+          "pinyin": "wǒ jiā zài xué xiào hòu miàn",
+          "vi": "Nhà mình ở phía sau trường.",
+          "blank": "后面"
+        },
+        {
+          "speaker": "A",
+          "text": "好，明天见！",
+          "pinyin": "hǎo míng tiān jiàn",
+          "vi": "Được, mai gặp nhé!",
+          "blank": "明天"
+        },
+        {
+          "speaker": "B",
+          "text": "明天见！",
+          "pinyin": "míng tiān jiàn",
+          "vi": "Mai gặp!",
+          "blank": "见"
+        }
       ]
     },
     {
@@ -42,24 +146,506 @@
       "title": "周末去哪儿？",
       "titleVi": "Cuối tuần đi đâu?",
       "vocab": [
-        { "word": "周末", "reading": "zhōumò", "vi": "cuối tuần" },
-        { "word": "电影", "reading": "diànyǐng", "vi": "phim" },
-        { "word": "听说", "reading": "tīngshuō", "vi": "nghe nói" },
-        { "word": "见面", "reading": "jiànmiàn", "vi": "gặp mặt" }
+        {
+          "word": "周末",
+          "reading": "zhōumò",
+          "vi": "cuối tuần"
+        },
+        {
+          "word": "电影",
+          "reading": "diànyǐng",
+          "vi": "phim"
+        },
+        {
+          "word": "听说",
+          "reading": "tīngshuō",
+          "vi": "nghe nói"
+        },
+        {
+          "word": "见面",
+          "reading": "jiànmiàn",
+          "vi": "gặp mặt"
+        }
       ],
       "names": [],
       "lines": [
-        { "speaker": "A", "text": "你这个周末有时间吗？", "pinyin": "nǐ zhè ge zhōu mò yǒu shí jiān ma", "vi": "Cuối tuần này bạn có rảnh không?", "blank": "周末" },
-        { "speaker": "B", "text": "有，星期六下午没有事。", "pinyin": "yǒu xīng qī liù xià wǔ méi yǒu shì", "vi": "Có, chiều thứ bảy mình không có việc gì.", "blank": "星期六" },
-        { "speaker": "A", "text": "我们一起去看电影吧。", "pinyin": "wǒ men yì qǐ qù kàn diàn yǐng ba", "vi": "Mình cùng đi xem phim nhé.", "blank": "电影" },
-        { "speaker": "B", "text": "好啊，你想看什么电影？", "pinyin": "hǎo a nǐ xiǎng kàn shén me diàn yǐng", "vi": "Được đó, bạn muốn xem phim gì?", "blank": "想" },
-        { "speaker": "A", "text": "听说新的中国电影很好看。", "pinyin": "tīng shuō xīn de zhōng guó diàn yǐng hěn hǎo kàn", "vi": "Nghe nói phim Trung Quốc mới rất hay.", "blank": "听说" },
-        { "speaker": "B", "text": "那我们几点见面？", "pinyin": "nà wǒ men jǐ diǎn jiàn miàn", "vi": "Vậy mấy giờ mình gặp nhau?", "blank": "见面" },
-        { "speaker": "A", "text": "三点在电影院门口见。", "pinyin": "sān diǎn zài diàn yǐng yuàn mén kǒu jiàn", "vi": "Ba giờ gặp ở cổng rạp chiếu phim.", "blank": "门口" },
-        { "speaker": "B", "text": "看完电影我们去吃饭吧。", "pinyin": "kàn wán diàn yǐng wǒ men qù chī fàn ba", "vi": "Xem phim xong mình đi ăn nhé.", "blank": "吃饭" },
-        { "speaker": "A", "text": "好，我知道一家很好吃的饭馆。", "pinyin": "hǎo wǒ zhī dào yì jiā hěn hǎo chī de fàn guǎn", "vi": "Được, mình biết một quán ăn rất ngon.", "blank": "饭馆" },
-        { "speaker": "B", "text": "太好了，那就这样吧！", "pinyin": "tài hǎo le nà jiù zhè yàng ba", "vi": "Tuyệt quá, vậy cứ thế nhé!", "blank": "这样" },
-        { "speaker": "A", "text": "好的，星期六见！", "pinyin": "hǎo de xīng qī liù jiàn", "vi": "Được, hẹn thứ bảy gặp!", "blank": "见" }
+        {
+          "speaker": "A",
+          "text": "你这个周末有时间吗？",
+          "pinyin": "nǐ zhè ge zhōu mò yǒu shí jiān ma",
+          "vi": "Cuối tuần này bạn có rảnh không?",
+          "blank": "周末"
+        },
+        {
+          "speaker": "B",
+          "text": "有，星期六下午没有事。",
+          "pinyin": "yǒu xīng qī liù xià wǔ méi yǒu shì",
+          "vi": "Có, chiều thứ bảy mình không có việc gì.",
+          "blank": "星期六"
+        },
+        {
+          "speaker": "A",
+          "text": "我们一起去看电影吧。",
+          "pinyin": "wǒ men yì qǐ qù kàn diàn yǐng ba",
+          "vi": "Mình cùng đi xem phim nhé.",
+          "blank": "电影"
+        },
+        {
+          "speaker": "B",
+          "text": "好啊，你想看什么电影？",
+          "pinyin": "hǎo a nǐ xiǎng kàn shén me diàn yǐng",
+          "vi": "Được đó, bạn muốn xem phim gì?",
+          "blank": "想"
+        },
+        {
+          "speaker": "A",
+          "text": "听说新的中国电影很好看。",
+          "pinyin": "tīng shuō xīn de zhōng guó diàn yǐng hěn hǎo kàn",
+          "vi": "Nghe nói phim Trung Quốc mới rất hay.",
+          "blank": "听说"
+        },
+        {
+          "speaker": "B",
+          "text": "那我们几点见面？",
+          "pinyin": "nà wǒ men jǐ diǎn jiàn miàn",
+          "vi": "Vậy mấy giờ mình gặp nhau?",
+          "blank": "见面"
+        },
+        {
+          "speaker": "A",
+          "text": "三点在电影院门口见。",
+          "pinyin": "sān diǎn zài diàn yǐng yuàn mén kǒu jiàn",
+          "vi": "Ba giờ gặp ở cổng rạp chiếu phim.",
+          "blank": "门口"
+        },
+        {
+          "speaker": "B",
+          "text": "看完电影我们去吃饭吧。",
+          "pinyin": "kàn wán diàn yǐng wǒ men qù chī fàn ba",
+          "vi": "Xem phim xong mình đi ăn nhé.",
+          "blank": "吃饭"
+        },
+        {
+          "speaker": "A",
+          "text": "好，我知道一家很好吃的饭馆。",
+          "pinyin": "hǎo wǒ zhī dào yì jiā hěn hǎo chī de fàn guǎn",
+          "vi": "Được, mình biết một quán ăn rất ngon.",
+          "blank": "饭馆"
+        },
+        {
+          "speaker": "B",
+          "text": "太好了，那就这样吧！",
+          "pinyin": "tài hǎo le nà jiù zhè yàng ba",
+          "vi": "Tuyệt quá, vậy cứ thế nhé!",
+          "blank": "这样"
+        },
+        {
+          "speaker": "A",
+          "text": "好的，星期六见！",
+          "pinyin": "hǎo de xīng qī liù jiàn",
+          "vi": "Được, hẹn thứ bảy gặp!",
+          "blank": "见"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk3-001",
+      "language": "zh",
+      "level": "HSK3",
+      "theme": "health",
+      "kind": "dialogue",
+      "title": "感冒了",
+      "titleVi": "Bị cảm rồi",
+      "vocab": [
+        {
+          "word": "感冒",
+          "reading": "gǎnmào",
+          "vi": "bị cảm"
+        },
+        {
+          "word": "发烧",
+          "reading": "fāshāo",
+          "vi": "sốt"
+        },
+        {
+          "word": "注意",
+          "reading": "zhùyì",
+          "vi": "chú ý, cẩn thận"
+        },
+        {
+          "word": "关心",
+          "reading": "guānxīn",
+          "vi": "quan tâm"
+        }
+      ],
+      "names": [],
+      "lines": [
+        {
+          "speaker": "A",
+          "text": "你今天怎么了？脸色不太好。",
+          "vi": "Hôm nay bạn sao vậy? Sắc mặt không được tốt lắm.",
+          "blank": "脸色",
+          "pinyin": "nǐ jīn tiān zěn me le liǎn sè bú tài hǎo"
+        },
+        {
+          "speaker": "B",
+          "text": "我感冒了，头很疼，还有点发烧。",
+          "vi": "Mình bị cảm rồi, đau đầu lắm, còn hơi sốt nữa.",
+          "blank": "感冒",
+          "pinyin": "wǒ gǎn mào le tóu hěn téng hái yǒu diǎn fā shāo"
+        },
+        {
+          "speaker": "A",
+          "text": "你去医院看医生了吗？",
+          "vi": "Bạn đã đi bệnh viện khám bác sĩ chưa?",
+          "blank": "医院",
+          "pinyin": "nǐ qù yī yuàn kàn yī shēng le ma"
+        },
+        {
+          "speaker": "B",
+          "text": "还没有，我想先在家休息一下。",
+          "vi": "Chưa, mình muốn nghỉ ở nhà một chút trước đã.",
+          "blank": "休息",
+          "pinyin": "hái méi yǒu wǒ xiǎng xiān zài jiā xiū xi yí xià"
+        },
+        {
+          "speaker": "A",
+          "text": "感冒虽然不是大病，但是也要注意。",
+          "vi": "Cảm tuy không phải bệnh nặng, nhưng cũng phải cẩn thận.",
+          "blank": "注意",
+          "pinyin": "gǎn mào suī rán bú shì dà bìng dàn shì yě yào zhù yì"
+        },
+        {
+          "speaker": "B",
+          "text": "我知道，我已经吃过药了。",
+          "vi": "Mình biết, mình uống thuốc rồi.",
+          "blank": "已经",
+          "pinyin": "wǒ zhī dào wǒ yǐ jīng chī guò yào le"
+        },
+        {
+          "speaker": "A",
+          "text": "你多喝点热水，早点睡觉。",
+          "vi": "Bạn uống nhiều nước ấm vào, đi ngủ sớm một chút.",
+          "blank": "睡觉",
+          "pinyin": "nǐ duō hē diǎn rè shuǐ zǎo diǎn shuì jiào"
+        },
+        {
+          "speaker": "B",
+          "text": "好的，谢谢你的关心。",
+          "vi": "Được, cảm ơn bạn đã quan tâm.",
+          "blank": "关心",
+          "pinyin": "hǎo de xiè xie nǐ de guān xīn"
+        },
+        {
+          "speaker": "A",
+          "text": "明天的考试你还能参加吗？",
+          "vi": "Bài thi ngày mai bạn còn tham gia được không?",
+          "blank": "参加",
+          "pinyin": "míng tiān de kǎo shì nǐ hái néng cān jiā ma"
+        },
+        {
+          "speaker": "B",
+          "text": "如果明天好一些，我就去。",
+          "vi": "Nếu mai đỡ hơn thì mình sẽ đi.",
+          "blank": "如果",
+          "pinyin": "rú guǒ míng tiān hǎo yì xiē wǒ jiù qù"
+        },
+        {
+          "speaker": "A",
+          "text": "别担心，身体最重要。",
+          "vi": "Đừng lo, sức khỏe là quan trọng nhất.",
+          "blank": "担心",
+          "pinyin": "bié dān xīn shēn tǐ zuì zhòng yào"
+        },
+        {
+          "speaker": "B",
+          "text": "你说得对。",
+          "vi": "Bạn nói đúng.",
+          "blank": "对",
+          "pinyin": "nǐ shuō de duì"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-001",
+      "language": "zh",
+      "level": "HSK4",
+      "theme": "work",
+      "kind": "story",
+      "title": "第一次面试",
+      "titleVi": "Lần phỏng vấn đầu tiên",
+      "vocab": [
+        {
+          "word": "面试",
+          "reading": "miànshì",
+          "vi": "phỏng vấn"
+        },
+        {
+          "word": "紧张",
+          "reading": "jǐnzhāng",
+          "vi": "căng thẳng, hồi hộp"
+        },
+        {
+          "word": "经验",
+          "reading": "jīngyàn",
+          "vi": "kinh nghiệm"
+        },
+        {
+          "word": "通知",
+          "reading": "tōngzhī",
+          "vi": "thông báo"
+        }
+      ],
+      "names": [],
+      "lines": [
+        {
+          "text": "上个月，我去一家公司参加了面试。",
+          "vi": "Tháng trước, tôi đến một công ty để phỏng vấn.",
+          "blank": "面试",
+          "pinyin": "shàng ge yuè wǒ qù yì jiā gōng sī cān jiā le miàn shì"
+        },
+        {
+          "text": "那是我第一次找工作，所以特别紧张。",
+          "vi": "Đó là lần đầu tôi tìm việc nên đặc biệt hồi hộp.",
+          "blank": "紧张",
+          "pinyin": "nà shì wǒ dì yī cì zhǎo gōng zuò suǒ yǐ tè bié jǐn zhāng"
+        },
+        {
+          "text": "面试前，我认真准备了自己的介绍。",
+          "vi": "Trước buổi phỏng vấn, tôi chuẩn bị kỹ phần giới thiệu bản thân.",
+          "blank": "准备",
+          "pinyin": "miàn shì qián wǒ rèn zhēn zhǔn bèi le zì jǐ de jiè shào"
+        },
+        {
+          "text": "经理问了我很多问题，比如我的专业和经验。",
+          "vi": "Quản lý hỏi tôi rất nhiều câu, ví dụ chuyên ngành và kinh nghiệm của tôi.",
+          "blank": "经验",
+          "pinyin": "jīng lǐ wèn le wǒ hěn duō wèn tí bǐ rú wǒ de zhuān yè hé jīng yàn"
+        },
+        {
+          "text": "虽然我的经验不多，但是我对这份工作很感兴趣。",
+          "vi": "Tuy kinh nghiệm chưa nhiều nhưng tôi rất hứng thú với công việc này.",
+          "blank": "感兴趣",
+          "pinyin": "suī rán wǒ de jīng yàn bù duō dàn shì wǒ duì zhè fèn gōng zuò hěn gǎn xìng qù"
+        },
+        {
+          "text": "我告诉他，我愿意努力学习新的东西。",
+          "vi": "Tôi nói với anh ấy rằng tôi sẵn lòng chăm chỉ học điều mới.",
+          "blank": "努力",
+          "pinyin": "wǒ gào su tā wǒ yuàn yì nǔ lì xué xí xīn de dōng xi"
+        },
+        {
+          "text": "面试结束以后，他说会在一周内通知我。",
+          "vi": "Phỏng vấn xong, anh ấy nói sẽ báo cho tôi trong vòng một tuần.",
+          "blank": "通知",
+          "pinyin": "miàn shì jié shù yǐ hòu tā shuō huì zài yì zhōu nèi tōng zhī wǒ"
+        },
+        {
+          "text": "那几天，我每天都要看好几次手机。",
+          "vi": "Mấy ngày đó, ngày nào tôi cũng xem điện thoại mấy lần.",
+          "blank": "手机",
+          "pinyin": "nà jǐ tiān wǒ měi tiān dōu yào kàn hǎo jǐ cì shǒu jī"
+        },
+        {
+          "text": "终于，公司给我打来了电话。",
+          "vi": "Cuối cùng, công ty gọi điện cho tôi.",
+          "blank": "终于",
+          "pinyin": "zhōng yú gōng sī gěi wǒ dǎ lái le diàn huà"
+        },
+        {
+          "text": "他们说下个星期一我就可以去上班了！",
+          "vi": "Họ nói thứ hai tuần sau tôi có thể đi làm rồi!",
+          "blank": "上班",
+          "pinyin": "tā men shuō xià ge xīng qī yī wǒ jiù kě yǐ qù shàng bān le"
+        },
+        {
+          "text": "这次经历让我明白，机会总是留给有准备的人。",
+          "vi": "Lần này giúp tôi hiểu: cơ hội luôn dành cho người có chuẩn bị.",
+          "blank": "机会",
+          "pinyin": "zhè cì jīng lì ràng wǒ míng bái jī huì zǒng shì liú gěi yǒu zhǔn bèi de rén"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk5-001",
+      "language": "zh",
+      "level": "HSK5",
+      "theme": "society",
+      "kind": "talk",
+      "title": "垃圾分类",
+      "titleVi": "Phân loại rác",
+      "vocab": [
+        {
+          "word": "垃圾",
+          "reading": "lājī",
+          "vi": "rác"
+        },
+        {
+          "word": "配合",
+          "reading": "pèihé",
+          "vi": "phối hợp, hợp tác"
+        },
+        {
+          "word": "资源",
+          "reading": "zīyuán",
+          "vi": "tài nguyên"
+        },
+        {
+          "word": "责任",
+          "reading": "zérèn",
+          "vi": "trách nhiệm"
+        }
+      ],
+      "names": [],
+      "lines": [
+        {
+          "text": "大家好，今天我想谈谈垃圾分类。",
+          "vi": "Chào mọi người, hôm nay tôi muốn nói về phân loại rác.",
+          "blank": "垃圾",
+          "pinyin": "dà jiā hǎo jīn tiān wǒ xiǎng tán tán lā jī fēn lèi"
+        },
+        {
+          "text": "最近几年，越来越多的城市开始实行垃圾分类。",
+          "vi": "Mấy năm gần đây, ngày càng nhiều thành phố bắt đầu thực hiện phân loại rác.",
+          "blank": "实行",
+          "pinyin": "zuì jìn jǐ nián yuè lái yuè duō de chéng shì kāi shǐ shí xíng lā jī fēn lèi"
+        },
+        {
+          "text": "很多人觉得这件事很麻烦，不愿意配合。",
+          "vi": "Nhiều người thấy việc này phiền phức, không muốn hợp tác.",
+          "blank": "配合",
+          "pinyin": "hěn duō rén jué de zhè jiàn shì hěn má fán bú yuàn yì pèi hé"
+        },
+        {
+          "text": "其实，垃圾分类并不复杂，只需要养成习惯。",
+          "vi": "Thật ra phân loại rác không hề phức tạp, chỉ cần tạo thành thói quen.",
+          "blank": "习惯",
+          "pinyin": "qí shí lā jī fēn lèi bìng bú fù zá zhǐ xū yào yǎng chéng xí guàn"
+        },
+        {
+          "text": "比如，塑料瓶和旧报纸都可以回收利用。",
+          "vi": "Ví dụ, chai nhựa và báo cũ đều có thể tái chế.",
+          "blank": "回收",
+          "pinyin": "bǐ rú sù liào píng hé jiù bào zhǐ dōu kě yǐ huí shōu lì yòng"
+        },
+        {
+          "text": "吃剩的饭菜属于厨余垃圾，应该单独处理。",
+          "vi": "Cơm canh ăn thừa là rác nhà bếp, nên xử lý riêng.",
+          "blank": "处理",
+          "pinyin": "chī shèng de fàn cài shǔ yú chú yú lā jī yīng gāi dān dú chǔ lǐ"
+        },
+        {
+          "text": "如果每个人都能从自己做起，环境就会变得更好。",
+          "vi": "Nếu ai cũng bắt đầu từ chính mình, môi trường sẽ tốt hơn.",
+          "blank": "环境",
+          "pinyin": "rú guǒ měi gè rén dōu néng cóng zì jǐ zuò qǐ huán jìng jiù huì biàn de gèng hǎo"
+        },
+        {
+          "text": "这不仅能节约资源，还能减少污染。",
+          "vi": "Việc này không chỉ tiết kiệm tài nguyên mà còn giảm ô nhiễm.",
+          "blank": "资源",
+          "pinyin": "zhè bù jǐn néng jié yuē zī yuán hái néng jiǎn shǎo wū rǎn"
+        },
+        {
+          "text": "保护环境是我们每个人的责任。",
+          "vi": "Bảo vệ môi trường là trách nhiệm của mỗi chúng ta.",
+          "blank": "责任",
+          "pinyin": "bǎo hù huán jìng shì wǒ men měi gè rén de zé rèn"
+        },
+        {
+          "text": "希望大家从今天开始行动起来。",
+          "vi": "Mong mọi người bắt tay vào làm từ hôm nay.",
+          "blank": "行动",
+          "pinyin": "xī wàng dà jiā cóng jīn tiān kāi shǐ xíng dòng qǐ lái"
+        },
+        {
+          "text": "谢谢大家！",
+          "vi": "Cảm ơn mọi người!",
+          "blank": "谢谢",
+          "pinyin": "xiè xie dà jiā"
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk6-001",
+      "language": "zh",
+      "level": "HSK6",
+      "theme": "tech",
+      "kind": "talk",
+      "title": "手机与阅读",
+      "titleVi": "Điện thoại và việc đọc",
+      "vocab": [
+        {
+          "word": "不可缺少",
+          "reading": "bùkě quēshǎo",
+          "vi": "không thể thiếu"
+        },
+        {
+          "word": "反驳",
+          "reading": "fǎnbó",
+          "vi": "phản bác"
+        },
+        {
+          "word": "倘若",
+          "reading": "tǎngruò",
+          "vi": "nếu như (văn viết)"
+        },
+        {
+          "word": "一味",
+          "reading": "yíwèi",
+          "vi": "một mực, chỉ biết"
+        }
+      ],
+      "names": [],
+      "lines": [
+        {
+          "text": "如今，智能手机几乎成了人们生活中不可缺少的一部分。",
+          "vi": "Ngày nay, điện thoại thông minh gần như trở thành phần không thể thiếu trong đời sống.",
+          "blank": "不可缺少",
+          "pinyin": "rú jīn zhì néng shǒu jī jī hū chéng le rén men shēng huó zhōng bù kě quē shǎo de yí bù fèn"
+        },
+        {
+          "text": "不少人一有空就低头看手机，很少再静下心来读一本书。",
+          "vi": "Nhiều người hễ rảnh là cúi đầu xem điện thoại, hiếm khi tĩnh tâm đọc một cuốn sách.",
+          "blank": "静下心来",
+          "pinyin": "bù shǎo rén yì yǒu kòng jiù dī tóu kàn shǒu jī hěn shǎo zài jìng xià xīn lái dú yì běn shū"
+        },
+        {
+          "text": "有人认为，零碎的阅读让人难以深入思考。",
+          "vi": "Có người cho rằng đọc vụn vặt khiến người ta khó suy nghĩ sâu.",
+          "blank": "深入",
+          "pinyin": "yǒu rén rèn wéi líng suì de yuè dú ràng rén nán yǐ shēn rù sī kǎo"
+        },
+        {
+          "text": "也有人反驳说，网络让获取知识变得前所未有地方便。",
+          "vi": "Cũng có người phản bác rằng mạng giúp tiếp cận kiến thức dễ dàng chưa từng có.",
+          "blank": "反驳",
+          "pinyin": "yě yǒu rén fǎn bó shuō wǎng luò ràng huò qǔ zhī shi biàn de qián suǒ wèi yǒu de fāng biàn"
+        },
+        {
+          "text": "在我看来，问题的关键并不在于工具本身，而在于如何使用它。",
+          "vi": "Theo tôi, mấu chốt không nằm ở bản thân công cụ mà ở cách dùng nó.",
+          "blank": "在于",
+          "pinyin": "zài wǒ kàn lái wèn tí de guān jiàn bìng bú zài yú gōng jù běn shēn ér zài yú rú hé shǐ yòng tā"
+        },
+        {
+          "text": "倘若我们能有意识地筛选信息，手机同样可以成为学习的助手。",
+          "vi": "Nếu ta có ý thức chọn lọc thông tin, điện thoại cũng có thể thành trợ thủ học tập.",
+          "blank": "筛选",
+          "pinyin": "tǎng ruò wǒ men néng yǒu yì shi de shāi xuǎn xìn xī shǒu jī tóng yàng kě yǐ chéng wéi xué xí de zhù shǒu"
+        },
+        {
+          "text": "反之，如果一味追求新鲜和刺激，再好的工具也会让人迷失方向。",
+          "vi": "Ngược lại, nếu chỉ chạy theo cái mới và kích thích, công cụ tốt mấy cũng khiến người ta lạc hướng.",
+          "blank": "迷失",
+          "pinyin": "fǎn zhī rú guǒ yí wèi zhuī qiú xīn xiān hé cì jī zài hǎo de gōng jù yě huì ràng rén mí shī fāng xiàng"
+        },
+        {
+          "text": "因此，培养独立思考的能力，比争论用什么读书更为重要。",
+          "vi": "Vì vậy, rèn khả năng tư duy độc lập quan trọng hơn việc tranh cãi nên đọc bằng gì.",
+          "blank": "培养",
+          "pinyin": "yīn cǐ péi yǎng dú lì sī kǎo de néng lì bǐ zhēng lùn yòng shén me dú shū gèng wéi zhòng yào"
+        }
       ]
     }
   ]
