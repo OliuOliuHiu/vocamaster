@@ -1,17 +1,17 @@
 # Graph Report - vocamaster  (2026-12-15)
 
 ## Corpus Check
-- 728 files · ~4,869,773 words
+- 728 files · ~4,886,213 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 14 file(s) not represented in the graph (top: (none) 10, .example 1, .prod 1)
 
 ## Summary
 - 2017 nodes · 6927 edges · 89 communities (85 shown, 4 thin omitted)
-- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 72 edges (avg confidence: 0.89)
+- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 73 edges (avg confidence: 0.89)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `632ae4cc`
+- Built from commit: `7288d7c9`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -115,8 +115,8 @@
 6. `vitest` - 65 edges
 7. `react` - 64 edges
 8. `SessionPage()` - 58 edges
-9. `db` - 53 edges
-10. `lucide-react` - 53 edges
+9. `lucide-react` - 53 edges
+10. `db` - 53 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Task 1: `pickWritingRound`` --references--> `pickWritingRound()`  [INFERRED]
@@ -125,10 +125,10 @@
   docs/superpowers/plans/2026-12-06-hanzi-writing.md → src/pages/WritingPage.tsx
 - `Task 1: Game logic` --references--> `WordCard`  [INFERRED]
   docs/superpowers/plans/2026-11-30-hangman-game.md → src/db/types.ts
-- `Task 3: Entry points` --references--> `ModeGroup()`  [INFERRED]
-  docs/superpowers/plans/2026-11-30-hangman-game.md → src/pages/LearnPage.tsx
-- `Task 1: Game logic` --references--> `meaningOf()`  [INFERRED]
-  docs/superpowers/plans/2026-11-30-hangman-game.md → src/features/study/spec.ts
+- `Task 2: Hangman page and route` --references--> `guessWord()`  [INFERRED]
+  docs/superpowers/plans/2026-11-30-hangman-game.md → src/features/games/hangman.ts
+- `Task 2: Hangman page and route` --references--> `pickRound()`  [INFERRED]
+  docs/superpowers/plans/2026-11-30-hangman-game.md → src/features/games/hangman.ts
 
 ## Import Cycles
 - 2-file cycle: `src/components/Mascot.tsx -> src/components/ui.tsx -> src/components/Mascot.tsx`
@@ -483,17 +483,17 @@ Nodes (6): useLinePlayer(), play(), playAll(), rate(), sayLine(), stop()
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `cx()` connect `cx` to `ai.ts`, `useSettings`, `SettingsPage.tsx`, `db`, `JourneyPage.tsx`, `react`, `DictationPage.tsx`, `SpeechPractice.tsx`, `StatsPage.tsx`, `backup.ts`, `TopicDetailPage.tsx`, `SessionPage.tsx`, `spec.ts`, `LibraryPage.tsx`, `JourneyPage.tsx`, `add/store.ts`, `InboxPanel.tsx`, `themes.ts`, `DictationLessonPage.tsx`, `cx`, `WordComposer.tsx`, `LearnPage.tsx`, `WritingPage.tsx`, `react`, `MatchGamePage.tsx`, `YouTubeTab.tsx`, `react`, `useKeys`, `HangmanPage.tsx`, `DataDecksPage.tsx`, `HanziWriterViews.tsx`?**
-  _High betweenness centrality (0.064) - this node is a cross-community bridge._
+- **Why does `Language` connect `db/types.ts` to `ai.ts`, `comprehensible.ts`, `useSettings`, `SettingsPage.tsx`, `data-schema.ts`, `db`, `DictationPage.tsx`, `SpeechPractice.tsx`, `common.ts`, `backup.ts`, `dictionary.ts`, `lib/examples.ts`, `TopicDetailPage.tsx`, `SessionPage.tsx`, `spec.ts`, `LibraryPage.tsx`, `add/store.ts`, `study/store.ts`, `themes.ts`, `speech.ts`, `WordComposer.tsx`, `importer.ts`, `react`, `MatchGamePage.tsx`, `YouTubeTab.tsx`, `grade.ts`, `useSpeechCapture.ts`, `react`, `dictation/store.ts`, `transcript.ts`, `answers.ts`, `DataDecksPage.tsx`, `findKeywordSpan`, `cx`, `dictation/types.ts`?**
+  _High betweenness centrality (0.060) - this node is a cross-community bridge._
 - **What connects `./tsconfig.app.json` to the rest of the system?**
   _1 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `ai.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.08888888888888889 - nodes in this community are weakly interconnected._
-- **Why does `Language` connect `db/types.ts` to `ai.ts`, `comprehensible.ts`, `useSettings`, `SettingsPage.tsx`, `data-schema.ts`, `db`, `DictationPage.tsx`, `SpeechPractice.tsx`, `common.ts`, `backup.ts`, `dictionary.ts`, `lib/examples.ts`, `TopicDetailPage.tsx`, `SessionPage.tsx`, `spec.ts`, `LibraryPage.tsx`, `add/store.ts`, `study/store.ts`, `themes.ts`, `speech.ts`, `WordComposer.tsx`, `importer.ts`, `react`, `MatchGamePage.tsx`, `YouTubeTab.tsx`, `grade.ts`, `useSpeechCapture.ts`, `react`, `dictation/store.ts`, `transcript.ts`, `answers.ts`, `DataDecksPage.tsx`, `findKeywordSpan`, `cx`, `dictation/types.ts`?**
-  _High betweenness centrality (0.062) - this node is a cross-community bridge._
+- **Why does `cx()` connect `cx` to `ai.ts`, `useSettings`, `SettingsPage.tsx`, `db`, `JourneyPage.tsx`, `react`, `DictationPage.tsx`, `SpeechPractice.tsx`, `StatsPage.tsx`, `backup.ts`, `TopicDetailPage.tsx`, `SessionPage.tsx`, `spec.ts`, `LibraryPage.tsx`, `JourneyPage.tsx`, `add/store.ts`, `InboxPanel.tsx`, `themes.ts`, `DictationLessonPage.tsx`, `cx`, `WordComposer.tsx`, `LearnPage.tsx`, `WritingPage.tsx`, `react`, `MatchGamePage.tsx`, `YouTubeTab.tsx`, `react`, `useKeys`, `HangmanPage.tsx`, `DataDecksPage.tsx`, `HanziWriterViews.tsx`?**
+  _High betweenness centrality (0.056) - this node is a cross-community bridge._
 - **Should `dependencies` be split into smaller, more focused modules?**
   _Cohesion score 0.10526315789473684 - nodes in this community are weakly interconnected._
 - **Why does `vitest` connect `dictionary.ts` to `PageHeader`, `ai.ts`, `comprehensible.ts`, `db`, `JourneyPage.tsx`, `study/store.test.ts`, `DictationPage.tsx`, `SpeechPractice.tsx`, `StatsPage.tsx`, `vitest`, `backup.ts`, `pinyin.ts`, `devDependencies`, `lib/examples.ts`, `SessionPage.tsx`, `spec.ts`, `LibraryPage.tsx`, `Importers.tsx`, `add/store.ts`, `study/store.ts`, `InboxPanel.tsx`, `themes.ts`, `speech.ts`, `ActiveClock`, `WordComposer.tsx`, `LearnPage.tsx`, `WritingPage.tsx`, `chinese.ts`, `importer.ts`, `lessons-data.test.ts`, `YouTubeTab.tsx`, `resilience.test.ts`, `grade.ts`, `db/types.ts`, `useSpeechCapture.ts`, `comeback.ts`, `react`, `transcript.ts`, `answers.ts`, `db/types.ts`, `findKeywordSpan`?**
-  _High betweenness centrality (0.059) - this node is a cross-community bridge._
+  _High betweenness centrality (0.049) - this node is a cross-community bridge._
 - **Should `useSettings` be split into smaller, more focused modules?**
   _Cohesion score 0.12313725490196079 - nodes in this community are weakly interconnected._
