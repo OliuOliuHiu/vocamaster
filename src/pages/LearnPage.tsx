@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { Cat, Map as MapIcon, LayoutGrid, Check, ChevronRight, ClipboardCheck, Flame, Headphones, Keyboard, Mic, PenLine, Play, Puzzle, RotateCcw, Sparkles, Star } from 'lucide-react'
+import { Cat, Ear, Map as MapIcon, LayoutGrid, Check, ChevronRight, ClipboardCheck, Flame, Headphones, Keyboard, Mic, PenLine, Play, Puzzle, RotateCcw, Sparkles, Star } from 'lucide-react'
 import { leechCards, starredCards } from '@/features/study/store'
 import { db } from '@/db/db'
 import { isCompanionDeck } from '@/db/deckScope'
@@ -207,6 +207,7 @@ export default function LearnPage() {
 
       <ModeGroup title="Luyện nghe nói">
         <ModeRow to="/learn/hands-free" icon={<Headphones className="size-5" />} tone="amber" title="Nghe rảnh tay" sub="Câu → dừng tự dịch → nghĩa → câu chậm" />
+        <ModeRow to="/learn/dictation" icon={<Ear className="size-5" />} tone="brand" title="Chép chính tả" sub="Nghe bài theo cấp HSK, A1–C2 rồi gõ lại từng câu" />
         <ModeRow to="/learn/free-speaking" icon={<Mic className="size-5" />} tone="seal" title="Nói tự do với AI" sub="Tự đặt câu với từ vừa học, AI sửa ngữ pháp" />
       </ModeGroup>
 

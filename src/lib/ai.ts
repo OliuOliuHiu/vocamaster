@@ -30,6 +30,7 @@ export function aiAccess(s: Pick<AppSettings, 'apiKeys' | 'aiModel'>): { key: st
 
 function httpError(name: string, status: number, body: string): AiError {
   if (status === 401 || status === 403 || (status === 400 && /api[ _]?key/i.test(body))) return new AiError(`API key ${name} không hợp lệ. Kiểm tra lại trong Cài đặt → API key.`)
+  if (status === 400 && /youtube|video|file_?uri/i.test(body)) return new AiError(`${name} không mở được video này: có thể video để riêng tư, giới hạn độ tuổi hoặc quá dài. Thử video công khai khác nhé.`)
   if (status === 404) return new AiError(`${name} không có model này (hoặc key chưa được dùng model này). Chọn model khác trong Cài đặt → API key.`)
   if (status === 429) return new AiError(`${name} đang giới hạn lượt gọi hoặc hết hạn mức. Đợi một chút hoặc kiểm tra billing.`)
   if (status >= 500) return new AiError(`Máy chủ ${name} đang lỗi tạm thời. Thử lại sau ít phút.`)
@@ -214,4 +215,71 @@ Return:
 - meaningVi: natural Vietnamese translation of the corrected sentence.`
   const user = JSON.stringify({ targetWord: input.word, ...(input.meaningVi ? { targetMeaningVi: input.meaningVi } : {}), learnerSentence: input.sentence })
   return parse(apiKey, model, system, user, AiSpeakingFeedback)
+}
+
+// ───────────── Chép chính tả từ video YouTube (chỉ Gemini đọc được link YouTube) ─────────────
+
+export const AiVideoTranscript = z.object({
+  /** false nếu đoạn video không có lời nói bằng ngôn ngữ đã chọn */
+  hasSpeech: z.boolean(),
+  title: z.string(),
+  titleVi: z.string(),
+  level: z.string(),
+  theme: z.string(),
+  lines: z.array(
+    z.object({
+      start: z.number(),
+      end: z.number(),
+      text: z.string(),
+      vi: z.string(),
+      blank: z.string(),
+    }),
+  ),
+})
+export type AiVideoTranscript = z.infer<typeof AiVideoTranscript>
+
+/**
+ * Gemini xem một đoạn video YouTube (công khai) và chép lại lời nói thành từng câu kèm mốc thời gian.
+ * Chỉ gửi đoạn [startSec, endSec) để tốn ít token.
+ */
+export async function aiTranscribeYouTube(
+  apiKey: string,
+  model: string,
+  input: { url: string; language: Language; startSec: number; endSec: number; levels: readonly string[]; themes: readonly string[] },
+): Promise<AiVideoTranscript> {
+  const lang = langName(input.language)
+  const system = `You transcribe ${lang} speech from a video for a dictation exercise for Vietnamese learners.
+Only transcribe the part of the video from ${input.startSec}s to ${input.endSec}s. Transcribe exactly what is said, word for word (verbatim, no paraphrasing, no summarising); skip music, sound effects and speech in other languages.${input.language === 'zh' ? ' Use Simplified Chinese characters and Chinese punctuation.' : ' Use standard spelling and punctuation; write numbers as spoken words only when clearer.'}
+Split into natural sentences of ${input.language === 'zh' ? '4–25 characters' : '3–20 words'}; split longer sentences at a natural pause.
+For each line: start and end = absolute time in the video in seconds (decimals allowed), as tight as possible around the spoken words; text; vi = natural Vietnamese translation; blank = the single most useful word or short phrase copied exactly from text (for a fill-in-the-blank exercise).
+Also return: hasSpeech (false if there is no ${lang} speech in that part), title (short, in ${lang}, describing the content), titleVi, level = the closest of ${input.levels.join(', ')} for this speech, theme = the closest of ${input.themes.join(', ')}.`
+  const { $schema: _drop, ...json } = z.toJSONSchema(AiVideoTranscript, { io: 'output' }) as Record<string, unknown>
+  const data = (await call('gemini', `${GEMINI}/${encodeURIComponent(model)}:generateContent`, {
+    method: 'POST',
+    headers: geminiHeaders(apiKey),
+    body: JSON.stringify({
+      systemInstruction: { parts: [{ text: system }] },
+      contents: [
+        {
+          role: 'user',
+          parts: [
+            { fileData: { fileUri: input.url }, videoMetadata: { startOffset: `${input.startSec}s`, endOffset: `${input.endSec}s` } },
+            { text: `Transcribe ${input.startSec}s–${input.endSec}s.` },
+          ],
+        },
+      ],
+      generationConfig: { responseMimeType: 'application/json', responseJsonSchema: json, mediaResolution: 'MEDIA_RESOLUTION_LOW' },
+    }),
+  })) as { candidates?: { content?: { parts?: { text?: string }[] }; finishReason?: string }[]; promptFeedback?: { blockReason?: string } }
+  if (data.promptFeedback?.blockReason) throw new AiError('Gemini không xử lý được video này (bị chặn). Thử video khác nhé.')
+  const text = data.candidates?.[0]?.content?.parts?.map((p) => p.text ?? '').join('')
+  let raw: unknown
+  try {
+    raw = JSON.parse(text ?? '')
+  } catch {
+    raw = undefined
+  }
+  const parsed = AiVideoTranscript.safeParse(raw)
+  if (!parsed.success) throw new AiError('Gemini trả về dữ liệu không đúng định dạng. Thử lại nhé.')
+  return parsed.data
 }
