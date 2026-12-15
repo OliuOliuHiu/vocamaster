@@ -1,0 +1,66 @@
+{
+  "language": "zh",
+  "lessons": [
+    {
+      "id": "zh-hsk1-001",
+      "language": "zh",
+      "level": "HSK1",
+      "theme": "self",
+      "kind": "dialogue",
+      "title": "认识新同学",
+      "titleVi": "Làm quen bạn học mới",
+      "vocab": [
+        { "word": "名字", "reading": "míngzi", "vi": "tên" },
+        { "word": "学生", "reading": "xuésheng", "vi": "học sinh, sinh viên" },
+        { "word": "同学", "reading": "tóngxué", "vi": "bạn học" },
+        { "word": "明天", "reading": "míngtiān", "vi": "ngày mai" }
+      ],
+      "names": ["王小月", "李大明", "越南"],
+      "lines": [
+        { "speaker": "A", "text": "你好！你叫什么名字？", "pinyin": "nǐ hǎo nǐ jiào shén me míng zi", "vi": "Xin chào! Bạn tên là gì?", "blank": "名字" },
+        { "speaker": "B", "text": "我叫王小月。你呢？", "pinyin": "wǒ jiào wáng xiǎo yuè nǐ ne", "vi": "Mình tên là Vương Tiểu Nguyệt. Còn bạn?", "blank": "叫" },
+        { "speaker": "A", "text": "我叫李大明。", "pinyin": "wǒ jiào lǐ dà míng", "vi": "Mình tên là Lý Đại Minh.", "blank": "我" },
+        { "speaker": "B", "text": "你是哪国人？", "pinyin": "nǐ shì nǎ guó rén", "vi": "Bạn là người nước nào?", "blank": "哪国" },
+        { "speaker": "A", "text": "我是中国人。你呢？", "pinyin": "wǒ shì zhōng guó rén nǐ ne", "vi": "Mình là người Trung Quốc. Còn bạn?", "blank": "中国人" },
+        { "speaker": "B", "text": "我是越南人。", "pinyin": "wǒ shì yuè nán rén", "vi": "Mình là người Việt Nam.", "blank": "是" },
+        { "speaker": "A", "text": "你在这里学汉语吗？", "pinyin": "nǐ zài zhè lǐ xué hàn yǔ ma", "vi": "Bạn học tiếng Trung ở đây à?", "blank": "汉语" },
+        { "speaker": "B", "text": "对，我是这里的学生。", "pinyin": "duì wǒ shì zhè lǐ de xué sheng", "vi": "Đúng vậy, mình là sinh viên ở đây.", "blank": "学生" },
+        { "speaker": "A", "text": "我也是学生。", "pinyin": "wǒ yě shì xué sheng", "vi": "Mình cũng là sinh viên.", "blank": "也" },
+        { "speaker": "B", "text": "太好了！我们是同学。", "pinyin": "tài hǎo le wǒ men shì tóng xué", "vi": "Tốt quá! Chúng mình là bạn học.", "blank": "同学" },
+        { "speaker": "A", "text": "你家在哪里？", "pinyin": "nǐ jiā zài nǎ lǐ", "vi": "Nhà bạn ở đâu?", "blank": "家" },
+        { "speaker": "B", "text": "我家在学校后面。", "pinyin": "wǒ jiā zài xué xiào hòu miàn", "vi": "Nhà mình ở phía sau trường.", "blank": "后面" },
+        { "speaker": "A", "text": "好，明天见！", "pinyin": "hǎo míng tiān jiàn", "vi": "Được, mai gặp nhé!", "blank": "明天" },
+        { "speaker": "B", "text": "明天见！", "pinyin": "míng tiān jiàn", "vi": "Mai gặp!", "blank": "见" }
+      ]
+    },
+    {
+      "id": "zh-hsk2-001",
+      "language": "zh",
+      "level": "HSK2",
+      "theme": "leisure",
+      "kind": "dialogue",
+      "title": "周末去哪儿？",
+      "titleVi": "Cuối tuần đi đâu?",
+      "vocab": [
+        { "word": "周末", "reading": "zhōumò", "vi": "cuối tuần" },
+        { "word": "电影", "reading": "diànyǐng", "vi": "phim" },
+        { "word": "听说", "reading": "tīngshuō", "vi": "nghe nói" },
+        { "word": "见面", "reading": "jiànmiàn", "vi": "gặp mặt" }
+      ],
+      "names": [],
+      "lines": [
+        { "speaker": "A", "text": "你这个周末有时间吗？", "pinyin": "nǐ zhè ge zhōu mò yǒu shí jiān ma", "vi": "Cuối tuần này bạn có rảnh không?", "blank": "周末" },
+        { "speaker": "B", "text": "有，星期六下午没有事。", "pinyin": "yǒu xīng qī liù xià wǔ méi yǒu shì", "vi": "Có, chiều thứ bảy mình không có việc gì.", "blank": "星期六" },
+        { "speaker": "A", "text": "我们一起去看电影吧。", "pinyin": "wǒ men yì qǐ qù kàn diàn yǐng ba", "vi": "Mình cùng đi xem phim nhé.", "blank": "电影" },
+        { "speaker": "B", "text": "好啊，你想看什么电影？", "pinyin": "hǎo a nǐ xiǎng kàn shén me diàn yǐng", "vi": "Được đó, bạn muốn xem phim gì?", "blank": "想" },
+        { "speaker": "A", "text": "听说新的中国电影很好看。", "pinyin": "tīng shuō xīn de zhōng guó diàn yǐng hěn hǎo kàn", "vi": "Nghe nói phim Trung Quốc mới rất hay.", "blank": "听说" },
+        { "speaker": "B", "text": "那我们几点见面？", "pinyin": "nà wǒ men jǐ diǎn jiàn miàn", "vi": "Vậy mấy giờ mình gặp nhau?", "blank": "见面" },
+        { "speaker": "A", "text": "三点在电影院门口见。", "pinyin": "sān diǎn zài diàn yǐng yuàn mén kǒu jiàn", "vi": "Ba giờ gặp ở cổng rạp chiếu phim.", "blank": "门口" },
+        { "speaker": "B", "text": "看完电影我们去吃饭吧。", "pinyin": "kàn wán diàn yǐng wǒ men qù chī fàn ba", "vi": "Xem phim xong mình đi ăn nhé.", "blank": "吃饭" },
+        { "speaker": "A", "text": "好，我知道一家很好吃的饭馆。", "pinyin": "hǎo wǒ zhī dào yì jiā hěn hǎo chī de fàn guǎn", "vi": "Được, mình biết một quán ăn rất ngon.", "blank": "饭馆" },
+        { "speaker": "B", "text": "太好了，那就这样吧！", "pinyin": "tài hǎo le nà jiù zhè yàng ba", "vi": "Tuyệt quá, vậy cứ thế nhé!", "blank": "这样" },
+        { "speaker": "A", "text": "好的，星期六见！", "pinyin": "hǎo de xīng qī liù jiàn", "vi": "Được, hẹn thứ bảy gặp!", "blank": "见" }
+      ]
+    }
+  ]
+}

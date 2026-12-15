@@ -75,6 +75,20 @@ export function voicesFor(voices: SpeechSynthesisVoice[], language: Language, en
     .map((x) => x.v)
 }
 
+/** Giọng thứ hai cùng ngôn ngữ (cùng vùng: không lấy giọng Đài Loan/Hồng Kông cho tiếng phổ thông), khác giọng chính. */
+export function altVoice(
+  voices: SpeechSynthesisVoice[],
+  main: SpeechSynthesisVoice | undefined,
+  language: Language,
+  enVariant: 'en-US' | 'en-GB' = 'en-US',
+): SpeechSynthesisVoice | undefined {
+  if (!main) return undefined
+  const mainLang = matchesLanguage(main, language, enVariant)
+  return voicesFor(voices, language, enVariant).find(
+    (v) => v !== main && v.name !== main.name && !isRoboticVoice(v) && matchesLanguage(v, language, enVariant) >= Math.min(mainLang, 2),
+  )
+}
+
 /** Danh sách giọng của máy cho một ngôn ngữ (cho phần chọn giọng trong Cài đặt). */
 export async function listVoices(language: Language, enVariant: 'en-US' | 'en-GB' = 'en-US') {
   return voicesFor(await loadVoices(), language, enVariant)
@@ -136,16 +150,23 @@ export async function hasVoice(lang: 'vi' | Language): Promise<boolean> {
 export async function speakAndWait(
   text: string,
   lang: 'vi' | Language,
-  opts: { rate?: number; enVoice?: 'en-US' | 'en-GB'; signal?: AbortSignal } = {},
+  opts: { rate?: number; enVoice?: 'en-US' | 'en-GB'; signal?: AbortSignal; alt?: boolean } = {},
 ): Promise<void> {
   const rate = effectiveRate(opts.rate ?? 1, lang)
   const estimate = Math.max(1200, ((lang === 'zh' ? [...text].length * 260 : text.length * 70) / rate) + 600)
   if (!speechSupported()) return sleep(estimate, opts.signal)
   const voices = await loadVoices()
-  const voice =
+  let voice =
     lang === 'vi'
       ? voices.find((v) => v.lang.toLowerCase().replace('_', '-').startsWith('vi'))
       : pickVoice(voices, lang, opts.enVoice)
+  // Người nói thứ hai trong hội thoại: giọng khác nếu máy có, không thì cùng giọng nhưng trầm hơn
+  let pitch = 1
+  if (opts.alt && lang !== 'vi') {
+    const other = altVoice(voices, voice, lang, opts.enVoice)
+    if (other) voice = other
+    else pitch = 0.75
+  }
   if (!voice && lang === 'vi') return sleep(estimate, opts.signal)
   speechSynthesis.cancel()
   return new Promise((resolve) => {
@@ -153,6 +174,7 @@ export async function speakAndWait(
     u.lang = lang === 'vi' ? 'vi-VN' : lang === 'zh' ? 'zh-CN' : (opts.enVoice ?? 'en-US')
     if (voice) u.voice = voice
     u.rate = rate
+    u.pitch = pitch
     let done = false
     const end = () => {
       if (done) return
