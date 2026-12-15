@@ -103,6 +103,17 @@ describe('buildManualLesson', () => {
     expect(r.lesson.lines[0]).toMatchObject({ start: 0, pinyin: 'x' })
   })
 
+  it('lấy toàn bộ (độ dài vô hạn) → giữ mọi câu, mốc cuối là số hữu hạn', () => {
+    const r = buildManualLesson(YT_COPY, { ...base, lengthSec: Infinity })
+    if ('error' in r) throw new Error(r.error)
+    expect(r.lesson.lines).toHaveLength(3)
+    expect(Number.isFinite(r.lesson.video!.end)).toBe(true)
+    const long = Array.from({ length: 80 }, (_, i) => `Sentence number ${i} is here.`).join(' ')
+    const t = buildManualLesson(long, { ...base, language: 'en', videoId: null, lengthSec: Infinity })
+    if ('error' in t) throw new Error(t.error)
+    expect(t.lesson.lines).toHaveLength(80)
+  })
+
   it('văn bản thường → bài đọc bằng giọng máy, không gắn video', () => {
     const r = buildManualLesson('我喜欢喝茶。你呢？', { ...base, videoId: null })
     if ('error' in r) throw new Error(r.error)

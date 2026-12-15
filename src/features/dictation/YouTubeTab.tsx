@@ -13,6 +13,8 @@ import { defaultLevel } from './lesson'
 import { buildManualLesson, parseTranscript } from './transcript'
 import { buildVideoLesson, formatClock, parseClock, parseStartTime, parseYouTubeId, youtubeThumb, youtubeUrl } from './youtube'
 
+/** Lấy toàn bộ lời đã dán (chỉ ở chế độ tự dán; Gemini giới hạn 3 phút cho đỡ tốn lượt và chép chính xác hơn) */
+const ALL = 0
 const LENGTHS = [
   { sec: 60, label: '1 phút' },
   { sec: 120, label: '2 phút' },
@@ -35,8 +37,8 @@ export function YouTubeTab({ language }: { language: Language }) {
   const progress = state?.lessons ?? {}
   const videos = (useVideoLessons() ?? []).filter((l) => l.language === language)
   const [url, setUrl] = useState('')
-  const [startText, setStartText] = useState('0:00')
-  const [length, setLength] = useState(120)
+  const [startText, setStartText] = useState('')
+  const [pickedLength, setLength] = useState<number | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const key = settings.apiKeys.gemini
@@ -48,7 +50,10 @@ export function YouTubeTab({ language }: { language: Language }) {
 
   const model = providerOf(settings.aiModel) === 'gemini' ? settings.aiModel : DEFAULT_MODEL.gemini
   const videoId = parseYouTubeId(url)
-  const startSec = parseClock(startText)
+  // Để trống = từ đầu video
+  const startSec = startText.trim() ? parseClock(startText) : 0
+  const length = mode === 'paste' ? (pickedLength ?? ALL) : pickedLength && pickedLength !== ALL ? pickedLength : 120
+  const lengthOptions = mode === 'paste' ? [{ sec: ALL, label: 'Toàn bộ' }, ...LENGTHS] : LENGTHS
   const langName = language === 'zh' ? 'tiếng Trung' : 'tiếng Anh'
 
   const onUrl = (value: string) => {
@@ -94,7 +99,7 @@ export function YouTubeTab({ language }: { language: Language }) {
     try {
       const toPinyin = language === 'zh' ? await chinesePinyin() : undefined
       const level = state?.levels[language] ?? defaultLevel(language, [])
-      const r = buildManualLesson(script, { language, level, videoId, startSec, lengthSec: length, toPinyin })
+      const r = buildManualLesson(script, { language, level, videoId, startSec, lengthSec: length === ALL ? Infinity : length, toPinyin })
       if ('error' in r) {
         setError(r.error)
         return
@@ -245,6 +250,7 @@ export function YouTubeTab({ language }: { language: Language }) {
             <input
               value={startText}
               onChange={(e) => setStartText(e.target.value)}
+              placeholder="0:00"
               inputMode="numeric"
               className={cx(selectClass, 'w-24 text-center tabular-nums', startSec === null && 'border-seal-500')}
               aria-invalid={startSec === null}
@@ -254,15 +260,18 @@ export function YouTubeTab({ language }: { language: Language }) {
           <label className="flex flex-col gap-1">
             <span className="text-sm font-semibold">Độ dài đoạn</span>
             <select value={length} onChange={(e) => setLength(+e.target.value)} className={selectClass} disabled={busy}>
-              {LENGTHS.map((l) => (
+              {lengthOptions.map((l) => (
                 <option key={l.sec} value={l.sec}>
                   {l.label}
                 </option>
               ))}
             </select>
           </label>
-          {startSec !== null && <span className="pb-2 text-sm text-ink-500 tabular-nums">đến {formatClock(startSec + length)}</span>}
+          {startSec !== null && (
+            <span className="pb-2 text-sm text-ink-500 tabular-nums">{length === ALL ? 'đến hết lời đã dán' : `đến ${formatClock(startSec + length)}`}</span>
+          )}
         </div>
+        {startSec === null && <p className="-mt-1 text-sm text-seal-600">Ghi giờ theo dạng phút:giây, ví dụ 1:30. Để trống là bắt đầu từ đầu video.</p>}
 
         {mode === 'paste' ? (
           <Button onClick={createFromScript} disabled={busy || !script.trim() || startSec === null} className="py-3">
