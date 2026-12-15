@@ -10,6 +10,8 @@ import { blankReading, gradeLine, MODE_NOTE, type GradedToken, type LineGrade } 
 import { estimateSeconds, formatDuration, hintText, splitBlank } from '@/features/dictation/lesson'
 import { findLesson, saveLessonResult, saveLinesToLibrary } from '@/features/dictation/store'
 import { KIND_LABEL, levelLabel, type DictationLesson, type DictationLine } from '@/features/dictation/types'
+import { useVideoPlayer, type LinePlayer } from '@/features/dictation/videoPlayer'
+import { formatClock, youtubeUrl } from '@/features/dictation/youtube'
 
 type Phase = 'intro' | 'run' | 'done'
 type Mode = 'full' | 'cloze'
@@ -37,10 +39,47 @@ export default function DictationLessonPage() {
         </EmptyState>
       </div>
     )
-  return <Lesson key={lesson.id} lesson={lesson} onExit={() => navigate('/learn/dictation')} />
+  const exit = () => navigate(lesson.id.startsWith('yt-') ? '/learn/dictation?tab=youtube' : '/learn/dictation')
+  if (lesson.video && lesson.lines.every((l) => l.start !== undefined)) return <VideoLesson key={lesson.id} lesson={lesson} onExit={exit} />
+  return <VoiceLesson key={lesson.id} lesson={lesson} onExit={exit} />
 }
 
-function useLinePlayer(lesson: DictationLesson) {
+function VoiceLesson({ lesson, onExit }: { lesson: DictationLesson; onExit: () => void }) {
+  const player = useLinePlayer(lesson)
+  return <Lesson lesson={lesson} player={player} onExit={onExit} />
+}
+
+/**
+ * Bài từ video: trình phát YouTube nằm cố định ở đầu màn hình suốt bài
+ * (iframe không được gắn lại giữa các bước, nếu không video sẽ tải lại từ đầu).
+ */
+function VideoLesson({ lesson, onExit }: { lesson: DictationLesson; onExit: () => void }) {
+  const { host, ready, error, player } = useVideoPlayer(lesson)
+  const video = lesson.video!
+  return (
+    <>
+      <div className="sticky top-0 z-20 bg-ink-950 pt-[env(safe-area-inset-top)]">
+        <div className="relative mx-auto aspect-video max-h-[32dvh] max-w-2xl">
+          <div ref={host} className="absolute inset-0 [&_iframe]:size-full" />
+          {!ready && !error && <p className="absolute inset-0 grid place-items-center text-sm text-ink-300">Đang tải video…</p>}
+          {error && (
+            <div className="absolute inset-0 grid place-items-center bg-ink-950 p-4 text-center text-sm text-ink-100">
+              <p>
+                {error}{' '}
+                <a href={youtubeUrl(video.id, video.start)} target="_blank" rel="noreferrer" className="font-bold underline">
+                  Mở trên YouTube
+                </a>
+              </p>
+            </div>
+          )}
+        </div>
+      </div>
+      <Lesson lesson={lesson} player={player} onExit={onExit} />
+    </>
+  )
+}
+
+function useLinePlayer(lesson: DictationLesson): LinePlayer {
   const settings = useSettings()
   const ctrl = useRef<AbortController | null>(null)
   const [playing, setPlaying] = useState<number | 'all' | null>(null)
@@ -79,16 +118,16 @@ function useLinePlayer(lesson: DictationLesson) {
   return { playing, play, playAll, stop }
 }
 
-function Lesson({ lesson, onExit }: { lesson: DictationLesson; onExit: () => void }) {
+function Lesson({ lesson, player, onExit }: { lesson: DictationLesson; player: LinePlayer; onExit: () => void }) {
   const zh = lesson.language === 'zh'
   const easy = lesson.level === 'HSK1' || lesson.level === 'A1'
-  const canCloze = lesson.lines.every((l) => splitBlank(l.text, l.blank))
+  // Câu không có từ để che thì chép cả câu
+  const canCloze = lesson.lines.some((l) => splitBlank(l.text, l.blank))
   const [phase, setPhase] = useState<Phase>('intro')
   const [mode, setMode] = useState<Mode>(easy && canCloze ? 'cloze' : 'full')
   const [index, setIndex] = useState(0)
   const [grades, setGrades] = useState<(LineGrade | null)[]>([])
   const [plays, setPlays] = useState(0)
-  const player = useLinePlayer(lesson)
 
   const start = () => {
     setGrades([])
@@ -137,7 +176,7 @@ function Lesson({ lesson, onExit }: { lesson: DictationLesson; onExit: () => voi
   )
 }
 
-type Player = ReturnType<typeof useLinePlayer>
+type Player = LinePlayer
 
 function Intro({
   lesson,
@@ -164,12 +203,17 @@ function Intro({
         <ArrowLeft className="size-4" /> Chép chính tả
       </button>
       <div className="flex flex-wrap gap-2">
-        <Badge tone="amber">{levelLabel(lesson.level)}</Badge>
+        <Badge tone="amber">{lesson.id.startsWith('yt-') ? `≈ ${levelLabel(lesson.level)}` : levelLabel(lesson.level)}</Badge>
         <Badge tone="slate">
           {KIND_LABEL[lesson.kind]}
           {two && ' · 2 người'}
         </Badge>
         <Badge tone="slate">{themeById(lesson.theme).title}</Badge>
+        {lesson.video && (
+          <Badge tone="slate">
+            YouTube · {formatClock(lesson.video.start)}–{formatClock(lesson.video.end)}
+          </Badge>
+        )}
       </div>
       <div>
         <h1 className={cx('text-4xl leading-tight', zh && 'font-zh tracking-normal')}>{lesson.title}</h1>
@@ -192,7 +236,7 @@ function Intro({
             </>
           ) : (
             <>
-              <Volume2 className="size-4" /> Nghe cả bài một lượt trước
+              <Volume2 className="size-4" /> {lesson.video ? 'Xem cả đoạn một lượt trước' : 'Nghe cả bài một lượt trước'}
             </>
           )}
         </Button>
@@ -407,16 +451,19 @@ function Run({
           <GradedLine tokens={grade.tokens} zh={zh} />
           {grade.extra.length > 0 && <p className="text-sm text-ink-600 dark:text-ink-300">Gõ thừa: <span className="line-through">{grade.extra.join(zh ? '' : ' ')}</span></p>}
           {parts && <p className={cx('text-ink-700 dark:text-ink-200', zh && 'font-zh')}>{line.text}</p>}
-          <p className="text-ink-700 dark:text-ink-200">{line.vi}</p>
+          {line.vi && <p className="text-ink-700 dark:text-ink-200">{line.vi}</p>}
           <p className="text-xs text-ink-500">{MODE_NOTE[grade.mode]}</p>
           <div className="flex flex-wrap gap-2">
             <Button variant="secondary" className="py-1.5 text-sm" onClick={() => replay(false)}>
               <Volume2 className="size-4" /> Nghe lại câu
             </Button>
-            <Button variant="ghost" className="py-1.5 text-sm" onClick={report} disabled={reported}>
-              <Flag className="size-4" /> {reported ? 'Đã chép, gửi cho thầy nhé' : 'Báo lỗi câu này'}
-            </Button>
+            {!lesson.id.startsWith('yt-') && (
+              <Button variant="ghost" className="py-1.5 text-sm" onClick={report} disabled={reported}>
+                <Flag className="size-4" /> {reported ? 'Đã chép, gửi cho thầy nhé' : 'Báo lỗi câu này'}
+              </Button>
+            )}
           </div>
+          {lesson.video && line.vi && <p className="text-xs text-ink-500">Câu này do AI chép từ video, thỉnh thoảng có thể sai một chút.</p>}
         </Card>
       )}
 
@@ -522,7 +569,7 @@ function Done({
             <span className="min-w-0 flex-1">
               {zh && showPy && l.pinyin && <span className="block text-sm font-semibold text-brand-600 dark:text-brand-300">{l.pinyin}</span>}
               <span className={cx('block', zh ? 'font-zh text-lg' : 'font-medium')}>{l.text}</span>
-              <span className="block text-sm text-ink-600 dark:text-ink-400">{l.vi}</span>
+              {l.vi && <span className="block text-sm text-ink-600 dark:text-ink-400">{l.vi}</span>}
             </span>
             <span className="flex flex-col items-end gap-1.5">
               <span className={cx('rounded-full border-[1.5px] border-edge px-2 py-0.5 text-xs font-extrabold text-ink-950', scores[i] >= WEAK ? 'bg-jade-300' : scores[i] >= 0.5 ? 'bg-sun-200' : 'bg-seal-200')}>

@@ -7,7 +7,7 @@ import { db, defaultDeckTitle } from '@/db/db'
 import { NEW_STUDY_STATE } from '@/db/cards'
 import type { Language } from '@/lib/data-schema'
 import { userSentenceDeck } from '@/features/add/store'
-import { DictationFileSchema, type DictationLesson, type DictationLevel } from './types'
+import { DictationFileSchema, DictationLessonSchema, type DictationLesson, type DictationLevel } from './types'
 import type { LessonResult, ProgressMap } from './lesson'
 
 const cache = new Map<Language, Promise<DictationLesson[]>>()
@@ -29,6 +29,7 @@ export function loadLessons(language: Language): Promise<DictationLesson[]> {
 }
 
 export async function findLesson(id: string): Promise<DictationLesson | undefined> {
+  if (id.startsWith('yt-')) return (await getVideoLessons()).find((l) => l.id === id)
   const language: Language = id.startsWith('zh-') ? 'zh' : 'en'
   return (await loadLessons(language)).find((l) => l.id === id)
 }
@@ -122,3 +123,31 @@ export async function saveLinesToLibrary(
   })
   return added
 }
+
+// ───────────── Bài tạo từ video YouTube (lưu trên máy, đồng bộ cùng cài đặt) ─────────────
+
+const VIDEO_KEY = 'dictation-videos'
+/** Giữ tối đa chừng này bài video, bài cũ nhất bị bỏ khi vượt */
+const MAX_VIDEOS = 60
+
+export async function getVideoLessons(): Promise<DictationLesson[]> {
+  const row = await db.settings.get(VIDEO_KEY)
+  const raw = (row?.value as { lessons?: unknown[] } | undefined)?.lessons ?? []
+  return raw.flatMap((l) => {
+    const r = DictationLessonSchema.safeParse(l)
+    return r.success ? [r.data] : []
+  })
+}
+
+export function useVideoLessons(): DictationLesson[] | undefined {
+  return useLiveQuery(getVideoLessons, [])
+}
+
+async function patchVideos(fn: (lessons: DictationLesson[]) => DictationLesson[]) {
+  await db.transaction('rw', db.settings, async () => {
+    await db.settings.put({ key: VIDEO_KEY, value: { lessons: fn(await getVideoLessons()).slice(0, MAX_VIDEOS) } })
+  })
+}
+
+export const saveVideoLesson = (lesson: DictationLesson) => patchVideos((ls) => [lesson, ...ls.filter((l) => l.id !== lesson.id)])
+export const deleteVideoLesson = (id: string) => patchVideos((ls) => ls.filter((l) => l.id !== id))

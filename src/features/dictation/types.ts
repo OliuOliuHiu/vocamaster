@@ -41,9 +41,13 @@ export const DictationLineSchema = z.object({
   text: z.string().min(1),
   /** Tiếng Trung: pinyin có dấu, mỗi chữ Hán một âm tiết, cách nhau bằng dấu cách */
   pinyin: z.string().optional(),
-  vi: z.string().min(1),
+  /** Nghĩa tiếng Việt (bài tự dán lời không có AI thì để trống) */
+  vi: z.string(),
   /** Từ bị che ở chế độ điền từ (phải nằm trong text) */
   blank: z.string().optional(),
+  /** Bài từ video: mốc thời gian của câu trong video (giây) */
+  start: z.number().optional(),
+  end: z.number().optional(),
 })
 export type DictationLine = z.infer<typeof DictationLineSchema>
 
@@ -60,6 +64,8 @@ export const DictationLessonSchema = z.object({
   /** Tên riêng (người, nơi chốn): không tính khi kiểm tra vốn từ theo cấp */
   names: z.array(z.string()).default([]),
   lines: z.array(DictationLineSchema).min(1),
+  /** Bài tạo từ video YouTube: nghe bằng chính video thay cho giọng đọc của máy */
+  video: z.object({ id: z.string(), start: z.number(), end: z.number(), createdAt: z.string() }).optional(),
 })
 export type DictationLesson = z.infer<typeof DictationLessonSchema>
 

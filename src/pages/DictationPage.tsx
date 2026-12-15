@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link, useNavigate } from 'react-router'
+import { Link, useNavigate, useSearchParams } from 'react-router'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { ArrowLeft, ArrowUpRight, ArrowDownRight, ChevronRight, MonitorPlay, Play } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, ArrowDownRight, ChevronRight, Play } from 'lucide-react'
 import { db } from '@/db/db'
 import type { Language } from '@/lib/data-schema'
 import { useDefaultLanguage } from '@/hooks/useDefaultLanguage'
@@ -11,6 +11,7 @@ import { THEMES, themeById, type ThemeId } from '@/features/topics/themes'
 import { ThemeIcon } from '@/features/topics/ThemeIcon'
 import { defaultLevel, estimateSeconds, formatDuration, levelSuggestion, todayLesson } from '@/features/dictation/lesson'
 import { isSnoozed, loadLessons, setDictationLevel, snoozeSuggestion, useDictationState } from '@/features/dictation/store'
+import { YouTubeTab } from '@/features/dictation/YouTubeTab'
 import { KIND_LABEL, KIND_SHORT, levelLabel, levelsOf, type DictationLesson, type DictationLevel } from '@/features/dictation/types'
 
 const LANGS: { id: Language; label: string }[] = [
@@ -23,7 +24,9 @@ export default function DictationPage() {
   const fallbackLang = useDefaultLanguage()
   const [pickedLang, setLang] = useState<Language | null>(null)
   const lang = pickedLang ?? fallbackLang
-  const [tab, setTab] = useState<'levels' | 'youtube'>('levels')
+  const [params, setParams] = useSearchParams()
+  const tab = params.get('tab') === 'youtube' ? 'youtube' : 'levels'
+  const setTab = (t: 'levels' | 'youtube') => setParams(t === 'youtube' ? { tab: t } : {}, { replace: true })
   const [theme, setTheme] = useState<ThemeId | 'all'>('all')
   const state = useDictationState()
   const deckLevels = useLiveQuery(async () => (await db.decks.toArray()).filter((d) => d.enabled && d.source === 'builtin' && d.language === lang).map((d) => d.level), [lang])
@@ -78,25 +81,23 @@ export default function DictationPage() {
         ))}
       </div>
 
+      <div className="mb-3 flex gap-2">
+        {LANGS.map((l) => (
+          <button
+            key={l.id}
+            onClick={() => (setLang(l.id), setTheme('all'))}
+            aria-pressed={lang === l.id}
+            className={cx('flex-1 rounded-2xl border-[1.5px] border-edge py-2.5 font-bold transition', lang === l.id ? 'bg-ink-900 text-ink-50 dark:bg-ink-100 dark:text-ink-900' : 'bg-white dark:bg-ink-900')}
+          >
+            {l.label}
+          </button>
+        ))}
+      </div>
+
       {tab === 'youtube' ? (
-        <EmptyState icon={<MonitorPlay />} title="Sắp có">
-          Dán link video YouTube để chép chính tả từng câu trong video. Phần này đang được làm, dùng chung màn chép với bài theo cấp.
-        </EmptyState>
+        <YouTubeTab language={lang} />
       ) : (
         <>
-          <div className="mb-3 flex gap-2">
-            {LANGS.map((l) => (
-              <button
-                key={l.id}
-                onClick={() => (setLang(l.id), setTheme('all'))}
-                aria-pressed={lang === l.id}
-                className={cx('flex-1 rounded-2xl border-[1.5px] border-edge py-2.5 font-bold transition', lang === l.id ? 'bg-ink-900 text-ink-50 dark:bg-ink-100 dark:text-ink-900' : 'bg-white dark:bg-ink-900')}
-              >
-                {l.label}
-              </button>
-            ))}
-          </div>
-
           <div className="-mx-1 mb-4 flex gap-2 overflow-x-auto px-1 pt-1 pb-2" role="radiogroup" aria-label="Cấp độ">
             {levelsOf(lang).map((lv) => {
               const n = countAt(lv)
