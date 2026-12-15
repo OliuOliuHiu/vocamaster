@@ -12,6 +12,7 @@ import { enrichWordWithAi } from '@/features/add/enrich'
 import { SentenceItem } from './LibraryPage'
 import { ChineseText, HanVietLine, RadicalChips, ViReading } from '@/components/ChineseText'
 import { InteractiveText } from '@/components/InteractiveText'
+import { CollocationList } from '@/components/CollocationList'
 import { CopybookWord } from '@/components/Notebook'
 import { StrokeOrder, WritingQuiz } from '@/features/chinese/HanziWriterViews'
 import { WordEditor } from '@/features/manage/WordEditor'
@@ -174,16 +175,10 @@ export default function WordDetailPage() {
               Âm đọc khác: {word.altReadings.map((r) => `${r.pinyin} (${r.meaningEn.slice(0, 2).join('; ')})`).join(' · ')}
             </p>
           )}
-          {word.collocations && word.collocations.length > 0 && (
-            <p className="text-sm">
-              <span className="text-ink-500">Cụm từ hay gặp: </span>
-              {word.collocations.map((c, i) => (
-                <span key={c.text}>
-                  {i > 0 && ' · '}
-                  {c.text} {word.language === 'zh' && <ViReading text={c.text} />} ({c.vi})
-                </span>
-              ))}
-            </p>
+          {!!word.collocations?.length && (
+            <div className="pt-1">
+              <CollocationList items={word.collocations} language={word.language} onSay={(t) => say(t, word.language)} title="Cụm từ hay gặp" />
+            </div>
           )}
           {word.wordFamily && word.wordFamily.length > 0 && (
             <p className="text-sm">
