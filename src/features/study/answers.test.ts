@@ -58,3 +58,12 @@ describe('checkWord', () => {
     expect(checkWord('zh', t, '经历').correct).toBe(false)
   })
 })
+
+describe('splitJoinedPinyin', () => {
+  it('tách cụm pinyin gõ liền theo âm tiết của câu đúng', async () => {
+    const { splitJoinedPinyin } = await import('./answers')
+    expect(splitJoinedPinyin(['nizhege', 'zhoumo'], ['ni', 'zhe', 'ge', 'zhou', 'mo'])).toEqual(['ni', 'zhe', 'ge', 'zhou', 'mo'])
+    expect(splitJoinedPinyin(['ni', 'hao'], ['ni', 'hao'])).toEqual(['ni', 'hao'])
+    expect(splitJoinedPinyin(['nixiang'], ['ni', 'hao'])).toEqual(['ni', 'xiang'])
+  })
+})

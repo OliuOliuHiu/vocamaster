@@ -29,10 +29,14 @@ const FreeSpeakingPage = lazy(() => import('@/pages/FreeSpeakingPage'))
 const OnboardingPage = lazy(() => import('@/pages/OnboardingPage'))
 const TopicsPage = lazy(() => import('@/pages/TopicsPage'))
 const TopicDetailPage = lazy(() => import('@/pages/TopicDetailPage'))
+const DictationPage = lazy(() => import('@/pages/DictationPage'))
+const DictationLessonPage = lazy(() => import('@/pages/DictationLessonPage'))
 
 const router = createBrowserRouter([
   // Phiên học toàn màn hình (không có thanh điều hướng)
   { path: '/learn/session', element: <SessionPage /> },
+  // Bài chép chính tả: toàn màn hình như phiên học
+  { path: '/learn/dictation/:id', element: <DictationLessonPage /> },
   // Nhận câu chia sẻ (bookmarklet, Web Share Target, Shortcuts)
   { path: '/share', element: <ShareReceiverPage /> },
   {
@@ -49,6 +53,7 @@ const router = createBrowserRouter([
       { path: '/learn/journey', element: <JourneyPage /> },
       { path: '/learn/placement', element: <PlacementPage /> },
       { path: '/learn/free-speaking', element: <FreeSpeakingPage /> },
+      { path: '/learn/dictation', element: <DictationPage /> },
       { path: '/onboarding', element: <OnboardingPage /> },
       { path: '/add', element: <AddPage /> },
       { path: '/library', element: <LibraryPage /> },

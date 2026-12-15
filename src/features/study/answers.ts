@@ -119,6 +119,37 @@ export function alignmentScore(ops: readonly AlignOp[]): number {
   return total === 0 ? 1 : matches / total
 }
 
+/**
+ * Người học hay gõ pinyin liền nhau ("zhoumo", "nizhege"). Tách mỗi cụm thành các âm tiết
+ * theo đúng âm tiết của câu đúng khi cụm bắt đầu bằng chúng; phần không khớp giữ nguyên.
+ */
+export function splitJoinedPinyin(chunks: readonly string[], expected: readonly string[]): string[] {
+  const out: string[] = []
+  let k = 0
+  for (const chunk of chunks) {
+    // Tìm âm tiết đúng gần nhất mà cụm này bắt đầu bằng (cho phép lệch vài âm do gõ thiếu/thừa)
+    let rest = chunk
+    while (rest) {
+      let at = -1
+      for (let j = k; j < Math.min(expected.length, k + 3); j++) {
+        if (expected[j] && rest.startsWith(expected[j])) {
+          at = j
+          break
+        }
+      }
+      if (at < 0) {
+        out.push(rest)
+        k++
+        break
+      }
+      out.push(expected[at])
+      rest = rest.slice(expected[at].length)
+      k = at + 1
+    }
+  }
+  return out
+}
+
 export interface SentenceCheck {
   score: number
   ops: AlignOp[]
@@ -140,7 +171,7 @@ export function checkSentence(
   // Người dùng gõ pinyin (không có chữ Hán) → so pinyin không dấu toàn câu
   if (toPinyinToneless && !/\p{Script=Han}/u.test(given) && /[a-z]/i.test(given)) {
     const exp = toPinyinToneless(expected).split(/\s+/).map(pinyinToneless).filter(Boolean)
-    const got = given.split(/\s+/).map(pinyinToneless).filter(Boolean)
+    const got = splitJoinedPinyin(given.split(/\s+/).map(pinyinToneless).filter(Boolean), exp)
     const joinedEqual = exp.join('') === got.join('')
     if (joinedEqual) return { score: 1, ops: exp.map((e) => ({ type: 'match' as const, expected: e, actual: e })) }
     const ops = alignTokens(exp, got)
