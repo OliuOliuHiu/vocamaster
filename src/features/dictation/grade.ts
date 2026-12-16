@@ -19,6 +19,12 @@ export interface GradedToken {
   status?: TokenStatus
 }
 
+/** Một chữ/từ em gõ, tô màu khi chưa đúng (không lộ đáp án). missing = ô trống chỗ còn thiếu. */
+export interface TypedToken {
+  text: string
+  status: 'ok' | 'near' | 'wrong' | 'extra' | 'missing'
+}
+
 export interface LineGrade {
   /** 0..1 */
   score: number
@@ -27,6 +33,38 @@ export interface LineGrade {
   extra: string[]
   /** Chấm theo gì: để giải thích cho người học */
   mode: 'hanzi' | 'pinyin' | 'words'
+  /** Những gì em gõ theo thứ tự, kèm màu */
+  typed: TypedToken[]
+  /** Kết quả chốt của câu: số lần thử, có xem đáp án không (để quay lại câu trước vẫn hiện đúng) */
+  tries?: number
+  revealed?: boolean
+}
+
+/** Gõ đúng hết: mọi chữ/từ đúng hẳn (lỗi chính tả nhỏ vẫn phải sửa) và không gõ thừa */
+export const isPerfect = (g: LineGrade) => g.extra.length === 0 && g.tokens.every((t) => t.punct || t.status === 'ok')
+
+/** Số lần thử tối đa mỗi câu; hết lượt thì hiện đáp án */
+export const MAX_TRIES = 10
+
+/**
+ * Điểm của câu theo số lần thử: đúng ở lần 1 = 100%, mỗi lần thêm trừ 10%, thấp nhất 30%.
+ * Xem đáp án (bấm nút hoặc hết lượt) = một nửa phần đã đúng ở lần gõ cuối.
+ */
+export function attemptScore(g: LineGrade, tries: number, revealed: boolean): number {
+  if (revealed) return Math.round(g.score * 50) / 100
+  return Math.max(0.3, 1 - 0.1 * (tries - 1))
+}
+
+function typedFrom(ops: { type: string; actual?: string; near?: boolean }[]): TypedToken[] {
+  return ops.map((op) =>
+    op.type === 'match'
+      ? { text: op.actual!, status: op.near ? 'near' : 'ok' }
+      : op.type === 'sub'
+        ? { text: op.actual!, status: 'wrong' }
+        : op.type === 'extra'
+          ? { text: op.actual!, status: 'extra' }
+          : { text: '', status: 'missing' },
+  )
 }
 
 const NUMBERS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty']
@@ -77,6 +115,7 @@ export function gradeEnglish(expected: string, given: string): LineGrade {
     tokens: words.map((w, k) => (englishParts(w).length ? { text: w, status: status[k] } : { text: w, punct: true })),
     extra,
     mode: 'words',
+    typed: typedFrom(ops),
   }
 }
 
@@ -115,7 +154,7 @@ export function gradeChinese(expected: string, pinyin: string | undefined, given
     i++
   }
   const total = han.length + extra.length
-  return { score: total ? matched / total : 1, tokens, extra, mode: byPinyin ? 'pinyin' : 'hanzi' }
+  return { score: total ? matched / total : 1, tokens, extra, mode: byPinyin ? 'pinyin' : 'hanzi', typed: typedFrom(ops) }
 }
 
 export function gradeLine(language: Language, expected: string, pinyin: string | undefined, given: string): LineGrade {

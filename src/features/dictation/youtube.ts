@@ -122,3 +122,29 @@ export function buildVideoLesson(
     video: { id: o.videoId, start: o.startSec, end: o.endSec, createdAt: now.toISOString() },
   }
 }
+
+const titleCache = new Map<string, Promise<string | null>>()
+
+/** Tên video trên YouTube (oEmbed, không cần key). Lỗi mạng hoặc video riêng tư thì null. */
+export function fetchVideoTitle(id: string): Promise<string | null> {
+  let p = titleCache.get(id)
+  if (!p) {
+    p = fetch(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(youtubeUrl(id))}`, { signal: AbortSignal.timeout(8000) })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j: { title?: unknown } | null) => (typeof j?.title === 'string' && j.title.trim() ? j.title.trim() : null))
+      .catch(() => null)
+    p.then((t) => t ?? titleCache.delete(id))
+    titleCache.set(id, p)
+  }
+  return p
+}
+
+/** Tên gợi ý cho bài: tên video, thêm mốc khi lấy một đoạn giữa video (để nhiều bài cùng video không trùng tên) */
+export function suggestLessonTitle(videoTitle: string | null, startSec: number, endSec?: number | null): string {
+  if (!videoTitle) return ''
+  if (endSec) return `${videoTitle} · ${formatClock(startSec)}–${formatClock(endSec)}`
+  return startSec > 0 ? `${videoTitle} · từ ${formatClock(startSec)}` : videoTitle
+}
+
+export const MAX_TITLE = 100
+export const cleanTitle = (t: string) => t.replace(/\s+/g, ' ').trim().slice(0, MAX_TITLE)
