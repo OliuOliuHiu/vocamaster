@@ -353,3 +353,63 @@ describe('đồng bộ tiến độ giữa hai thiết bị', () => {
     expect(await missingBuiltinDecks(laptop.db, items, 'u1')).toEqual([])
   })
 })
+
+describe('đồng bộ chép chính tả', () => {
+  const video = (id: string, at: string) => ({
+    id, language: 'en', level: 'B1', theme: 'leisure', kind: 'talk', title: id, titleVi: 'Lời tự dán từ video', vocab: [], names: [],
+    lines: [{ text: 'Hello there.', vi: '', start: 1, end: 3 }],
+    video: { id: 'abc', start: 1, end: 3, createdAt: at },
+  })
+  const dict = async (db: VocaDB) => (await db.settings.get('dictation'))?.value as Record<string, any>
+  const videos = async (db: VocaDB) => ((await db.settings.get('dictation-videos'))?.value as { lessons: { id: string }[] }).lessons.map((l) => l.id)
+
+  it('bài video, điểm, chỗ đang làm dở, giọng và ghim sang máy kia', async () => {
+    const items = itemsTable()
+    const phone = device(items)
+    const laptop = device(items)
+    await phone.engine.fullSync()
+    await laptop.engine.fullSync()
+    await phone.db.settings.put({ key: 'dictation-videos', value: { lessons: [video('yt-b', '2026-02-01'), video('yt-a', '2026-01-01')] } })
+    await phone.db.settings.put({
+      key: 'dictation',
+      value: {
+        levels: { en: 'B1' },
+        voices: { en: { A: 'Samantha' } },
+        pinned: ['yt-a'],
+        lessons: { 'en-a1-001': { best: 0.9, last: 0.8, at: '2026-01-02' } },
+        progress: { 'yt-b': { mode: 'full', grades: [null], plays: 2, n: 1, at: '2026-01-03' } },
+      },
+    })
+    await settle(phone)
+    await laptop.engine.pull()
+    const d = await dict(laptop.db)
+    expect(d.levels).toEqual({ en: 'B1' })
+    expect(d.voices).toEqual({ en: { A: 'Samantha' } })
+    expect(d.pinned).toEqual(['yt-a'])
+    expect(d.lessons['en-a1-001'].best).toBe(0.9)
+    expect(d.progress['yt-b'].plays).toBe(2)
+    expect(await videos(laptop.db)).toEqual(['yt-b', 'yt-a'])
+  })
+
+  it('hai máy làm hai bài khác nhau thì giữ cả hai; xoá bài video ở một máy thì máy kia cũng xoá', async () => {
+    const items = itemsTable()
+    const phone = device(items)
+    const laptop = device(items)
+    await phone.db.settings.put({ key: 'dictation-videos', value: { lessons: [video('yt-a', '2026-01-01')] } })
+    await phone.engine.fullSync()
+    await laptop.engine.fullSync()
+    expect(await videos(laptop.db)).toEqual(['yt-a'])
+
+    await phone.db.settings.put({ key: 'dictation', value: { levels: {}, lessons: { 'en-a1-001': { best: 1, last: 1, at: 'x' } } } })
+    await laptop.db.settings.put({ key: 'dictation', value: { levels: {}, lessons: { 'zh-hsk1-001': { best: 0.5, last: 0.5, at: 'y' } } } })
+    await settle(phone, laptop)
+    await phone.engine.pull()
+    await laptop.engine.pull()
+    for (const dev of [phone, laptop]) expect(Object.keys((await dict(dev.db)).lessons).sort()).toEqual(['en-a1-001', 'zh-hsk1-001'])
+
+    await laptop.db.settings.put({ key: 'dictation-videos', value: { lessons: [] } })
+    await settle(laptop)
+    await phone.engine.pull()
+    expect(await videos(phone.db)).toEqual([])
+  })
+})
