@@ -9,24 +9,6 @@ export interface QueueItem {
   added?: 'companion' | 'review'
 }
 
-/** Rải đều `inserts` vào giữa `base` (thẻ mới xen giữa thẻ ôn). */
-export function spread<T>(base: readonly T[], inserts: readonly T[]): T[] {
-  if (!base.length) return [...inserts]
-  if (!inserts.length) return [...base]
-  const out: T[] = []
-  const step = (base.length + inserts.length) / inserts.length
-  let next = step / 2
-  let b = 0
-  let n = 0
-  for (let i = 0; i < base.length + inserts.length; i++) {
-    if (n < inserts.length && (i >= next - 1 || b >= base.length)) {
-      out.push(inserts[n++])
-      next += step
-    } else out.push(base[b++])
-  }
-  return out
-}
-
 /** Trộn thẻ từ và thẻ câu theo tỉ lệ (wordRatio = 0.5 → xen kẽ 1:1). */
 export function mixByRatio<T>(words: readonly T[], sentences: readonly T[], wordRatio: number): T[] {
   const out: T[] = []
@@ -48,9 +30,10 @@ export function buildQueue(input: {
   wordRatio: number
 }): QueueItem[] {
   const item = (cardType: CardType, isNew: boolean) => (id: string): QueueItem => ({ cardType, id, isNew })
-  const words = spread(input.dueWords.map(item('word', false)), input.newWords.map(item('word', true)))
-  const sentences = spread(input.dueSentences.map(item('sentence', false)), input.newSentences.map(item('sentence', true)))
-  return mixByRatio(words, sentences, input.wordRatio)
+  // Ôn trước, học mới sau: thẻ đến hạn (từ và câu xen theo tỉ lệ) rồi mới tới thẻ mới
+  const due = mixByRatio(input.dueWords.map(item('word', false)), input.dueSentences.map(item('sentence', false)), input.wordRatio)
+  const fresh = mixByRatio(input.newWords.map(item('word', true)), input.newSentences.map(item('sentence', true)), input.wordRatio)
+  return [...due, ...fresh]
 }
 
 /** Vị trí chèn lại thẻ vừa quên/đang học (3–6 thẻ sau, hoặc cuối hàng). */
