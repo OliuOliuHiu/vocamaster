@@ -1,13 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildQueue, mixByRatio, reinsertOffset, spread } from './queue'
-
-describe('spread', () => {
-  it('rải thẻ mới đều giữa thẻ ôn', () => {
-    expect(spread([1, 2, 3, 4], ['a', 'b'] as unknown as number[])).toEqual([1, 'a', 2, 3, 'b', 4])
-    expect(spread([], [1, 2])).toEqual([1, 2])
-    expect(spread([1, 2], [])).toEqual([1, 2])
-  })
-})
+import { buildQueue, mixByRatio, reinsertOffset } from './queue'
 
 describe('mixByRatio', () => {
   it('50/50 xen kẽ', () => {
@@ -29,6 +21,14 @@ describe('buildQueue', () => {
     expect(q).toHaveLength(3)
     expect(q.find((x) => x.id === 'c')?.isNew).toBe(true)
     expect(q.find((x) => x.id === 'b')?.cardType).toBe('sentence')
+  })
+
+  it('ôn hết thẻ đến hạn trước rồi mới tới thẻ mới', () => {
+    const q = buildQueue({ dueWords: ['d1', 'd2', 'd3', 'd4'], dueSentences: [], newWords: ['n1', 'n2', 'n3', 'n4', 'n5'], newSentences: [], wordRatio: 0.5 })
+    expect(q.map((x) => x.id)).toEqual(['d1', 'd2', 'd3', 'd4', 'n1', 'n2', 'n3', 'n4', 'n5'])
+    const mixed = buildQueue({ dueWords: ['dw'], dueSentences: ['ds'], newWords: ['nw'], newSentences: ['ns'], wordRatio: 0.5 })
+    expect(mixed.slice(0, 2).every((x) => !x.isNew)).toBe(true)
+    expect(mixed.slice(2).every((x) => x.isNew)).toBe(true)
   })
 })
 
