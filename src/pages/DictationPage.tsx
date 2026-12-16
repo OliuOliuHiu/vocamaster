@@ -10,7 +10,7 @@ import { Mascot } from '@/components/Mascot'
 import { THEMES, themeById, type ThemeId } from '@/features/topics/themes'
 import { ThemeIcon } from '@/features/topics/ThemeIcon'
 import { defaultLevel, estimateSeconds, formatDuration, levelSuggestion, todayLesson } from '@/features/dictation/lesson'
-import { isSnoozed, loadLessons, setDictationLevel, snoozeSuggestion, useDictationState } from '@/features/dictation/store'
+import { isSnoozed, loadLessons, setDictationLevel, snoozeSuggestion, usableProgress, useDictationState, type DictationState } from '@/features/dictation/store'
 import { YouTubeTab } from '@/features/dictation/YouTubeTab'
 import { KIND_LABEL, KIND_SHORT, levelLabel, levelsOf, type DictationLesson, type DictationLevel } from '@/features/dictation/types'
 
@@ -28,6 +28,7 @@ export default function DictationPage() {
   const tab = params.get('tab') === 'youtube' ? 'youtube' : 'levels'
   const setTab = (t: 'levels' | 'youtube') => setParams(t === 'youtube' ? { tab: t } : {}, { replace: true })
   const [theme, setTheme] = useState<ThemeId | 'all'>('all')
+  const [status, setStatus] = useState<StatusFilter>('all')
   const state = useDictationState()
   const deckLevels = useLiveQuery(async () => (await db.decks.toArray()).filter((d) => d.enabled && d.source === 'builtin' && d.language === lang).map((d) => d.level), [lang])
   const [lessons, setLessons] = useState<DictationLesson[] | null>(null)
@@ -42,7 +43,8 @@ export default function DictationPage() {
   const level: DictationLevel = state?.levels[lang] ?? defaultLevel(lang, deckLevels ?? [])
   const progress = state?.lessons ?? {}
   const atLevel = useMemo(() => (lessons ?? []).filter((l) => l.level === level), [lessons, level])
-  const shown = theme === 'all' ? atLevel : atLevel.filter((l) => l.theme === theme)
+  const byTheme = theme === 'all' ? atLevel : atLevel.filter((l) => l.theme === theme)
+  const shown = byTheme.filter((l) => matchStatus(status, l, state))
   const themesHere = new Set(atLevel.map((l) => l.theme))
   const today = todayLesson(atLevel, progress)
   const doneCount = atLevel.filter((l) => progress[l.id]).length
@@ -52,6 +54,7 @@ export default function DictationPage() {
 
   const pickLevel = (lv: DictationLevel) => {
     setTheme('all')
+    setStatus('all')
     void setDictationLevel(lang, lv)
   }
 
@@ -173,7 +176,7 @@ export default function DictationPage() {
                   <span className="text-sm font-semibold text-ink-700">
                     {KIND_LABEL[today.kind]}
                     {today.lines.some((l) => l.speaker === 'B') && ' · 2 người'} · {formatDuration(estimateSeconds(today))} · {today.lines.length} câu
-                    {progress[today.id] && ` · lần trước ${Math.round(progress[today.id]!.best * 100)}%`}
+                    {usableProgress(state, today) ? ` · đang làm dở` : progress[today.id] && ` · lần trước ${Math.round(progress[today.id]!.best * 100)}%`}
                   </span>
                 </button>
               )}
@@ -197,9 +200,34 @@ export default function DictationPage() {
 
               <section className="mb-6 flex flex-col gap-2.5">
                 <h2 className="font-display text-xl">Tất cả bài {levelLabel(level)}</h2>
-                {shown.map((l) => (
-                  <LessonRow key={l.id} lesson={l} score={progress[l.id]?.best} isToday={l.id === today?.id} />
-                ))}
+                <div className="-mx-1 overflow-x-auto px-1 pb-0.5">
+                  <div className="flex w-max gap-1 rounded-full border-[1.5px] border-edge bg-white p-0.5 dark:bg-ink-900" role="radiogroup" aria-label="Lọc theo trạng thái">
+                    {STATUS_FILTERS.map((f) => {
+                      const count = byTheme.filter((l) => matchStatus(f.id, l, state)).length
+                      return (
+                        <button
+                          key={f.id}
+                          role="radio"
+                          aria-checked={status === f.id}
+                          onClick={() => setStatus(f.id)}
+                          disabled={f.id !== 'all' && !count}
+                          className={cx(
+                            'rounded-full px-2.5 py-1 text-xs font-bold whitespace-nowrap disabled:opacity-40',
+                            status === f.id ? 'bg-ink-950 text-white dark:bg-white dark:text-ink-950' : 'text-ink-600 dark:text-ink-300',
+                          )}
+                        >
+                          {f.label}
+                          {f.id !== 'all' && count > 0 && <span className="ml-1 tabular-nums opacity-70">{count}</span>}
+                        </button>
+                      )
+                    })}
+                  </div>
+                </div>
+                {shown.map((l) => {
+                  const doing = usableProgress(state, l)
+                  return <LessonRow key={l.id} lesson={l} score={progress[l.id]?.best} isToday={l.id === today?.id} doing={doing && [doing.grades.filter(Boolean).length, doing.n]} />
+                })}
+                {!shown.length && <p className="py-4 text-center text-sm text-ink-500">Không có bài nào ở mục này.</p>}
               </section>
             </>
           )}
@@ -226,9 +254,29 @@ function ThemeChip({ on, onClick, label }: { on: boolean; onClick: () => void; l
   )
 }
 
-function LessonRow({ lesson, score, isToday }: { lesson: DictationLesson; score?: number; isToday: boolean }) {
-  const status = score !== undefined ? `${Math.round(score * 100)}%` : isToday ? 'Hôm nay' : 'Mới'
-  const tone = score !== undefined ? (score >= 0.8 ? 'bg-jade-300' : score >= 0.5 ? 'bg-sun-200' : 'bg-seal-200') : isToday ? 'bg-sun-300' : 'bg-white dark:bg-ink-800'
+type StatusFilter = 'all' | 'new' | 'doing' | 'done' | 'weak'
+const STATUS_FILTERS: { id: StatusFilter; label: string }[] = [
+  { id: 'all', label: 'Tất cả' },
+  { id: 'new', label: 'Chưa làm' },
+  { id: 'doing', label: 'Đang làm' },
+  { id: 'done', label: 'Đã làm' },
+  { id: 'weak', label: 'Điểm thấp' },
+]
+
+/** Điểm thấp = dưới 80%, nên làm lại */
+function matchStatus(f: StatusFilter, lesson: DictationLesson, state: DictationState | undefined): boolean {
+  const result = state?.lessons[lesson.id]
+  const doing = !!usableProgress(state, lesson)
+  if (f === 'new') return !result && !doing
+  if (f === 'doing') return doing
+  if (f === 'done') return !!result
+  if (f === 'weak') return !!result && result.best < 0.8
+  return true
+}
+
+function LessonRow({ lesson, score, isToday, doing }: { lesson: DictationLesson; score?: number; isToday: boolean; doing?: [number, number] }) {
+  const status = doing ? `Đang làm ${doing[0]}/${doing[1]}` : score !== undefined ? `${Math.round(score * 100)}%` : isToday ? 'Hôm nay' : 'Mới'
+  const tone = doing ? 'bg-sun-300' : score !== undefined ? (score >= 0.8 ? 'bg-jade-300' : score >= 0.5 ? 'bg-sun-200' : 'bg-seal-200') : isToday ? 'bg-sun-300' : 'bg-white dark:bg-ink-800'
   return (
     <Link to={`/learn/dictation/${lesson.id}`} className="flex items-center gap-3 rounded-[1.25rem] border-[1.5px] border-edge bg-white px-3.5 py-3 transition hover:-translate-y-0.5 dark:bg-ink-900">
       <ThemeIcon theme={lesson.theme} />
@@ -238,7 +286,7 @@ function LessonRow({ lesson, score, isToday }: { lesson: DictationLesson; score?
           {lesson.titleVi} · {KIND_SHORT[lesson.kind]} · {formatDuration(estimateSeconds(lesson))}
         </span>
       </span>
-      <span className={cx('shrink-0 rounded-full border-[1.5px] border-edge px-2.5 py-0.5 text-xs font-extrabold text-ink-950', tone)}>{status}</span>
+      <span className={cx('shrink-0 rounded-full border-[1.5px] border-edge px-2.5 py-0.5 text-xs font-extrabold whitespace-nowrap text-ink-950', tone)}>{status}</span>
       <ChevronRight className="size-5 shrink-0 text-ink-400" aria-hidden />
     </Link>
   )

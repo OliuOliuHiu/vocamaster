@@ -149,6 +149,16 @@ export function useVideoPlayer(lesson: DictationLesson) {
     playRange(first, last, 'all', 1)
   }, [lines, playRange])
 
+  /** Phát tự do từ một mốc (không tự dừng), dùng khi canh giờ cho lời tự dán */
+  const playFrom = useCallback((sec: number) => {
+    window.clearInterval(timer.current)
+    setPlaying(null)
+    player.current?.setPlaybackRate(1)
+    player.current?.seekTo(Math.max(0, sec), true)
+    player.current?.playVideo()
+  }, [])
+  const currentTime = useCallback(() => player.current?.getCurrentTime() ?? 0, [])
+
   const linePlayer: LinePlayer = { playing, play, playAll, stop }
-  return { host, ready, error, player: linePlayer }
+  return { host, ready, error, player: linePlayer, playFrom, currentTime }
 }

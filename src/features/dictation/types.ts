@@ -66,6 +66,16 @@ export const DictationLessonSchema = z.object({
   lines: z.array(DictationLineSchema).min(1),
   /** Bài tạo từ video YouTube: nghe bằng chính video thay cho giọng đọc của máy */
   video: z.object({ id: z.string(), start: z.number(), end: z.number(), createdAt: z.string() }).optional(),
+  /** Bài tạo trong app: cách tạo và đoạn đã chọn, kèm lời gốc đã dán, để sửa lại (đổi giờ bắt đầu, độ dài) */
+  source: z
+    .object({
+      mode: z.enum(['ai', 'paste']),
+      start: z.number(),
+      /** Giây; 0 = toàn bộ lời đã dán */
+      length: z.number(),
+      text: z.string().optional(),
+    })
+    .optional(),
 })
 export type DictationLesson = z.infer<typeof DictationLessonSchema>
 

@@ -150,7 +150,7 @@ export async function hasVoice(lang: 'vi' | Language): Promise<boolean> {
 export async function speakAndWait(
   text: string,
   lang: 'vi' | Language,
-  opts: { rate?: number; enVoice?: 'en-US' | 'en-GB'; signal?: AbortSignal; alt?: boolean } = {},
+  opts: { rate?: number; enVoice?: 'en-US' | 'en-GB'; signal?: AbortSignal; alt?: boolean; voiceName?: string } = {},
 ): Promise<void> {
   const rate = effectiveRate(opts.rate ?? 1, lang)
   const estimate = Math.max(1200, ((lang === 'zh' ? [...text].length * 260 : text.length * 70) / rate) + 600)
@@ -162,7 +162,10 @@ export async function speakAndWait(
       : pickVoice(voices, lang, opts.enVoice)
   // Người nói thứ hai trong hội thoại: giọng khác nếu máy có, không thì cùng giọng nhưng trầm hơn
   let pitch = 1
-  if (opts.alt && lang !== 'vi') {
+  // Giọng người học tự chọn (vd. cho từng người nói trong bài chép chính tả) được ưu tiên
+  const named = opts.voiceName && lang !== 'vi' ? voices.find((v) => v.name === opts.voiceName) : undefined
+  if (named) voice = named
+  else if (opts.alt && lang !== 'vi') {
     const other = altVoice(voices, voice, lang, opts.enVoice)
     if (other) voice = other
     else pitch = 0.75

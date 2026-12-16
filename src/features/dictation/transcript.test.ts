@@ -108,7 +108,7 @@ describe('buildManualLesson', () => {
     if ('error' in r) throw new Error(r.error)
     expect(r.lesson.lines).toHaveLength(3)
     expect(Number.isFinite(r.lesson.video!.end)).toBe(true)
-    const long = Array.from({ length: 80 }, (_, i) => `Sentence number ${i} is here.`).join(' ')
+    const long = Array.from({ length: 80 }, (_, i) => `Sentence number ${i} is right here.`).join(' ')
     const t = buildManualLesson(long, { ...base, language: 'en', videoId: null, lengthSec: Infinity })
     if ('error' in t) throw new Error(t.error)
     expect(t.lesson.lines).toHaveLength(80)
@@ -126,5 +126,157 @@ describe('buildManualLesson', () => {
     expect(buildManualLesson('hello there. how are you?', base)).toHaveProperty('error')
     expect(buildManualLesson(YT_COPY, { ...base, startSec: 600 })).toHaveProperty('error')
     expect(buildManualLesson('   ', base)).toHaveProperty('error')
+  })
+})
+
+describe('mốc thời gian nhiều kiểu & canh giờ', () => {
+  it('đọc [0:05], (0:05), LRC và bỏ dòng "5 seconds"', () => {
+    const raw = '0:05\n5 seconds\nhello there\n[0:09] how are you\n(0:12) fine thanks\n[00:15.20]see you'
+    const { cues, timed } = parseTranscript(raw)
+    expect(timed).toBe(true)
+    expect(cues.map((c) => [c.start, c.text])).toEqual([
+      [5, 'hello there'],
+      [9, 'how are you'],
+      [12, 'fine thanks'],
+      [15, 'see you'],
+    ])
+  })
+
+  it('có link mà lời không có mốc → vẫn gắn video, câu chưa có mốc để canh giờ', () => {
+    const r = buildManualLesson('I like tea. Do you?', {
+      language: 'en',
+      level: 'A1',
+      videoId: 'dQw4w9WgXcQ',
+      startSec: 30,
+      lengthSec: Infinity,
+      now: new Date(2026, 11, 16),
+    })
+    if ('error' in r) throw new Error(r.error)
+    expect(r.timed).toBe(false)
+    expect(r.lesson.video).toMatchObject({ id: 'dQw4w9WgXcQ', start: 30 })
+    expect(r.lesson.lines.every((l) => l.start === undefined)).toBe(true)
+  })
+})
+
+describe('bản chép lời copy thẳng từ YouTube (mốc dính liền lời)', () => {
+  const raw = [
+    '0:011 second[music]',
+    '0:1010 secondsPart four, directions. You will hear some talks.',
+    '1:061 minute, 6 secondsupdated announcements hourly. Thank you.',
+    'Chapter 2: Đáp án + Script',
+    '9:009 minutesat Copa Winery in about an hour.',
+    '10:0110 minutes, 1 secondNumber 91. What are the listeners asked to do?',
+    '1:02:031 hour, 2 minutes, 3 secondsThe end.',
+    '0:055 giâyXin chào các bạn',
+    'Sync to video time',
+  ].join('\n')
+
+  it('tách mốc khỏi câu đọc mốc và lời, bỏ dòng giao diện', () => {
+    const { cues, timed } = parseTranscript(raw)
+    expect(timed).toBe(true)
+    expect(cues.map((c) => [c.start, c.text])).toEqual([
+      [10, 'Part four, directions. You will hear some talks.'],
+      [66, 'updated announcements hourly. Thank you.'],
+      [540, 'at Copa Winery in about an hour.'],
+      [601, 'Number 91. What are the listeners asked to do?'],
+      [3723, 'The end.'],
+      [5, 'Xin chào các bạn'],
+    ])
+  })
+
+  it('không cắt nhầm khi chữ sau mốc trùng đuôi "s"', () => {
+    expect(parseTranscript('0:011 secondso it begins.\n0:055 secondsSure.').cues.map((c) => c.text)).toEqual(['so it begins.', 'Sure.'])
+  })
+})
+
+describe('báo lỗi rõ khi tạo bài từ lời dán', () => {
+  const raw = '0:1010 secondsHello there, my friend.\n1:061 minute, 6 secondsSee you tomorrow morning.'
+  const base = { level: 'B1' as const, videoId: 'abc', lengthSec: Infinity }
+
+  it('sai ngôn ngữ thì báo ngôn ngữ, không báo nhầm thành lỗi thời gian', () => {
+    expect(buildManualLesson(raw, { ...base, language: 'zh', startSec: 0 })).toEqual({ error: expect.stringContaining('không giống tiếng Trung') })
+  })
+
+  it('bắt đầu quá xa thì cho biết lời có mốc từ đâu đến đâu', () => {
+    expect(buildManualLesson(raw, { ...base, language: 'en', startSec: 720 })).toEqual({ error: expect.stringContaining('từ 0:10 đến 1:06') })
+  })
+
+  it('mốc đọc kiểu khác ("1 phút và 6 giây", "1分6秒") vẫn tách được', () => {
+    const { cues } = parseTranscript('1:061 phút và 6 giâyXin chào\n12:0012 phútTạm biệt\n1:061分6秒你好')
+    expect(cues.map((c) => [c.start, c.text])).toEqual([
+      [66, 'Xin chào'],
+      [720, 'Tạm biệt'],
+      [66, '你好'],
+    ])
+  })
+})
+
+describe('tách câu trọn vẹn từ bản chép lời YouTube (dòng ngắt theo thời gian)', () => {
+  const raw = [
+    "0:4040 secondsYou've reached NYC electricity. This announcement is being recorded at 9:30 p.m. Thursday, July 7th. Most of you are",
+    '0:4848 secondsstill having trouble due to the power failure caused by the big storm last night. At the moment, many engineers are working hard to fix this problem. and we',
+    '0:5757 secondsgreatly apologize for any inconvenience this might have caused you. We now expect the service to be back to normal by tomorrow morning. There will be',
+    '1:061 minute, 6 secondsupdated announcements hourly throughout the night. So for more information, give us a call. Thank you.',
+    '1:141 minute, 14 secondsNumber 71. What is this message about?',
+    '2:172 minutes, 17 secondstake note of the new extended business hours, 9:00 a.m. to 7:00 p.m. We look forward to seeing you soon.',
+    '2:252 minutes, 25 secondsIn a recent press conference, Mr. Lim, the CEO of KPMG Digital, said hello.',
+  ].join('\n')
+
+  it('câu không bị cắt giữa chừng, không tách nhầm ở p.m. hay Mr.', () => {
+    const s = cuesToSentences(parseTranscript(raw).cues, 'en').map((c) => c.text)
+    expect(s).toEqual([
+      "You've reached NYC electricity. This announcement is being recorded at 9:30 p.m. Thursday, July 7th.",
+      'Most of you are still having trouble due to the power failure caused by the big storm last night.',
+      'At the moment, many engineers are working hard to fix this problem. and we greatly apologize for any inconvenience this might have caused you.',
+      'We now expect the service to be back to normal by tomorrow morning.',
+      'There will be updated announcements hourly throughout the night.',
+      'So for more information, give us a call. Thank you.',
+      'Number 71. What is this message about?',
+      'take note of the new extended business hours, 9:00 a.m. to 7:00 p.m.',
+      'We look forward to seeing you soon.',
+      'In a recent press conference, Mr. Lim, the CEO of KPMG Digital, said hello.',
+    ])
+    // Mọi câu đủ 6 từ
+    expect(s.every((x) => x.split(' ').length >= 6)).toBe(true)
+  })
+
+  it('giờ của câu bắt đầu giữa dòng được ước lượng và nới thêm', () => {
+    const s = cuesToSentences(parseTranscript(raw).cues, 'en')
+    expect(s[0].start).toBe(40)
+    // "Most of you are still having trouble … last night." bắt đầu cuối dòng 0:40, hết giữa dòng 0:48
+    expect(s[1].start).toBeGreaterThan(44)
+    expect(s[1].start).toBeLessThan(48)
+    expect(s[1].end).toBeGreaterThan(50)
+    expect(s[1].end).toBeLessThan(57)
+  })
+
+  it('tiếng Trung: câu tối thiểu tăng theo cấp', () => {
+    const cues = [{ start: 0, end: 6, text: '我是学生。我喜欢喝茶。我也喜欢看书。' }]
+    // HSK1: tối thiểu 5 chữ → "我是学生。" (4 chữ) gộp với câu sau
+    expect(cuesToSentences(cues, 'zh', 'HSK1').map((c) => c.text)).toEqual(['我是学生。我喜欢喝茶。', '我也喜欢看书。'])
+    // HSK5: tối thiểu 9 chữ → gộp cả ba
+    expect(cuesToSentences(cues, 'zh', 'HSK5').map((c) => c.text)).toEqual(['我是学生。我喜欢喝茶。我也喜欢看书。'])
+  })
+
+  it('không gộp hai câu cách nhau quá xa trong video', () => {
+    const s = cuesToSentences(
+      [
+        { start: 0, end: 3, text: 'We are almost done here today.' },
+        { start: 40, end: 42, text: 'Thank you.' },
+      ],
+      'en',
+    )
+    expect(s.map((c) => c.text)).toEqual(['We are almost done here today.', 'Thank you.'])
+  })
+
+  it('tiếng Trung tách ở 。！？', () => {
+    const s = cuesToSentences(
+      [
+        { start: 0, end: 4, text: '今天天气很好。我们去公园' },
+        { start: 4, end: 8, text: '散步吧！好的。' },
+      ],
+      'zh',
+    ).map((c) => c.text)
+    expect(s).toEqual(['今天天气很好。', '我们去公园散步吧！好的。'])
   })
 })

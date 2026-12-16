@@ -313,21 +313,56 @@ const imageAdapter: KindAdapter = {
  */
 const DEVICE_ONLY_APP = new Set(['apiKeys', 'autoBackup', 'lastBackupAt', 'lastBackupKind', 'backupNudgeDismissed', 'reminder'])
 const HANZI_KEY = 'hanzi-progress'
+const DICTATION_KEY = 'dictation'
+const DICTATION_VIDEOS_KEY = 'dictation-videos'
+
+/**
+ * Chép chính tả, mỗi mục một khóa để hai máy làm hai bài khác nhau không đè nhau:
+ *  - 'dx.<trường>': cấp đã chọn, giọng, gợi ý đã hoãn, bài ghim (cả trường)
+ *  - 'dr.<bài>': kết quả một bài; 'dp.<bài>': chỗ đang làm dở một bài
+ *  - 'dv.<bài>': một bài tạo từ video YouTube
+ */
+const DICTATION_FIELDS = ['levels', 'voices', 'snoozed', 'pinned'] as const
+const DICTATION_MAPS = { dr: 'lessons', dp: 'progress' } as const
+
+type Obj = Record<string, unknown>
 
 async function readSettingRows(db: VocaDB) {
-  const [app, hz] = await db.settings.bulkGet(['app', HANZI_KEY])
-  const appValue = (app?.value ?? {}) as Record<string, unknown>
-  const keys = (appValue.apiKeys ?? {}) as Record<string, unknown>
-  return { app: appValue, hz: (hz?.value ?? {}) as Record<string, unknown>, keys }
+  const [app, hz, dict, videos] = await db.settings.bulkGet(['app', HANZI_KEY, DICTATION_KEY, DICTATION_VIDEOS_KEY])
+  const appValue = (app?.value ?? {}) as Obj
+  const keys = (appValue.apiKeys ?? {}) as Obj
+  const dictValue = (dict?.value ?? {}) as Obj
+  const videoList = (((videos?.value ?? {}) as Obj).lessons ?? []) as Obj[]
+  return {
+    app: appValue,
+    hz: (hz?.value ?? {}) as Obj,
+    keys,
+    dict: dictValue,
+    videos: Object.fromEntries(videoList.filter((l) => typeof l?.id === 'string').map((l) => [l.id as string, l])) as Obj,
+  }
 }
 
-/** Khóa cài đặt: 'app.<tên>' (một mục trong Cài đặt), 'key.<dịch vụ>' (một API key) hoặc 'hz.<chữ>' (tiến độ viết một chữ Hán) */
+const isSet = (v: unknown) => v !== undefined && v !== null && !(typeof v === 'object' && Object.keys(v as object).length === 0)
+
+/**
+ * Khóa cài đặt: 'app.<tên>' (một mục trong Cài đặt), 'key.<dịch vụ>' (một API key), 'hz.<chữ>' (tiến độ viết
+ * một chữ Hán), hoặc các khóa chép chính tả ở trên.
+ */
 function settingValue(rows: Awaited<ReturnType<typeof readSettingRows>>, key: string): unknown {
   if (key.startsWith('app.')) return DEVICE_ONLY_APP.has(key.slice(4)) ? undefined : rows.app[key.slice(4)]
   if (key.startsWith('key.')) return rows.keys[key.slice(4)] || undefined
   if (key.startsWith('hz.')) return rows.hz[key.slice(3)]
+  if (key.startsWith('dx.')) {
+    const v = rows.dict[key.slice(3)]
+    return (DICTATION_FIELDS as readonly string[]).includes(key.slice(3)) && isSet(v) ? v : undefined
+  }
+  const map = DICTATION_MAPS[key.slice(0, 2) as keyof typeof DICTATION_MAPS]
+  if (map && key[2] === '.') return ((rows.dict[map] ?? {}) as Obj)[key.slice(3)] ?? undefined
+  if (key.startsWith('dv.')) return rows.videos[key.slice(3)]
   return undefined
 }
+
+const SYNCED_PREFIX = /^(?:hz|key|dx|dr|dp|dv)\./
 
 const settingsAdapter: KindAdapter = {
   kind: 'g',
@@ -337,6 +372,9 @@ const settingsAdapter: KindAdapter = {
       ...Object.keys(rows.app).filter((k) => !DEVICE_ONLY_APP.has(k) && rows.app[k] !== undefined).map((k) => `app.${k}`),
       ...Object.keys(rows.keys).filter((k) => rows.keys[k]).map((k) => `key.${k}`),
       ...Object.keys(rows.hz).map((c) => `hz.${c}`),
+      ...DICTATION_FIELDS.filter((f) => isSet(rows.dict[f])).map((f) => `dx.${f}`),
+      ...Object.entries(DICTATION_MAPS).flatMap(([pre, field]) => Object.keys((rows.dict[field] ?? {}) as Obj).map((id) => `${pre}.${id}`)),
+      ...Object.keys(rows.videos).map((id) => `dv.${id}`),
     ]
   },
   async readLocal(db, keys) {
@@ -347,22 +385,35 @@ const settingsAdapter: KindAdapter = {
     })
   },
   async applyLocal(db, entries) {
-    const ok = entries.map((e) => e.key.startsWith('hz.') || e.key.startsWith('key.') || (e.key.startsWith('app.') && !DEVICE_ONLY_APP.has(e.key.slice(4))))
+    const ok = entries.map((e) => SYNCED_PREFIX.test(e.key) || (e.key.startsWith('app.') && !DEVICE_ONLY_APP.has(e.key.slice(4))))
     if (!ok.some(Boolean)) return ok
     await db.transaction('rw', db.settings, async () => {
       const rows = await readSettingRows(db)
       const app = { ...rows.app }
       const keys = { ...rows.keys }
       const hz = { ...rows.hz }
+      const dict: Obj = { ...rows.dict, lessons: { ...((rows.dict.lessons ?? {}) as Obj) }, progress: { ...((rows.dict.progress ?? {}) as Obj) } }
+      const videos = { ...rows.videos }
       entries.forEach(({ key, p }, i) => {
         if (!ok[i]) return
-        const [target, name] = key.startsWith('app.') ? [app, key.slice(4)] : key.startsWith('key.') ? [keys, key.slice(4)] : [hz, key.slice(3)]
+        const pre = key.slice(0, key.indexOf('.'))
+        const name = key.slice(pre.length + 1)
+        const target: Obj =
+          pre === 'app' ? app : pre === 'key' ? keys : pre === 'hz' ? hz : pre === 'dx' ? dict : pre === 'dv' ? videos : (dict[DICTATION_MAPS[pre as keyof typeof DICTATION_MAPS]] as Obj)
         if (p) target[name] = p.v
         else delete target[name]
       })
       if (!same(keys, rows.keys)) app.apiKeys = keys
       if (!same(app, rows.app)) await db.settings.put({ key: 'app', value: app })
       if (!same(hz, rows.hz)) await db.settings.put({ key: HANZI_KEY, value: hz })
+      const dictBefore = { lessons: {}, progress: {}, ...rows.dict }
+      if (!same(dict, dictBefore)) await db.settings.put({ key: DICTATION_KEY, value: { levels: {}, ...dict } })
+      if (!same(videos, rows.videos)) {
+        // Mới tạo trước; không cắt bớt ở đây (cắt trên máy này sẽ thành xóa luôn trên mọi máy)
+        const list = Object.values(videos) as { video?: { createdAt?: string } }[]
+        list.sort((a, b) => (b.video?.createdAt ?? '').localeCompare(a.video?.createdAt ?? ''))
+        await db.settings.put({ key: DICTATION_VIDEOS_KEY, value: { lessons: list } })
+      }
     })
     return ok
   },
