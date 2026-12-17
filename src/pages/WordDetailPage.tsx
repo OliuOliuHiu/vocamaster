@@ -1,4 +1,4 @@
-import { Link, useNavigate, useParams } from 'react-router'
+import { Link, useLocation, useNavigate, useParams } from 'react-router'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
 import { ArrowLeft, Dumbbell, Flag, Loader2, MessagesSquare, PenLine, Pencil, Quote, Sparkles, Star, Volume2 } from 'lucide-react'
@@ -35,6 +35,9 @@ export default function WordDetailPage() {
   const [practiceResult, setPracticeResult] = useState<string | null>(null)
   const { say } = useSpeak()
   const navigate = useNavigate()
+  // Mở từ Kho thì quay về đúng URL Kho cũ (giữ bộ lọc trạng thái, cấp, chủ đề…)
+  const from = (useLocation().state as { from?: unknown } | null)?.from
+  const backTo = typeof from === 'string' && from.startsWith('/library') ? from : undefined
 
   if (word === undefined) return null
   if (!word) return <EmptyState mascot="surprised" title="Không tìm thấy từ này" />
@@ -43,7 +46,7 @@ export default function WordDetailPage() {
   return (
     <>
       <div className="mb-4 flex items-center justify-between gap-3">
-        <Link to={`/library?lang=${word.language}`} className="inline-flex items-center gap-1 text-sm text-ink-500 hover:text-brand-600">
+        <Link to={backTo ?? `/library?lang=${word.language}`} className="inline-flex items-center gap-1 text-sm text-ink-500 hover:text-brand-600">
           <ArrowLeft className="size-4" /> Kho từ vựng
         </Link>
         <div className="flex flex-wrap items-center justify-end gap-1">

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Link, useSearchParams } from 'react-router'
+import { Link, useLocation, useSearchParams } from 'react-router'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { BookText, MessagesSquare, Pencil, Search, Star } from 'lucide-react'
 import { db } from '@/db/db'
@@ -88,14 +88,34 @@ function matchesWordFilter(w: WordCard, f: WordFilter) {
   return wordStatus(w) === f
 }
 
+/**
+ * Bộ lọc lưu trên URL (thay vì state) để mở một thẻ rồi quay lại vẫn giữ nguyên bộ lọc.
+ * Giá trị mặc định thì xoá khỏi URL cho gọn.
+ */
+function useUrlState<T extends string = string>(key: string, def: NoInfer<T>): [T, (v: T) => void] {
+  const [params, setParams] = useSearchParams()
+  const value = (params.get(key) ?? def) as T
+  const set = (v: T) =>
+    setParams(
+      (p) => {
+        if (v === def) p.delete(key)
+        else p.set(key, v)
+        return p
+      },
+      { replace: true },
+    )
+  return [value, set]
+}
+
 function WordList({ lang }: { lang: Language }) {
-  const [query, setQuery] = useState('')
-  const [level, setLevel] = useState('all')
-  const [filter, setFilter] = useState<WordFilter>('all')
+  const [query, setQuery] = useUrlState('q', '')
+  const [level, setLevel] = useUrlState('level', 'all')
+  const [rawFilter, setFilter] = useUrlState<WordFilter>('status', 'all')
+  const filter: WordFilter = WORD_FILTERS.some((f) => f.value === rawFilter) ? rawFilter : 'all'
   /** Lọc theo chủ đề; 'none' = chưa thuộc chủ đề nào */
-  const [theme, setTheme] = useState('all')
+  const [theme, setTheme] = useUrlState('theme', 'all')
   const [limit, setLimit] = useState(PAGE)
-  const [deck, setDeck] = useState('all')
+  const [deck, setDeck] = useUrlState('deck', 'all')
   const sel = useSelection()
   // Chỉ thẻ thuộc bộ đang bật; liveQuery theo dõi cả bảng decks nên bật/tắt bộ là cập nhật ngay
   const words = useLiveQuery(async () => {
@@ -228,9 +248,9 @@ function WordList({ lang }: { lang: Language }) {
 }
 
 function SentenceList({ lang }: { lang: Language }) {
-  const [situation, setSituation] = useState('all')
-  const [query, setQuery] = useState('')
-  const [deck, setDeck] = useState('all')
+  const [situation, setSituation] = useUrlState('situation', 'all')
+  const [query, setQuery] = useUrlState('q', '')
+  const [deck, setDeck] = useUrlState('deck', 'all')
   const sel = useSelection()
   const sentences = useLiveQuery(async () => {
     const scope = await deckScope()
@@ -327,14 +347,16 @@ export function SentenceItem({ s, select }: { s: SentenceCard; select?: { checke
 
 /** Ô thẻ: bình thường là link mở thẻ; đang chọn thì bấm để tích/bỏ tích */
 function CardLink({ to, selecting, checked, onToggle, className, children }: { to: string; selecting: boolean; checked: boolean; onToggle: () => void; className: string; children: React.ReactNode }) {
+  const location = useLocation()
   if (selecting)
     return (
       <button type="button" className={cx(className, checked && 'ring-2 ring-brand-500')} onClick={onToggle} aria-pressed={checked}>
         {children}
       </button>
     )
+  // Gửi kèm URL Kho hiện tại (có bộ lọc) để nút quay lại ở trang chi tiết trở về đúng chỗ
   return (
-    <Link to={to} className={className}>
+    <Link to={to} state={{ from: `${location.pathname}${location.search}` }} className={className}>
       {children}
     </Link>
   )
