@@ -2,7 +2,8 @@
  * Thang độ khó, gợi ý điểm FSRS và chọn dạng bài. Hàm thuần.
  *
  * Bậc 0 Làm quen → 1 Nhận diện → 2 Nhớ một phần → 3 Tái tạo → 4 Nói.
- * Đúng 2 lần liên tiếp thì lên bậc (bậc 0 chỉ cần 1 lần làm quen), "Quên" thì xuống 1 bậc.
+ * Bậc 0–2 đúng 1 lần là lên (để sớm tới bài tự gõ/tự viết, khi lịch ôn còn dày);
+ * bậc 3 trở lên cần đúng 2 lần liên tiếp. "Quên" thì xuống 1 bậc.
  */
 import type { CardType, LadderLevel, StudyState } from '@/db/types'
 
@@ -23,15 +24,19 @@ export interface LadderResult {
   change: 'up' | 'down' | 'same'
 }
 
+/** Số lần đúng liên tiếp cần để lên bậc từ `level`. */
+export function streakToLevelUp(level: LadderLevel): number {
+  return level <= 2 ? 1 : 2
+}
+
 export function applyLadder(state: Pick<StudyState, 'ladderLevel' | 'correctStreak'>, rating: Rating): LadderResult {
   const level = state.ladderLevel
   if (rating === 1) {
     const next = Math.max(0, level - 1) as LadderLevel
     return { ladderLevel: next, correctStreak: 0, change: next < level ? 'down' : 'same' }
   }
-  if (level === 0) return { ladderLevel: 1, correctStreak: 0, change: 'up' }
   const streak = state.correctStreak + 1
-  if (streak >= 2 && level < 4) return { ladderLevel: (level + 1) as LadderLevel, correctStreak: 0, change: 'up' }
+  if (streak >= streakToLevelUp(level) && level < 4) return { ladderLevel: (level + 1) as LadderLevel, correctStreak: 0, change: 'up' }
   return { ladderLevel: level, correctStreak: streak, change: 'same' }
 }
 
