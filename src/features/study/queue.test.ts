@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildQueue, mixByRatio, reinsertOffset } from './queue'
+import { buildQueue, mixByRatio, quickReview, readyQueue, reinsertOffset, type QueueItem } from './queue'
 
 describe('mixByRatio', () => {
   it('50/50 xen kẽ', () => {
@@ -37,5 +37,36 @@ describe('reinsertOffset', () => {
     expect(reinsertOffset(10, () => 0)).toBe(3)
     expect(reinsertOffset(10, () => 0.99)).toBe(6)
     expect(reinsertOffset(2, () => 0.99)).toBe(2)
+  })
+})
+
+describe('readyQueue', () => {
+  const now = 1_000_000
+  const it_ = (id: string, notBefore?: number): QueueItem => ({ cardType: 'word', id, isNew: false, ...(notBefore ? { notBefore } : {}) })
+
+  it('thẻ đã tới giờ (hoặc không hẹn giờ) thì giữ nguyên', () => {
+    expect(readyQueue([it_('a'), it_('b')], 0, now)).toBeNull()
+    expect(readyQueue([it_('a', now - 1)], 0, now)).toBeNull()
+  })
+  it('thẻ chưa tới 15 phút: đưa thẻ sẵn sàng phía sau lên trước, giữ thứ tự còn lại', () => {
+    const q = [it_('x'), it_('w', now + 60_000), it_('a'), it_('b')]
+    expect(readyQueue(q, 1, now)!.map((i) => i.id)).toEqual(['x', 'a', 'w', 'b'])
+  })
+  it('chỉ còn thẻ đang chờ: thay bằng một lượt ôn nhanh, lượt chấm thật để buổi sau', () => {
+    const q = [it_('x'), it_('w1', now + 60_000), it_('w2', now + 120_000)]
+    const r = readyQueue(q, 1, now)!
+    expect(r.map((i) => i.id)).toEqual(['x', 'w1', 'w2'])
+    expect(r.slice(1).every((i) => i.added === 'quick' && i.notBefore === undefined)).toBe(true)
+    // Lượt ôn nhanh đã sẵn sàng: không đổi chỗ thêm lần nào nữa
+    expect(readyQueue(r, 1, now)).toBeNull()
+  })
+})
+
+describe('quickReview', () => {
+  const now = 1_000_000
+  const w = (id: string, notBefore?: number): QueueItem => ({ cardType: 'word', id, isNew: false, added: 'review', ...(notBefore ? { notBefore } : {}) })
+  it('chỉ lấy thẻ còn chờ hỏi lại, mỗi thẻ một lần, bỏ thẻ vừa làm', () => {
+    const items = [w('a'), w('b', now + 60_000), w('b', now + 90_000), w('c', now + 60_000), w('d', now - 1)]
+    expect(quickReview(items, now, 'c')).toEqual([{ cardType: 'word', id: 'b', isNew: false, added: 'quick' }])
   })
 })

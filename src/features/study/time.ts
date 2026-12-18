@@ -4,8 +4,16 @@
  */
 import type { ReviewLog } from '@/db/types'
 
-/** Một lượt dài hơn mức này coi như người học bỏ đi chỗ khác, chỉ tính chừng này. */
-const MAX_COUNTED_MS = 90_000
+/**
+ * Ước lượng nhịp học: một lượt dài hơn mức này chỉ tính chừng này, để vài thẻ dài
+ * không làm lệch số giây trung vị mỗi thẻ.
+ */
+const PACE_CAP_MS = 90_000
+/**
+ * Thời gian học thực: ActiveClock đã không tính lúc ẩn tab và cắt từng quãng không thao tác,
+ * nên ở đây chỉ chặn trên cho an toàn (một thẻ làm quen có tập tô vài chữ có thể mất vài phút).
+ */
+const MAX_COUNTED_MS = 10 * 60_000
 const DEFAULT_REVIEW_SEC = 12
 const DEFAULT_INTRO_SEC = 25
 
@@ -23,7 +31,7 @@ function median(xs: number[]): number | null {
 /** Số giây trung vị mỗi lượt (thẻ làm quen và thẻ ôn tính riêng), lấy từ 300 lượt gần nhất. */
 export function secondsPerCard(logs: readonly Log[]): { intro: number; review: number } {
   const recent = logs.filter(counted).slice(-300)
-  const sec = (l: Log) => Math.min(l.durationMs!, MAX_COUNTED_MS) / 1000
+  const sec = (l: Log) => Math.min(l.durationMs!, PACE_CAP_MS) / 1000
   const intro = median(recent.filter((l) => l.exercise === 'intro').map(sec))
   const review = median(recent.filter((l) => l.exercise !== 'intro').map(sec))
   return {

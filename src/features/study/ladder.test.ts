@@ -16,10 +16,14 @@ describe('applyLadder', () => {
   it('bậc 0 → 1 sau một lần làm quen', () => {
     expect(applyLadder({ ladderLevel: 0, correctStreak: 0 }, 3)).toMatchObject({ ladderLevel: 1, change: 'up' })
   })
-  it('đúng 2 lần liên tiếp thì lên bậc', () => {
-    const a = applyLadder({ ladderLevel: 1, correctStreak: 0 }, 3)
-    expect(a).toMatchObject({ ladderLevel: 1, correctStreak: 1, change: 'same' })
-    expect(applyLadder(a, 2)).toMatchObject({ ladderLevel: 2, correctStreak: 0, change: 'up' })
+  it('bậc 1 và 2: đúng 1 lần là lên', () => {
+    expect(applyLadder({ ladderLevel: 1, correctStreak: 0 }, 3)).toMatchObject({ ladderLevel: 2, correctStreak: 0, change: 'up' })
+    expect(applyLadder({ ladderLevel: 2, correctStreak: 0 }, 2)).toMatchObject({ ladderLevel: 3, correctStreak: 0, change: 'up' })
+  })
+  it('bậc 3: đúng 2 lần liên tiếp mới lên', () => {
+    const a = applyLadder({ ladderLevel: 3, correctStreak: 0 }, 3)
+    expect(a).toMatchObject({ ladderLevel: 3, correctStreak: 1, change: 'same' })
+    expect(applyLadder(a, 3)).toMatchObject({ ladderLevel: 4, correctStreak: 0, change: 'up' })
   })
   it('Quên thì xuống 1 bậc và mất chuỗi', () => {
     expect(applyLadder({ ladderLevel: 3, correctStreak: 1 }, 1)).toMatchObject({ ladderLevel: 2, correctStreak: 0, change: 'down' })

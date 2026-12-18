@@ -7,7 +7,7 @@ import { useSettings } from '@/lib/settings'
 import { LADDER_LABEL } from '@/features/study/ladder'
 import { startOfToday } from '@/features/study/store'
 import { dailyGoal, secondsStudied } from '@/features/study/time'
-import { dayKey, forecast, heatmap, ladderDistribution, levelProgress, retentionRate, speakingTrend } from '@/features/stats/stats'
+import { dayKey, dueRecall, forecast, heatmap, ladderDistribution, levelProgress, speakingTrend } from '@/features/stats/stats'
 import { useProgress } from '@/features/stats/useProgress'
 
 /** Số tuần lịch học hiển thị; nhật ký ôn chỉ đọc trong khoảng này (chuỗi ngày, tổng lượt lấy từ useProgress) */
@@ -57,7 +57,6 @@ export default function StatsPage() {
     const todayLogs = data.reviews.filter((r) => r.at >= today && !r.viaSentenceId)
     const introToday = (type: 'word' | 'sentence') => new Set(todayLogs.filter((r) => r.exercise === 'intro' && r.cardType === type).map((r) => r.cardId)).size
     const spoken = new Set(data.spoken.map((r) => r.cardId))
-    const last30 = data.reviews.filter((r) => r.at.getTime() > now.getTime() - 30 * 86400_000)
     const dues = [...data.words, ...data.sentences].filter((c) => c.due && !c.suspended).map((c) => c.due!)
     const levels = levelProgress(data.words)
     return {
@@ -68,7 +67,7 @@ export default function StatsPage() {
       studiedSec: secondsStudied(data.reviews, today),
       newWordsToday: introToday('word'),
       newSentencesToday: introToday('sentence'),
-      retention: retentionRate(last30),
+      recall: dueRecall(data.reviews, new Date(now.getTime() - 30 * 86400_000)),
       spokenSentences: spoken.size,
       forecast: forecast(dues, now),
       ladder: Object.entries({ ...ladderDistribution(data.words), ...{} }).map(([k, v]) => ({
@@ -111,10 +110,12 @@ export default function StatsPage() {
       {/* Ô số liệu */}
       <div className="mb-5 grid grid-cols-2 gap-3 md:grid-cols-4">
         <Tile icon={<Flame className="size-5 text-seal-500" />} value={`${stats.streak.current} ngày`} label={`Chuỗi học · dài nhất ${stats.streak.longest}`} />
-        <Tile icon={<Target className="size-5 text-brand-500" />} value={stats.retention === null ? '—' : `${Math.round(stats.retention * 100)}%`} label="Nhớ đúng (30 ngày)" />
+        <Tile icon={<Target className="size-5 text-brand-500" />} value={stats.recall.rate === null ? '—' : `${Math.round(stats.recall.rate * 100)}%`} label="Nhớ khi đến hạn (30 ngày)" />
         <Tile icon={<Mic className="size-5 text-brand-500" />} value={String(stats.spokenSentences)} label="Câu đã nói được" />
         <Tile icon={<BarChart3 className="size-5 text-brand-500" />} value={String(stats.todayCount)} label={`Lượt ôn hôm nay · tổng ${stats.totalReviews}`} />
       </div>
+
+      <RecallNote recall={stats.recall} target={settings.desiredRetention} />
 
       <Card className="mb-5 space-y-3">
         <h2 className="font-semibold">{goal.reached ? 'Đã đạt mục tiêu hôm nay 🎉' : 'Mục tiêu hôm nay'}</h2>
@@ -226,6 +227,28 @@ export default function StatsPage() {
       )}
     </>
   )
+}
+
+/** Cần ít nhất chừng này lượt ôn đến hạn mới đưa ra nhận xét */
+const RECALL_MIN = 20
+
+/** Nhớ khi đến hạn so với mục tiêu (mặc định 9/10): lịch ôn đang vừa, quá thưa hay quá dày. */
+function RecallNote({ recall, target }: { recall: { rate: number | null; count: number }; target: number }) {
+  const of10 = (x: number) => Math.round(x * 10)
+  let text: string
+  if (recall.rate === null || recall.count < RECALL_MIN) {
+    text = `Khi đến hạn ôn, app sẽ so bạn nhớ được bao nhiêu với mục tiêu ${of10(target)}/10. Cần thêm ${RECALL_MIN - recall.count} lượt ôn (cách lần trước ít nhất vài giờ) để có số đủ tin cậy.`
+  } else {
+    const head = `Khi đến hạn ôn, bạn nhớ đúng khoảng ${of10(recall.rate)}/10 từ (mục tiêu ${of10(target)}/10, ${recall.count} lượt trong 30 ngày).`
+    const gap = recall.rate - target
+    text =
+      gap < -0.1
+        ? `${head} Thấp hơn mục tiêu khá nhiều: lịch ôn đang hơi thưa với bạn, nên ôn dày hơn.`
+        : gap > 0.05
+          ? `${head} Cao hơn mục tiêu: bạn nhớ tốt, lịch ôn có thể thưa hơn một chút.`
+          : `${head} Đúng mức mục tiêu: lịch ôn đang vừa với bạn.`
+  }
+  return <p className="mb-5 rounded-2xl border-[1.5px] border-edge bg-ink-100/70 px-4 py-3 text-sm text-ink-700 dark:bg-ink-900 dark:text-ink-300">{text}</p>
 }
 
 function Tile({ icon, value, label }: { icon: React.ReactNode; value: string; label: string }) {

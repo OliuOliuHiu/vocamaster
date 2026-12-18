@@ -99,6 +99,31 @@ export function retentionRate(logs: readonly ReviewLog[]): number | null {
   return rated.filter((l) => (l.rating ?? 0) > 1).length / rated.length
 }
 
+/** Lượt ôn cách lượt trước của cùng thẻ ít nhất chừng này mới tính là "ôn khi đến hạn" (không tính hỏi lại trong buổi). */
+export const DUE_RECALL_GAP_MS = 4 * 3600_000
+
+/**
+ * Tỉ lệ nhớ khi đến hạn ôn: chỉ các lượt có chấm điểm, cách lượt trước của cùng thẻ ≥ 4 giờ
+ * (lần hỏi lại ngay trong buổi rất dễ đúng nên không tính). `history` gồm cả lượt cũ hơn `since`
+ * để biết lượt trước; chỉ đếm các lượt từ `since`.
+ */
+export function dueRecall(history: readonly ReviewLog[], since: Date): { rate: number | null; count: number } {
+  const last = new Map<string, number>()
+  let n = 0
+  let ok = 0
+  for (const l of [...history].filter((x) => !x.viaSentenceId).sort((a, b) => a.at.getTime() - b.at.getTime())) {
+    const key = `${l.cardType}:${l.cardId}`
+    const prev = last.get(key)
+    const t = l.at.getTime()
+    if (l.at >= since && l.exercise !== 'intro' && l.rating !== null && prev !== undefined && t - prev >= DUE_RECALL_GAP_MS) {
+      n++
+      if ((l.rating ?? 0) > 1) ok++
+    }
+    last.set(key, t)
+  }
+  return { rate: n ? ok / n : null, count: n }
+}
+
 /** Điểm nói trung bình theo tuần (lượt có speechScore). */
 export function speakingTrend(logs: readonly ReviewLog[]): { week: string; score: number; count: number }[] {
   const byWeek = new Map<string, { sum: number; n: number }>()

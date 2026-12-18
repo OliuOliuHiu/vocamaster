@@ -30,8 +30,8 @@ import { themeById } from '@/features/topics/themes'
 import { ThemeIcon } from '@/features/topics/ThemeIcon'
 import type { TopicScope } from './store'
 import { getSettings } from '@/lib/settings'
-import { reinsertOffset, type QueueItem } from './queue'
-import { isShortTerm } from './fsrs'
+import { quickReview, readyQueue, reinsertOffset, type QueueItem } from './queue'
+import { isShortTerm, waitsForDue } from './fsrs'
 import { RatingBar } from './RatingBar'
 import {
   ChoiceExercise,
@@ -175,6 +175,9 @@ export default function SessionPage() {
     if (!queue || pos >= queue.length) return setCurrent(null)
     let cancelled = false
     ;(async () => {
+      // Thẻ ôn ngay chưa tới giờ hỏi lại: đổi chỗ với thẻ sẵn sàng phía sau (hoặc để buổi sau)
+      const ready = readyQueue(queue, pos, Date.now())
+      if (ready) return !cancelled && setQueue(ready)
       const item = queue[pos]
       const sc = await loadStudyCard(item)
       // Thẻ đã xóa, tạm ngưng, về Inbox, bộ bị tắt, hoặc thẻ mới đã được đánh dấu biết: bỏ qua
@@ -323,8 +326,10 @@ export default function SessionPage() {
     cancelAuto()
     setSaving(true)
     const ms = clock.read()
+    /** Ôn nhanh trước khi nghỉ: không ghi điểm, không đổi lịch, không tính giờ */
+    const quick = current.item.added === 'quick'
     try {
-      const out: AnswerOutcome = practice
+      const out: AnswerOutcome = practice || quick
         ? // Không ghi gì vào thẻ; quên thì cho thẻ quay lại vài thẻ sau như phiên thường
           { logId: lastLogId, ladder: { ladderLevel: current.sc.card.ladderLevel, correctStreak: current.sc.card.correctStreak, change: 'same' }, due: rating === 1 ? new Date() : new Date(Date.now() + 86400_000) }
         : await recordAnswer(
@@ -335,7 +340,7 @@ export default function SessionPage() {
       if (out.ladder.change === 'up' && settings.soundEffects) playLevelUp()
       // Từ vừa học thành "đã biết": các câu sau trong phiên được phép chứa nó
       if (current.sc.cardType === 'word') pools.current.get(current.sc.card.language)?.known.add(current.sc.card.word)
-      setSummary((s) => ({
+      if (!quick) setSummary((s) => ({
         answered: s.answered + 1,
         correct: s.correct + (rating > 1 ? 1 : 0),
         levelUps: s.levelUps + (out.ladder.change === 'up' ? 1 : 0),
@@ -343,7 +348,7 @@ export default function SessionPage() {
       }))
       setCombo((c) => (rating > 1 ? c + 1 : 0))
       recent.current = [...recent.current.slice(-5), current.kind]
-      setOutcomes((o) => [
+      if (!quick) setOutcomes((o) => [
         ...o,
         {
           cardType: current.sc.cardType,
@@ -363,19 +368,26 @@ export default function SessionPage() {
         next.splice(insertAt + Math.min(next.length - insertAt, 2), 0, { cardType: 'sentence', id: out.companionSentenceId, isNew: true, added: 'companion' })
         setNotice('+1 câu đi kèm từ mới')
       }
-      // Đến hạn lại ngay trong phiên (bước học ngắn) → chèn lại vài thẻ sau
+      // Đến hạn lại ngay trong phiên (bước học ngắn) → chèn lại vài thẻ sau, nhưng chưa tới giờ hẹn thì chưa hỏi
       const shown = reshown.current.get(current.item.id) ?? 0
-      if (isShortTerm({ due: out.due } as never, new Date()) && shown < MAX_RESHOW) {
+      if (!quick && isShortTerm({ due: out.due } as never, new Date()) && shown < MAX_RESHOW) {
         reshown.current.set(current.item.id, shown + 1)
-        next.splice(insertAt + reinsertOffset(next.length - insertAt), 0, { ...current.item, isNew: false, added: 'review' })
+        next.splice(insertAt + reinsertOffset(next.length - insertAt), 0, { ...current.item, isNew: false, added: 'review', ...(waitsForDue(current.sc.card.srs) ? { notBefore: out.due.getTime() } : { notBefore: undefined }) })
         if (rating === 1) setNotice('Thẻ này sẽ quay lại sau vài thẻ để ôn ngay')
+      }
+      // Thời gian học tính đúng như khi lưu nhật ký (lượt ôn nhanh không ghi nên không tính)
+      const total = studiedSec + (quick ? 0 : countedMs(ms) / 1000)
+      setStudiedSec(total)
+      const reached = daily && total >= checkpointSec
+      // Đủ mốc: trước khi nghỉ, ôn nhanh các thẻ còn chờ hỏi lại (từ vừa làm quen…) rồi mới dừng
+      const wrap = reached && !quick ? quickReview(next.slice(insertAt), Date.now(), current.item.id) : []
+      if (wrap.length) {
+        next.splice(insertAt, 0, ...wrap)
+        setNotice('Ôn nhanh các từ vừa học trước khi nghỉ, không tính điểm')
       }
       setQueue(next)
       if (!current.item.added) setBaseDone((d) => d + 1)
-      // Thời gian học tính đúng như khi lưu nhật ký; đủ mốc thì dừng lại ở đây, sau khi thẻ đã lưu xong
-      const total = studiedSec + countedMs(ms) / 1000
-      setStudiedSec(total)
-      if (daily && total >= checkpointSec) setPaused(true)
+      if (reached && !wrap.length && next[insertAt]?.added !== 'quick') setPaused(true)
       setPos(pos + 1)
     } catch (e) {
       setError(`Không lưu được kết quả: ${(e as Error).message}`)
@@ -582,6 +594,7 @@ function CardHeader({ current }: { current: Current }) {
         </span>
         {item.added === 'companion' && <Badge tone="emerald">Câu đi kèm</Badge>}
         {item.added === 'review' && <Badge tone="rose">Ôn lại</Badge>}
+        {item.added === 'quick' && <Badge tone="emerald">Ôn nhanh · không tính điểm</Badge>}
         {sc.cardType === 'sentence' && sc.card.contentChangedAt && sc.card.ladderLevel === 0 && <Badge tone="amber">Câu ví dụ mới</Badge>}
         {item.isNew && !sc.card.srs && !item.added && <Badge tone="amber">Mới</Badge>}
       </div>
