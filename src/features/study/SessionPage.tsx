@@ -31,7 +31,7 @@ import { ThemeIcon } from '@/features/topics/ThemeIcon'
 import type { TopicScope } from './store'
 import { getSettings } from '@/lib/settings'
 import { quickReview, readyQueue, reinsertOffset, type QueueItem } from './queue'
-import { isShortTerm } from './fsrs'
+import { isShortTerm, waitsForDue } from './fsrs'
 import { RatingBar } from './RatingBar'
 import {
   ChoiceExercise,
@@ -372,7 +372,7 @@ export default function SessionPage() {
       const shown = reshown.current.get(current.item.id) ?? 0
       if (!quick && isShortTerm({ due: out.due } as never, new Date()) && shown < MAX_RESHOW) {
         reshown.current.set(current.item.id, shown + 1)
-        next.splice(insertAt + reinsertOffset(next.length - insertAt), 0, { ...current.item, isNew: false, added: 'review', notBefore: out.due.getTime() })
+        next.splice(insertAt + reinsertOffset(next.length - insertAt), 0, { ...current.item, isNew: false, added: 'review', ...(waitsForDue(current.sc.card.srs) ? { notBefore: out.due.getTime() } : { notBefore: undefined }) })
         if (rating === 1) setNotice('Thẻ này sẽ quay lại sau vài thẻ để ôn ngay')
       }
       // Thời gian học tính đúng như khi lưu nhật ký (lượt ôn nhanh không ghi nên không tính)

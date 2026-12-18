@@ -8,7 +8,8 @@ const schedulers = new Map<number, FSRS>()
  * nghỉ trước thì để buổi sau (thẻ đến hạn được ôn trước). "Quên" thì quay lại sau ~1 phút.
  */
 export const LEARNING_STEPS = ['1m', '15m'] as const
-const RELEARNING_STEPS = ['1m', '10m'] as const
+/** Thẻ cũ bị quên: như trước, quay lại sau vài thẻ (không chờ đúng giờ hẹn, xem waitsForDue). */
+const RELEARNING_STEPS = ['10m'] as const
 
 function scheduler(retention: number): FSRS {
   let f = schedulers.get(retention)
@@ -41,6 +42,14 @@ export function reviewCard(srs: Card | null, rating: Rating, now: Date, retentio
     return { ...card, scheduled_days: FIRST_REVIEW_MAX_DAYS, due: new Date(now.getTime() + FIRST_REVIEW_MAX_DAYS * 86_400_000) }
   }
   return card
+}
+
+/**
+ * Thẻ đang học lần đầu (từ/câu mới): lần hỏi lại trong phiên phải chờ đúng giờ hẹn.
+ * Thẻ cũ bị quên thì không chờ, quay lại sau vài thẻ như trước.
+ */
+export function waitsForDue(srsBefore: Pick<Card, 'state'> | null | undefined): boolean {
+  return !srsBefore || srsBefore.state === State.New || srsBefore.state === State.Learning
 }
 
 /** Thẻ sẽ đến hạn lại trong phiên này (bước học ngắn hạn) — chèn lại vào hàng đợi. */

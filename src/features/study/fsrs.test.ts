@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { FIRST_REVIEW_MAX_DAYS, isShortTerm, reviewCard } from './fsrs'
+import { FIRST_REVIEW_MAX_DAYS, isShortTerm, reviewCard, waitsForDue } from './fsrs'
 
 const MIN = 60_000
 const t0 = new Date('2026-12-17T22:00:00')
@@ -36,5 +36,20 @@ describe('bước học từ mới', () => {
     const c2 = reviewCard(c1, 3, at(9 * 60 * MIN), 0.9)
     const c3 = reviewCard(c2, 3, c2.due, 0.9)
     expect(c3.scheduled_days).toBeGreaterThan(FIRST_REVIEW_MAX_DAYS)
+  })
+})
+
+describe('thẻ cũ bị quên (giữ như trước)', () => {
+  it('quên → hẹn 10 phút, nhưng trong phiên không chờ giờ hẹn, quay lại sau vài thẻ', () => {
+    const c1 = reviewCard(null, 3, t0, 0.9)
+    const c2 = reviewCard(c1, 3, at(15 * MIN), 0.9)
+    expect(waitsForDue(c2)).toBe(false)
+    const lapse = at(3 * 24 * 60 * MIN)
+    const c3 = reviewCard(c2, 1, lapse, 0.9)
+    expect(c3.due.getTime() - lapse.getTime()).toBe(10 * MIN)
+  })
+  it('từ mới (chưa học / đang học lần đầu) thì chờ đúng giờ hẹn', () => {
+    expect(waitsForDue(null)).toBe(true)
+    expect(waitsForDue(reviewCard(null, 3, t0, 0.9))).toBe(true)
   })
 })
