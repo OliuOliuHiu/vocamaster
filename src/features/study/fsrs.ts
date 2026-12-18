@@ -1,4 +1,4 @@
-import { createEmptyCard, fsrs, generatorParameters, type Card, type FSRS, type Grade } from 'ts-fsrs'
+import { State, createEmptyCard, fsrs, generatorParameters, type Card, type FSRS, type Grade } from 'ts-fsrs'
 import type { Rating } from './ladder'
 
 const schedulers = new Map<number, FSRS>()
@@ -27,9 +27,20 @@ function scheduler(retention: number): FSRS {
   return f
 }
 
+/**
+ * Từ mới vừa qua bước học ngắn hạn mà trả lời "Khó"/"Được": lần ôn đầu tiên cách tối đa chừng này ngày.
+ * (Bỏ lỡ mốc 15 phút, sáng hôm sau mới hỏi lại mà vẫn nhớ, FSRS có thể hẹn ~7 ngày — quá xa với từ mới.)
+ */
+export const FIRST_REVIEW_MAX_DAYS = 3
+
 /** Lịch FSRS mới sau một lượt ôn. Thẻ mới (srs = null) bắt đầu từ thẻ rỗng. */
 export function reviewCard(srs: Card | null, rating: Rating, now: Date, retention: number): Card {
-  return scheduler(retention).next(srs ?? createEmptyCard(now), now, rating as Grade).card
+  const card = scheduler(retention).next(srs ?? createEmptyCard(now), now, rating as Grade).card
+  const graduating = srs?.state === State.Learning && card.state === State.Review
+  if (graduating && (rating === 2 || rating === 3) && card.scheduled_days > FIRST_REVIEW_MAX_DAYS) {
+    return { ...card, scheduled_days: FIRST_REVIEW_MAX_DAYS, due: new Date(now.getTime() + FIRST_REVIEW_MAX_DAYS * 86_400_000) }
+  }
+  return card
 }
 
 /** Thẻ sẽ đến hạn lại trong phiên này (bước học ngắn hạn) — chèn lại vào hàng đợi. */

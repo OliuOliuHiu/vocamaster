@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { isShortTerm, reviewCard } from './fsrs'
+import { FIRST_REVIEW_MAX_DAYS, isShortTerm, reviewCard } from './fsrs'
 
 const MIN = 60_000
 const t0 = new Date('2026-12-17T22:00:00')
@@ -20,10 +20,21 @@ describe('bước học từ mới', () => {
     const c2 = reviewCard(c1, 3, at(15 * MIN), 0.9)
     expect(isShortTerm(c2, at(15 * MIN))).toBe(false)
   })
-  it('bỏ lỡ mốc 15 phút, sáng hôm sau mới hỏi lại mà vẫn nhớ → hẹn xa hơn', () => {
+  it('hỏi lại đúng sau 15 phút → hẹn khoảng 2 ngày', () => {
     const c1 = reviewCard(null, 3, t0, 0.9)
-    const soon = reviewCard(c1, 3, at(15 * MIN), 0.9)
-    const nextDay = reviewCard(c1, 3, at(9 * 60 * MIN), 0.9)
-    expect(nextDay.scheduled_days).toBeGreaterThan(soon.scheduled_days)
+    expect(reviewCard(c1, 3, at(15 * MIN), 0.9).scheduled_days).toBe(2)
+  })
+  it('bỏ lỡ mốc 15 phút, sáng hôm sau mới hỏi lại mà vẫn nhớ → hẹn đúng 3 ngày', () => {
+    const c1 = reviewCard(null, 3, t0, 0.9)
+    const morning = at(9 * 60 * MIN)
+    const c2 = reviewCard(c1, 3, morning, 0.9)
+    expect(c2.scheduled_days).toBe(FIRST_REVIEW_MAX_DAYS)
+    expect(c2.due.getTime() - morning.getTime()).toBe(3 * 24 * 60 * MIN)
+  })
+  it('chỉ áp cho lần ôn đầu của từ mới: các lần sau vẫn theo FSRS', () => {
+    const c1 = reviewCard(null, 3, t0, 0.9)
+    const c2 = reviewCard(c1, 3, at(9 * 60 * MIN), 0.9)
+    const c3 = reviewCard(c2, 3, c2.due, 0.9)
+    expect(c3.scheduled_days).toBeGreaterThan(FIRST_REVIEW_MAX_DAYS)
   })
 })
