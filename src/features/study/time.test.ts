@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { EXTRA_ROUND_SEC, dailyGoal, estimateSessionMinutes, forgetRate, minutesStudied, newCardsForMinutes, planByTime, secondsPerCard, secondsStudied, sessionBudgetSec } from './time'
+import { EXTRA_ROUND_SEC, countedMs, dailyGoal, estimateSessionMinutes, forgetRate, minutesStudied, newCardsForMinutes, planByTime, secondsPerCard, secondsStudied, sessionBudgetSec } from './time'
 
 const at = new Date('2026-11-04T10:00:00')
 const log = (exercise: string, durationMs?: number, extra: object = {}) => ({ at, exercise, durationMs, ...extra })
@@ -66,6 +66,18 @@ describe('mục tiêu thời gian hôm nay', () => {
     expect(secondsStudied(logs, since)).toBe(120)
     expect(minutesStudied(logs, since)).toBe(2)
     expect(dailyGoal(secondsStudied(logs, since), 2).reached).toBe(true)
+  })
+  it('thẻ làm quen có tập tô chữ được tính đủ thời gian, không bị cắt ở 90 giây', () => {
+    // 2 từ mới, mỗi từ ~4 phút (đoán nghĩa, xem ví dụ, tô chữ, câu hỏi) + 2 phút ôn = 10 phút thật
+    const since = new Date('2026-11-04T00:00:00')
+    const logs = [log('intro', 240_000), log('intro', 240_000), log('cloze', 60_000), log('choice', 60_000)]
+    expect(secondsStudied(logs, since)).toBe(600)
+    expect(dailyGoal(secondsStudied(logs, since), 10).reached).toBe(true)
+  })
+  it('một lượt vẫn có chặn trên an toàn (10 phút)', () => {
+    expect(countedMs(240_000)).toBe(240_000)
+    expect(countedMs(60 * 60_000)).toBe(10 * 60_000)
+    expect(countedMs(undefined)).toBe(0)
   })
   it('ngân sách phiên: phần còn thiếu; đã đạt thì một lượt học thêm', () => {
     expect(sessionBudgetSec(dailyGoal(200, 10))).toBe(400)
