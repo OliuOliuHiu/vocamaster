@@ -7,6 +7,7 @@ import { applyTheme, getTheme, type Theme } from '@/lib/theme'
 import { isRoboticVoice, listVoices, speak } from '@/lib/speech'
 import type { Language } from '@/db/types'
 import { newCardsForMinutes } from '@/features/study/time'
+import { parseBoundedInt } from '@/lib/numberInput'
 import { ChineseText } from '@/components/ChineseText'
 import { ReminderSettings } from '@/features/reminder/ReminderSettings'
 import { Button, PageHeader, cx, inputClass } from '@/components/ui'
@@ -110,11 +111,39 @@ function Slider({ label, value, min, max, step, format, onChange, hint }: { labe
   )
 }
 
-function NumberField({ label, value, onChange }: { label: string; value: number; onChange: (v: number) => void }) {
+/**
+ * Ô số: giữ chữ đang gõ riêng, chỉ lưu khi là số hợp lệ trong [min, max].
+ * Nhờ vậy xoá trắng rồi gõ số mới được (trước đây ô trống bị điền lại ngay, gõ 2 thành 12).
+ * Rời ô khi đang trống/sai thì trở lại giá trị đã lưu.
+ */
+function NumberField({ label, value, onChange, min = 0, max = 100 }: { label: string; value: number; onChange: (v: number) => void; min?: number; max?: number }) {
+  const [text, setText] = useState(String(value))
+  const [editing, setEditing] = useState(false)
+  // Giá trị đổi từ nơi khác (bấm nút 5/10/15/20 phút, đồng bộ) khi không gõ: hiện theo
+  useEffect(() => {
+    if (!editing) setText(String(value))
+  }, [value, editing])
   return (
     <label className="text-sm text-ink-500">
       {label}
-      <input type="number" min={0} max={100} className={cx(inputClass, 'mt-1 py-2')} value={value} onChange={(e) => onChange(Math.max(0, Math.min(100, Number(e.target.value) || 0)))} />
+      <input
+        type="number"
+        inputMode="numeric"
+        min={min}
+        max={max}
+        className={cx(inputClass, 'mt-1 py-2')}
+        value={text}
+        onFocus={() => setEditing(true)}
+        onChange={(e) => {
+          setText(e.target.value)
+          const v = parseBoundedInt(e.target.value, min, max)
+          if (v !== null && v !== value) onChange(v)
+        }}
+        onBlur={() => {
+          setEditing(false)
+          setText(String(value))
+        }}
+      />
     </label>
   )
 }
@@ -194,7 +223,7 @@ export default function SettingsPage() {
                 <ChevronRight className="size-4 text-ink-400 transition group-open:rotate-90" aria-hidden />
               </summary>
               <div className="space-y-4 border-t border-ink-200/70 px-3 pt-3 pb-4 dark:border-ink-800">
-                <NumberField label="Mục tiêu tự đặt (phút)" value={s.dailyMinutes} onChange={(v) => set({ dailyMinutes: Math.max(1, v) })} />
+                <NumberField label="Mục tiêu tự đặt (phút)" value={s.dailyMinutes} min={1} onChange={(v) => set({ dailyMinutes: v })} />
                 <div className="grid grid-cols-2 gap-3">
                   <NumberField label="Từ mới mỗi ngày" value={s.newWordsPerDay} onChange={(v) => set({ newWordsPerDay: v })} />
                   <NumberField label="Câu mới mỗi ngày" value={s.newSentencesPerDay} onChange={(v) => set({ newSentencesPerDay: v })} />
