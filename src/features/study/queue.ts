@@ -5,8 +5,11 @@ export interface QueueItem {
   cardType: CardType
   id: string
   isNew: boolean
-  /** Thẻ được chèn thêm trong phiên: câu đi kèm từ mới, hoặc thẻ quay lại để ôn ngay */
-  added?: 'companion' | 'review'
+  /**
+   * Thẻ được chèn thêm trong phiên: câu đi kèm từ mới, thẻ quay lại để ôn ngay,
+   * hoặc ôn nhanh trước khi nghỉ (chỉ để luyện, không ghi điểm, không đổi lịch ôn)
+   */
+  added?: 'companion' | 'review' | 'quick'
   /** Thẻ quay lại để ôn ngay: chưa tới giờ này (ms) thì chưa hỏi, để lần hỏi lại có giá trị */
   notBefore?: number
 }
@@ -47,16 +50,32 @@ const waiting = (item: QueueItem, now: number) => item.notBefore !== undefined &
 
 /**
  * Thẻ ở `pos` chưa tới giờ hỏi lại: đưa thẻ sẵn sàng gần nhất phía sau lên thay (giữ thứ tự còn lại).
- * Không còn thẻ nào sẵn sàng thì bỏ các thẻ đang chờ khỏi phiên: chúng vẫn đến hạn trong lịch,
- * nên sẽ được ôn ở lần lấy thêm bài hoặc buổi sau.
+ * Không còn thẻ nào sẵn sàng thì bỏ các thẻ đang chờ khỏi phiên (chúng vẫn đến hạn trong lịch,
+ * nên sẽ được ôn ở lần lấy thêm bài hoặc buổi sau), thay bằng một lượt ôn nhanh không tính điểm.
  * Trả về null nếu thẻ ở `pos` đã sẵn sàng (không cần đổi gì).
  */
 export function readyQueue(queue: readonly QueueItem[], pos: number, now: number): QueueItem[] | null {
   if (pos >= queue.length || !waiting(queue[pos], now)) return null
   const j = queue.findIndex((q, i) => i > pos && !waiting(q, now))
-  if (j === -1) return queue.slice(0, pos)
+  if (j === -1) return [...queue.slice(0, pos), ...quickReview(queue.slice(pos), now)]
   const next = [...queue]
   const [ready] = next.splice(j, 1)
   next.splice(pos, 0, ready)
   return next
+}
+
+/**
+ * Ôn nhanh trước khi nghỉ: mỗi thẻ đang chờ hỏi lại (chưa tới giờ hẹn) được hỏi thêm một lần,
+ * chỉ để luyện. Lần hỏi có tính điểm vẫn chờ đúng giờ hẹn (trong phiên, hoặc buổi sau).
+ */
+export function quickReview(items: readonly QueueItem[], now: number, exceptId?: string): QueueItem[] {
+  const seen = new Set<string>()
+  const out: QueueItem[] = []
+  for (const it of items) {
+    const key = `${it.cardType}:${it.id}`
+    if (!waiting(it, now) || it.id === exceptId || seen.has(key)) continue
+    seen.add(key)
+    out.push({ cardType: it.cardType, id: it.id, isNew: false, added: 'quick' })
+  }
+  return out
 }

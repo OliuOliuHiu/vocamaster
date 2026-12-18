@@ -114,7 +114,7 @@ async function reconcile(s: SavedSession): Promise<SavedSession> {
   let { baseDone, lastLogId } = s
   for (const l of logs.sort((a, b) => a.id! - b.id!)) {
     lastLogId = Math.max(lastLogId, l.id!)
-    const i = items.findIndex((it) => it.cardType === l.cardType && it.id === l.cardId)
+    const i = items.findIndex((it) => it.added !== 'quick' && it.cardType === l.cardType && it.id === l.cardId)
     if (i === -1) continue
     const [item] = items.splice(i, 1)
     const up = l.ladderAfter > l.ladderBefore
