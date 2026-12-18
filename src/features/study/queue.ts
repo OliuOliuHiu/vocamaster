@@ -7,6 +7,8 @@ export interface QueueItem {
   isNew: boolean
   /** Thẻ được chèn thêm trong phiên: câu đi kèm từ mới, hoặc thẻ quay lại để ôn ngay */
   added?: 'companion' | 'review'
+  /** Thẻ quay lại để ôn ngay: chưa tới giờ này (ms) thì chưa hỏi, để lần hỏi lại có giá trị */
+  notBefore?: number
 }
 
 /** Trộn thẻ từ và thẻ câu theo tỉ lệ (wordRatio = 0.5 → xen kẽ 1:1). */
@@ -39,4 +41,22 @@ export function buildQueue(input: {
 /** Vị trí chèn lại thẻ vừa quên/đang học (3–6 thẻ sau, hoặc cuối hàng). */
 export function reinsertOffset(remaining: number, rng: () => number = Math.random): number {
   return Math.min(remaining, 3 + Math.floor(rng() * 4))
+}
+
+const waiting = (item: QueueItem, now: number) => item.notBefore !== undefined && item.notBefore > now
+
+/**
+ * Thẻ ở `pos` chưa tới giờ hỏi lại: đưa thẻ sẵn sàng gần nhất phía sau lên thay (giữ thứ tự còn lại).
+ * Không còn thẻ nào sẵn sàng thì bỏ các thẻ đang chờ khỏi phiên: chúng vẫn đến hạn trong lịch,
+ * nên sẽ được ôn ở lần lấy thêm bài hoặc buổi sau.
+ * Trả về null nếu thẻ ở `pos` đã sẵn sàng (không cần đổi gì).
+ */
+export function readyQueue(queue: readonly QueueItem[], pos: number, now: number): QueueItem[] | null {
+  if (pos >= queue.length || !waiting(queue[pos], now)) return null
+  const j = queue.findIndex((q, i) => i > pos && !waiting(q, now))
+  if (j === -1) return queue.slice(0, pos)
+  const next = [...queue]
+  const [ready] = next.splice(j, 1)
+  next.splice(pos, 0, ready)
+  return next
 }

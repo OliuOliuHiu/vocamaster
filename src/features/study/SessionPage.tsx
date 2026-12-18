@@ -30,7 +30,7 @@ import { themeById } from '@/features/topics/themes'
 import { ThemeIcon } from '@/features/topics/ThemeIcon'
 import type { TopicScope } from './store'
 import { getSettings } from '@/lib/settings'
-import { reinsertOffset, type QueueItem } from './queue'
+import { readyQueue, reinsertOffset, type QueueItem } from './queue'
 import { isShortTerm } from './fsrs'
 import { RatingBar } from './RatingBar'
 import {
@@ -175,6 +175,9 @@ export default function SessionPage() {
     if (!queue || pos >= queue.length) return setCurrent(null)
     let cancelled = false
     ;(async () => {
+      // Thẻ ôn ngay chưa tới giờ hỏi lại: đổi chỗ với thẻ sẵn sàng phía sau (hoặc để buổi sau)
+      const ready = readyQueue(queue, pos, Date.now())
+      if (ready) return !cancelled && setQueue(ready)
       const item = queue[pos]
       const sc = await loadStudyCard(item)
       // Thẻ đã xóa, tạm ngưng, về Inbox, bộ bị tắt, hoặc thẻ mới đã được đánh dấu biết: bỏ qua
@@ -363,11 +366,11 @@ export default function SessionPage() {
         next.splice(insertAt + Math.min(next.length - insertAt, 2), 0, { cardType: 'sentence', id: out.companionSentenceId, isNew: true, added: 'companion' })
         setNotice('+1 câu đi kèm từ mới')
       }
-      // Đến hạn lại ngay trong phiên (bước học ngắn) → chèn lại vài thẻ sau
+      // Đến hạn lại ngay trong phiên (bước học ngắn) → chèn lại vài thẻ sau, nhưng chưa tới giờ hẹn thì chưa hỏi
       const shown = reshown.current.get(current.item.id) ?? 0
       if (isShortTerm({ due: out.due } as never, new Date()) && shown < MAX_RESHOW) {
         reshown.current.set(current.item.id, shown + 1)
-        next.splice(insertAt + reinsertOffset(next.length - insertAt), 0, { ...current.item, isNew: false, added: 'review' })
+        next.splice(insertAt + reinsertOffset(next.length - insertAt), 0, { ...current.item, isNew: false, added: 'review', notBefore: out.due.getTime() })
         if (rating === 1) setNotice('Thẻ này sẽ quay lại sau vài thẻ để ôn ngay')
       }
       setQueue(next)
