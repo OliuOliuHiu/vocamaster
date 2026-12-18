@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { createEmptyCard } from 'ts-fsrs'
 import type { ReviewLog } from '@/db/types'
-import { dayKey, forecast, heatmap, isKnownWord, ladderDistribution, retentionRate, reviewsPerDay, speakingTrend, streaks } from './stats'
+import { dayKey, dueRecall, forecast, heatmap, isKnownWord, ladderDistribution, retentionRate, reviewsPerDay, speakingTrend, streaks } from './stats'
 
 const at = (s: string) => new Date(`${s}T10:00:00`)
 const log = (date: string, over: Partial<ReviewLog> = {}): ReviewLog => ({
@@ -49,6 +49,22 @@ describe('tỉ lệ nhớ, điểm nói, bậc thang', () => {
   it('tỉ lệ nhớ bỏ lượt làm quen và lượt ghi thêm', () => {
     expect(retentionRate([log('2026-11-02', { rating: 3 }), log('2026-11-02', { rating: 1 }), log('2026-11-02', { exercise: 'intro', rating: 1 })])).toBe(0.5)
     expect(retentionRate([])).toBeNull()
+  })
+  it('nhớ khi đến hạn: bỏ lần hỏi lại trong buổi, chỉ tính lượt cách lượt trước ≥ 4 giờ', () => {
+    const t = (s: string) => new Date(s)
+    const L = (id: string, when: string, over: Partial<ReviewLog> = {}) => log('2026-11-01', { cardId: id, at: t(when), ...over })
+    const history = [
+      L('a', '2026-11-01T22:00:00', { exercise: 'intro' }),
+      L('a', '2026-11-01T22:15:00', { rating: 3 }), // hỏi lại trong buổi: không tính
+      L('a', '2026-11-03T08:00:00', { rating: 3 }), // đến hạn, nhớ
+      L('b', '2026-11-01T22:00:00', { exercise: 'intro' }),
+      L('b', '2026-11-02T07:00:00', { rating: 1 }), // sáng hôm sau, quên
+      L('b', '2026-11-02T07:02:00', { rating: 3 }), // ôn lại ngay: không tính
+      L('c', '2026-11-02T07:00:00', { rating: 3, viaSentenceId: 's' }), // ghi kèm câu: bỏ
+    ]
+    expect(dueRecall(history, t('2026-11-01T00:00:00'))).toEqual({ rate: 0.5, count: 2 })
+    expect(dueRecall(history, t('2026-11-03T00:00:00'))).toEqual({ rate: 1, count: 1 })
+    expect(dueRecall([], t('2026-11-01T00:00:00'))).toEqual({ rate: null, count: 0 })
   })
   it('điểm nói trung bình theo tuần', () => {
     const t = speakingTrend([log('2026-11-02', { speechScore: 0.8 }), log('2026-11-03', { speechScore: 1 }), log('2026-10-27', { speechScore: 0.5 })])
