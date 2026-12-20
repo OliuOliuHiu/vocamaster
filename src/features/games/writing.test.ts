@@ -17,6 +17,7 @@ describe('pickWritingRound', () => {
     expect(pickWritingRound(many, false)).toHaveLength(10)
     const pool = [word('好'), word('好'), word('abc'), word('猫', { meaningVi: '' }), word('狗', { language: 'en' })]
     expect(pickWritingRound(pool, false).map((i) => i.target)).toEqual(['好'])
+    expect(pickWritingRound(many, false, Math.random, 15)).toHaveLength(15)
   })
   it('thường: nhắc bằng nghĩa đầu tiên, viết từ', () => {
     const [item] = pickWritingRound([word('好', { examples: [ex('你好。')] })], false)
