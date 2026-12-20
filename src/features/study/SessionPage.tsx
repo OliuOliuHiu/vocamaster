@@ -12,6 +12,7 @@ import { useSpeak } from '@/hooks/useSpeak'
 import { SPEECH_ERRORS, canSpeak, usesRoboticVoice } from '@/lib/speech'
 import { getCharProgress, hanChars, handwritingOn, markTraced, markWritten, untraced, unwritten, type CharProgress } from '@/features/chinese/charProgress'
 import { playCorrect, playLevelUp, playWrong } from '@/lib/sounds'
+import { WritingQuiz } from '@/features/chinese/HanziWriterViews'
 import { Badge, Button, Card, ProgressBar, StickyActions, cx } from '@/components/ui'
 import { Confetti } from '@/components/Confetti'
 import { LangMark } from '@/components/Notebook'
@@ -57,6 +58,8 @@ interface Current {
   robotic: boolean
   /** Chữ Hán gặp lần đầu cần tập tô ở bước làm quen */
   trace: string[]
+  /** Từ tiếng Trung: làm xong bài thì viết lại chữ từ trí nhớ */
+  writeAfter: boolean
 }
 
 /** Trả lời đúng (không phải tự chấm/bài nói) thì tự sang thẻ sau chừng này ms. */
@@ -218,8 +221,10 @@ export default function SessionPage() {
         kind === 'intro' && sc.cardType === 'word' && lang === 'zh' && handwritingOn(mode, sc.card.level) && hanChars(sc.card.word).length <= 4
           ? untraced(sc.card.word, progress)
           : []
+      const writeAfter =
+        sc.cardType === 'word' && lang === 'zh' && kind !== 'intro' && kind !== 'write-hanzi' && ctx.writing!(sc.card) !== 'off' && hanChars(sc.card.word).length <= 4
       if (!cancelled) {
-        setCurrent({ item, sc, kind, spec, example, canListen, robotic, trace })
+        setCurrent({ item, sc, kind, spec, example, canListen, robotic, trace, writeAfter })
         setResult(null)
       }
     })().catch((e: Error) => setError(`Lỗi khi chuẩn bị thẻ: ${e.message}`))
@@ -289,15 +294,16 @@ export default function SessionPage() {
     void markTraced(list)
   }
 
+  const onWritten = (list: string[]) => {
+    const now = new Date().toISOString()
+    for (const c of list) chars.current = { ...chars.current, [c]: { ...chars.current?.[c], writtenAt: now } }
+    void markWritten(list)
+  }
+
   const onAnswer = (r: ExerciseResult) => {
     if (!current || result) return
     // Tự viết đúng chữ Hán từ trí nhớ → các chữ này không bắt viết lại ở từ khác
-    if (current.kind === 'write-hanzi' && r.correct && current.sc.cardType === 'word') {
-      const list = hanChars(current.sc.card.word)
-      const now = new Date().toISOString()
-      for (const c of list) chars.current = { ...chars.current, [c]: { ...chars.current?.[c], writtenAt: now } }
-      void markWritten(list)
-    }
+    if (current.kind === 'write-hanzi' && r.correct && current.sc.cardType === 'word') onWritten(hanChars(current.sc.card.word))
     const ms = clock.read()
     const suggested = r.suggested ?? (r.selfRated ? 3 : suggestRating({ ...r, ms, kind: r.altKind ?? current.kind }))
     if (settings.soundEffects && !r.selfRated && r.speechScore === undefined) (r.correct ? playCorrect : playWrong)()
@@ -426,7 +432,7 @@ export default function SessionPage() {
     // Bài viết chữ: để người học tự luyện viết thêm bao lâu tùy thích, không tự chuyển thẻ
     // Tắt trong Cài đặt → luôn chờ người học tự chấm
     if (!settingsRef.current.autoAdvance) return
-    if (!r.correct || r.near || r.selfRated || r.speechScore !== undefined || current?.kind === 'write-hanzi') return
+    if (!r.correct || r.near || r.selfRated || r.speechScore !== undefined || current?.kind === 'write-hanzi' || current?.writeAfter) return
     setAutoNext(true)
     autoTimer.current = setTimeout(() => {
       autoTimer.current = null
@@ -561,6 +567,7 @@ export default function SessionPage() {
           {(spec.kind === 'type-word' || spec.kind === 'dictation' || spec.kind === 'type-sentence') && <TypeExercise {...common} spec={spec} />}
           {spec.kind === 'speak-self' && <SpeakExercise {...common} spec={spec} />}
           {spec.kind === 'write-hanzi' && <WriteHanziExercise {...common} spec={spec} />}
+          {result && current.writeAfter && sc.cardType === 'word' && <MemoryWrite key={current.item.id + pos} word={sc.card.word} onWritten={onWritten} />}
           </div>
         </Card>
       </div>
@@ -577,6 +584,31 @@ export default function SessionPage() {
         </StickyActions>
       )}
     </Shell>
+  )
+}
+
+/** Sau bài ôn của từ tiếng Trung: viết lại chữ không nhìn mẫu. Không ảnh hưởng mức chấm, bỏ qua bằng cách chấm luôn. */
+function MemoryWrite({ word, onWritten }: { word: string; onWritten: (chars: string[]) => void }) {
+  const [mistakes, setMistakes] = useState<number | null>(null)
+  return (
+    <div className="mt-6 flex flex-col items-center gap-2 border-t-[1.5px] border-dashed border-ink-300 pt-5 dark:border-ink-700">
+      <p className="text-sm font-semibold">Viết lại theo trí nhớ</p>
+      {mistakes === null ? (
+        <WritingQuiz
+          word={word}
+          size={180}
+          onDone={(r) => {
+            setMistakes(r.mistakes)
+            // Như bài write-hanzi: sai trung bình ≤ 2 nét mỗi chữ vẫn tính là nhớ
+            if (r.mistakes <= r.chars * 2 && !r.hintsUsed) onWritten(hanChars(word))
+          }}
+        />
+      ) : (
+        <p className={cx('text-sm font-semibold', mistakes === 0 ? 'text-emerald-600' : 'text-ink-600 dark:text-ink-300')}>
+          {mistakes === 0 ? 'Viết đúng hết!' : `Sai ${mistakes} nét`}
+        </p>
+      )}
+    </div>
   )
 }
 
