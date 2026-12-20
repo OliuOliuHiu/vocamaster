@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import { ArrowLeft, Check, Lightbulb, PenLine, Volume2, X } from 'lucide-react'
 import { db } from '@/db/db'
 import type { WordCard } from '@/db/types'
-import { exampleFor, pickWritingRound, type WritingItem } from '@/features/games/writing'
+import { ROUND_SIZE, exampleFor, pickWritingRound, writableWords, type WritingItem } from '@/features/games/writing'
 import { WritingQuiz } from '@/features/chinese/HanziWriterViews'
 import { isLeech } from '@/lib/status'
 import { playCorrect, playWrong } from '@/lib/sounds'
@@ -41,11 +41,21 @@ export default function WritingPage() {
   const [idx, setIdx] = useState(0)
   const [results, setResults] = useState<Result[]>([])
   const [hint, setHint] = useState(false)
+  const [pool, setPool] = useState<WordCard[] | null>(null)
+  const [picked, setPicked] = useState<Set<string>>(new Set())
 
   // Mặc định: từ học hôm nay nếu có, không thì từ đang học
   useEffect(() => {
     if (source) return
-    loadPool('today').then((p) => setSource(pickWritingRound(p, false).length ? 'today' : 'learning'))
+    loadPool('today').then((p) => setSource(writableWords(p).length ? 'today' : 'learning'))
+  }, [source])
+
+  useEffect(() => {
+    if (!source) return
+    loadPool(source).then((p) => {
+      setPool(writableWords(p))
+      setPicked(new Set())
+    })
   }, [source])
 
   const start = (items: WritingItem[]) => {
@@ -54,13 +64,26 @@ export default function WritingPage() {
     setResults([])
     setHint(false)
   }
-  const newGame = useCallback(async () => {
-    if (source) start(pickWritingRound(await loadPool(source), advanced))
-  }, [source, advanced])
+  // Có từ đã chọn thì luyện đúng các từ đó, không thì bốc ngẫu nhiên 10 từ
+  const newGame = useCallback(
+    (only?: Set<string>) => {
+      if (!pool) return
+      const words = only?.size ? pool.filter((w) => only.has(w.id)) : pool
+      start(pickWritingRound(words, advanced, Math.random, only?.size || ROUND_SIZE))
+    },
+    [pool, advanced],
+  )
 
   useEffect(() => {
-    void newGame()
+    newGame()
   }, [newGame])
+
+  const toggle = (id: string) =>
+    setPicked((s) => {
+      const n = new Set(s)
+      if (!n.delete(id)) n.add(id)
+      return n
+    })
 
   const item = round?.[idx]
   const done = results.length > idx // đã viết xong mục hiện tại
@@ -107,6 +130,45 @@ export default function WritingPage() {
           </span>
         )}
       </div>
+
+      {pool && pool.length > 0 && (
+        <details className="mb-4 rounded-xl border border-ink-200 p-3 dark:border-ink-800">
+          <summary className="cursor-pointer text-sm font-semibold">
+            Chọn từ để luyện {picked.size > 0 && `· đã chọn ${picked.size}/${pool.length}`}
+          </summary>
+          <div className="mt-3 flex max-h-60 flex-wrap gap-2 overflow-y-auto">
+            {pool.map((w) => (
+              <button
+                key={w.id}
+                type="button"
+                aria-pressed={picked.has(w.id)}
+                onClick={() => toggle(w.id)}
+                className={cx(
+                  'rounded-lg border px-2.5 py-1 font-zh text-lg',
+                  picked.has(w.id)
+                    ? 'border-brand-600 bg-brand-600 text-white'
+                    : 'border-ink-200 hover:border-brand-400 dark:border-ink-700',
+                )}
+              >
+                {w.word}
+              </button>
+            ))}
+          </div>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <Button className="px-3 py-1.5 text-sm" disabled={!picked.size} onClick={() => newGame(picked)}>
+              Luyện {picked.size || ''} từ đã chọn
+            </Button>
+            <Button variant="ghost" className="px-3 py-1.5 text-sm" onClick={() => setPicked(new Set(pool.map((w) => w.id)))}>
+              Chọn tất cả
+            </Button>
+            {picked.size > 0 && (
+              <Button variant="ghost" className="px-3 py-1.5 text-sm" onClick={() => setPicked(new Set())}>
+                Bỏ chọn
+              </Button>
+            )}
+          </div>
+        </details>
+      )}
 
       {round && round.length === 0 && (
         <EmptyState mascot="sad" title="Chưa có từ tiếng Trung để luyện">
@@ -178,7 +240,7 @@ export default function WritingPage() {
                 Luyện lại {missed.length} từ viết sai
               </Button>
             )}
-            <Button onClick={() => void newGame()}>Lượt mới</Button>
+            <Button onClick={() => newGame(picked)}>Lượt mới</Button>
           </div>
         </Card>
       )}

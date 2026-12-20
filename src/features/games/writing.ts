@@ -25,11 +25,15 @@ export function exampleFor(w: WordCard): Example | undefined {
     .sort((a, b) => hanCount(a.text) - hanCount(b.text))[0]
 }
 
-export function pickWritingRound(words: WordCard[], advanced: boolean, rng: () => number = Math.random): WritingItem[] {
+/** Từ luyện viết được: tiếng Trung, có chữ Hán, có nghĩa; bỏ trùng chữ. */
+export function writableWords(words: WordCard[]): WordCard[] {
   const seen = new Set<string>()
-  return shuffle(words.filter((w) => w.language === 'zh' && hanCount(w.word) > 0 && !!meaningOf(w)), rng)
-    .filter((w) => !seen.has(w.word) && !!seen.add(w.word))
-    .slice(0, ROUND_SIZE)
+  return words.filter((w) => w.language === 'zh' && hanCount(w.word) > 0 && !!meaningOf(w) && !seen.has(w.word) && !!seen.add(w.word))
+}
+
+export function pickWritingRound(words: WordCard[], advanced: boolean, rng: () => number = Math.random, size = ROUND_SIZE): WritingItem[] {
+  return shuffle(writableWords(words), rng)
+    .slice(0, size)
     .map((w) => {
       const ex = advanced ? exampleFor(w) : undefined
       return ex
