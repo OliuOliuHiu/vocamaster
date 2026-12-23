@@ -13,9 +13,9 @@ Web app học **tiếng Anh (A2–C1)** và **tiếng Trung (HSK 1–4)** cho ng
 - **Tiếng Trung:** pinyin trên chữ, màu thanh điệu, Hán Việt, tách bộ thủ, thứ tự nét, luyện viết.
 - **Bắt đầu nhanh:** lần đầu mở app đi 3 bước (chọn ngôn ngữ → kiểm tra trình độ 3 phút → chọn số phút mỗi ngày); app tự bật bộ phù hợp và bỏ qua từ đã biết.
 - **Giữ thói quen:** mục tiêu theo phút kèm ước lượng thời gian mỗi phiên; nhắc học mỗi ngày (thông báo + file lịch .ics); sao lưu tự động vào một thư mục (Chrome/Edge) hoặc nhắc tải file.
-- **Ôn có chủ đích:** ghim (★) từ để ôn riêng; cuối phiên liệt kê thẻ vừa quên và vừa lên bậc, có nút ôn lại ngay; ghép cặp và nghe rảnh tay chọn được nguồn “hay quên” / “đã ghim”.
+- **Ôn có chủ đích:** ghim (★) từ để ôn riêng; cuối phiên liệt kê thẻ vừa quên và vừa lên bậc, có nút ôn lại ngay; các trò chơi và nghe rảnh tay chọn được nguồn “hay quên” / “đã ghim”.
 - **Nói tự do với AI:** tự đặt câu với từ vừa học (nói hoặc gõ), Claude chấm ngữ pháp, cách dùng từ và gợi ý cách nói tự nhiên (cần Claude API key).
-- **Khác:** chạm từ để tra, sửa/xóa thẻ, deck riêng, sao lưu JSON, xuất Anki, nhập CSV, thống kê (streak, lịch học, tiến độ cấp, dự báo), kiểm tra trình độ, ôn thẻ hay quên, ghép cặp, PWA chạy offline, sáng/tối.
+- **Khác:** chạm từ để tra, sửa/xóa thẻ, deck riêng, sao lưu JSON, xuất Anki, nhập CSV, thống kê (streak, lịch học, tiến độ cấp, dự báo), kiểm tra trình độ, ôn thẻ hay quên, đấu boss và phiêu lưu đánh quái bằng từ đang học (Mèo đấu Quái Quên, Mèo phiêu lưu ký), nghe đoán thanh điệu, nối chữ Hán, PWA chạy offline, sáng/tối.
 
 ## 1. Cài đặt
 
