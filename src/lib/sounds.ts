@@ -26,3 +26,5 @@ function tone(freqs: number[], duration = 0.12, type: OscillatorType = 'sine', g
 export const playCorrect = () => tone([660, 880], 0.1)
 export const playWrong = () => tone([300, 220], 0.14, 'triangle', 0.06)
 export const playLevelUp = () => tone([523, 659, 784, 1047], 0.09)
+export const playShoot = () => tone([880, 520], 0.045, 'square', 0.025)
+export const playBoom = () => tone([180, 90], 0.09, 'sawtooth', 0.05)

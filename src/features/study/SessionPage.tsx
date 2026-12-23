@@ -1033,6 +1033,11 @@ function SessionDone({
           🐱 Chơi Mèo leo thang với từ vừa học
         </Link>
       )}
+      {outcomes.some((o) => o.cardType === 'word') && (
+        <Link to={`/learn/boss?source=today&lang=${outcomes.find((o) => o.cardType === 'word')!.language}`} className="text-sm font-semibold text-brand-700 hover:underline dark:text-brand-300">
+          🚀 Đấu boss với từ vừa học
+        </Link>
+      )}
       {daily && forgot.length > 0 && (
         <button className="text-sm font-semibold text-brand-700 hover:underline dark:text-brand-300" onClick={() => (window.location.href = `/learn/session?mode=review&cards=${encodeItems(forgot)}`)}>
           <RotateCcw className="mr-1 inline size-4" /> Ôn lại ngay {forgot.length} thẻ vừa sai

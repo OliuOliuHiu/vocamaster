@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { Cat, Ear, Map as MapIcon, LayoutGrid, Check, ChevronRight, ClipboardCheck, Flame, Headphones, Keyboard, Mic, PenLine, Play, Puzzle, RotateCcw, Sparkles, Star } from 'lucide-react'
+import { AudioLines, Cat, Compass, Ear, Link2, LayoutGrid, Check, ChevronRight, ClipboardCheck, Flame, Headphones, Keyboard, Mic, PenLine, Play, RotateCcw, Sparkles, Star, Swords } from 'lucide-react'
 import { leechCards, starredCards } from '@/features/study/store'
 import { db } from '@/db/db'
 import { isCompanionDeck } from '@/db/deckScope'
@@ -9,17 +9,14 @@ import { getDailyCounts, type DailyCounts } from '@/features/study/store'
 import { useSettings } from '@/lib/settings'
 import { LEECH_LAPSES } from '@/lib/status'
 import { Kbd } from '@/features/study/Exercises'
-import { frontier, loadLevel, loadProgress } from '@/features/journey/journey'
-import { Mascot } from '@/components/Mascot'
 import { Button, Card, EmptyState, PageHeader, cx, selectClass } from '@/components/ui'
-import { THEMES, themeById } from '@/features/topics/themes'
+import { themeById } from '@/features/topics/themes'
 import { topicDetailHref } from '@/features/topics/links'
 import { ThemeIcon } from '@/features/topics/ThemeIcon'
 
 export default function LearnPage() {
   const settings = useSettings()
   const decks = useLiveQuery(() => db.decks.toArray(), [])
-  const hasZh = !!decks?.some((d) => d.enabled && d.language === 'zh')
   const [deckId, setDeckId] = useState('')
   const [counts, setCounts] = useState<DailyCounts | null>(null)
   /** Thẻ mới còn lấy được khi học thêm ngoài mức tối đa hôm nay */
@@ -197,11 +194,12 @@ export default function LearnPage() {
         </ModeGroup>
       ) : null}
 
-      {hasZh ? <JourneyCard /> : null}
-
       <ModeGroup title="Trò chơi nhanh">
-        <ModeRow to="/learn/match" icon={<Puzzle className="size-5" />} tone="jade" title="Ghép cặp" sub="Ghép từ với nghĩa, đếm giờ, phá kỷ lục" />
+        <ModeRow to="/learn/boss" icon={<Swords className="size-5" />} tone="seal" title="Đấu trùm: Mèo đấu Quái Quên" sub="Tiếng Anh, tiếng Trung · bắn đá, né phi tiêu, hạ 3 con trùm" />
+        <ModeRow to="/learn/adventure" icon={<Compass className="size-5" />} tone="jade" title="Mèo phiêu lưu ký" sub="Tiếng Anh, tiếng Trung · khám phá 6 vùng đất, đánh quái, lên cấp" />
         <ModeRow to="/learn/hangman" icon={<Cat className="size-5" />} tone="amber" title="Mèo leo thang" sub="Tiếng Anh · nhìn nghĩa, đánh vần trước khi thang gãy" />
+        <ModeRow to="/learn/tones" icon={<AudioLines className="size-5" />} tone="brand" title="Nghe đoán thanh điệu" sub="Tiếng Trung · nghe một chữ, chọn đúng thanh" />
+        <ModeRow to="/learn/word-chain" icon={<Link2 className="size-5" />} tone="jade" title="Nối chữ với mèo" sub="Tiếng Trung · 学生 → 生日, thi nối từ" />
         <ModeRow to="/learn/writing" icon={<PenLine className="size-5" />} tone="seal" title="Luyện viết chữ Hán" sub="Tiếng Trung · nhìn nghĩa, tự viết tay chữ Hán hoặc cả câu" />
       </ModeGroup>
 
@@ -260,34 +258,6 @@ function StudyNote({ counts, due, perDay }: { counts: DailyCounts; due: number; 
       {title && <p className="font-semibold">{title}</p>}
       <p>{body}</p>
     </div>
-  )
-}
-
-/** Hành trình: thẻ lớn riêng, hiện tiến độ để có cớ quay lại đi tiếp */
-function JourneyCard() {
-  const level = loadLevel()
-  const progress = loadProgress(level)
-  const front = frontier(progress)
-  const stars = Object.values(progress).reduce((a, b) => a + b, 0)
-  const started = Object.keys(progress).length > 0
-  return (
-    <section className="mb-5">
-      <Link to="/learn/journey" className="pressable flex items-center gap-4 rounded-[1.375rem] bg-seal-100 px-5 py-4 hover:-translate-y-0.5 dark:bg-seal-500/15">
-        <Mascot name="happy" motion="float" className="w-20 shrink-0" />
-        <span className="min-w-0 flex-1">
-          <span className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-seal-700 uppercase dark:text-seal-300">
-            <MapIcon className="size-3.5" aria-hidden /> Hành trình chữ Hán
-          </span>
-          <span className="block font-display text-xl leading-tight">
-            {started ? `${level.replace('HSK', 'HSK ')} · Vùng ${front.region + 1}/${THEMES.length} · ${THEMES[front.region].title}` : 'Lên đường cùng mèo'}
-          </span>
-          <span className="block text-sm text-ink-600 dark:text-ink-400">
-            {started ? `${stars} ★ · nghe thanh điệu, nối chữ, đánh trùm` : 'Chọn cấp HSK, đi 19 vùng: xem thẻ, nghe thanh điệu, nối chữ, đánh trùm.'}
-          </span>
-        </span>
-        <ChevronRight className="size-5 shrink-0 text-ink-500" aria-hidden />
-      </Link>
-    </section>
   )
 }
 

@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect } from 'react'
 import { useSettings } from '@/lib/settings'
 import { setSpeechPrefs } from '@/lib/speech'
-import { createBrowserRouter, RouterProvider } from 'react-router'
+import { createBrowserRouter, Navigate, RouterProvider } from 'react-router'
 import { Layout } from '@/components/Layout'
 import HomePage from '@/pages/HomePage'
 import { SyncInteractionDialog } from '@/sync/SyncDialogs'
@@ -20,10 +20,12 @@ const BackupPage = lazy(() => import('@/pages/BackupPage'))
 const StatsPage = lazy(() => import('@/pages/StatsPage'))
 const SourcesPage = lazy(() => import('@/pages/SourcesPage'))
 const GuidePage = lazy(() => import('@/pages/GuidePage'))
-const MatchGamePage = lazy(() => import('@/pages/MatchGamePage'))
+const AdventurePage = lazy(() => import('@/pages/AdventurePage'))
 const HangmanPage = lazy(() => import('@/pages/HangmanPage'))
+const BossGamePage = lazy(() => import('@/pages/BossGamePage'))
+const ToneGamePage = lazy(() => import('@/pages/ZhGamesPage').then((m) => ({ default: m.ToneGamePage })))
+const ChainGamePage = lazy(() => import('@/pages/ZhGamesPage').then((m) => ({ default: m.ChainGamePage })))
 const WritingPage = lazy(() => import('@/pages/WritingPage'))
-const JourneyPage = lazy(() => import('@/pages/JourneyPage'))
 const PlacementPage = lazy(() => import('@/pages/PlacementPage'))
 const FreeSpeakingPage = lazy(() => import('@/pages/FreeSpeakingPage'))
 const OnboardingPage = lazy(() => import('@/pages/OnboardingPage'))
@@ -37,6 +39,9 @@ const router = createBrowserRouter([
   { path: '/learn/session', element: <SessionPage /> },
   // Bài chép chính tả: toàn màn hình như phiên học
   { path: '/learn/dictation/:id', element: <DictationLessonPage /> },
+  // Game tiếng Trung: toàn màn hình để các ô trả lời luôn nằm trong tầm mắt
+  { path: '/learn/tones', element: <ToneGamePage /> },
+  { path: '/learn/word-chain', element: <ChainGamePage /> },
   // Nhận câu chia sẻ (bookmarklet, Web Share Target, Shortcuts)
   { path: '/share', element: <ShareReceiverPage /> },
   {
@@ -47,10 +52,14 @@ const router = createBrowserRouter([
       { path: '/learn/topics', element: <TopicsPage /> },
       { path: '/learn/topics/:theme', element: <TopicDetailPage /> },
       { path: '/learn/hands-free', element: <HandsFreePage /> },
-      { path: '/learn/match', element: <MatchGamePage /> },
+      { path: '/learn/adventure', element: <AdventurePage /> },
+      // Ghép cặp đã được thay bằng Mèo phiêu lưu ký
+      { path: '/learn/match', element: <Navigate to="/learn/adventure" replace /> },
       { path: '/learn/hangman', element: <HangmanPage /> },
+      { path: '/learn/boss', element: <BossGamePage /> },
       { path: '/learn/writing', element: <WritingPage /> },
-      { path: '/learn/journey', element: <JourneyPage /> },
+      // Hành trình chữ Hán đã tách thành các game riêng ở trang Học
+      { path: '/learn/journey', element: <Navigate to="/learn" replace /> },
       { path: '/learn/placement', element: <PlacementPage /> },
       { path: '/learn/free-speaking', element: <FreeSpeakingPage /> },
       { path: '/learn/dictation', element: <DictationPage /> },
