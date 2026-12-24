@@ -3,7 +3,10 @@ import { Link, useNavigate, useSearchParams } from 'react-router'
 import { ArrowLeft, Check, ChevronDown, ChevronUp, Heart, Pause, Play, RotateCcw, Volume2, X, Zap } from 'lucide-react'
 import type { Language, WordCard } from '@/db/types'
 import { practiceHref } from '@/features/study/items'
-import { LANES, MAX_HEARTS, MIN_WORDS, STAGES, move, newGame, shoot, shortMeaning, update, type GameState, type Speed } from '@/features/games/boss'
+import {
+  LANES, MAX_HEARTS, MAX_ROUND_WORDS, MIN_WORDS, ROUND_SIZES, ROUND_WORDS, STAGES, matchesWord, move, newGame, pickBossWords, shoot, shortMeaning, update,
+  type GameState, type Speed,
+} from '@/features/games/boss'
 import { SOURCES, SOURCE_LABEL, loadGameWords, type Source } from '@/features/games/wordSource'
 import { BOSS_NAMES, burst, drawScene, laneY, newView, playerX, stepView, toX, type View } from '@/features/games/bossScene'
 import { canSpeak, stopSpeaking } from '@/lib/speech'
@@ -14,11 +17,12 @@ import { useKeys } from '@/hooks/useKeys'
 import { useSpeak } from '@/hooks/useSpeak'
 import { Confetti } from '@/components/Confetti'
 import { Mascot } from '@/components/Mascot'
-import { Button, Card, EmptyState, PageHeader, cx, selectClass } from '@/components/ui'
+import { Button, Card, EmptyState, PageHeader, cx, inputClass, selectClass } from '@/components/ui'
 import catUrl from '@/image/paper_plane.png'
 
 const BEST_KEY = 'vm-boss-best'
 const SPEED_KEY = 'vm-boss-speed'
+const SIZE_KEY = 'vm-boss-words'
 
 function readBest(): Record<string, number> {
   try {
@@ -43,6 +47,15 @@ function readSpeed(): Speed {
   }
 }
 
+function readSize(): number {
+  try {
+    const n = Number(localStorage.getItem(SIZE_KEY))
+    return ROUND_SIZES.includes(n) ? n : ROUND_WORDS
+  } catch {
+    return ROUND_WORDS
+  }
+}
+
 export default function BossGamePage() {
   const [params] = useSearchParams()
   const settings = useSettings()
@@ -52,7 +65,10 @@ export default function BossGamePage() {
   const param = params.get('source') as Source | null
   const [source, setSource] = useState<Source>(param && SOURCES.includes(param) ? param : 'learning')
   const [speed, setSpeed] = useState<Speed>(readSpeed)
-  const [loaded, setLoaded] = useState<{ words: WordCard[]; pool: WordCard[]; toppedUp: boolean } | null>(null)
+  const [loaded, setLoaded] = useState<Awaited<ReturnType<typeof loadGameWords>> | null>(null)
+  const [size, setSize] = useState(readSize)
+  /** Từ người chơi tự chọn; rỗng = bốc ngẫu nhiên `size` từ */
+  const [chosen, setChosen] = useState<ReadonlySet<string>>(new Set())
   const [game, setGame] = useState<GameState | null>(null)
   const [ended, setEnded] = useState<{ game: GameState; newBest: boolean; best: number } | null>(null)
   const bestKey = `${lang}-${speed}`
@@ -60,6 +76,7 @@ export default function BossGamePage() {
   useEffect(() => {
     let stale = false
     setLoaded(null)
+    setChosen(new Set())
     loadGameWords(lang, source).then((l) => !stale && setLoaded(l))
     return () => {
       stale = true
@@ -67,7 +84,8 @@ export default function BossGamePage() {
   }, [lang, source])
 
   const start = async () => {
-    const { words, pool } = await loadGameWords(lang, source)
+    const { words: random, candidates, pool } = await loadGameWords(lang, source, size)
+    const words = chosen.size ? pickBossWords(candidates.filter((w) => chosen.has(w.id)), Math.random, MAX_ROUND_WORDS) : random
     if (!words.length) return
     const listening = settings.autoPlayAudio && (await canSpeak(lang, settings.enVoice))
     setEnded(null)
@@ -118,7 +136,23 @@ export default function BossGamePage() {
               <option value="normal">Vừa</option>
               <option value="fast">Nhanh</option>
             </select>
+            <select
+              className={cx(selectClass, 'disabled:opacity-50')}
+              value={size}
+              disabled={chosen.size > 0}
+              onChange={(e) => {
+                setSize(Number(e.target.value))
+                store(SIZE_KEY, e.target.value)
+              }}
+              aria-label="Số từ mỗi ván"
+            >
+              {ROUND_SIZES.map((n) => (
+                <option key={n} value={n}>{n} từ</option>
+              ))}
+            </select>
           </div>
+
+          {!!loaded?.candidates.length && <WordPicker key={`${lang}-${source}`} words={loaded.candidates} chosen={chosen} onChange={setChosen} />}
 
           {loaded && !loaded.words.length ? (
             <EmptyState mascot="sad" title="Chưa đủ từ để ra trận">
@@ -137,9 +171,16 @@ export default function BossGamePage() {
                 </ul>
                 {loaded?.toppedUp && <p className="text-sm text-ink-500">Nguồn này chưa đủ {MIN_WORDS} từ, nên ván có thêm từ đang học.</p>}
                 <div className="flex flex-wrap items-center gap-3">
-                  <Button onClick={() => void start()} disabled={!loaded}>
+                  <Button onClick={() => void start()} disabled={!loaded || (chosen.size > 0 && chosen.size < MIN_WORDS)}>
                     <Play className="size-4" /> Vào trận
                   </Button>
+                  {loaded && (
+                    <span className="text-sm text-ink-500">
+                      {chosen.size > 0
+                        ? chosen.size < MIN_WORDS ? `Chọn thêm ${MIN_WORDS - chosen.size} từ nữa` : `Ván này: ${chosen.size} từ đã chọn`
+                        : `Ván này: ${loaded.candidates.length ? Math.min(size, loaded.candidates.length) : loaded.words.length} từ ngẫu nhiên`}
+                    </span>
+                  )}
                   {!!readBest()[bestKey] && <span className="text-sm text-ink-500">Kỷ lục: {readBest()[bestKey]} điểm</span>}
                 </div>
               </div>
@@ -148,6 +189,59 @@ export default function BossGamePage() {
         </Card>
       )}
     </>
+  )
+}
+
+/** Số từ vẽ ra một lúc; kho lớn thì gõ để tìm */
+const SHOWN = 120
+
+function WordPicker({ words, chosen, onChange }: { words: WordCard[]; chosen: ReadonlySet<string>; onChange: (s: ReadonlySet<string>) => void }) {
+  const [query, setQuery] = useState('')
+  const found = query.trim() ? words.filter((w) => matchesWord(w, query)) : words
+  const full = chosen.size >= MAX_ROUND_WORDS
+  const toggle = (id: string) => {
+    const next = new Set(chosen)
+    if (!next.delete(id)) next.add(id)
+    onChange(next)
+  }
+  return (
+    <details className="rounded-xl border border-ink-200 p-3 dark:border-ink-800">
+      <summary className="cursor-pointer text-sm font-semibold">
+        Tự chọn từ {chosen.size > 0 ? `· đã chọn ${chosen.size}/${MAX_ROUND_WORDS}` : '(không chọn thì lấy ngẫu nhiên)'}
+      </summary>
+      <div className="mt-3 flex flex-col gap-3">
+        <input type="search" className={inputClass} value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Tìm từ hoặc nghĩa" aria-label="Tìm từ" />
+        <div className="flex max-h-60 flex-wrap gap-2 overflow-y-auto">
+          {found.slice(0, SHOWN).map((w) => {
+            const on = chosen.has(w.id)
+            return (
+              <button
+                key={w.id}
+                type="button"
+                aria-pressed={on}
+                disabled={full && !on}
+                onClick={() => toggle(w.id)}
+                className={cx(
+                  'rounded-lg border px-2.5 py-1 text-left text-sm disabled:opacity-40',
+                  on ? 'border-brand-600 bg-brand-600 text-white' : 'border-ink-200 hover:border-brand-400 dark:border-ink-700',
+                )}
+              >
+                <b>{w.word}</b> <span className={on ? undefined : 'text-ink-500'}>{shortMeaning(w)}</span>
+              </button>
+            )
+          })}
+          {!found.length && <p className="text-sm text-ink-500">Không có từ nào khớp.</p>}
+        </div>
+        {found.length > SHOWN && <p className="text-sm text-ink-500">Còn {found.length - SHOWN} từ nữa, gõ vào ô trên để tìm.</p>}
+        {full && <p className="text-sm text-ink-500">Đã đủ {MAX_ROUND_WORDS} từ, vừa cho một ván. Bỏ bớt nếu muốn đổi từ.</p>}
+        {chosen.size > 0 && (
+          <div className="flex flex-wrap items-center gap-2 text-sm">
+            <p className="min-w-0 flex-1">Đã chọn: {words.filter((w) => chosen.has(w.id)).map((w) => w.word).join(', ')}</p>
+            <Button variant="ghost" className="px-3 py-1.5 text-sm" onClick={() => onChange(new Set())}>Bỏ chọn hết</Button>
+          </div>
+        )}
+      </div>
+    </details>
   )
 }
 

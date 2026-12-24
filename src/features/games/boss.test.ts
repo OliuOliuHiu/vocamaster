@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { WordCard } from '@/db/types'
-import { BOSS_HP, COLUMN_GAP, MAX_HEARTS, STAGES, confusable, makeQuestion, move, newGame, pickBossWords, shoot, shortMeaning, update, type GameState } from './boss'
+import { BOSS_HP, COLUMN_GAP, MAX_HEARTS, STAGES, MAX_ROUND_WORDS, confusable, gameCandidates, makeQuestion, matchesWord, move, newGame, pickBossWords, shoot, shortMeaning, update, type GameState } from './boss'
 
 const now = new Date()
 const word = (w: string, meaningVi = `nghĩa ${w}`, extra: Partial<WordCard> = {}): WordCard => ({
@@ -44,6 +44,15 @@ describe('chọn từ và ra câu hỏi', () => {
     expect(pickBossWords([...words(3), word('x', '')])).toEqual([])
     expect(pickBossWords(words(4))).toHaveLength(4)
     expect(pickBossWords(words(16))).toHaveLength(12)
+  })
+  it('từ có thể chọn: bỏ trùng và từ không có nghĩa, tìm được theo từ, nghĩa không dấu, pinyin', () => {
+    const list = gameCandidates([word('dog', 'con chó'), word('Dog', 'con chó'), word('cat', 'con mèo'), word('x', ''), word('egg'), word('fan')])
+    expect(list.map((w) => w.word.toLowerCase())).toEqual(['cat', 'dog', 'egg', 'fan'])
+    expect(matchesWord(list[1], 'DO')).toBe(true)
+    expect(matchesWord(list[1], 'con cho')).toBe(true)
+    expect(matchesWord(list[1], 'mèo')).toBe(false)
+    expect(matchesWord(word('你好', 'xin chào', { pinyin: 'nǐ hǎo' }), 'nihao')).toBe(true)
+    expect(matchesWord(word('road', 'đường'), 'duong')).toBe(true)
   })
   it('nhận ra từ dễ gây hai đáp án đúng', () => {
     expect(confusable(word('big', 'to, lớn'), word('large', 'rộng; lớn'))).toBe(true)
@@ -184,6 +193,13 @@ describe('cả ván', () => {
         expect(s.status).toBe('won')
         expect(s.events.filter((e) => e === 'hurt' || e === 'leak').length).toBe(0)
       }
+  })
+  it('chọn tối đa 24 từ thì từ nào cũng được hỏi khi không trả lời sai', () => {
+    const many = Array.from({ length: MAX_ROUND_WORDS }, (_, i) => word(`w${i}`))
+    const s = newGame({ words: many })
+    until(s, () => s.status !== 'playing', () => expert(s))
+    expect(s.status).toBe('won')
+    expect(s.results.size).toBe(MAX_ROUND_WORDS)
   })
   it('bỏ mặc không chơi thì thua', () => {
     const s = newGame({ words: words(6) })

@@ -16,6 +16,10 @@ export const MAX_HEARTS = 5
 export const MIN_WORDS = 4
 export const ROUND_WORDS = 12
 export const BOSS_HP = [4, 5, 6]
+/** Số từ người chơi chọn được cho một ván */
+export const ROUND_SIZES = [6, 8, 12, 16, 20, 24]
+/** Một ván có ít nhất 24 câu (9 cổng + 15 máu boss): nhiều từ hơn thì có từ không kịp ra */
+export const MAX_ROUND_WORDS = 24
 export const BOSS_X = 0.86
 /** Khoảng cách giữa hai hàng chướng ngại */
 export const COLUMN_GAP = 0.55
@@ -115,6 +119,19 @@ export function pickBossWords(words: WordCard[], rng: () => number = Math.random
     return !seen.has(key) && !!seen.add(key)
   })
   return ok.length < MIN_WORDS ? [] : ok.slice(0, limit)
+}
+
+/** Mọi từ có thể đưa vào ván, xếp theo thứ tự chữ cái để người chơi tự chọn. */
+export function gameCandidates(words: WordCard[]): WordCard[] {
+  return pickBossWords(words, undefined, Infinity).sort((a, b) => (a.pinyin ?? a.word).localeCompare(b.pinyin ?? b.word))
+}
+
+const plain = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd')
+
+/** Tìm theo mặt chữ, nghĩa (có dấu hay không đều được) hoặc pinyin không dấu. */
+export function matchesWord(w: WordCard, query: string): boolean {
+  const q = plain(query.trim())
+  return plain(w.word).includes(q) || plain(meaningOf(w) ?? '').includes(q) || plain(w.pinyin ?? '').replace(/\s/g, '').includes(q.replace(/\s/g, ''))
 }
 
 export function makeQuestion(word: WordCard, mode: Mode, pool: WordCard[], fallback: WordCard[] = [], rng: () => number = Math.random): Question {
