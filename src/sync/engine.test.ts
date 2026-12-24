@@ -6,6 +6,7 @@ import { NEW_STUDY_STATE } from '@/db/cards'
 import type { SentenceCard, WordCard } from '@/db/types'
 import type { Fetcher } from '@/db/importer'
 import type { WordEntry } from '@/lib/data-schema'
+import { coalesce } from './coalesce'
 import { SyncEngine, type SyncItem } from './engine'
 import { missingBuiltinDecks, restoreBuiltinDecks } from './restore'
 
@@ -411,5 +412,60 @@ describe('đồng bộ chép chính tả', () => {
     await settle(laptop)
     await phone.engine.pull()
     expect(await videos(phone.db)).toEqual([])
+  })
+})
+
+describe('đồng bộ không bỏ sót thay đổi', () => {
+  it('máy khác sửa trường khác nhưng `t` của dòng vẫn là của máy này: vẫn nhận được', async () => {
+    const items = itemsTable()
+    const a = device(items)
+    await a.db.words.add(word('apple', { starred: true }))
+    await a.engine.fullSync()
+    await a.db.words.update('apple', studied(2, 5_000))
+    await settle(a)
+    // Máy khác gửi trước, máy này gửi sau: server giữ mnemonic của máy kia và `t` của máy này
+    await items.update('u1|w|apple', { 'p.mnemonic': 'quả táo' } as never)
+    await a.engine.pull()
+    const got = await a.db.words.get('apple')
+    expect(got?.mnemonic).toBe('quả táo')
+    expect(got?.ladderLevel).toBe(2)
+  })
+
+  it('gửi lỗi một lần: tự gửi lại, không mất thay đổi', async () => {
+    const items = itemsTable()
+    const db = new VocaDB(`dev-${++n}`)
+    opened.push(db)
+    const engine = new SyncEngine(db, items, 'u1', { debounceMs: 0, retryMs: 5, onError: () => {} })
+    engine.listen()
+    await db.words.add(word('apple'))
+    await engine.fullSync()
+    const real = items.bulkPut
+    let failed = 0
+    items.bulkPut = (() => {
+      failed++
+      items.bulkPut = real
+      return Promise.reject(new Error('lỗi tạm thời'))
+    }) as never
+    await db.words.update('apple', { starred: true })
+    await expect.poll(async () => (await items.get('u1|w|apple'))?.p.starred, { timeout: 1000 }).toBe(true)
+    expect(failed).toBe(1)
+    engine.stop()
+  })
+
+  it('coalesce: tín hiệu tới giữa lúc đang chạy thì chạy lại sau đó, không chồng lên nhau', async () => {
+    let runs = 0
+    let active = 0
+    let release = () => {}
+    const run = coalesce(async () => {
+      expect(++active).toBe(1)
+      if (++runs === 1) await new Promise<void>((r) => (release = r))
+      active--
+    })
+    const first = run()
+    void run()
+    void run()
+    release()
+    await first
+    expect(runs).toBe(2)
   })
 })
