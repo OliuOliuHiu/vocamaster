@@ -8,7 +8,7 @@ Trò hành động 3–4 phút dùng chính các từ đang học (tiếng Anh v
 
 - Mèo lái máy bay giấy trên 3 làn. Có 5 tim; đúng 5 câu liền thì hồi một tim.
 - Một ván có 3 chặng. Mỗi chặng: đá và phi tiêu xen với 3 cổng từ, rồi đấu một boss (4, 5, 6 máu).
-- **Đá:** phải bắn vỡ; để trôi qua hoặc đụng phải đều mất một tim. **Phi tiêu:** bắn không vỡ, chỉ né. Mỗi hàng nhiều nhất một hòn đá để luôn kịp bắn.
+- **Đá:** phải bắn vỡ; để trôi qua hoặc đụng phải đều mất một tim. **Phi tiêu:** bắn không vỡ, chỉ né. Để đá luôn bắn được: hàng có đá thì chỉ có một hòn đá, và hai hàng sát trước, sát sau không có phi tiêu ở làn đó.
 - **Cổng:** ba cửa, ba đáp án; bay qua cửa đúng. **Boss:** ba bảng chữ; bắn bảng đúng thì boss mất máu, bắn sai hoặc để hết giờ thì mất tim. Boss ngắm làn của mèo (làn đỏ lên) rồi mới bắn.
 - Dạng câu hỏi khó dần: chặng 1 nghĩa → từ; chặng 2 thêm từ → nghĩa; chặng 3 thêm nghe → từ (chỉ khi bật tự phát âm và máy có giọng đọc).
 - Trả lời sai: game dừng 2,2 giây để đọc đáp án, và từ đó quay lại sau hai câu.
