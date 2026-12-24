@@ -7,6 +7,7 @@
 import Dexie, { type Table } from 'dexie'
 import dexieCloud, { type DXCUserInteraction } from 'dexie-cloud-addon'
 import { db } from '@/db/db'
+import { coalesce } from './coalesce'
 import { SYNC_URL } from './config'
 import { SyncEngine, type SyncItem } from './engine'
 import { missingBuiltinDecks, restoreBuiltinDecks } from './restore'
@@ -96,18 +97,48 @@ async function start(userId: string) {
     await Promise.race([waitForSync(), syncDb.cloud.sync({ wait: true, purpose: 'pull' }).catch(() => waitForSync())])
   }
   if (engine !== e) return
-  // Một phần không khớp được (vd. một ảnh) vẫn bật đồng bộ cho phần còn lại; lỗi hiện ở Cài đặt và sẽ thử lại
-  let failed: unknown
-  await e.fullSync().catch((err) => (failed = err))
-  localStorage.setItem(USER_KEY, userId)
-  await restore(e, userId).catch((err) => (failed ??= err))
-  if (engine !== e) return
-  setStatus(failed === undefined ? { phase: 'in-sync', lastError: undefined } : { phase: 'error', lastError: errText(failed) })
-  // Mỗi lần nhận dữ liệu mới: áp vào máy này; máy khác vừa tải thêm bộ có sẵn thì máy này cũng tải
-  const sub = syncDb.cloud.events.syncComplete.subscribe(() => {
-    void e.pull().then(() => restore(e, userId)).catch((err) => setStatus({ phase: 'error', lastError: errText(err) }))
+  // Lần đầu khớp toàn bộ; các lần sau (mỗi lần nhận dữ liệu mới) chỉ áp phần thay đổi vào máy này.
+  // Máy khác vừa tải thêm bộ có sẵn thì máy này cũng tải.
+  let first = true
+  const receive = coalesce(async () => {
+    if (engine !== e) return
+    // Một phần không khớp được (vd. một ảnh) vẫn bật đồng bộ cho phần còn lại; lỗi hiện ở Cài đặt và sẽ thử lại
+    let failed: unknown
+    await (first ? e.fullSync() : e.pull()).catch((err) => (failed = err))
+    if (engine !== e) return
+    if (first) localStorage.setItem(USER_KEY, userId)
+    await restore(e, userId).catch((err) => (failed ??= err))
+    if (engine !== e) return
+    if (failed !== undefined) setStatus({ phase: 'error', lastError: errText(failed) })
+    else if (first || status.phase === 'error') setStatus(cloudStatus() ?? { phase: 'in-sync', lastError: undefined })
+    first = false
   })
+  // Nghe TRƯỚC khi khớp lần đầu: Dexie Cloud tải dữ liệu mới song song lúc mở app và chỉ báo một lần. Tải xong giữa
+  // lúc đang khớp mà không nghe thì thay đổi đó nằm im tới lần đồng bộ sau.
+  const sub = syncDb.cloud.events.syncComplete.subscribe(() => void receive())
   unsubscribeSync = () => sub.unsubscribe()
+  await receive()
+}
+
+/** Trạng thái kết nối với server hiện giờ (undefined = chưa rõ, giữ nguyên trạng thái đang hiện) */
+function cloudStatus(s = syncDb.cloud.syncState.value): Partial<SyncStatus> | undefined {
+  if (s.phase === 'error') return { phase: 'error', lastError: s.error ? errText(s.error) : undefined }
+  if (s.phase === 'offline') return { phase: 'offline' }
+  if (s.phase === 'pushing' || s.phase === 'pulling') return { phase: 'syncing' }
+  if (s.phase === 'in-sync') return { phase: 'in-sync', lastError: undefined }
+}
+
+const RESUME_PULL_MS = 15_000
+let lastResumePull = 0
+
+/** Ẩn app: gửi ngay phần đang chờ. Mở lại app: hỏi server có gì mới, không chờ kết nối tự nối lại. */
+function onVisibility() {
+  if (!engine) return
+  if (document.visibilityState === 'hidden') return engine.flushNow()
+  const now = Date.now()
+  if (now - lastResumePull < RESUME_PULL_MS) return
+  lastResumePull = now
+  syncDb.cloud.sync({ wait: false, purpose: 'pull' }).catch((err) => setStatus({ phase: 'error', lastError: errText(err) }))
 }
 
 function stop() {
@@ -134,11 +165,10 @@ export function initSync() {
   syncDb.cloud.userInteraction.subscribe((interaction) => setStatus({ interaction }))
   syncDb.cloud.syncState.subscribe((s) => {
     if (!engine || status.phase === 'first-sync' || status.restoring) return
-    if (s.phase === 'error') setStatus({ phase: 'error', lastError: s.error ? errText(s.error) : undefined })
-    else if (s.phase === 'offline') setStatus({ phase: 'offline' })
-    else if (s.phase === 'pushing' || s.phase === 'pulling') setStatus({ phase: 'syncing' })
-    else if (s.phase === 'in-sync') setStatus({ phase: 'in-sync', lastError: undefined })
+    const next = cloudStatus(s)
+    if (next) setStatus(next)
   })
+  document.addEventListener('visibilitychange', onVisibility)
   syncDb
     .open()
     .then(() => {

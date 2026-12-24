@@ -52,12 +52,20 @@ export class SyncEngine {
   private stopListening: (() => void) | undefined
   /** Chỉ gửi thay đổi sau khi đã khớp đầy đủ lần đầu */
   private ready = false
+  private stopped = false
+  private retryTimer: ReturnType<typeof setTimeout> | undefined
+  private retries = 0
+  /**
+   * Mục máy này đã sửa từ lúc mở app. Máy khác sửa trường khác và gửi trước thì server gộp lại nhưng giữ `t` của
+   * máy này, nên `t` không cho biết có thay đổi: `pull` luôn xem lại các mục này.
+   */
+  private sent: Dirty = new Map()
 
   constructor(
     private db: VocaDB,
     private items: Table<SyncItem, string>,
     private userId: string,
-    private opts: { debounceMs?: number; now?: () => number; onError?: (e: unknown) => void } = {},
+    private opts: { debounceMs?: number; retryMs?: number; now?: () => number; onError?: (e: unknown) => void } = {},
   ) {}
 
   private rowId = (kind: SyncKind, key: string) => `${this.userId}|${kind}|${key}`
@@ -73,16 +81,29 @@ export class SyncEngine {
     this.stopListening?.()
     this.stopListening = undefined
     this.ready = false
+    this.stopped = true
     clearTimeout(this.timer)
+    clearTimeout(this.retryTimer)
+  }
+
+  /** Gửi ngay, không đợi gom (vd. app sắp bị ẩn, điện thoại có thể dừng app trước khi hết thời gian gom) */
+  flushNow() {
+    if (!this.ready || !this.dirty.size) return
+    clearTimeout(this.timer)
+    void this.flush().catch(() => {}) // lỗi đã báo qua onError
+  }
+
+  private remember(map: Dirty, kind: SyncKind, keys: string[]) {
+    const set = map.get(kind) ?? new Set()
+    for (const k of keys) set.add(k)
+    map.set(kind, set)
   }
 
   markDirty(kind: SyncKind, keys: string[]) {
-    const set = this.dirty.get(kind) ?? new Set()
-    for (const k of keys) set.add(k)
-    this.dirty.set(kind, set)
+    this.remember(this.dirty, kind, keys)
     if (!this.ready) return
     clearTimeout(this.timer)
-    this.timer = setTimeout(() => void this.flush(), this.opts.debounceMs ?? 400)
+    this.timer = setTimeout(() => this.flushNow(), this.opts.debounceMs ?? 400)
   }
 
   /** Xếp hàng: mọi lần khớp chạy lần lượt, không chồng lên nhau */
@@ -100,8 +121,9 @@ export class SyncEngine {
       for (const kind of KIND_ORDER) {
         const keys = batch.get(kind)
         if (!keys?.size) continue
-        await this.reconcile(kind, keys.has('*') ? await this.allKeys(kind) : [...keys])
+        await this.reconcile(kind, keys.has('*') ? '*' : [...keys])
       }
+      if (this.failure === undefined) this.retries = 0
       this.throwFailure()
     })
   }
@@ -110,10 +132,11 @@ export class SyncEngine {
   fullSync(): Promise<void> {
     return this.enqueue(async () => {
       this.dirty = new Map()
-      for (const kind of KIND_ORDER) await this.reconcile(kind, await this.allKeys(kind))
+      for (const kind of KIND_ORDER) await this.reconcile(kind, '*')
+      if (this.stopped) return
       this.ready = true
       // Thay đổi ghi trong lúc đang khớp: gửi ngay sau đó
-      if (this.dirty.size) this.timer = setTimeout(() => void this.flush(), 0)
+      if (this.dirty.size) this.timer = setTimeout(() => this.flushNow(), 0)
       this.throwFailure()
     })
   }
@@ -147,8 +170,8 @@ export class SyncEngine {
         changed.set(kind, [...(changed.get(kind) ?? []), sid.slice(2)])
       }
       for (const kind of KIND_ORDER) {
-        const keys = changed.get(kind)
-        if (keys?.length) await this.reconcile(kind, keys)
+        const keys = [...new Set([...(changed.get(kind) ?? []), ...(this.sent.get(kind) ?? [])])]
+        if (keys.length) await this.reconcile(kind, keys)
       }
       this.throwFailure()
     })
@@ -165,15 +188,26 @@ export class SyncEngine {
 
   /**
    * Khớp một loại dữ liệu. Lỗi ở một loại (vd. ảnh không ghi được) không chặn các loại sau:
-   * ghi lại lỗi đầu tiên, khớp tiếp, rồi báo lỗi khi khớp xong (xem `throwFailure`).
+   * ghi lại lỗi đầu tiên, khớp tiếp, rồi báo lỗi khi khớp xong (xem `throwFailure`). Mục bị lỗi được giữ lại
+   * trong `dirty` để thử lại. '*' = mọi mục của loại này.
    */
-  private async reconcile(kind: SyncKind, keys: string[]) {
+  private async reconcile(kind: SyncKind, which: string[] | '*') {
     const CHUNK = 500
+    let keys: string[]
+    try {
+      keys = which === '*' ? await this.allKeys(kind) : which
+    } catch (e) {
+      this.failure ??= e
+      this.remember(this.dirty, kind, ['*'])
+      return
+    }
     for (let i = 0; i < keys.length; i += CHUNK) {
+      const chunk = keys.slice(i, i + CHUNK)
       try {
-        await this.reconcileChunk(ADAPTERS[kind], keys.slice(i, i + CHUNK))
+        await this.reconcileChunk(ADAPTERS[kind], chunk)
       } catch (e) {
         this.failure ??= e
+        this.remember(this.dirty, kind, chunk)
       }
     }
   }
@@ -182,7 +216,17 @@ export class SyncEngine {
   private throwFailure() {
     const e = this.failure
     this.failure = undefined
-    if (e !== undefined) throw e
+    if (e === undefined) return
+    this.scheduleRetry()
+    throw e
+  }
+
+  /** Thử lại các mục bị lỗi: 5 giây, 10 giây, 20 giây… tối đa 5 phút một lần */
+  private scheduleRetry() {
+    if (this.stopped) return
+    clearTimeout(this.retryTimer)
+    const wait = Math.min((this.opts.retryMs ?? 5_000) * 2 ** this.retries++, 300_000)
+    this.retryTimer = setTimeout(() => this.flushNow(), wait)
   }
 
   private async reconcileChunk(adapter: KindAdapter, keys: string[]) {
@@ -260,7 +304,11 @@ export class SyncEngine {
       const prepare = adapter.toRemote
       await this.items.bulkPut(prepare ? await Promise.all(rowPuts.map(async (r) => ({ ...r, p: await prepare(r.p) }))) : rowPuts)
     }
-    if (rowUpdates.length) await this.items.bulkUpdate(rowUpdates)
+    if (rowUpdates.length) {
+      await this.items.bulkUpdate(rowUpdates)
+      const prefix = this.rowId(kind, '').length
+      this.remember(this.sent, kind, rowUpdates.map((u) => u.key.slice(prefix)))
+    }
     if (rowDeletes.length) await this.items.bulkDelete(rowDeletes)
 
     if (applies.length) {
