@@ -2,7 +2,7 @@
 import { db } from '@/db/db'
 import type { Language } from '@/db/types'
 import { isLeech } from '@/lib/status'
-import { ROUND_WORDS, pickBossWords } from './boss'
+import { ROUND_WORDS, gameCandidates, pickBossWords } from './boss'
 
 export const SOURCES = ['learning', 'today', 'leech', 'starred'] as const
 export type Source = (typeof SOURCES)[number]
@@ -28,13 +28,16 @@ export async function loadSource(lang: Language, source: Source) {
   return { picked, learning, all }
 }
 
-/** Từ cho một ván đánh trùm/phiêu lưu. Nguồn hẹp mà ít hơn 4 từ thì bù bằng từ đang học. */
+/**
+ * Từ cho một ván đánh trùm/phiêu lưu. Nguồn hẹp mà ít hơn 4 từ thì bù bằng từ đang học.
+ * candidates: mọi từ của nguồn có thể đưa vào ván (rỗng nếu nguồn chưa đủ 4 từ).
+ */
 export async function loadGameWords(lang: Language, source: Source, limit = ROUND_WORDS) {
   const { picked, learning, all } = await loadSource(lang, source)
   const pick = (words: typeof all) => pickBossWords(words, Math.random, limit)
   const words = pick(picked)
-  if (words.length) return { words, pool: all, toppedUp: false }
+  if (words.length) return { words, candidates: gameCandidates(picked), pool: all, toppedUp: false }
   const rest = pick(learning.filter((w) => !picked.includes(w)))
   const filled = pick([...picked, ...(rest.length ? rest.slice(0, 6) : learning)])
-  return { words: filled, pool: all, toppedUp: filled.length > 0 && source !== 'learning' }
+  return { words: filled, candidates: [], pool: all, toppedUp: filled.length > 0 && source !== 'learning' }
 }
