@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { WordCard } from '@/db/types'
-import { BOSS_HP, MAX_HEARTS, STAGES, confusable, makeQuestion, move, newGame, pickBossWords, shoot, shortMeaning, update, type GameState } from './boss'
+import { BOSS_HP, COLUMN_GAP, MAX_HEARTS, STAGES, confusable, makeQuestion, move, newGame, pickBossWords, shoot, shortMeaning, update, type GameState } from './boss'
 
 const now = new Date()
 const word = (w: string, meaningVi = `nghĩa ${w}`, extra: Partial<WordCard> = {}): WordCard => ({
@@ -27,8 +27,8 @@ function until(s: GameState, done: () => boolean, act?: () => void, rng = seeded
   expect(done()).toBe(true)
 }
 /** Người chơi giỏi: né vật cản gần nhất, bắn vỡ đá, chọn đúng làn đáp án và bắn. */
-function expert(s: GameState) {
-  const near = s.things.filter((t) => t.kind !== 'rock' && t.x > -0.08 && t.x < 0.2).map((t) => t.lane)
+function expert(s: GameState, ahead = 0.2) {
+  const near = s.things.filter((t) => t.kind !== 'rock' && t.x > -0.08 && t.x < ahead).map((t) => t.lane)
   const rock = s.things
     .filter((t) => t.kind === 'rock' && t.x > 0.1 && t.x < 1 && !s.things.some((o) => o.kind === 'spike' && o.lane === t.lane && o.x > -0.08 && o.x < t.x))
     .sort((a, b) => a.x - b.x)[0]
@@ -116,6 +116,13 @@ describe('điều khiển và va chạm', () => {
       expect(Math.max(...columns.values())).toBeLessThan(3)
       const rocks = s.things.filter((x) => x.kind === 'rock').map((x) => x.x.toFixed(3))
       expect(new Set(rocks).size).toBe(rocks.length)
+      // Không có phi tiêu cùng hàng với đá, hay ngay trước/sau đá trên cùng làn
+      for (const r of s.things.filter((x) => x.kind === 'rock'))
+        for (const k of s.things.filter((x) => x.kind === 'spike')) {
+          const gap = Math.abs(k.x - r.x)
+          expect(gap).toBeGreaterThan(0.1)
+          if (k.lane === r.lane) expect(gap).toBeGreaterThan(COLUMN_GAP * 1.5)
+        }
     }
   })
 })
@@ -166,6 +173,17 @@ describe('cả ván', () => {
         expect(s.events.filter((e) => e === 'hurt' || e === 'leak')).toEqual([])
       }
     }
+  })
+  it('phản xạ chậm như người (0,6 giây mới xử lý một lần) vẫn không bị đá, phi tiêu ép mất tim', () => {
+    for (const speed of ['slow', 'normal'] as const)
+      for (let seed = 1; seed <= 20; seed++) {
+        const s = newGame({ words: words(8), speed })
+        let tick = 0
+        // Chỉ đo đoạn vượt chướng ngại, bỏ qua boss
+        until(s, () => s.status !== 'playing', () => { if (s.phase === 'boss') expert(s); else if (tick++ % 36 === 0) expert(s, 0.4) }, seeded(seed))
+        expect(s.status).toBe('won')
+        expect(s.events.filter((e) => e === 'hurt' || e === 'leak').length).toBe(0)
+      }
   })
   it('bỏ mặc không chơi thì thua', () => {
     const s = newGame({ words: words(6) })

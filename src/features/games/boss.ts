@@ -17,6 +17,8 @@ export const MIN_WORDS = 4
 export const ROUND_WORDS = 12
 export const BOSS_HP = [4, 5, 6]
 export const BOSS_X = 0.86
+/** Khoảng cách giữa hai hàng chướng ngại */
+export const COLUMN_GAP = 0.55
 /** Cứ đúng liên tiếp chừng này câu thì hồi một tim */
 export const HEAL_EVERY = 5
 
@@ -233,14 +235,23 @@ function resume(s: GameState) {
   s.events.push('stage')
 }
 
+/**
+ * Xếp đá và phi tiêu thành từng hàng. Để đá luôn bắn được: hàng có đá thì chỉ có đá,
+ * và hai hàng sát trước, sát sau không có phi tiêu ở làn đó (phi tiêu chặn đạn).
+ */
 function spawnWave(s: GameState, rng: () => number) {
   const columns = 3 + s.stage
+  const rocks = Array.from({ length: columns }, () => (rng() < 0.5 ? Math.floor(rng() * LANES) : -1))
   for (let c = 0; c < columns; c++) {
-    // Mỗi hàng luôn chừa ít nhất một làn trống
-    const lanes = shuffle([0, 1, 2], rng).slice(0, rng() < 0.4 + s.stage * 0.15 ? 2 : 1)
-    // Mỗi hàng nhiều nhất một hòn đá, để luôn kịp bắn
-    const rock = rng() < 0.7 ? lanes[0] : -1
-    for (const lane of lanes) s.things.push({ kind: lane === rock ? 'rock' : 'spike', lane, x: 1.1 + c * 0.45 })
+    const x = 1.1 + c * COLUMN_GAP
+    if (rocks[c] >= 0) {
+      s.things.push({ kind: 'rock', lane: rocks[c], x })
+      continue
+    }
+    const free = shuffle([0, 1, 2], rng).filter((l) => l !== rocks[c - 1] && l !== rocks[c + 1])
+    // Luôn chừa ít nhất một làn trống
+    const count = rng() < 0.4 + s.stage * 0.15 ? 2 : 1
+    for (const lane of free.slice(0, count)) s.things.push({ kind: 'spike', lane, x })
   }
 }
 
