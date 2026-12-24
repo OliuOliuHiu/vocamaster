@@ -23,7 +23,7 @@ import { EXERCISE_LABEL, LADDER_LABEL, availableExercises, pickExercise, practic
 import { decodeItems, encodeItems } from './items'
 import { buildSpec, capabilities, meaningOf, type ExampleRef, type ExerciseSpec, type SpecContext, type StudyCard } from './spec'
 import { clearActiveSession, dayOf, loadActiveSession, newSessionId, saveActiveSession, sessionScope, stillSuitable, type SavedSession, type SessionOutcome } from './resume'
-import { buildSessionQueue, exampleForWord, getDailyCounts, loadPools, loadStudyCard, promoteCard, recordAnswer, studyClock, type AnswerOutcome, type DailyCounts } from './store'
+import { addExtraTime, buildSessionQueue, exampleForWord, getDailyCounts, loadPools, loadStudyCard, promoteCard, recordAnswer, studyClock, type AnswerOutcome, type DailyCounts } from './store'
 import { EXTRA_ROUND_SEC, countedMs, dailyGoal } from './time'
 import { useActiveClock } from './activeClock'
 import { parseTopicScope, topicSessionHref } from '@/features/topics/links'
@@ -58,7 +58,7 @@ interface Current {
   robotic: boolean
   /** Chữ Hán gặp lần đầu cần tập tô ở bước làm quen */
   trace: string[]
-  /** Từ tiếng Trung: làm xong bài thì viết lại chữ từ trí nhớ */
+  /** Từ tiếng Trung: chấm xong thì sang màn riêng viết lại chữ từ trí nhớ */
   writeAfter: boolean
 }
 
@@ -129,6 +129,10 @@ export default function SessionPage() {
   /** Đã hết bài phù hợp để lấy thêm */
   const [exhausted, setExhausted] = useState(false)
   const topUps = useRef(0)
+  /** Màn viết lại chữ Hán vừa ôn, hiện riêng giữa hai thẻ */
+  const [writeStep, setWriteStep] = useState<WriteStepData | null>(null)
+  /** Người học chọn "Ôn nhanh" ở màn nghỉ: làm hết các lượt ôn nhanh rồi nghỉ lại */
+  const [quickRun, setQuickRun] = useState<'no' | 'running' | 'done'>('no')
   const autoTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const cancelAuto = () => {
     if (autoTimer.current) clearTimeout(autoTimer.current)
@@ -275,9 +279,32 @@ export default function SessionPage() {
     setCheckpointSec(studiedSec + EXTRA_ROUND_SEC)
     setExhausted(false)
     setPaused(false)
+    setQuickRun('no')
     topUps.current = 0
     clock.reset()
   }
+
+  /** Ở màn nghỉ, người học chọn ôn nhanh các từ vừa học (không tính điểm) */
+  const onQuickReview = () => {
+    if (!queue) return
+    setQueue([...queue.slice(0, pos), ...quickReview(queue.slice(pos), Date.now()), ...queue.slice(pos)])
+    setQuickRun('running')
+    setPaused(false)
+    clock.reset()
+  }
+
+  /** Viết xong (hoặc bỏ qua): tính giờ rồi sang thẻ sau, đủ mốc thì nghỉ */
+  const onWriteStepDone = (ms: number) => {
+    const total = studiedSec + countedMs(ms) / 1000
+    void addExtraTime(ms)
+    setStudiedSec(total)
+    setWriteStep(null)
+    if (total >= checkpointSec && (daily || (!!queue && pos < queue.length))) setPaused(true)
+    clock.reset()
+  }
+
+  // Thẻ mới hay màn viết chữ luôn bắt đầu từ đầu trang, không phải kéo mới thấy
+  useEffect(() => window.scrollTo(0, 0), [pos, writeStep, paused])
 
   useEffect(() => {
     if (!notice) return
@@ -332,7 +359,7 @@ export default function SessionPage() {
     cancelAuto()
     setSaving(true)
     const ms = clock.read()
-    /** Ôn nhanh trước khi nghỉ: không ghi điểm, không đổi lịch, không tính giờ */
+    /** Ôn nhanh trước khi nghỉ: không ghi điểm, không đổi lịch (thời gian vẫn tính) */
     const quick = current.item.added === 'quick'
     try {
       const out: AnswerOutcome = practice || quick
@@ -342,6 +369,7 @@ export default function SessionPage() {
             { item: current.item, card: current.sc, kind: result.r.altKind ?? current.kind, rating, correct: result.r.correct, ms, speechScore: result.r.speechScore, holdLadder: result.r.holdLadder, ...(daily ? { sessionId } : {}) },
             settings,
           )
+      if (practice || quick) await addExtraTime(ms)
       setLastLogId(out.logId)
       if (out.ladder.change === 'up' && settings.soundEffects) playLevelUp()
       // Từ vừa học thành "đã biết": các câu sau trong phiên được phép chứa nó
@@ -381,19 +409,24 @@ export default function SessionPage() {
         next.splice(insertAt + reinsertOffset(next.length - insertAt), 0, { ...current.item, isNew: false, added: 'review', ...(waitsForDue(current.sc.card.srs) ? { notBefore: out.due.getTime() } : { notBefore: undefined }) })
         if (rating === 1) setNotice('Thẻ này sẽ quay lại sau vài thẻ để ôn ngay')
       }
-      // Thời gian học tính đúng như khi lưu nhật ký (lượt ôn nhanh không ghi nên không tính)
-      const total = studiedSec + (quick ? 0 : countedMs(ms) / 1000)
+      // Mọi lượt đều tính giờ, kể cả ôn nhanh và Ôn ngay
+      const total = studiedSec + countedMs(ms) / 1000
       setStudiedSec(total)
-      const reached = daily && total >= checkpointSec
-      // Đủ mốc: trước khi nghỉ, ôn nhanh các thẻ còn chờ hỏi lại (từ vừa làm quen…) rồi mới dừng
-      const wrap = reached && !quick ? quickReview(next.slice(insertAt), Date.now(), current.item.id) : []
-      if (wrap.length) {
-        next.splice(insertAt, 0, ...wrap)
-        setNotice('Ôn nhanh các từ vừa học trước khi nghỉ, không tính điểm')
-      }
+      const reached = total >= checkpointSec
       setQueue(next)
       if (!current.item.added) setBaseDone((d) => d + 1)
-      if (reached && !wrap.length && next[insertAt]?.added !== 'quick') setPaused(true)
+      if (reached) {
+        // Đủ mốc là nghỉ ngay; chỉ đi tiếp khi người học đã chọn ôn nhanh và còn lượt ôn nhanh.
+        // Danh sách tự chọn (Ôn ngay, thẻ ghim…) vừa hết thì sang thẳng màn tổng kết.
+        const more = quickRun === 'running' && next[insertAt]?.added === 'quick'
+        if (!more && (daily || insertAt < next.length)) {
+          setPaused(true)
+          if (quickRun === 'running') setQuickRun('done')
+        }
+      } else if (current.writeAfter && current.sc.cardType === 'word') {
+        const w = current.sc.card
+        setWriteStep({ word: w.word, pinyin: w.pinyin, meaning: meaningOf(w) })
+      }
       setPos(pos + 1)
     } catch (e) {
       setError(`Không lưu được kết quả: ${(e as Error).message}`)
@@ -432,7 +465,7 @@ export default function SessionPage() {
     // Bài viết chữ: để người học tự luyện viết thêm bao lâu tùy thích, không tự chuyển thẻ
     // Tắt trong Cài đặt → luôn chờ người học tự chấm
     if (!settingsRef.current.autoAdvance) return
-    if (!r.correct || r.near || r.selfRated || r.speechScore !== undefined || current?.kind === 'write-hanzi' || current?.writeAfter) return
+    if (!r.correct || r.near || r.selfRated || r.speechScore !== undefined || current?.kind === 'write-hanzi') return
     setAutoNext(true)
     autoTimer.current = setTimeout(() => {
       autoTimer.current = null
@@ -492,8 +525,17 @@ export default function SessionPage() {
       </Shell>
     )
   }
+  if (writeStep)
+    return (
+      <Shell onExit={() => navigate('/learn')} progress={baseTotal ? Math.min(1, baseDone / baseTotal) : 0}>
+        <WriteStep key={pos} data={writeStep} onWritten={onWritten} onDone={onWriteStepDone} />
+      </Shell>
+    )
+  const quickCount = quickRun === 'done' ? 0 : quickReview(queue.slice(pos), Date.now()).length
   const doneProps = { summary, outcomes, total: queue.length, deckId, topic, mode, daily, remaining: queue.length - pos, ranOut: exhausted, onContinue: daily ? onContinue : undefined }
-  if (paused) return <SessionDone {...doneProps} key={`pause-${baseDone}`} />
+  if (paused && !daily)
+    return <PauseCard minutes={Math.floor(studiedSec / 60)} goal={settings.dailyMinutes} left={queue.length - pos} onContinue={onContinue} onStop={() => (setPaused(false), setPos(queue.length))} />
+  if (paused) return <SessionDone {...doneProps} quickCount={quickCount} onQuickReview={onQuickReview} key={`pause-${baseDone}-${quickRun}`} />
   if (pos >= queue.length && practice) return <PracticeDone outcomes={outcomes} />
   if (pos >= queue.length) {
     if (needTopUp)
@@ -524,7 +566,9 @@ export default function SessionPage() {
         </p>
       )}
       <p className="mb-4 flex flex-wrap justify-center gap-x-1.5 text-center text-xs text-ink-500" aria-live="polite">
-        <span>Đã làm {summary.answered} lượt</span>
+        <span>
+          Hôm nay {Math.floor(studiedSec / 60)}/{settings.dailyMinutes} phút · Đã làm {summary.answered} lượt
+        </span>
         {notice ? (
           <span className="font-semibold text-brand-600 dark:text-brand-400">· {notice}</span>
         ) : (
@@ -567,7 +611,6 @@ export default function SessionPage() {
           {(spec.kind === 'type-word' || spec.kind === 'dictation' || spec.kind === 'type-sentence') && <TypeExercise {...common} spec={spec} />}
           {spec.kind === 'speak-self' && <SpeakExercise {...common} spec={spec} />}
           {spec.kind === 'write-hanzi' && <WriteHanziExercise {...common} spec={spec} />}
-          {result && current.writeAfter && sc.cardType === 'word' && <MemoryWrite key={current.item.id + pos} word={sc.card.word} onWritten={onWritten} />}
           </div>
         </Card>
       </div>
@@ -587,27 +630,77 @@ export default function SessionPage() {
   )
 }
 
-/** Sau bài ôn của từ tiếng Trung: viết lại chữ không nhìn mẫu. Không ảnh hưởng mức chấm, bỏ qua bằng cách chấm luôn. */
-function MemoryWrite({ word, onWritten }: { word: string; onWritten: (chars: string[]) => void }) {
+interface WriteStepData {
+  word: string
+  pinyin?: string
+  meaning?: string
+}
+
+/** Màn riêng sau khi chấm một từ tiếng Trung: viết lại chữ từ trí nhớ. Không ảnh hưởng mức chấm, bỏ qua được. */
+function WriteStep({ data, onWritten, onDone }: { data: WriteStepData; onWritten: (chars: string[]) => void; onDone: (ms: number) => void }) {
+  const { word, pinyin, meaning } = data
+  const clock = useActiveClock()
   const [mistakes, setMistakes] = useState<number | null>(null)
+  const done = mistakes !== null
+  const finish = () => onDone(clock.read())
+  useKeys(done, (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return
+    e.preventDefault()
+    finish()
+  })
   return (
-    <div className="mt-6 flex flex-col items-center gap-2 border-t-[1.5px] border-dashed border-ink-300 pt-5 dark:border-ink-700">
-      <p className="text-sm font-semibold">Viết lại theo trí nhớ</p>
-      {mistakes === null ? (
-        <WritingQuiz
-          word={word}
-          size={180}
-          onDone={(r) => {
-            setMistakes(r.mistakes)
-            // Như bài write-hanzi: sai trung bình ≤ 2 nét mỗi chữ vẫn tính là nhớ
-            if (r.mistakes <= r.chars * 2 && !r.hintsUsed) onWritten(hanChars(word))
-          }}
-        />
-      ) : (
-        <p className={cx('text-sm font-semibold', mistakes === 0 ? 'text-emerald-600' : 'text-ink-600 dark:text-ink-300')}>
-          {mistakes === 0 ? 'Viết đúng hết!' : `Sai ${mistakes} nét`}
+    <>
+      <Card className="flex animate-[rise_.35s_var(--ease-out-soft)] flex-col items-center gap-3 text-center">
+        <h1 className="font-display text-2xl">Viết lại từ vừa ôn</h1>
+        <p className="text-ink-600 dark:text-ink-300">
+          {pinyin && <strong>{pinyin}</strong>}
+          {pinyin && meaning && ' · '}
+          {meaning}
         </p>
-      )}
+        {done ? (
+          <>
+            <p className="py-4 font-zh text-7xl">{word}</p>
+            <p className={cx('font-semibold', mistakes === 0 ? 'text-emerald-600' : 'text-ink-600 dark:text-ink-300')}>{mistakes === 0 ? 'Viết đúng hết!' : `Sai ${mistakes} nét`}</p>
+          </>
+        ) : (
+          <>
+            <WritingQuiz
+              word={word}
+              size={240}
+              onDone={(r) => {
+                setMistakes(r.mistakes)
+                // Như bài write-hanzi: sai trung bình ≤ 2 nét mỗi chữ vẫn tính là nhớ
+                if (r.mistakes <= r.chars * 2 && !r.hintsUsed) onWritten(hanChars(word))
+              }}
+            />
+            <p className="text-xs text-ink-500">Quên mặt chữ thì bấm “Gợi ý” để hiện chữ mờ rồi tô theo.</p>
+          </>
+        )}
+      </Card>
+      <StickyActions className="flex justify-center sm:mt-4">
+        <Button variant={done ? 'primary' : 'secondary'} onClick={finish} className="w-full px-8 sm:w-auto">
+          {done ? 'Tiếp tục' : 'Bỏ qua phần viết'}
+        </Button>
+      </StickyActions>
+    </>
+  )
+}
+
+/** Đủ mốc thời gian khi đang ôn danh sách tự chọn (Ôn ngay, thẻ ghim, hay quên, thẻ sai). */
+function PauseCard({ minutes, goal, left, onContinue, onStop }: { minutes: number; goal: number; left: number; onContinue: () => void; onStop: () => void }) {
+  return (
+    <div className="mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center gap-4 px-4 text-center">
+      <Mascot name="celebrate" motion="hop" className="w-40" />
+      <h1 className="text-4xl text-balance">Nghỉ một chút nhé!</h1>
+      <p className="text-ink-600 dark:text-ink-400">
+        Hôm nay bạn đã học {minutes} phút (mục tiêu {goal} phút). Danh sách này còn {left} lượt.
+      </p>
+      <div className="flex flex-wrap justify-center gap-2">
+        <Button onClick={onStop}>Nghỉ ở đây</Button>
+        <Button variant="secondary" onClick={onContinue}>
+          Ôn tiếp 5 phút
+        </Button>
+      </div>
     </div>
   )
 }
@@ -785,6 +878,8 @@ function SessionDone({
   remaining,
   ranOut,
   onContinue,
+  quickCount = 0,
+  onQuickReview,
 }: {
   summary: { answered: number; correct: number; levelUps: number; newCards: number }
   outcomes: Outcome[]
@@ -800,6 +895,9 @@ function SessionDone({
   ranOut: boolean
   /** Học tiếp ngay trong phiên này (chỉ phiên hằng ngày) */
   onContinue?: () => void
+  /** Số từ vừa học có thể ôn nhanh trước khi nghỉ (không tính điểm) */
+  quickCount?: number
+  onQuickReview?: () => void
 }) {
   const { forgot, levelUps } = summarizeOutcomes(outcomes)
   const settings = useSettings()
@@ -1027,6 +1125,11 @@ function SessionDone({
           <Button onClick={() => window.location.reload()}>Học tiếp</Button>
         )}
       </div>
+      )}
+      {quickCount > 0 && onQuickReview && (
+        <button className="text-sm font-semibold text-brand-700 hover:underline dark:text-brand-300" onClick={onQuickReview}>
+          Ôn nhanh {quickCount} thẻ vừa học trước khi nghỉ (không tính điểm)
+        </button>
       )}
       {outcomes.some((o) => o.cardType === 'word' && o.language === 'en') && (
         <Link to="/learn/hangman?source=today" className="text-sm font-semibold text-brand-700 hover:underline dark:text-brand-300">

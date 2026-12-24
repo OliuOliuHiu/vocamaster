@@ -5,7 +5,7 @@ import { BarChart3, Flame, Mic, Target, Trophy } from 'lucide-react'
 import { db } from '@/db/db'
 import { useSettings } from '@/lib/settings'
 import { LADDER_LABEL } from '@/features/study/ladder'
-import { startOfToday } from '@/features/study/store'
+import { extraSecToday, startOfToday } from '@/features/study/store'
 import { dailyGoal, secondsStudied } from '@/features/study/time'
 import { dayKey, dueRecall, forecast, heatmap, ladderDistribution, levelProgress, speakingTrend } from '@/features/stats/stats'
 import { useProgress } from '@/features/stats/useProgress'
@@ -37,7 +37,7 @@ export default function StatsPage() {
   const data = useLiveQuery(async () => {
     const since = startOfToday()
     since.setDate(since.getDate() - WEEKS * 7)
-    const [reviews, spoken, words, sentences, chars] = await Promise.all([
+    const [reviews, spoken, words, sentences, chars, extraSec] = await Promise.all([
       // Chỉ nhật ký gần đây: tỉ lệ nhớ 30 ngày, thời gian hôm nay, xu hướng nói theo tuần
       db.reviews.where('at').aboveOrEqual(since).toArray(),
       // Câu đã nói được (mọi lúc): đếm trên chỉ mục cardType, không đọc cả nhật ký
@@ -45,8 +45,9 @@ export default function StatsPage() {
       db.words.toArray(),
       db.sentences.toArray(),
       getCharProgress(),
+      extraSecToday(),
     ])
-    return { reviews, spoken, words, sentences, chars }
+    return { reviews, spoken, words, sentences, chars, extraSec }
   }, [])
 
   const stats = useMemo(() => {
@@ -64,7 +65,7 @@ export default function StatsPage() {
       heat: heatmap(perDay, now, WEEKS),
       todayCount: perDay.get(dayKey(now)) ?? 0,
       totalReviews: [...perDay.values()].reduce((a, b) => a + b, 0),
-      studiedSec: secondsStudied(data.reviews, today),
+      studiedSec: secondsStudied(data.reviews, today) + data.extraSec,
       newWordsToday: introToday('word'),
       newSentencesToday: introToday('sentence'),
       recall: dueRecall(data.reviews, new Date(now.getTime() - 30 * 86400_000)),

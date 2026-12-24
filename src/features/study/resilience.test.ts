@@ -5,7 +5,7 @@ import { db } from '@/db/db'
 import { buildWordCard } from '@/db/cards'
 import type { WordEntry } from '@/lib/data-schema'
 import { saveSettings } from '@/lib/settings'
-import { buildSessionQueue, getDailyCounts, loadStudyCard, recordAnswer } from './store'
+import { addExtraTime, buildSessionQueue, getDailyCounts, loadStudyCard, recordAnswer } from './store'
 import { clearActiveSession, dayOf, loadActiveSession, peekActiveSession, saveActiveSession, sessionScope, stillSuitable } from './resume'
 import { deleteWord } from '@/features/manage/store'
 import { statsFor, themeState } from '@/features/topics/store'
@@ -235,6 +235,18 @@ describe('phiên đang dở', () => {
     await loadActiveSession(scope)
     await loadActiveSession(scope)
     expect((await getDailyCounts()).goal.studiedSec).toBe(before.goal.studiedSec)
+  })
+})
+
+describe('thời gian của lượt không ghi nhật ký (Ôn ngay, ôn nhanh, viết chữ)', () => {
+  it('cộng vào thời gian hôm nay, không tạo lượt ôn; sang ngày khác thì về 0', async () => {
+    await saveSettings({ dailyMinutes: 10 })
+    await addExtraTime(6 * 60_000)
+    expect((await getDailyCounts()).goal).toMatchObject({ studiedSec: 360, reached: false })
+    await addExtraTime(4 * 60_000)
+    expect((await getDailyCounts()).goal).toMatchObject({ studiedSec: 600, reached: true })
+    expect(await db.reviews.count()).toBe(0)
+    expect((await getDailyCounts({ now: new Date(Date.now() + 86400_000) })).goal.studiedSec).toBe(0)
   })
 })
 
