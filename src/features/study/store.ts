@@ -11,7 +11,7 @@ import { byRisk, dailyReviewCapacity, isComeback, rampFactor, rampLimit } from '
 import { applyLadder, type ExerciseKind, type LadderResult, type Rating } from './ladder'
 import { reviewCard } from './fsrs'
 import { buildQueue, mixByRatio, type QueueItem } from './queue'
-import { dailyGoal, paceOf, planByTime, secondsStudied, sessionBudgetSec, type DailyGoal, type Pace } from './time'
+import { countedMs, dailyGoal, paceOf, planByTime, secondsStudied, sessionBudgetSec, type DailyGoal, type Pace } from './time'
 import { meaningOf, type ExampleRef, type StudyCard } from './spec'
 import { easiest, isComprehensible } from './comprehensible'
 import { starterRank } from './starter'
@@ -192,14 +192,35 @@ function newLimits(settings: AppSettings, today: { words: number; sentences: num
   }
 }
 
+/** Khóa trong bảng settings: thời gian học hôm nay của các lượt không ghi nhật ký ôn. */
+const EXTRA_TIME_KEY = 'extra-study-time'
+
+/**
+ * Cộng thời gian của những lượt không ghi vào nhật ký ôn (Ôn ngay, ôn nhanh, viết lại chữ):
+ * không đổi lịch ôn hay điểm, nhưng vẫn là thời gian học nên phải tính vào mục tiêu hôm nay.
+ */
+export async function addExtraTime(ms: number, now = new Date()): Promise<void> {
+  if (countedMs(ms) === 0) return
+  await db.transaction('rw', db.settings, async () => {
+    await db.settings.put({ key: EXTRA_TIME_KEY, value: { day: dayKey(now), ms: (await extraSecToday(now)) * 1000 + countedMs(ms) } })
+  })
+}
+
+/** Số giây học hôm nay không nằm trong nhật ký ôn. */
+export async function extraSecToday(now = new Date()): Promise<number> {
+  const v = (await db.settings.get(EXTRA_TIME_KEY))?.value as { day: string; ms: number } | undefined
+  return v?.day === dayKey(now) ? v.ms / 1000 : 0
+}
+
 /** Thời gian đã học hôm nay và nhịp học (giây/thẻ, tỉ lệ quên) từ lịch sử gần đây. */
 export async function studyClock(now = new Date()): Promise<{ studiedSec: number; pace: Pace }> {
   const today = startOfToday(now)
-  const [todayLogs, recent] = await Promise.all([
+  const [todayLogs, recent, extraSec] = await Promise.all([
     db.reviews.where('at').aboveOrEqual(today).toArray(),
     db.reviews.orderBy('at').reverse().limit(600).toArray(),
+    extraSecToday(now),
   ])
-  return { studiedSec: secondsStudied(todayLogs, today), pace: paceOf(recent.reverse()) }
+  return { studiedSec: secondsStudied(todayLogs, today) + extraSec, pace: paceOf(recent.reverse()) }
 }
 
 type Due = Awaited<ReturnType<typeof dueCards>>

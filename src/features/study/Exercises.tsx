@@ -530,6 +530,8 @@ export function IntroExercise({
     if (autoPlay) say(audio)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [card.card.id])
+  // Sang bước mới (nhất là tập tô chữ) thì về đầu trang, không phải kéo mới thấy
+  useEffect(() => window.scrollTo(0, 0), [step])
   useKeys(step === 'guess' && guessed !== null, (e) => {
     if (e.key === ' ' || e.key === 'Enter') {
       e.preventDefault()
