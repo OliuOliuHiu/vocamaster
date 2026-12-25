@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Eraser, Lightbulb, Play } from 'lucide-react'
+import { Eraser, Lightbulb, Play, RotateCcw } from 'lucide-react'
 import type HanziWriterType from 'hanzi-writer'
 import { Button, cx } from '@/components/ui'
 
@@ -108,11 +108,14 @@ export function WritingQuiz({
   word,
   guide = false,
   size = 220,
+  canRestart = false,
   onDone,
 }: {
   word: string
   guide?: boolean
   size?: number
+  /** Cho viết lại cả từ từ chữ đầu (chế độ luyện, không chấm vào lịch ôn) */
+  canRestart?: boolean
   onDone: (r: WritingResult) => void
 }) {
   const chars = [...word].filter((c) => /\p{Script=Han}/u.test(c))
@@ -158,8 +161,10 @@ export function WritingQuiz({
           if (s.mistakesOnStroke >= 3) totals.current.hints = true
         },
         onComplete: (summary: { totalMistakes: number }) => {
-          totals.current.mistakes += summary.totalMistakes
           setTimeout(() => {
+            // Vừa bấm viết lại trong lúc chờ: lượt này không tính nữa
+            if (!alive) return
+            totals.current.mistakes += summary.totalMistakes
             if (index + 1 < chars.length) setIndex(index + 1)
             else onDone({ mistakes: totals.current.mistakes, chars: chars.length, hintsUsed: totals.current.hints })
           }, 600)
@@ -187,7 +192,7 @@ export function WritingQuiz({
         style={{ width: size, height: size, backgroundImage: 'linear-gradient(to right, transparent 49.5%, rgba(148,163,184,.25) 50%, transparent 50.5%), linear-gradient(to bottom, transparent 49.5%, rgba(148,163,184,.25) 50%, transparent 50.5%)' }}
         aria-label={`Ô viết chữ thứ ${index + 1}`}
       />
-      <div className="flex gap-2">
+      <div className="flex flex-wrap justify-center gap-2">
         <Button
           variant="ghost"
           className="px-3 py-1.5 text-sm"
@@ -199,8 +204,21 @@ export function WritingQuiz({
           <Lightbulb className="size-4" /> Gợi ý
         </Button>
         <Button variant="ghost" className="px-3 py-1.5 text-sm" onClick={() => setAttempt((a) => a + 1)}>
-          <Eraser className="size-4" /> Viết lại
+          <Eraser className="size-4" /> {canRestart && chars.length > 1 ? 'Viết lại chữ này' : 'Viết lại'}
         </Button>
+        {canRestart && index > 0 && (
+          <Button
+            variant="ghost"
+            className="px-3 py-1.5 text-sm"
+            onClick={() => {
+              totals.current.mistakes = 0
+              setIndex(0)
+              setAttempt((a) => a + 1)
+            }}
+          >
+            <RotateCcw className="size-4" /> Viết lại cả từ
+          </Button>
+        )}
       </div>
       <p className="text-xs text-ink-500">Viết từng nét theo đúng thứ tự bằng ngón tay hoặc chuột.</p>
       {error && <p className="text-sm text-amber-700 dark:text-amber-300">{error}</p>}
