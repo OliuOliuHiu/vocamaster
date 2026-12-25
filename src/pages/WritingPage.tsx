@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import { ArrowLeft, Check, Lightbulb, PenLine, Volume2, X } from 'lucide-react'
+import { ArrowLeft, Check, Lightbulb, PenLine, RotateCcw, Volume2, X } from 'lucide-react'
 import { db } from '@/db/db'
 import type { WordCard } from '@/db/types'
 import { ROUND_SIZE, exampleFor, pickWritingRound, writableWords, type WritingItem } from '@/features/games/writing'
@@ -41,6 +41,9 @@ export default function WritingPage() {
   const [idx, setIdx] = useState(0)
   const [results, setResults] = useState<Result[]>([])
   const [hint, setHint] = useState(false)
+  // Viết lại từ vừa viết xong: chỉ để luyện thêm, kết quả của lượt giữ theo lần viết đầu
+  const [rewriting, setRewriting] = useState(false)
+  const [rewritten, setRewritten] = useState<Result | null>(null)
   const [pool, setPool] = useState<WordCard[] | null>(null)
   const [picked, setPicked] = useState<Set<string>>(new Set())
 
@@ -63,6 +66,8 @@ export default function WritingPage() {
     setIdx(0)
     setResults([])
     setHint(false)
+    setRewriting(false)
+    setRewritten(null)
   }
   // Có từ đã chọn thì luyện đúng các từ đó, không thì bốc ngẫu nhiên 10 từ
   const newGame = useCallback(
@@ -86,16 +91,19 @@ export default function WritingPage() {
     })
 
   const item = round?.[idx]
-  const done = results.length > idx // đã viết xong mục hiện tại
+  const done = results.length > idx && !rewriting // đã viết xong mục hiện tại
+  const shown = rewritten ?? results[idx]
   const finished = !!round?.length && idx >= round.length
   const pinyin = item && (item.sentence ? exampleFor(item.word)?.pinyin : item.word.pinyin)
 
   const next = () => {
     setIdx((i) => i + 1)
     setHint(false)
+    setRewritten(null)
   }
   useKeys(done && !finished, (e) => {
-    if (e.key === 'Enter') next()
+    // Đang chọn một nút thì Enter bấm nút đó
+    if (e.key === 'Enter' && !(e.target instanceof HTMLButtonElement)) next()
   })
 
   const missed = results.filter((r) => !r.ok)
@@ -199,21 +207,38 @@ export default function WritingPage() {
             <WritingQuiz
               key={`${idx}-${item.target}`}
               word={item.target}
+              canRestart
               onDone={(r) => {
                 // Như bài write-hanzi: sai trung bình ≤ 2 nét mỗi chữ vẫn tính là nhớ
                 const ok = r.mistakes <= r.chars * 2
                 if (ok) playCorrect()
                 else playWrong()
-                setResults((rs) => [...rs, { item, ok, mistakes: r.mistakes }])
+                const result = { item, ok, mistakes: r.mistakes }
+                if (rewriting) {
+                  setRewritten(result)
+                  setRewriting(false)
+                } else setResults((rs) => [...rs, result])
               }}
             />
           ) : (
             <Card className="flex w-full flex-col items-center gap-2 text-center">
-              <p className={cx('text-lg font-bold', results[idx].ok ? 'text-emerald-600' : 'text-rose-600')}>
-                {results[idx].ok ? 'Nhớ rồi!' : 'Cần luyện thêm'} · sai {results[idx].mistakes} nét
+              <p className={cx('text-lg font-bold', shown.ok ? 'text-emerald-600' : 'text-rose-600')}>
+                {shown.ok ? 'Nhớ rồi!' : 'Cần luyện thêm'} · sai {shown.mistakes} nét
               </p>
               <HanziGrid text={item.target} className="text-5xl" />
-              <Button onClick={next}>{idx + 1 < round!.length ? 'Tiếp' : 'Xem kết quả'}</Button>
+              {rewritten && <p className="text-sm text-ink-500">Lần viết lại chỉ để luyện, kết quả vẫn tính theo lần đầu.</p>}
+              <div className="flex flex-wrap justify-center gap-2">
+                <Button
+                  variant="secondary"
+                  onClick={() => {
+                    setHint(false)
+                    setRewriting(true)
+                  }}
+                >
+                  <RotateCcw className="size-4" /> Viết lại từ này
+                </Button>
+                <Button onClick={next}>{idx + 1 < round!.length ? 'Tiếp' : 'Xem kết quả'}</Button>
+              </div>
             </Card>
           )}
         </div>
