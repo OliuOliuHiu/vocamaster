@@ -1,9 +1,12 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { Check, Loader2, PauseCircle, RotateCcw, ShieldCheck, Sparkles, Trash2 } from 'lucide-react'
+import { Check, Loader2, PauseCircle, Plus, RotateCcw, ShieldCheck, Sparkles, Trash2, X } from 'lucide-react'
 import { db } from '@/db/db'
 import type { ImageRef, WordCard } from '@/db/types'
+import type { Example } from '@/lib/data-schema'
+import { toPinyin } from '@/features/add/store'
+import { zhFont } from '@/components/DiffView'
 import { storeImage } from '@/lib/images'
 import { emojiKeywords } from '@/lib/emoji'
 import { ImagePicker, type ImageChoice } from '@/features/add/ImagePicker'
@@ -22,6 +25,8 @@ export function WordEditor({ card, onClose }: { card: WordCard; onClose: () => v
   const [ipa, setIpa] = useState(card.ipa ?? card.pinyin ?? '')
   const [tags, setTags] = useState(card.tags.join(', '))
   const [deckId, setDeckId] = useState(card.deckId)
+  const [examples, setExamples] = useState<Pair[]>(() => card.examples.map((e) => ({ text: e.text, vi: e.vi, orig: e })))
+  const [collocations, setCollocations] = useState<Pair[]>(() => (card.collocations ?? []).map((c) => ({ ...c })))
   const [image, setImage] = useState<ImageChoice>({ emoji: card.emoji, stored: card.image, noImage: !!card.isAbstract })
   const [saving, setSaving] = useState(false)
   const [confirmDelete, setConfirmDelete] = useState(false)
@@ -79,6 +84,19 @@ export function WordEditor({ card, onClose }: { card: WordCard; onClose: () => v
     set('emoji', image.emoji)
     set('isAbstract', image.noImage)
     set('image', image.noImage ? undefined : imageRef)
+    const nextExamples = await Promise.all(
+      examples
+        .map((e) => ({ ...e, text: e.text.trim(), vi: e.vi.trim() }))
+        .filter((e) => e.text)
+        .map(async ({ text, vi, orig }): Promise<Example> => {
+          // Giữ nguồn/pinyin khi câu không đổi; câu viết lại thành câu của người dùng
+          if (orig?.text === text) return orig.vi === vi ? orig : { ...orig, vi, viSource: 'user' }
+          return { text, vi, source: 'user', ...(isZh ? { pinyin: await toPinyin(text) } : {}) }
+        }),
+    )
+    set('examples', nextExamples)
+    const nextCollocations = collocations.map((c) => ({ text: c.text.trim(), vi: c.vi.trim() })).filter((c) => c.text)
+    set('collocations', nextCollocations.length ? nextCollocations : undefined)
     set('tags', tags.split(',').map((t) => t.trim()).filter(Boolean))
     if (Object.keys(patch).length) await updateWord(card, patch)
     if (deckId !== card.deckId) await moveToDeck('words', card.id, card.deckId, deckId)
@@ -121,6 +139,8 @@ export function WordEditor({ card, onClose }: { card: WordCard; onClose: () => v
         {isZh && <Field label="Hán Việt" value={hanViet} onChange={setHanViet} offer={offerOf('hanViet')?.[1]} />}
       </div>
       <Field label="Ghi chú cách dùng" value={usageNote} onChange={setUsageNote} offer={offerOf('usageNote')?.[1]} />
+      <PairList label="Câu ví dụ" items={examples} onChange={setExamples} zh={isZh} addLabel="Thêm câu ví dụ" textPlaceholder={isZh ? `Câu có chứa “${card.word}”` : `vd. This view is ${card.word}!`} />
+      <PairList label="Cụm từ hay dùng" items={collocations} onChange={setCollocations} zh={isZh} addLabel="Thêm cụm từ" textPlaceholder={isZh ? `Cụm có “${card.word}”` : `vd. ${card.word} ...`} />
       <Field label="Mẹo nhớ của bạn" value={mnemonic} onChange={setMnemonic} placeholder="vd. afford ≈ “ơ, phố” — ra phố mua sắm cần đủ tiền" />
       <div className="grid gap-3 sm:grid-cols-2">
         <Field label="Tag (phân cách bằng dấu phẩy)" value={tags} onChange={setTags} />
@@ -183,6 +203,34 @@ export function WordEditor({ card, onClose }: { card: WordCard; onClose: () => v
         )}
       </div>
     </Card>
+  )
+}
+
+type Pair = { text: string; vi: string; orig?: Example }
+
+/** Danh sách câu/cụm (chữ + nghĩa tiếng Việt) sửa trực tiếp; ô chữ để trống sẽ bị bỏ khi Lưu */
+function PairList({ label, items, onChange, zh, addLabel, textPlaceholder }: { label: string; items: Pair[]; onChange: (v: Pair[]) => void; zh: boolean; addLabel: string; textPlaceholder: string }) {
+  const edit = (i: number, patch: Partial<Pair>) => onChange(items.map((it, j) => (j === i ? { ...it, ...patch } : it)))
+  return (
+    <div className="text-sm">
+      <p className="mb-1 font-medium text-ink-500">{label}</p>
+      <ul className="space-y-2">
+        {items.map((it, i) => (
+          <li key={i} className="flex items-start gap-2">
+            <div className="grid min-w-0 flex-1 gap-1.5 sm:grid-cols-2">
+              <input className={cx(inputClass, zhFont(zh ? 'zh' : undefined))} value={it.text} onChange={(e) => edit(i, { text: e.target.value })} placeholder={textPlaceholder} aria-label={`${label} ${i + 1}`} />
+              <input className={inputClass} value={it.vi} onChange={(e) => edit(i, { vi: e.target.value })} placeholder="Nghĩa tiếng Việt" aria-label={`Nghĩa tiếng Việt của ${label.toLowerCase()} ${i + 1}`} />
+            </div>
+            <button type="button" onClick={() => onChange(items.filter((_, j) => j !== i))} className="mt-2 shrink-0 text-ink-400 hover:text-rose-600" aria-label={`Xóa ${label.toLowerCase()} ${i + 1}`}>
+              <X className="size-4" />
+            </button>
+          </li>
+        ))}
+      </ul>
+      <button type="button" onClick={() => onChange([...items, { text: '', vi: '' }])} className="mt-2 inline-flex items-center gap-1 font-semibold text-brand-700 hover:underline dark:text-brand-300">
+        <Plus className="size-4" /> {addLabel}
+      </button>
+    </div>
   )
 }
 
