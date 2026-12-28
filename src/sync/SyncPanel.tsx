@@ -11,6 +11,7 @@ const PHASE_LABEL: Record<SyncPhase, { text: string; tone: 'emerald' | 'amber' |
   syncing: { text: 'Đang đồng bộ…', tone: 'indigo' },
   'in-sync': { text: 'Đã đồng bộ', tone: 'emerald' },
   offline: { text: 'Mất mạng — sẽ đồng bộ khi có mạng', tone: 'amber' },
+  expired: { text: 'Tài khoản đồng bộ hết hạn', tone: 'rose' },
   error: { text: 'Lỗi đồng bộ', tone: 'rose' },
 }
 
@@ -45,6 +46,11 @@ export function SyncPanel() {
         <Badge tone={label.tone}>{label.text}</Badge>
       </div>
       {status.phase === 'error' && status.lastError && <p className="text-sm text-seal-700 dark:text-seal-300">{status.lastError}</p>}
+      {status.phase === 'expired' && (
+        <p className="text-sm text-seal-700 dark:text-seal-300">
+          Tài khoản đã hết hạn dùng thử hoặc bị khóa nên ngừng đồng bộ. Thay đổi vẫn lưu trên máy này và sẽ được gửi khi người quản lý app mở lại tài khoản. Đừng đăng xuất trong lúc chờ.
+        </p>
+      )}
       <p className="text-sm text-ink-500">API key cũng được đồng bộ. Lời nhắc học và cài đặt sao lưu chỉ lưu trên từng máy.</p>
       <Button
         variant="ghost"

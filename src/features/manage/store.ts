@@ -7,14 +7,14 @@ import type { Deck, Language, SentenceCard, WordCard } from '@/db/types'
 export async function updateWord(card: WordCard, patch: Partial<WordCard>) {
   const contentFields = Object.keys(patch).filter((k) => !['suspended', 'knownAt', 'deckId', 'tags', 'flagged', 'flags'].includes(k))
   const userEdited = [...new Set([...(card.userEdited ?? []), ...contentFields])]
-  await db.words.update(card.id, { ...patch, userEdited, updatedAt: new Date() })
+  await db.words.update(card.id, { ...patch, userEdited, ...(contentFields.length ? { editedAt: new Date() } : {}), updatedAt: new Date() })
 }
 
 /** Cập nhật thẻ câu và ghi nhớ trường nội dung người dùng đã sửa (cập nhật dữ liệu sẽ không ghi đè). */
 export async function updateSentence(card: SentenceCard, patch: Partial<SentenceCard>) {
   const contentFields = Object.keys(patch).filter((k) => !['suspended', 'knownAt', 'deckId', 'starred', 'status', 'image', 'mnemonic'].includes(k))
   const userEdited = [...new Set([...(card.userEdited ?? []), ...contentFields])]
-  await db.sentences.update(card.id, { ...patch, ...(userEdited.length ? { userEdited } : {}), updatedAt: new Date() })
+  await db.sentences.update(card.id, { ...patch, ...(userEdited.length ? { userEdited } : {}), ...(contentFields.length ? { editedAt: new Date() } : {}), updatedAt: new Date() })
 }
 
 /** Học lại từ đầu: xóa lịch FSRS, về bậc 0. */
@@ -93,7 +93,7 @@ export async function moveCardsToDeck(table: 'words' | 'sentences', ids: readonl
     if (!cards.length) return
     const now = new Date()
     const from = new Set(cards.map((c) => c.deckId))
-    await t.bulkPut(cards.map((c) => ({ ...c, deckId: to, userEdited: [...new Set([...(c.userEdited ?? []), 'deckId'])], updatedAt: now })))
+    await t.bulkPut(cards.map((c) => ({ ...c, deckId: to, userEdited: [...new Set([...(c.userEdited ?? []), 'deckId'])], editedAt: now, updatedAt: now })))
     for (const d of [...from, to]) await db.decks.update(d, { count: await t.where('deckId').equals(d).count() })
     moved = cards.length
   })

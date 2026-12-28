@@ -36,6 +36,8 @@ export interface WordCard extends WordEntry, StudyState {
   inbox?: boolean
   /** Trường người dùng đã tự sửa — giữ nguyên khi cập nhật bộ dữ liệu */
   userEdited?: string[]
+  /** Lần cuối người dùng sửa nội dung thẻ (đồng bộ: hai máy cùng sửa thì bản sửa sau thắng) */
+  editedAt?: Date
   image?: ImageRef
   mnemonic?: string
   tags: string[]
@@ -86,6 +88,8 @@ export interface SentenceCard extends StudyState {
   origin: 'builtin' | 'user'
   /** Trường nội dung người dùng đã tự sửa — cập nhật dữ liệu không ghi đè */
   userEdited?: string[]
+  /** Lần cuối người dùng sửa nội dung thẻ (đồng bộ: hai máy cùng sửa thì bản sửa sau thắng) */
+  editedAt?: Date
   /** Thẻ câu tự sinh từ câu ví dụ của một từ (câu đi kèm): sinh từ câu nào */
   generatedFrom?: { wordId: string; text: string }
   /** Lần cuối nội dung câu bị thay bằng câu khác khi cập nhật dữ liệu (học lại từ bậc Làm quen) */

@@ -33,7 +33,7 @@ export const syncDb = new SyncDB()
 /** Người dùng gần nhất đã khớp dữ liệu trên máy này — đổi tài khoản thì khớp lại từ đầu */
 const USER_KEY = 'vocamaster-sync-user'
 
-export type SyncPhase = 'off' | 'first-sync' | 'syncing' | 'in-sync' | 'offline' | 'error'
+export type SyncPhase = 'off' | 'first-sync' | 'syncing' | 'in-sync' | 'offline' | 'expired' | 'error'
 
 export interface SyncStatus {
   /** undefined = đang kiểm tra đăng nhập */
@@ -122,6 +122,8 @@ async function start(userId: string) {
 
 /** Trạng thái kết nối với server hiện giờ (undefined = chưa rõ, giữ nguyên trạng thái đang hiện) */
 function cloudStatus(s = syncDb.cloud.syncState.value): Partial<SyncStatus> | undefined {
+  // Hết hạn dùng thử / bị khóa: Dexie Cloud ngừng đồng bộ nhưng cũng báo phase 'offline'
+  if (s.license && s.license !== 'ok') return { phase: 'expired', lastError: undefined }
   if (s.phase === 'error') return { phase: 'error', lastError: s.error ? errText(s.error) : undefined }
   if (s.phase === 'offline') return { phase: 'offline' }
   if (s.phase === 'pushing' || s.phase === 'pulling') return { phase: 'syncing' }
@@ -164,8 +166,9 @@ export function initSync() {
   syncDb.cloud.currentUser.subscribe(onUser)
   syncDb.cloud.userInteraction.subscribe((interaction) => setStatus({ interaction }))
   syncDb.cloud.syncState.subscribe((s) => {
-    if (!engine || status.phase === 'first-sync' || status.restoring) return
+    if (!engine || status.restoring) return
     const next = cloudStatus(s)
+    if (status.phase === 'first-sync' && next?.phase !== 'expired') return
     if (next) setStatus(next)
   })
   document.addEventListener('visibilitychange', onVisibility)
