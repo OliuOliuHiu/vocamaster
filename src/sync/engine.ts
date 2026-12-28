@@ -10,13 +10,13 @@
  * cùng một trường thì máy này thắng lúc gửi, rồi Dexie Cloud xử lý theo thời điểm ghi giữa các máy.
  *
  * Khi chưa có B (đăng nhập lần đầu trên máy này): chỉ một bên có thì lấy bên đó; cả hai cùng có thì
- * lấy bên được học/sửa gần đây hơn.
+ * lấy bên được học/sửa gần đây hơn, riêng nội dung người dùng tự sửa trên thẻ thì giữ của cả hai (xem keepEdits).
  */
 import type { Table } from 'dexie'
 import type { VocaDB } from '@/db/db'
 import type { SyncSeen } from '@/db/types'
 import { onLocalChange, type SyncKind } from './capture'
-import { ADAPTERS, KIND_ORDER, same, type KindAdapter, type Personal } from './kinds'
+import { ADAPTERS, KIND_ORDER, keepEdits, same, type KindAdapter, type Personal } from './kinds'
 
 /** Một dòng trong bảng đồng bộ */
 export interface SyncItem {
@@ -262,10 +262,13 @@ export class SyncEngine {
           agree(key, L, t)
         } else if (!L) applies.push({ key, p: R, agreed: R })
         else if (adapter.immutable || same(L, R)) agree(key, R, row!.t)
-        else if (lastTouched(L) > lastTouched(R)) {
-          putRow(key, L)
-          agree(key, L, t)
-        } else applies.push({ key, p: R, agreed: R })
+        else {
+          const merged = lastTouched(L) > lastTouched(R) ? keepEdits(L, R) : keepEdits(R, L)
+          const send = !same(merged, R)
+          if (send) putRow(key, merged)
+          if (same(merged, L)) agree(key, merged, send ? t : row!.t)
+          else applies.push({ key, p: merged, agreed: merged })
+        }
         return
       }
 
@@ -318,7 +321,8 @@ export class SyncEngine {
       )
       applies.forEach((a, i) => {
         if (!done[i]) return // chưa ghi được (vd. chưa tải bộ có sẵn): để lần sau thử lại
-        const rowT = rowUpdates.some((u) => u.key === this.rowId(kind, a.key)) ? t : (rows[keys.indexOf(a.key)]?.t ?? t)
+        const id = this.rowId(kind, a.key)
+        const rowT = rowUpdates.some((u) => u.key === id) || rowPuts.some((r) => r.id === id) ? t : (rows[keys.indexOf(a.key)]?.t ?? t)
         agree(a.key, a.agreed, rowT)
       })
     }

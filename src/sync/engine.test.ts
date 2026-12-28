@@ -176,6 +176,54 @@ describe('đồng bộ tiến độ giữa hai thiết bị', () => {
     expect((await items.get('u1|w|kiwi'))?.p.ladderLevel).toBe(2)
   })
 
+  it('xóa trống ô đã sửa (cụm từ, ghi chú) → máy kia cũng trống, không quay về nội dung gốc', async () => {
+    const items = itemsTable()
+    const laptop = device(items)
+    const phone = device(items)
+    const original = { ...studied(2, 5_000_000), usageNote: 'ghi chú gốc', collocations: [{ text: 'an apple', vi: 'một quả táo' }] }
+    for (const d of [laptop, phone]) {
+      await d.db.words.put(word('apple', original))
+      await d.engine.fullSync()
+    }
+    await laptop.db.words.update('apple', { usageNote: undefined, collocations: undefined, userEdited: ['usageNote', 'collocations'] })
+    await settle(laptop)
+    await phone.engine.pull()
+    await settle(phone)
+    await laptop.engine.pull()
+    for (const d of [laptop, phone]) {
+      const a = await d.db.words.get('apple')
+      expect(a?.usageNote).toBeUndefined()
+      expect(a?.collocations).toBeUndefined()
+      expect(a?.ladderLevel).toBe(2)
+    }
+  })
+
+  it('sửa thẻ lúc chưa đăng nhập rồi mới khớp: không mất bản sửa dù máy kia ôn gần đây hơn; cùng một ô thì bản sửa sau thắng', async () => {
+    const items = itemsTable()
+    const phone = device(items)
+    await phone.db.words.bulkPut([
+      word('apple', studied(3, 9_000_000)),
+      word('pear', { ...studied(3, 9_000_000), meaningVi: 'sửa trước', mnemonic: 'mẹo', userEdited: ['meaningVi', 'mnemonic'], editedAt: new Date(1_000) }),
+      word('plum', { ...studied(1, 1_000_000), meaningVi: 'sửa sau', userEdited: ['meaningVi'], editedAt: new Date(2_000) }),
+    ])
+    await phone.engine.fullSync()
+
+    const laptop = device(items)
+    await laptop.db.words.bulkPut([
+      word('apple', { ...studied(1, 2_000_000), meaningVi: 'quả táo', userEdited: ['meaningVi'], editedAt: new Date(1_000) }),
+      word('pear', { ...studied(1, 2_000_000), meaningVi: 'sửa sau', userEdited: ['meaningVi'], editedAt: new Date(2_000) }),
+      word('plum', { ...studied(3, 9_000_000), meaningVi: 'sửa trước', userEdited: ['meaningVi'], editedAt: new Date(1_000) }),
+    ])
+    await laptop.engine.fullSync()
+    await phone.engine.pull()
+    for (const d of [phone, laptop]) {
+      const [apple, pear, plum] = await d.db.words.bulkGet(['apple', 'pear', 'plum'])
+      expect(apple).toMatchObject({ meaningVi: 'quả táo', ladderLevel: 3, userEdited: ['meaningVi'] })
+      expect(pear).toMatchObject({ meaningVi: 'sửa sau', mnemonic: 'mẹo', ladderLevel: 3 })
+      expect(plum).toMatchObject({ meaningVi: 'sửa sau', ladderLevel: 3 })
+    }
+  })
+
   it('từ người dùng tự thêm và bộ thẻ riêng: tạo, sửa, xóa đều sang máy kia', async () => {
     const items = itemsTable()
     const phone = device(items)

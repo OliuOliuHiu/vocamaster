@@ -1,27 +1,27 @@
-# Graph Report - vol_app  (2026-12-27)
+# Graph Report - vol_app  (2026-12-28)
 
 ## Corpus Check
-- 747 files · ~4,918,578 words
+- 747 files · ~4,919,261 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 15 file(s) not represented in the graph (top: (none) 10, .example 1, .prod 1)
 
 ## Summary
-- 2310 nodes · 7886 edges · 93 communities (88 shown, 5 thin omitted)
-- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 82 edges (avg confidence: 0.89)
+- 2252 nodes · 7813 edges · 94 communities (87 shown, 7 thin omitted)
+- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 82 edges (avg confidence: 0.88)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `870fb2d1`
+- Built from commit: `4908a879`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- add/store.ts
-- Importers.tsx
-- SessionPage.tsx
+- LibraryPage.tsx
+- DictationLessonPage.tsx
+- settings.ts
 - dependencies
-- useSettings
-- SettingsPage.tsx
+- Card
+- ImagePicker.tsx
 - WritingPage.tsx
 - useSpeechCapture.ts
 - JourneyPage.tsx
@@ -30,10 +30,10 @@
 - manage/store.ts
 - resilience.test.ts
 - HomePage.tsx
-- cards.ts
+- add/examples.ts
 - tools
 - LibraryPage.tsx
-- DictationPage.tsx
+- SettingsPage.tsx
 - OnboardingPage.tsx
 - validate.ts
 - normalize.ts
@@ -41,33 +41,33 @@
 - package.json
 - lib/examples.ts
 - lessons-data.test.ts
-- SpeechPractice.tsx
+- topics/store.ts
 - compilerOptions
 - spec.ts
 - WordCard
 - check
 - HangmanPage.tsx
-- vitest
-- grade.ts
-- LearnPage.tsx
+- engine.test.ts
+- HanziWriterViews.tsx
+- Language
 - WordComposer.tsx
 - compilerOptions
-- ImagePicker.tsx
-- InboxPanel.tsx
-- resilience.test.ts
+- cx
+- DataDecksPage.tsx
+- engine.ts
 - VocaMaster
 - Báo cáo dữ liệu VocaMaster
-- ladder.ts
+- SessionPage.tsx
 - settings.ts
 - ActiveClock
 - Mẫu kiểm tra thủ công (20 mục/cấp, seed 42)
 - scripts
 - useSpeechCapture.ts
-- importer.ts
-- cx
+- OnboardingPage.tsx
+- grade.ts
 - extras
 - TopicDetailPage.tsx
-- Thiết kế: game Hangman tiếng Anh ("Mèo leo thang")
+- legacyRoutes.ts
 - reminder-sw.js
 - Layout.tsx
 - english.ts
@@ -75,173 +75,174 @@
 - Rà soát câu ví dụ (cập nhật 2026-11-15)
 - YouTubeTab.tsx
 - vercel.json
-- engine.test.ts
+- vitest
 - tsconfig.json
 - CLAUDE.md
 - dev-entrypoint.sh
 - comprehensible.ts
-- update.test.ts
-- comeback.ts
+- Luyện viết chữ Hán Implementation Plan
+- main.tsx
 - scripts/enrich.ts
 - english.ts
 - tsconfig.test.json
-- Card
-- comeback.ts
+- Importers.tsx
+- FreeSpeakingPage.tsx
 - DictationLessonPage.tsx
 - chinese.ts
 - status.ts
 - queue.ts
-- engine.test.ts
-- queue.ts
+- backup.ts
+- KindAdapter
 - queue.ts
 - 2026-12-06-hanzi-writing-design.md
-- Exercises.tsx
-- YTPlayer
-- videoPlayer.ts
-- themes.ts
-- WordComposer.tsx
-- DictationPage.tsx
-- WordComposer.tsx
-- pinyin.ts
-- HanziWriterViews.tsx
-- Thiết kế: "Mèo phiêu lưu ký"
-- YTPlayer
-- Thiết kế: game đấu boss ("Mèo đấu Quái Quên")
-- SessionPage.tsx
 - allowScripts
+- Confetti
+- dictation/types.ts
+- themes.ts
+- add/store.ts
+- lesson.ts
+- Language
+- check
+- Thiết kế: "Mèo phiêu lưu ký"
+- dictation/types.ts
+- Layout.tsx
+- practiceHref
+- meaningOf
+- package.json
+- db/types.ts
 
 ## God Nodes (most connected - your core abstractions)
 1. `cx()` - 183 edges
 2. `Button()` - 124 edges
 3. `Card()` - 92 edges
-4. `useSettings()` - 84 edges
-5. `Language` - 78 edges
+4. `Language` - 85 edges
+5. `useSettings()` - 84 edges
 6. `vitest` - 71 edges
-7. `react` - 67 edges
-8. `SessionPage()` - 65 edges
+7. `SessionPage()` - 67 edges
+8. `react` - 67 edges
 9. `WordCard` - 64 edges
 10. `lucide-react` - 56 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Cách tiếp cận đã chọn` --references--> `practiceHref()`  [INFERRED]
-  docs/superpowers/specs/2026-11-30-hangman-design.md → src/features/study/items.ts
-- `Ranh giới` --references--> `practiceHref()`  [INFERRED]
-  docs/superpowers/specs/2026-12-23-boss-game-design.md → src/features/study/items.ts
+- `Task 1: `pickWritingRound`` --references--> `pickWritingRound()`  [INFERRED]
+  docs/superpowers/plans/2026-12-06-hanzi-writing.md → src/features/games/writing.ts
+- `Task 2: `WritingPage` + route + link` --references--> `WritingPage()`  [INFERRED]
+  docs/superpowers/plans/2026-12-06-hanzi-writing.md → src/pages/WritingPage.tsx
 - `Task 1: Game logic` --references--> `WordCard`  [INFERRED]
   docs/superpowers/plans/2026-11-30-hangman-game.md → src/db/types.ts
-- `Task 1: Game logic` --references--> `meaningOf()`  [INFERRED]
-  docs/superpowers/plans/2026-11-30-hangman-game.md → src/features/study/spec.ts
-- `Task 2: Hangman page and route` --references--> `playCorrect()`  [INFERRED]
-  docs/superpowers/plans/2026-11-30-hangman-game.md → src/lib/sounds.ts
+- `Task 2: Hangman page and route` --references--> `practiceHref()`  [INFERRED]
+  docs/superpowers/plans/2026-11-30-hangman-game.md → src/features/study/items.ts
+- `Cách tiếp cận đã chọn` --references--> `practiceHref()`  [INFERRED]
+  docs/superpowers/specs/2026-11-30-hangman-design.md → src/features/study/items.ts
 
 ## Import Cycles
 - 2-file cycle: `src/components/Mascot.tsx -> src/components/ui.tsx -> src/components/Mascot.tsx`
 
-## Communities (93 total, 5 thin omitted)
+## Communities (94 total, 7 thin omitted)
 
-### Community 0 - "add/store.ts"
-Cohesion: 0.16
-Nodes (22): SITUATION_TITLES, DeckFilter(), SelectMark(), SelectToggle(), CardStatus, LEECH_LAPSES, sentenceStatus(), STATUS_LABEL (+14 more)
+### Community 0 - "LibraryPage.tsx"
+Cohesion: 0.19
+Nodes (18): SITUATION_TITLES, DeckScope, deckScope(), DeckFilter(), SelectMark(), SelectToggle(), CardLink(), LibraryPage() (+10 more)
 
-### Community 1 - "Importers.tsx"
-Cohesion: 0.14
-Nodes (27): HanVietLine(), RadicalChips(), CopybookWord(), HanziGrid(), StoredImage(), shortMeaning(), splitKnown(), WordGloss() (+19 more)
+### Community 1 - "DictationLessonPage.tsx"
+Cohesion: 0.11
+Nodes (32): StickyActions(), useIsMobile(), GradedToken, isPerfect(), MODE_NOTE, TypedToken, lineSeed(), nextLineIndex() (+24 more)
 
-### Community 2 - "SessionPage.tsx"
-Cohesion: 0.22
-Nodes (13): CharProgress, CharState, hanChars(), HandwritingMode, handwritingOn(), mark(), markTraced(), markWritten() (+5 more)
+### Community 2 - "settings.ts"
+Cohesion: 0.15
+Nodes (14): ApiKeysPage, InlineImageKey(), submit(), TopicChoice, checkApiKey(), KeyName, LABEL, AppSettings (+6 more)
 
 ### Community 3 - "dependencies"
-Cohesion: 0.11
-Nodes (19): dependencies, @anthropic-ai/sdk@^1.3.0, dexie@^4.4.7, dexie-cloud-addon@^4.4.16, dexie-react-hooks@^4.4.0, emojilib@^4.0.3, hanzi-writer@^3.7.3, lucide-react@^1.64.0 (+11 more)
+Cohesion: 0.10
+Nodes (20): dependencies, @anthropic-ai/sdk@^1.3.0, dexie@^4.4.7, dexie-cloud-addon@^4.4.16, dexie-react-hooks@^4.4.0, emojilib@^4.0.3, hanzi-writer@^3.7.3, lucide-react@^1.64.0 (+12 more)
 
-### Community 4 - "useSettings"
-Cohesion: 0.12
-Nodes (28): lucide-react, react, react-router, CharReading, ChineseChars(), ChineseText(), loadPinyin(), PinyinFn (+20 more)
+### Community 4 - "Card"
+Cohesion: 0.10
+Nodes (42): lucide-react, react, react-router, GuidePage, PlacementPage, SourcesPage, WritingPage, FlipCard() (+34 more)
 
-### Community 5 - "SettingsPage.tsx"
-Cohesion: 0.17
-Nodes (19): gameCandidates(), newGame(), pickBossWords(), ROUND_WORDS, loadGameWords(), pick(), loadSource(), Source (+11 more)
+### Community 5 - "ImagePicker.tsx"
+Cohesion: 0.13
+Nodes (24): ImageRef, ImagePicker(), KEY_HELP, PendingImage, EmojiData, emojiKeywords(), loadEmojiData(), STOP (+16 more)
 
 ### Community 6 - "WritingPage.tsx"
-Cohesion: 0.14
-Nodes (18): vitest, LevelInfo, levelInfo(), RANKS, totalXp(), XP_WRONG, xpForLevel(), XpLog (+10 more)
+Cohesion: 0.22
+Nodes (13): LevelInfo, levelInfo(), RANKS, totalXp(), XP_CORRECT, XP_WRONG, xpForLevel(), XpLog (+5 more)
 
 ### Community 7 - "useSpeechCapture.ts"
 Cohesion: 0.13
-Nodes (23): BOSS_X, GameState, LANES, blob(), BOSS_COLORS, BOSS_NAMES, burst(), Ctx (+15 more)
+Nodes (28): Thiết kế, BOSS_X, LANES, blob(), BOSS_COLORS, BOSS_NAMES, burst(), Ctx (+20 more)
 
 ### Community 8 - "JourneyPage.tsx"
-Cohesion: 0.09
-Nodes (48): Ask, ask(), at(), buy(), COLS, DIRS, distances(), faint() (+40 more)
+Cohesion: 0.06
+Nodes (83): AdventurePage, Adventure, ask(), AskMode, at(), biome(), buy(), COLS (+75 more)
 
 ### Community 9 - "data-schema.ts"
-Cohesion: 0.08
-Nodes (26): SyncDB, diff(), Dirty, SyncItem, ADAPTERS, Card, cardPersonal(), deckAdapter (+18 more)
+Cohesion: 0.09
+Nodes (21): diff(), Card, cardPersonal(), deckAdapter, DEVICE_ONLY_APP, DICTATION_FIELDS, DICTATION_MAPS, imageAdapter (+13 more)
 
 ### Community 10 - "study/store.ts"
 Cohesion: 0.11
-Nodes (30): rampLimit(), RANK, starterRank(), ZH_STARTER, buildSessionQueue(), byRoute(), Candidate, comebackState() (+22 more)
+Nodes (37): ts-fsrs, byRisk(), dailyReviewCapacity(), forgetRisk(), isComeback(), RAMP, rampFactor(), rampLimit() (+29 more)
 
 ### Community 11 - "manage/store.ts"
-Cohesion: 0.06
-Nodes (60): ChainGamePage, ToneGamePage, CatEvent, catLine(), KIND, SASSY, toneRoast(), catReply() (+52 more)
+Cohesion: 0.09
+Nodes (47): ChainGamePage, ToneGamePage, CatEvent, catLine(), KIND, SASSY, toneRoast(), loadSource() (+39 more)
 
 ### Community 12 - "resilience.test.ts"
-Cohesion: 0.21
-Nodes (14): ACTIVE_SESSION_KEY, chain, clearActiveSession(), dayOf(), enqueue(), loadActiveSession(), newSessionId(), peekActiveSession() (+6 more)
+Cohesion: 0.19
+Nodes (15): food, ACTIVE_SESSION_KEY, chain, clearActiveSession(), dayOf(), enqueue(), loadActiveSession(), peekActiveSession() (+7 more)
 
 ### Community 13 - "HomePage.tsx"
-Cohesion: 0.15
-Nodes (27): ReviewLog, getCharProgress(), addDays(), dayKey(), DUE_RECALL_GAP_MS, dueRecall(), forecast(), HeatCell (+19 more)
+Cohesion: 0.17
+Nodes (26): ProgressBar(), addDays(), dayKey(), DUE_RECALL_GAP_MS, dueRecall(), forecast(), HeatCell, heatmap() (+18 more)
 
-### Community 14 - "cards.ts"
-Cohesion: 0.13
-Nodes (16): pinyin-pro, Highlighted(), companionContent(), LinkableWord, SENTENCE_PERSONAL_FIELDS, SituationFile, SituationFileSchema, SituationSentenceSchema (+8 more)
+### Community 14 - "add/examples.ts"
+Cohesion: 0.31
+Nodes (7): Highlighted(), SentenceKeyword, CustomExample(), escapeRegExp(), findKeywordSpan(), Span, splitBySpans()
 
 ### Community 15 - "tools"
 Cohesion: 0.07
 Nodes (39): build, command, env_file, environment, image, ports, volumes, working_dir (+31 more)
 
 ### Community 16 - "LibraryPage.tsx"
-Cohesion: 0.14
-Nodes (22): cancelAuto(), onRate(), onWriteStepDone(), addExtraTime(), DailyCounts, counted(), countedMs(), DailyGoal (+14 more)
+Cohesion: 0.15
+Nodes (22): DailyCounts, cardCosts(), counted(), countedMs(), DailyGoal, dailyGoal(), estimateSessionMinutes(), EXTRA_ROUND_SEC (+14 more)
 
-### Community 17 - "DictationPage.tsx"
-Cohesion: 0.10
-Nodes (35): buildIcs(), isReminderDue(), localDayKey(), pad(), parseTime(), ReminderSettings(), toggle(), checkNow() (+27 more)
+### Community 17 - "SettingsPage.tsx"
+Cohesion: 0.07
+Nodes (61): SettingsPage, buildIcs(), isReminderDue(), localDayKey(), pad(), parseTime(), ReminderSettings(), toggle() (+53 more)
 
 ### Community 18 - "OnboardingPage.tsx"
-Cohesion: 0.14
-Nodes (8): onLocalChange(), SyncKind, lastTouched(), SyncEngine, agree(), putRow(), device(), KindAdapter
+Cohesion: 0.23
+Nodes (4): onLocalChange(), SyncKind, SyncEngine, device()
 
 ### Community 19 - "validate.ts"
-Cohesion: 0.10
-Nodes (36): { ctx, zhRaw }, proposals, raws, batchStates(), cachedIds(), download(), main(), Source (+28 more)
+Cohesion: 0.09
+Nodes (40): { ctx, zhRaw }, proposals, raws, batchStates(), cachedIds(), collectBatches(), main(), pendingIds() (+32 more)
 
 ### Community 20 - "normalize.ts"
-Cohesion: 0.18
-Nodes (27): log(), readLines(), buildCedict(), buildChinese(), buildCvdictCompact(), buildEnglish(), CsvRow, cvKey() (+19 more)
+Cohesion: 0.20
+Nodes (25): log(), readLines(), buildCedict(), buildChinese(), buildCvdictCompact(), buildEnglish(), CsvRow, cvKey() (+17 more)
 
 ### Community 21 - "prefill.ts"
-Cohesion: 0.13
-Nodes (23): fake-indexeddb, aiPatch(), AiWordInfo, emptyDraft(), prefillWord(), resolveEnglishBase(), run, swimming (+15 more)
+Cohesion: 0.15
+Nodes (21): linkKeywords(), AiWordInfo, resolveEnglishBase(), findExistingWord(), loadTatoebaIndex(), LookupResult, lookupWord(), clean() (+13 more)
 
 ### Community 22 - "package.json"
-Cohesion: 0.10
-Nodes (25): devDependencies, csv-parse@^7.0.3, fake-indexeddb@^6.2.6, tailwindcss@^4.3.3, tsx@^4.23.15, @types/node@^26.6.6, @types/react@^19.3.0, @types/react-dom@^19.3.0 (+17 more)
+Cohesion: 0.12
+Nodes (17): devDependencies, fake-indexeddb@^6.2.6, tailwindcss@^4.3.3, @types/node@^26.6.6, @types/react@^19.3.0, @types/react-dom@^19.3.0, @types/unbzip2-stream@^1.4.3, typescript@^7.0.2 (+9 more)
 
 ### Community 23 - "lib/examples.ts"
 Cohesion: 0.08
-Nodes (41): makeAsk(), answer(), ask(), BOSS_HP, COLUMN_GAP, confusable(), GameEvent, HEAL_EVERY (+33 more)
+Nodes (52): answer(), ask(), BOSS_HP, COLUMN_GAP, confusable(), gameCandidates(), GameEvent, HEAL_EVERY (+44 more)
 
 ### Community 24 - "lessons-data.test.ts"
-Cohesion: 0.09
-Nodes (40): useToast(), BACKUP_DIR_KEY, backupFileName(), BackupFrequency, backupWithGesture(), chooseBackupDir(), DirHandle, filesToPrune() (+32 more)
+Cohesion: 0.16
+Nodes (22): BackupPage, BACKUP_DIR_KEY, backupFileName(), BackupFrequency, backupWithGesture(), chooseBackupDir(), DirHandle, filesToPrune() (+14 more)
 
-### Community 25 - "SpeechPractice.tsx"
-Cohesion: 0.10
-Nodes (19): zod@^4.6.7, zod, CollocationSchema, EN_LEVELS, Example, ExampleSchema, LanguageSchema, LEVEL_RANK (+11 more)
+### Community 25 - "topics/store.ts"
+Cohesion: 0.19
+Nodes (14): isNewWord(), isStudyable(), FOUNDATION_IDS, foundationFits(), interleaveFoundation(), SET, enabledWords(), foundationWords() (+6 more)
 
 ### Community 26 - "compilerOptions"
 Cohesion: 0.09
@@ -253,47 +254,47 @@ Nodes (30): WordTarget, buildSentenceSpec(), buildSpec(), buildWordSpec(), cap()
 
 ### Community 28 - "WordCard"
 Cohesion: 0.11
-Nodes (35): Thiết kế, WordCard, GameOptions, Question, bossDamage(), comboMultiplier(), drawer(), firstMeaning() (+27 more)
+Nodes (33): WordCard, Ask, PlayOptions, GameOptions, GameState, Question, bossDamage(), comboMultiplier() (+25 more)
 
 ### Community 29 - "check"
-Cohesion: 0.07
-Nodes (28): AddPage, AdventurePage, App(), BackupPage, BossGamePage, DataDecksPage, DictationLessonPage, DictationPage (+20 more)
+Cohesion: 0.11
+Nodes (20): AddPage, App(), BossGamePage, DictationLessonPage, DictationPage, HandsFreePage, HangmanPage, LibraryPage (+12 more)
 
 ### Community 30 - "HangmanPage.tsx"
-Cohesion: 0.10
-Nodes (40): Global Constraints, Hangman ("Mèo leo thang") Implementation Plan, Review Focus, Task 1: Game logic, Task 2: Hangman page and route, Task 4: Final check, COLORS, Confetti() (+32 more)
+Cohesion: 0.12
+Nodes (36): Review Focus, Task 1: Game logic, Task 2: Hangman page and route, Task 3: Entry points, Task 4: Final check, allRevealed(), comboMultiplier(), guessLetter() (+28 more)
 
-### Community 31 - "vitest"
-Cohesion: 0.11
-Nodes (24): Adventure, AskMode, Item, ITEMS, PRICE, Save, toSave(), useItem() (+16 more)
+### Community 31 - "engine.test.ts"
+Cohesion: 0.24
+Nodes (6): Fetcher, restore(), opened, needsImport(), missingBuiltinDecks(), restoreBuiltinDecks()
 
-### Community 32 - "grade.ts"
-Cohesion: 0.23
-Nodes (17): biome(), sealsNeeded(), blob(), BOSS_COLORS, creature(), Ctx, drawAdventure(), drawFight() (+9 more)
+### Community 32 - "HanziWriterViews.tsx"
+Cohesion: 0.33
+Nodes (7): hanzi-writer, charDataLoader(), loadWriter(), strokeColors(), StrokeOrder(), WriterCtor, WritingResult
 
-### Community 33 - "LearnPage.tsx"
-Cohesion: 0.16
-Nodes (16): LearnPage, DeckScope, deckScope(), isCompanionDeck(), Kbd(), TopicBanner(), enabledDeckIds(), leechCards() (+8 more)
+### Community 33 - "Language"
+Cohesion: 0.38
+Nodes (9): DeckSelect(), deckTitleOf(), ensureDefaultDeck(), readLast(), useDeckChoice(), userWordDeck(), LookupContext, LookupProvider() (+1 more)
 
 ### Community 34 - "WordComposer.tsx"
-Cohesion: 0.14
-Nodes (24): buildCandidates(), check(), gatherExamples(), norm(), now, countHanzi(), containsEnglishWord(), englishMatchPatterns() (+16 more)
+Cohesion: 0.10
+Nodes (30): now, s(), adjForms(), ADJS, containsEnglishWord(), englishMatchPatterns(), englishWordForms(), MODALS (+22 more)
 
 ### Community 35 - "compilerOptions"
 Cohesion: 0.11
 Nodes (17): compilerOptions, allowImportingTsExtensions, lib, module, moduleDetection, moduleResolution, noEmit, noFallthroughCasesInSwitch (+9 more)
 
-### Community 36 - "ImagePicker.tsx"
+### Community 36 - "cx"
+Cohesion: 0.10
+Nodes (60): pinyin-pro, CharReading, ChineseChars(), ChineseText(), HanVietLine(), loadPinyin(), PinyinFn, RadicalChips() (+52 more)
+
+### Community 37 - "DataDecksPage.tsx"
 Cohesion: 0.13
-Nodes (24): ImageRef, ImagePicker(), KEY_HELP, PendingImage, EmojiData, emojiKeywords(), loadEmojiData(), STOP (+16 more)
+Nodes (31): DataDecksPage, inputClass, defaultDeckTitle(), setDeckEnabled(), defaultDeckId(), kindOf(), MoveBar(), move() (+23 more)
 
-### Community 37 - "InboxPanel.tsx"
-Cohesion: 0.16
-Nodes (28): dexie-react-hooks, db, defaultDeckTitle(), userSentenceDeck(), saveLinesToLibrary(), defaultDeckId(), kindOf(), MoveBar() (+20 more)
-
-### Community 38 - "resilience.test.ts"
-Cohesion: 0.12
-Nodes (20): learn(), food, put(), sessionScope(), stillSuitable(), promote(), loadStudyCard(), promoteCard() (+12 more)
+### Community 38 - "engine.ts"
+Cohesion: 0.25
+Nodes (7): SyncDB, Dirty, lastTouched(), SyncItem, ADAPTERS, KIND_ORDER, Personal
 
 ### Community 39 - "VocaMaster"
 Cohesion: 0.14
@@ -303,13 +304,13 @@ Nodes (13): 10. Cấu trúc thư mục, 11. Nguồn dữ liệu và giấy phép
 Cohesion: 0.22
 Nodes (8): Báo cáo dữ liệu VocaMaster, Câu ví dụ dùng từ vượt cấp quá 1 bậc (98), Câu ví dụ không chứa từ khóa (34), Mục bị đánh dấu theo loại, Mục trùng lặp (0), Pinyin của từ trong câu khác pinyin nguồn (1), Tổng quan, Từ tiếng Trung đa âm được tách thành mục riêng (11)
 
-### Community 41 - "ladder.ts"
-Cohesion: 0.11
-Nodes (23): LadderLevel, SpeechOutcome, ExerciseResult, AnswerSignal, applyLadder(), availableExercises(), CardCapabilities, ExerciseKind (+15 more)
+### Community 41 - "SessionPage.tsx"
+Cohesion: 0.06
+Nodes (60): HOW_TO, readDismissed(), RoboticVoiceNotice(), saveDismissed(), SpeechNotice(), LadderLevel, CharProgress, CharState (+52 more)
 
 ### Community 42 - "settings.ts"
-Cohesion: 0.20
-Nodes (20): ProgressCard(), Mascot(), DayStamp(), RankSeal(), StreakFlame(), XpBar(), Ring(), useProgress() (+12 more)
+Cohesion: 0.18
+Nodes (21): ProgressCard(), Mascot(), MascotName, urls, DayStamp(), RankSeal(), StreakFlame(), XpBar() (+13 more)
 
 ### Community 43 - "ActiveClock"
 Cohesion: 0.26
@@ -324,76 +325,72 @@ Cohesion: 0.18
 Nodes (11): scripts, build, data:enrich, data:fetch, data:normalize, data:validate, dev, preview (+3 more)
 
 ### Community 46 - "useSpeechCapture.ts"
-Cohesion: 0.12
-Nodes (20): EmptyState(), PageHeader(), createSilenceDetector(), SilenceEvent, SilenceOptions, run(), captureErrorMessage(), CaptureMode (+12 more)
+Cohesion: 0.14
+Nodes (14): createSilenceDetector(), SilenceEvent, SilenceOptions, run(), captureErrorMessage(), CaptureMode, CaptureStatus, RecognitionAlternative (+6 more)
 
-### Community 47 - "importer.ts"
-Cohesion: 0.13
-Nodes (35): LangMark(), buildSituationCards(), linkKeywords(), situationDeckId(), deckTitle(), importSituations(), importWordDeck(), loadManifest() (+27 more)
+### Community 47 - "OnboardingPage.tsx"
+Cohesion: 0.11
+Nodes (31): OnboardingPage, buildSituationCards(), situationDeckId(), deckTitle(), importSituations(), importWordDeck(), loadManifest(), Manifest (+23 more)
 
-### Community 48 - "cx"
-Cohesion: 0.12
-Nodes (32): DiffView(), zhFont(), GridCell(), Button(), Card(), cx(), RecentWords(), InboxWord() (+24 more)
+### Community 48 - "grade.ts"
+Cohesion: 0.07
+Nodes (55): attemptScore(), blankReading(), canonicalEnglish(), englishParts(), gradeChinese(), gradeEnglish(), gradeLine(), hanziWithReadings() (+47 more)
 
 ### Community 49 - "extras"
 Cohesion: 0.25
 Nodes (7): decks, extras, cedict, cvdict, tatoebaEn, tatoebaZh, generatedAt
 
 ### Community 50 - "TopicDetailPage.tsx"
-Cohesion: 0.20
-Nodes (18): ProgressBar(), topicSessionHref(), themeState(), ICON, ThemeIcon(), TONE, emit(), saveSettings() (+10 more)
+Cohesion: 0.10
+Nodes (40): LearnPage, TopicsPage, Button(), EmptyState(), isCompanionDeck(), Kbd(), topicDetailHref(), topicSessionHref() (+32 more)
 
-### Community 51 - "Thiết kế: game Hangman tiếng Anh ("Mèo leo thang")"
-Cohesion: 0.40
-Nodes (4): Cách tiếp cận đã chọn, Mục đích, Thiết kế: game Hangman tiếng Anh ("Mèo leo thang"), Để người làm tự quyết
+### Community 51 - "legacyRoutes.ts"
+Cohesion: 0.33
+Nodes (5): HASHES, KEYS, legacyUrl(), PATHS, VALUES
 
 ### Community 52 - "reminder-sw.js"
 Cohesion: 0.52
 Nodes (6): checkReminder(), countSince(), dayKey(), get(), openDb(), put()
 
 ### Community 53 - "Layout.tsx"
-Cohesion: 0.14
-Nodes (17): Global Constraints, Luyện viết chữ Hán Implementation Plan, Review Focus, Task 1: `pickWritingRound`, Task 2: `WritingPage` + route + link, exampleFor(), hanCount(), pickWritingRound() (+9 more)
+Cohesion: 0.21
+Nodes (11): exampleFor(), hanCount(), pickWritingRound(), ROUND_SIZE, now, writableWords(), WritingItem, meaningOf() (+3 more)
 
 ### Community 54 - "english.ts"
-Cohesion: 0.12
-Nodes (31): Brand(), Layout(), NAV, SideLink(), shouldNudgeBackup(), AutoBackupBanner(), BackupNudge(), subscribe() (+23 more)
+Cohesion: 0.19
+Nodes (20): SyncPhase, EmailLoginForm(), PHASE_LABEL, SyncPanel(), Shell(), SyncNudge(), SyncWelcome(), useSyncNudge() (+12 more)
 
 ### Community 55 - "keywords.ts"
-Cohesion: 0.09
-Nodes (41): @anthropic-ai/sdk, ApiKeysPage, inputClass, selectClass, InlineImageKey(), submit(), TopicChoice, AI_PROVIDERS (+33 more)
+Cohesion: 0.15
+Nodes (27): @anthropic-ai/sdk, AI_PROVIDERS, aiAccess(), AiError, AiProvider, AiSentenceInfo, aiSentenceInfo(), AiSpeakingFeedback (+19 more)
 
 ### Community 56 - "Rà soát câu ví dụ (cập nhật 2026-11-15)"
 Cohesion: 0.40
 Nodes (4): Giới hạn, Rà soát câu ví dụ (cập nhật 2026-11-15), Trường gốc đã sửa theo yêu cầu (data/overrides/fields.json), Đã làm
 
 ### Community 57 - "YouTubeTab.tsx"
-Cohesion: 0.16
-Nodes (25): defaultLevel(), RenameForm(), levelsOf(), buildVideoLesson(), cleanTitle(), fetchVideoTitle(), formatClock(), guessDuration() (+17 more)
+Cohesion: 0.17
+Nodes (23): RenameForm(), buildVideoLesson(), cleanTitle(), fetchVideoTitle(), formatClock(), guessDuration(), MAX_TITLE, normalizeLevel() (+15 more)
 
 ### Community 58 - "vercel.json"
 Cohesion: 0.40
 Nodes (4): buildCommand, headers, outputDirectory, rewrites
 
-### Community 59 - "engine.test.ts"
-Cohesion: 0.13
-Nodes (22): dexie, VocaDB, Deck, Dialogue, DialogueLine, SentenceCard, Setting, StoredImage (+14 more)
+### Community 59 - "vitest"
+Cohesion: 0.08
+Nodes (35): fake-indexeddb, vitest, buildWordCard(), companionContent(), LinkableWord, NEW_STUDY_STATE, SENTENCE_PERSONAL_FIELDS, SituationFile (+27 more)
 
 ### Community 63 - "comprehensible.ts"
-Cohesion: 0.13
-Nodes (19): cloudStatus(), errText(), initSync(), onUser(), listeners, logout(), onVisibility(), restore() (+11 more)
+Cohesion: 0.20
+Nodes (14): cloudStatus(), errText(), initSync(), listeners, logout(), onVisibility(), setStatus(), start() (+6 more)
 
-### Community 64 - "update.test.ts"
-Cohesion: 0.14
-Nodes (14): buildWordCard(), ManifestDeck, A, apple(), B, importWith(), meta, P (+6 more)
-
-### Community 65 - "comeback.ts"
-Cohesion: 0.38
-Nodes (8): refreshCompanions(), coveredByKnown(), easiest(), isComprehensible(), known, unknownWords(), readable(), exampleForWord()
+### Community 64 - "Luyện viết chữ Hán Implementation Plan"
+Cohesion: 0.33
+Nodes (5): Global Constraints, Luyện viết chữ Hán Implementation Plan, Review Focus, Task 1: `pickWritingRound`, Task 2: `WritingPage` + route + link
 
 ### Community 66 - "scripts/enrich.ts"
-Cohesion: 0.11
-Nodes (25): AiExample, BATCH_DIR, batchInput(), BatchJob, BatchState, collectBatches(), confirm(), EnBatch (+17 more)
+Cohesion: 0.06
+Nodes (40): AiExample, BATCH_DIR, batchInput(), BatchJob, BatchState, confirm(), EnBatch, EnItem (+32 more)
 
 ### Community 67 - "english.ts"
 Cohesion: 0.17
@@ -403,113 +400,113 @@ Nodes (10): @tailwindcss/vite@^4.3.3, vite@^8.3.5, vite-plugin-pwa@^2.0.0, @vite
 Cohesion: 0.25
 Nodes (7): ./tsconfig.app.json, compilerOptions, tsBuildInfoFile, types, exclude, extends, include
 
-### Community 69 - "Card"
-Cohesion: 0.14
-Nodes (25): ShareReceiverPage, SentenceSource, addCaptured(), CaptureGuide(), BulkWords(), Candidate, CandidateList(), inboxCount() (+17 more)
-
-### Community 70 - "comeback.ts"
+### Community 69 - "Importers.tsx"
 Cohesion: 0.18
-Nodes (14): ts-fsrs@^6.0.0, ts-fsrs, byRisk(), dailyReviewCapacity(), forgetRisk(), isComeback(), RAMP, rampFactor() (+6 more)
+Nodes (12): aiPatch(), prefillWord(), run, swimming, tatoeba, markSuggested(), BulkWords(), Candidate (+4 more)
+
+### Community 70 - "FreeSpeakingPage.tsx"
+Cohesion: 0.22
+Nodes (10): dexie-react-hooks, FreeSpeakingPage, shortMeaning(), splitKnown(), defaultLanguage(), useDefaultLanguage(), readLastLanguage(), candidateWords() (+2 more)
 
 ### Community 71 - "DictationLessonPage.tsx"
-Cohesion: 0.09
-Nodes (49): StickyActions(), useIsMobile(), LineGrade, lineSeed(), cache, capVideos(), clearLessonProgress(), createdAt() (+41 more)
+Cohesion: 0.15
+Nodes (25): LineGrade, cache, capVideos(), clearLessonProgress(), createdAt(), deleteVideoLesson(), EMPTY, findLesson() (+17 more)
 
 ### Community 72 - "chinese.ts"
 Cohesion: 0.14
-Nodes (21): applyTone(), containsChineseWord(), MARK_TO_TONE, numericToMarks(), segmentChinese(), splitTone(), TONE_MARKS, toneVariants() (+13 more)
+Nodes (22): applyTone(), containsChineseWord(), countHanzi(), MARK_TO_TONE, numericToMarks(), segmentChinese(), splitTone(), TONE_MARKS (+14 more)
 
 ### Community 73 - "status.ts"
 Cohesion: 0.24
 Nodes (9): FIRST_REVIEW_MAX_DAYS, isShortTerm(), LEARNING_STEPS, RELEARNING_STEPS, reviewCard(), scheduler(), schedulers, t0 (+1 more)
 
 ### Community 74 - "queue.ts"
-Cohesion: 0.29
-Nodes (11): CardType, buildQueue(), mixByRatio(), QueueItem, quickReview(), readyQueue(), reinsertOffset(), waiting() (+3 more)
+Cohesion: 0.26
+Nodes (12): CardType, CardCapabilities, buildQueue(), mixByRatio(), QueueItem, quickReview(), readyQueue(), reinsertOffset() (+4 more)
 
-### Community 75 - "engine.test.ts"
-Cohesion: 0.24
-Nodes (5): NEW_STUDY_STATE, Fetcher, opened, needsImport(), missingBuiltinDecks()
-
-### Community 76 - "queue.ts"
-Cohesion: 0.06
-Nodes (61): attemptScore(), blankReading(), canonicalEnglish(), englishParts(), gradeChinese(), GradedToken, gradeEnglish(), gradeLine() (+53 more)
+### Community 75 - "backup.ts"
+Cohesion: 0.13
+Nodes (19): BACKUP_FORMAT, BACKUP_VERSION, BackupFile, blobToDataUrl(), dataUrlToBlob(), DATE_KEYS, importBackup(), importWordsCsv() (+11 more)
 
 ### Community 77 - "queue.ts"
 Cohesion: 0.19
 Nodes (20): autoBlank(), buildManualLesson(), cleanCaption(), clockParts(), clockText(), Cue, cuesToSentences(), dedupe() (+12 more)
 
-### Community 79 - "Exercises.tsx"
-Cohesion: 0.27
-Nodes (11): adjForms(), ADJS, englishWordForms(), MODALS, nounForms(), PLURALS, sForm(), shouldDouble() (+3 more)
+### Community 79 - "allowScripts"
+Cohesion: 0.67
+Nodes (3): allowScripts, esbuild@0.28.2, tesseract.js
 
-### Community 80 - "YTPlayer"
-Cohesion: 0.14
-Nodes (33): HandsFreePage, FlipCard(), altVoice(), canSpeak(), effectiveRate(), hasVoice(), isRoboticVoice(), listVoices() (+25 more)
-
-### Community 81 - "videoPlayer.ts"
-Cohesion: 0.33
-Nodes (6): ERRORS, LinePlayer, loadApi(), useVideoPlayer(), Window, YTNamespace
+### Community 81 - "dictation/types.ts"
+Cohesion: 0.15
+Nodes (7): ERRORS, LinePlayer, loadApi(), useVideoPlayer(), Window, YTNamespace, YTPlayer
 
 ### Community 82 - "themes.ts"
-Cohesion: 0.18
-Nodes (14): TopicScope, parseTopicScope(), THEME_OVERRIDES, ThemeStats, isThemeId(), LABEL_THEME, byId, data (+6 more)
+Cohesion: 0.20
+Nodes (13): TopicScope, parseTopicScope(), THEME_OVERRIDES, ThemeStats, isThemeId(), LABEL_THEME, byId, data (+5 more)
 
-### Community 83 - "WordComposer.tsx"
+### Community 83 - "add/store.ts"
 Cohesion: 0.16
-Nodes (24): Badge(), Register, enrichWordWithAi(), addInboxSentence(), approveSentence(), deleteSentence(), ensureDeck(), findExistingWordOrLemma() (+16 more)
+Nodes (23): db, relinkSentences(), Register, SentenceSource, enrichWordWithAi(), addInboxSentence(), approveSentence(), deleteSentence() (+15 more)
 
-### Community 84 - "DictationPage.tsx"
-Cohesion: 0.09
-Nodes (38): clozeParts(), dayNumber(), estimateSeconds(), formatDuration(), Gap, gapCandidates(), gapsReading(), hintText() (+30 more)
-
-### Community 85 - "WordComposer.tsx"
+### Community 84 - "lesson.ts"
 Cohesion: 0.12
-Nodes (30): DeckSelect(), deckTitleOf(), ensureDefaultDeck(), readLast(), useDeckChoice(), clearComposerDraft(), ComposerDraft, loadComposerDraft() (+22 more)
+Nodes (32): clozeParts(), dayNumber(), defaultLevel(), estimateSeconds(), formatDuration(), Gap, gapCandidates(), gapsReading() (+24 more)
 
-### Community 86 - "pinyin.ts"
-Cohesion: 0.47
-Nodes (7): erhuaWords(), matchesSourcePinyin(), patchErhua(), readingsInSentence(), sentencePinyin(), syllablesInSentence(), normalizePinyin()
+### Community 85 - "Language"
+Cohesion: 0.14
+Nodes (27): clearComposerDraft(), ComposerDraft, loadComposerDraft(), saveComposerDraft(), ExampleOption, gatherExamples(), norm(), ImageChoice (+19 more)
 
-### Community 87 - "HanziWriterViews.tsx"
-Cohesion: 0.31
-Nodes (8): hanzi-writer, charDataLoader(), loadWriter(), strokeColors(), StrokeOrder(), WriterCtor, WritingQuiz(), WritingResult
+### Community 86 - "check"
+Cohesion: 0.42
+Nodes (9): erhuaWords(), matchesSourcePinyin(), patchErhua(), readingsInSentence(), sentencePinyin(), syllablesInSentence(), buildCandidates(), check() (+1 more)
 
 ### Community 88 - "Thiết kế: "Mèo phiêu lưu ký""
 Cohesion: 0.29
 Nodes (6): Câu hỏi theo ngôn ngữ, Cấu trúc code, Luật chơi, Mục đích, Ranh giới, Thiết kế: "Mèo phiêu lưu ký"
 
-### Community 93 - "Thiết kế: game đấu boss ("Mèo đấu Quái Quên")"
-Cohesion: 0.25
-Nodes (7): Chọn từ, Cấu trúc code, Luật chơi, Mục đích, Ranh giới, Thiết kế: game đấu boss ("Mèo đấu Quái Quên"), Tách Hành trình chữ Hán thành game riêng
+### Community 90 - "dictation/types.ts"
+Cohesion: 0.20
+Nodes (9): ALL_LEVELS, DICTATION_LEVELS, DictationFile, DictationLessonSchema, DictationLine, DictationLineSchema, KIND_LABEL, LESSON_KINDS (+1 more)
 
-### Community 96 - "SessionPage.tsx"
-Cohesion: 0.12
-Nodes (22): Task 3: Entry points, HOW_TO, readDismissed(), RoboticVoiceNotice(), saveDismissed(), SpeechNotice(), XP_CORRECT, decodeItems() (+14 more)
+### Community 92 - "Layout.tsx"
+Cohesion: 0.23
+Nodes (12): Brand(), Layout(), NAV, SideLink(), shouldNudgeBackup(), AutoBackupBanner(), AutoBackupState, BackupNudge() (+4 more)
 
-### Community 98 - "allowScripts"
-Cohesion: 0.67
-Nodes (3): allowScripts, esbuild@0.28.2, tesseract.js
+### Community 93 - "practiceHref"
+Cohesion: 0.11
+Nodes (15): Global Constraints, Hangman ("Mèo leo thang") Implementation Plan, Cách tiếp cận đã chọn, Mục đích, Thiết kế: game Hangman tiếng Anh ("Mèo leo thang"), Để người làm tự quyết, Chọn từ, Cấu trúc code (+7 more)
+
+### Community 96 - "meaningOf"
+Cohesion: 0.24
+Nodes (11): makeAsk(), misspellings(), knownBands(), pickPlacementQuestions(), PlacementWord, words, wordsInBands(), PlacementQuiz() (+3 more)
+
+### Community 98 - "package.json"
+Cohesion: 0.18
+Nodes (10): zod@^4.6.7, csv-parse@^7.0.3, tsx@^4.23.15, name, private, type, version, csv-parse (+2 more)
+
+### Community 99 - "db/types.ts"
+Cohesion: 0.15
+Nodes (17): dexie, VocaDB, Deck, Dialogue, DialogueLine, ReviewLog, SentenceCard, Setting (+9 more)
 
 ## Knowledge Gaps
 - **1 isolated node(s):** `./tsconfig.app.json`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 596 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **5 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 566 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **7 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Language` connect `engine.test.ts` to `add/store.ts`, `Importers.tsx`, `useSettings`, `cards.ts`, `validate.ts`, `prefill.ts`, `lessons-data.test.ts`, `SpeechPractice.tsx`, `spec.ts`, `WordComposer.tsx`, `InboxPanel.tsx`, `resilience.test.ts`, `useSpeechCapture.ts`, `importer.ts`, `cx`, `TopicDetailPage.tsx`, `keywords.ts`, `YouTubeTab.tsx`, `update.test.ts`, `comeback.ts`, `scripts/enrich.ts`, `Card`, `DictationLessonPage.tsx`, `engine.test.ts`, `queue.ts`, `queue.ts`, `YTPlayer`, `themes.ts`, `WordComposer.tsx`, `DictationPage.tsx`, `WordComposer.tsx`, `SessionPage.tsx`?**
-  _High betweenness centrality (0.074) - this node is a cross-community bridge._
+- **Why does `Language` connect `Language` to `LibraryPage.tsx`, `settings.ts`, `Card`, `JourneyPage.tsx`, `study/store.ts`, `add/examples.ts`, `SettingsPage.tsx`, `validate.ts`, `prefill.ts`, `lib/examples.ts`, `topics/store.ts`, `spec.ts`, `engine.test.ts`, `Language`, `WordComposer.tsx`, `cx`, `DataDecksPage.tsx`, `SessionPage.tsx`, `useSpeechCapture.ts`, `OnboardingPage.tsx`, `grade.ts`, `TopicDetailPage.tsx`, `keywords.ts`, `YouTubeTab.tsx`, `vitest`, `scripts/enrich.ts`, `Importers.tsx`, `FreeSpeakingPage.tsx`, `DictationLessonPage.tsx`, `backup.ts`, `queue.ts`, `themes.ts`, `add/store.ts`, `lesson.ts`, `dictation/types.ts`, `db/types.ts`?**
+  _High betweenness centrality (0.081) - this node is a cross-community bridge._
 - **What connects `./tsconfig.app.json` to the rest of the system?**
   _1 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `Importers.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.13725490196078433 - nodes in this community are weakly interconnected._
-- **Why does `cx()` connect `cx` to `add/store.ts`, `Importers.tsx`, `useSettings`, `SettingsPage.tsx`, `useSpeechCapture.ts`, `manage/store.ts`, `HomePage.tsx`, `DictationPage.tsx`, `lessons-data.test.ts`, `WordCard`, `HangmanPage.tsx`, `vitest`, `LearnPage.tsx`, `ImagePicker.tsx`, `InboxPanel.tsx`, `ladder.ts`, `settings.ts`, `useSpeechCapture.ts`, `importer.ts`, `TopicDetailPage.tsx`, `Layout.tsx`, `english.ts`, `keywords.ts`, `YouTubeTab.tsx`, `Card`, `DictationLessonPage.tsx`, `queue.ts`, `YTPlayer`, `WordComposer.tsx`, `DictationPage.tsx`, `WordComposer.tsx`, `HanziWriterViews.tsx`, `SessionPage.tsx`?**
+- **Should `DictationLessonPage.tsx` be split into smaller, more focused modules?**
+  _Cohesion score 0.11363636363636363 - nodes in this community are weakly interconnected._
+- **Why does `cx()` connect `cx` to `LibraryPage.tsx`, `DictationLessonPage.tsx`, `settings.ts`, `Card`, `ImagePicker.tsx`, `useSpeechCapture.ts`, `JourneyPage.tsx`, `manage/store.ts`, `HomePage.tsx`, `add/examples.ts`, `SettingsPage.tsx`, `lib/examples.ts`, `lessons-data.test.ts`, `WordCard`, `check`, `HangmanPage.tsx`, `HanziWriterViews.tsx`, `Language`, `DataDecksPage.tsx`, `SessionPage.tsx`, `settings.ts`, `OnboardingPage.tsx`, `TopicDetailPage.tsx`, `english.ts`, `YouTubeTab.tsx`, `Importers.tsx`, `FreeSpeakingPage.tsx`, `lesson.ts`, `Language`, `Layout.tsx`?**
+  _High betweenness centrality (0.070) - this node is a cross-community bridge._
+- **Should `settings.ts` be split into smaller, more focused modules?**
+  _Cohesion score 0.14619883040935672 - nodes in this community are weakly interconnected._
+- **Why does `vitest` connect `vitest` to `LibraryPage.tsx`, `settings.ts`, `Card`, `ImagePicker.tsx`, `WritingPage.tsx`, `JourneyPage.tsx`, `study/store.ts`, `manage/store.ts`, `resilience.test.ts`, `HomePage.tsx`, `add/examples.ts`, `LibraryPage.tsx`, `SettingsPage.tsx`, `prefill.ts`, `package.json`, `lib/examples.ts`, `lessons-data.test.ts`, `topics/store.ts`, `spec.ts`, `WordCard`, `HangmanPage.tsx`, `engine.test.ts`, `WordComposer.tsx`, `DataDecksPage.tsx`, `SessionPage.tsx`, `ActiveClock`, `useSpeechCapture.ts`, `OnboardingPage.tsx`, `grade.ts`, `TopicDetailPage.tsx`, `legacyRoutes.ts`, `Layout.tsx`, `keywords.ts`, `YouTubeTab.tsx`, `Importers.tsx`, `FreeSpeakingPage.tsx`, `DictationLessonPage.tsx`, `chinese.ts`, `status.ts`, `queue.ts`, `backup.ts`, `queue.ts`, `themes.ts`, `add/store.ts`, `lesson.ts`, `Language`, `check`, `meaningOf`, `package.json`, `db/types.ts`?**
   _High betweenness centrality (0.064) - this node is a cross-community bridge._
 - **Should `dependencies` be split into smaller, more focused modules?**
-  _Cohesion score 0.10526315789473684 - nodes in this community are weakly interconnected._
-- **Why does `vitest` connect `WritingPage.tsx` to `add/store.ts`, `SessionPage.tsx`, `JourneyPage.tsx`, `study/store.ts`, `manage/store.ts`, `HomePage.tsx`, `cards.ts`, `LibraryPage.tsx`, `DictationPage.tsx`, `prefill.ts`, `package.json`, `lib/examples.ts`, `lessons-data.test.ts`, `spec.ts`, `WordCard`, `HangmanPage.tsx`, `LearnPage.tsx`, `WordComposer.tsx`, `ImagePicker.tsx`, `InboxPanel.tsx`, `resilience.test.ts`, `ladder.ts`, `ActiveClock`, `useSpeechCapture.ts`, `Layout.tsx`, `keywords.ts`, `YouTubeTab.tsx`, `engine.test.ts`, `update.test.ts`, `comeback.ts`, `Card`, `comeback.ts`, `DictationLessonPage.tsx`, `chinese.ts`, `status.ts`, `queue.ts`, `engine.test.ts`, `queue.ts`, `queue.ts`, `YTPlayer`, `themes.ts`, `WordComposer.tsx`, `DictationPage.tsx`, `WordComposer.tsx`, `pinyin.ts`?**
-  _High betweenness centrality (0.046) - this node is a cross-community bridge._
-- **Should `useSettings` be split into smaller, more focused modules?**
-  _Cohesion score 0.12195121951219512 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.1 - nodes in this community are weakly interconnected._

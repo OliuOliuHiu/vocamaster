@@ -10,12 +10,12 @@ export const NEW_STUDY_STATE: StudyState = { ladderLevel: 0, correctStreak: 0, s
 /** Trường người dùng có thể đã sửa — giữ nguyên khi cập nhật bộ dữ liệu. */
 const USER_FIELDS = [
   'ladderLevel', 'correctStreak', 'srs', 'due', 'knownAt', 'suspended', 'starred',
-  'origin', 'image', 'mnemonic', 'tags', 'mastery', 'createdAt',
+  'origin', 'image', 'mnemonic', 'tags', 'mastery', 'createdAt', 'editedAt',
 ] as const
 
 /** Trạng thái học/cá nhân của thẻ câu: giữ nguyên khi cập nhật nội dung câu từ dữ liệu. */
 export const SENTENCE_PERSONAL_FIELDS = [
-  'ladderLevel', 'correctStreak', 'srs', 'due', 'knownAt', 'suspended', 'starred', 'image', 'mnemonic', 'createdAt', 'userEdited',
+  'ladderLevel', 'correctStreak', 'srs', 'due', 'knownAt', 'suspended', 'starred', 'image', 'mnemonic', 'createdAt', 'userEdited', 'editedAt',
 ] as const
 
 /**

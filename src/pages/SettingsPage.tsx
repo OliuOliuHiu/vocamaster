@@ -155,6 +155,7 @@ function useSyncSummary(): string {
   if (status.loggedIn === undefined) return ''
   if (!status.loggedIn) return 'Chưa đăng nhập'
   if (status.phase === 'error') return 'Lỗi đồng bộ'
+  if (status.phase === 'expired') return 'Tài khoản đồng bộ hết hạn'
   if (status.phase === 'offline') return 'Mất mạng'
   return status.email ?? 'Đã đăng nhập'
 }

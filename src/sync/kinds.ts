@@ -44,7 +44,7 @@ const WORD_DEFAULTS: Personal = {
 }
 const SENTENCE_DEFAULTS: Personal = { ladderLevel: 0, correctStreak: 0, srs: null, status: 'active' }
 /** Trường mặc định là "không có" */
-const OPTIONAL_FIELDS = ['due', 'knownAt', 'suspended', 'starred', 'image', 'mnemonic', 'inbox', 'userEdited', 'contentChangedAt']
+const OPTIONAL_FIELDS = ['due', 'knownAt', 'suspended', 'starred', 'image', 'mnemonic', 'inbox', 'userEdited', 'editedAt', 'contentChangedAt']
 
 export function stable(v: unknown): string {
   return JSON.stringify(v, (_k, x) => {
@@ -80,8 +80,27 @@ export function cardPersonal(card: Card | undefined, defaults: Personal): Person
   for (const [k, d] of Object.entries(defaults)) if (c[k] !== undefined && !same(c[k], d)) p[k] = c[k]
   for (const k of OPTIONAL_FIELDS) if (!isEmpty(c[k])) p[k] = c[k]
   // Nội dung người dùng đã tự sửa (nghĩa, ghi chú, bộ thẻ…) đi theo người dùng
-  for (const k of card.userEdited ?? []) if (c[k] !== undefined) p[k] = c[k]
+  // null = người dùng đã xóa trống ô đó (khác với "chưa sửa": máy kia vẫn giữ nội dung gốc)
+  for (const k of card.userEdited ?? []) p[k] = c[k] ?? null
   return Object.keys(p).length ? p : null
+}
+
+/**
+ * Gộp lần đầu (chưa có gốc để so ba bên): `winner` thắng về tiến độ học, nhưng nội dung người dùng tự sửa ở bản kia
+ * không được mất. Cả hai cùng sửa một trường thì bản có `editedAt` mới hơn thắng.
+ */
+export function keepEdits(winner: Personal, loser: Personal): Personal {
+  const edited = (loser.userEdited as string[] | undefined) ?? []
+  if (isFullCard(winner) || isFullCard(loser)) return winner
+  const own = (winner.userEdited as string[] | undefined) ?? []
+  const time = (p: Personal) => (p.editedAt ? new Date(p.editedAt as Date).getTime() : 0)
+  const newer = time(loser) > time(winner)
+  const taken = edited.filter((k) => newer || !own.includes(k))
+  if (!taken.length) return winner
+  const merged: Personal = { ...winner, userEdited: [...new Set([...own, ...edited])] }
+  for (const k of taken) merged[k] = loser[k] ?? null
+  if (newer) merged.editedAt = loser.editedAt
+  return merged
 }
 
 function cardAdapter(kind: 'w' | 's'): KindAdapter {
@@ -132,6 +151,7 @@ function cardAdapter(kind: 'w' | 's'): KindAdapter {
         for (const [k, d] of Object.entries(defaults)) next[k] = structuredClone(d)
         for (const k of OPTIONAL_FIELDS) delete next[k]
         Object.assign(next, p ?? {})
+        for (const k of (p?.userEdited as string[] | undefined) ?? []) if (next[k] === null) delete next[k]
         if (!same(next, cur)) puts.push(next as unknown as Card)
         if (next.deckId !== cur.deckId) touchedDecks.add(cur.deckId).add(next.deckId as string)
         ok.push(true)
